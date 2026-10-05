@@ -1637,6 +1637,18 @@ focus_tree = {
 				state = 662
 			}	
 
+			add_tech_bonus = {
+				name = fuel_silos
+				bonus = 1
+				uses = 1
+				technology  = fuel_silos
+				technology  = fuel_refining
+				technology  = fuel_refining2
+				technology  = fuel_refining3
+				technology  = fuel_refining4
+				technology  = fuel_refining5
+			}
+
 			662 = {
 				ITA_check_for_cooperatives_and_add_dm = yes
 				set_state_flag = sirte_oil_developed
@@ -1686,6 +1698,17 @@ focus_tree = {
 				type = oil
 				amount = 40
 				state = 450
+			}
+			add_tech_bonus = {
+				name = fuel_silos
+				bonus = 1
+				uses = 1
+				technology  = fuel_silos
+				technology  = fuel_refining
+				technology  = fuel_refining2
+				technology  = fuel_refining3
+				technology  = fuel_refining4
+				technology  = fuel_refining5
 			}
 			450 = {
 				ITA_check_for_cooperatives_and_add_dm = yes
@@ -14580,6 +14603,8 @@ focus_tree = {
 			set_variable = { ITA_re_army_morale_factor = 0.05 }
 			set_variable = { ITA_re_conscription_factor = 0.1 }
 			custom_effect_tooltip = ITA_catholic_action_re_tt
+			add_to_variable = { ITA_military_industry_dm_factory_max_efficiency_factor = 0.05 }
+			custom_effect_tooltip = ITA_stop_the_squandering_military_industry_tt
 		}
 	}
 

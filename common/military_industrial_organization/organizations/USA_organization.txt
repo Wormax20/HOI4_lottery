@@ -35,21 +35,21 @@ USA_marmon_herrington_organization = {
 			FROM = { is_in_faction_with = USA }
 		}
 	}
+	override_trait = {
+		token = generic_mio_improved_ventilation
+
+		equipment_bonus = {
+			defense = 0.10
+		}
+		special_trait_background = yes
+	}
 	add_trait = {
 		token = USA_mio_trait_strict_design_specifications
 		name = USA_mio_trait_strict_design_specifications
 		icon = GFX_generic_mio_trait_icon_reliability
 		special_trait_background = yes
-
-		position = { x=9 y=0 }  
-		
-		visible = {
-			always = yes
-		}
-		
-		available = {
-			always = yes
-		}
+		position = { x=5 y=2 }  
+		all_parents = { generic_mio_quality_assurance_routines }
 
 		equipment_bonus = {
 			defense = 0.10
@@ -66,15 +66,8 @@ USA_marmon_herrington_organization = {
 		icon = GFX_generic_mio_trait_icon_build_cost_ic
 		special_trait_background = yes
 
-		position = { x=9 y=1 }  
-		
-		visible = {
-			always = yes
-		}
-		
-		available = {
-			always = yes
-		}
+		position = { x=2 y=3 }  
+		all_parents = { generic_mio_improved_ventilation }
 
 		equipment_bonus = {
 			reliability = 0.10
@@ -91,15 +84,9 @@ USA_marmon_herrington_organization = {
 		icon = GFX_generic_mio_department_icon_tank_medium_tank_armor
 		special_trait_background = yes
 
-		position = { x=9 y=2 }  
-		
-		visible = {
-			always = yes
-		}
-		
-		available = {
-			always = yes
-		}
+		position = { x=6 y=3 }  
+
+		all_parents = { generic_mio_enlarged_breech }
 
 		equipment_bonus = {
 			soft_attack = 0.02
@@ -118,15 +105,7 @@ USA_marmon_herrington_organization = {
 
 		special_trait_background = yes
 
-		position = { x=9 y=3 }
-
-		visible = {
-			always = yes
-		}
-		
-		available = {
-			always = yes
-		}
+		position = { x=4 y=0 }
 
 		equipment_bonus = {
 			hard_attack = 0.03
@@ -140,7 +119,7 @@ USA_marmon_herrington_organization = {
 	    icon = GFX_generic_mio_trait_icon_soft_attack
 	    special_trait_background = yes
 	    position = { x=3 y=2 }
-	    any_parent = { generic_mio_quality_assurance_routines }
+	    all_parents = { generic_mio_quality_assurance_routines }
 	    equipment_bonus = {
 	        soft_attack = 0.02
 			hard_attack = 0.02
@@ -153,7 +132,7 @@ USA_marmon_herrington_organization = {
 	    icon = GFX_generic_mio_trait_icon_breakthrough
 	    special_trait_background = yes
 	    position = { x=4 y=4 }
-	    any_parent = { generic_mio_streamlined_production }
+	    all_parents = { generic_mio_streamlined_production }
 	    equipment_bonus = {
 	        breakthrough = 0.02
 	        fuel_consumption = -0.10

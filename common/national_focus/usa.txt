@@ -2428,12 +2428,6 @@ focus_tree = {
 			date > 1937.12.31
 		}
 		completion_reward = {
-			add_tech_bonus = {
-				name = armor	
-				uses = 2
-				bonus = 1.0
-				category = armor
-			}
 			add_ideas = wartime_industry_focus
 			custom_effect_tooltip = generic_skip_one_line_tt
 			IF = {
@@ -5626,8 +5620,14 @@ focus_tree = {
 				add_skill_level = 1
 			}
 			add_tech_bonus = {
-				name = armor	
+				name = artillery
 				uses = 2
+				bonus = 1.0
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = armor	
+				uses = 1
 				bonus = 1.0
 				category = armor
 			}
@@ -5680,7 +5680,7 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = USA_support_rock_island
-				uses = 2
+				uses = 1
 				bonus = 1.0
 				category = artillery
 				category = support_tech
@@ -5721,7 +5721,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = USA_tank_experiments
 				ahead_reduction = 1
-				uses = 2
+				uses = 1
 				bonus = 1.0
 				category = armor
 			}
@@ -5808,6 +5808,12 @@ focus_tree = {
 				add_mio_size = 6
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
+			}
+			add_tech_bonus = {
+				name = armor	
+				uses = 1
+				bonus = 1.0
+				category = armor
 			}
 			IF = {
 				limit = {
@@ -6279,10 +6285,176 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = USA_navy_Dockworker
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 6
+		y = 2
+		prerequisite = { focus = USA_two_ocean_navy_act }
+		relative_position_id = USA_war_department
+		cost = 10
+
+		available = {
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+                type = dockyard
+                level = 5
+            }
+		}
+	}
+	focus = {
+		id = USA_navy_dockya
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 8
+		y = 2
+		prerequisite = { focus = USA_two_ocean_navy_act }
+		relative_position_id = USA_war_department
+		cost = 10
+
+		available = {
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+                type = dockyard
+                level = 5
+            }
+		}
+	}
+	focus = {
+		id = USA_New_navy_base
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 12
+		y = 2
+		prerequisite = { focus = USA_two_ocean_navy_act }
+		relative_position_id = USA_war_department
+		cost = 10
+
+		available = {
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = USA_naval_bases_along_atlantic_coast_tt
+			every_state = {
+				limit = { 
+					state_is_fully_controlled_by_ROOT_or_subject = yes
+					is_coastal = yes 
+					naval_base < 10
+					OR = {
+						state = 375
+						state = 371
+						state = 370
+						state = 366
+						state = 378
+						state = 385
+						state = 386
+						state = 357
+						state = 367
+						state = 365
+						state = 364
+						state = 363
+						state = 362
+						state = 361
+						state = 359
+						state = 360
+						state = 358
+					}
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_naval_base = yes
+				    }
+				}
+			}
+		}
+	}
+	focus = {
+		id = USA_super_heavy_battleship
+		icon = GFX_focus_generic_navy_battleship2
+		x = 14
+		y = 2
+		prerequisite = { focus = USA_two_ocean_navy_act }
+		relative_position_id = USA_war_department
+		cost = 10
+
+		available = {
+			is_special_project_completed = sp:sp_naval_super_heavy_battleship
+		}
+
+		completion_reward = {
+			create_equipment_variant = {
+				name = "Montana Class"
+				type = ship_hull_super_heavy_1
+				name_group = USA_BB_HISTORICAL
+				parent_version = 0
+				allow_without_tech = yes
+				modules = {
+					fixed_ship_battery_slot = ship_super_heavy_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = ship_radar_2
+					fixed_ship_engine_slot = heavy_ship_engine_2
+					fixed_ship_secondaries_slot = dp_ship_secondaries_3
+					fixed_ship_armor_slot = ship_armor_shbb
+					front_1_custom_slot = ship_super_heavy_battery_1
+					front_2_custom_slot = ship_super_heavy_battery_1
+					mid_1_custom_slot = dp_ship_secondaries_3
+					mid_2_custom_slot = dp_ship_secondaries_3
+					mid_3_custom_slot = dp_ship_secondaries_3
+					rear_1_custom_slot = ship_super_heavy_battery_1
+					rear_2_custom_slot = ship_super_heavy_battery_1
+				}
+				design_team = mio:USA_brooklyn_naval_yard_organization
+			}
+			
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_super_heavy_1
+					creator = USA 
+					version_name = "Montana Class"
+				}
+				name = "Montana" 
+				requested_factories = 3
+				progress = 0.85
+				amount = 1
+				industrial_manufacturer = mio:USA_brooklyn_naval_yard_organization
+			}
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_super_heavy_1
+					creator = USA 
+					version_name = "Montana Class"
+				}
+				name = "Montana" 
+				requested_factories = 3
+				progress = 0.85
+				amount = 1
+				industrial_manufacturer = mio:USA_brooklyn_naval_yard_organization
+			}
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_super_heavy_1
+					creator = USA 
+					version_name = "Montana Class"
+				}
+				name = "Montana" 
+				requested_factories = 3
+				progress = 0.85
+				amount = 1
+				industrial_manufacturer = mio:USA_brooklyn_naval_yard_organization
+			}
+		}
+	}
+	focus = {
 		id = USA_maritime_commission
 		icon = GFX_goal_generic_production2
 		x = -3
-		y = 1
+		y = 2
 		prerequisite = { focus = USA_two_ocean_navy_act }
 		relative_position_id = USA_two_ocean_navy_act
 		cost = 10
@@ -6313,7 +6485,7 @@ focus_tree = {
 		icon = GFX_goal_generic_amphibious_assault
 		prerequisite = { focus = USA_maritime_commission }
 		x = -3
-		y = 2
+		y = 3
 		relative_position_id = USA_two_ocean_navy_act
 		cost = 10
 
@@ -6728,7 +6900,7 @@ focus_tree = {
 		id = USA_fund_the_navy
 		icon = GFX_goal_generic_construct_naval_dockyard
 		x = 7
-		y = 1
+		y = 2
 		relative_position_id = USA_two_ocean_navy_act
 		cost = 5
 		prerequisite = { focus = USA_two_ocean_navy_act }
