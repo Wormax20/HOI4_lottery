@@ -14,4 +14,7 @@ DGL_update_army_cap = {
 	set_variable = { DGL_army_cap_combat = DGL_army_cap_training }
 	multiply_variable = { DGL_army_cap_combat = -0.5 }
 	clamp_variable = { var = DGL_army_cap_combat min = -0.9 max = 0 }
+	set_variable = { DGL_army_cap_rate = DGL_army_cap_training }
+	multiply_variable = { DGL_army_cap_rate = -0.06 }
+	clamp_variable = { var = DGL_army_cap_rate min = -0.06 max = 0 }
 }

@@ -1330,6 +1330,63 @@ KoKi_YJ_decisions_categories = {
 			country_event = KoKi_YJ_FRA_event.zd
 		}
 	}
+
+	Bule_Jap_TWNBACK = {
+		icon = GFX_decision_generic_prepare_for_war
+
+		allowed = {
+			original_tag = JAP
+			is_ai = no
+		}
+
+		visible = {
+			NOT = {
+				524 = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				524 = {
+					is_controlled_by = JAP
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 0
+
+		complete_effect = {
+			524 = {
+				add_core_of = JAP
+			}
+			1091 = {
+				add_core_of = JAP
+			}
+			1089 = {
+				add_core_of = JAP
+			}
+			1086 = {
+				add_core_of = JAP
+			}
+			1092 = {
+				add_core_of = JAP
+			}
+			1088 = {
+				add_core_of = JAP
+			}
+			1087 = {
+				add_core_of = JAP
+			}
+			1090 = {
+				add_core_of = JAP
+			}
+		}
+	}
 }
 
 DEBUG_decisions_categories = {
