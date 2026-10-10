@@ -9826,9 +9826,15 @@ focus = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = PRC_resource_extraction_focus
-				bonus = 0.5
+				bonus = 1
 				uses = 1
 				category = excavation_tech
+			}
+			add_tech_bonus = {
+				name = industry
+				bonus = 1
+				uses = 1
+				category = industry
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -9928,6 +9934,13 @@ focus = {
 
 		completion_reward = {
 			PRC_modify_industrial_modifier = yes
+
+			add_tech_bonus = {
+				name = industry
+				bonus = 1
+				uses = 1
+				category = industry
+			}
 
 			add_to_variable = { 
 				PRC_industry_global_building_slots_factor = 0.1

@@ -5075,7 +5075,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = CHI_secure_the_soviet_border
-		cost = 10
+		cost = 5
 		available = {
 			has_dynamic_modifier = {
 				modifier = CHI_soviet_support
@@ -5090,6 +5090,10 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CHI_modify_soviet_support_tt
 			show_ideas_tooltip = CHI_operation_zet_hidden
+			add_to_variable = { 
+				CHI_soviet_support_cic_amount = 200
+				tooltip = add_cic_monthly_tt
+			}
 			hidden_effect = {
 				add_ideas = CHI_operation_zet_hidden
 			}
@@ -5219,6 +5223,11 @@ focus_tree = {
 			custom_effect_tooltip = CHI_modify_soviet_support_tt
 
 			add_to_variable = { 
+				CHI_soviet_support_cic_amount = 200
+				tooltip = add_cic_monthly_tt
+			}
+
+			add_to_variable = { 
 				CHI_soviet_support_army_armor_attack_factor = 0.05
 				tooltip = army_armor_attack_factor_tt
 			}
@@ -5268,6 +5277,10 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = CHI_modify_soviet_support_tt
 			show_ideas_tooltip = CHI_northwest_highway_hidden
+			add_to_variable = { 
+				CHI_soviet_support_cic_amount = 200
+				tooltip = add_cic_monthly_tt
+			}
 			hidden_effect = {
 				add_ideas = CHI_northwest_highway_hidden
 			}
@@ -5392,7 +5405,7 @@ focus_tree = {
 				}
 				custom_effect_tooltip = CHI_modify_soviet_support_tt
 				add_to_variable = { 
-					CHI_soviet_support_cic_amount = 100
+					CHI_soviet_support_cic_amount = 300
 					tooltip = add_cic_monthly_tt
 				}
 			}
@@ -5404,7 +5417,7 @@ focus_tree = {
 				}
 				custom_effect_tooltip = CHI_modify_american_support_tt
 				add_to_variable = { 
-					CHI_american_support_cic_amount = 150
+					CHI_american_support_cic_amount = 400
 					tooltip = add_cic_monthly_tt
 				}
 			}
@@ -5750,7 +5763,7 @@ focus_tree = {
 			custom_effect_tooltip = CHI_modify_american_support_tt
 			show_ideas_tooltip = CHI_the_hanoi_route_hidden
 			add_to_variable = { 
-				CHI_american_support_cic_amount = 100
+				CHI_american_support_cic_amount = 200
 				tooltip = add_cic_monthly_tt
 			}
 			hidden_effect = {
@@ -5841,7 +5854,7 @@ focus_tree = {
 			custom_effect_tooltip = CHI_modify_american_support_tt
 			show_ideas_tooltip = CHI_the_burma_road_hidden
 			add_to_variable = { 
-				CHI_american_support_cic_amount = 100
+				CHI_american_support_cic_amount = 200
 				tooltip = add_cic_monthly_tt
 			}
 
@@ -5885,7 +5898,7 @@ focus_tree = {
 			custom_effect_tooltip = CHI_modify_american_support_tt
 			show_ideas_tooltip = CHI_the_hump_sea_hidden
 			add_to_variable = { 
-				CHI_american_support_cic_amount = 100
+				CHI_american_support_cic_amount = 200
 				tooltip = add_cic_monthly_tt
 			}
 
@@ -9920,7 +9933,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = CHI_military_affairs_commission_sea
-		cost = 10
+		cost = 5
 		available = {
 		}
 			   	 
@@ -9936,7 +9949,7 @@ focus_tree = {
 				tooltip = army_org_factor_tt
 			}
 			add_to_variable = { 
-				CHI_corruption_in_the_armed_forces_training_time_factor = -0.15
+				CHI_corruption_in_the_armed_forces_training_time_factor = -0.10
 				tooltip = training_time_factor_tt
 			}
 		}
@@ -9949,7 +9962,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = CHI_military_affairs_commission_sea
-		cost = 10
+		cost = 5
 		available = {
 		}
 			   	 
@@ -9965,7 +9978,7 @@ focus_tree = {
 				tooltip = army_org_factor_tt
 			}
 			add_to_variable = { 
-				CHI_corruption_in_the_armed_forces_training_time_factor = -0.25
+				CHI_corruption_in_the_armed_forces_training_time_factor = -0.20
 				tooltip = training_time_factor_tt
 			}
 		}
@@ -9979,7 +9992,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = CHI_set_up_an_nco_school
-		cost = 10
+		cost = 5
 		available = {
 		}
 			   	 
@@ -10021,7 +10034,7 @@ focus_tree = {
 		x = -1
 		y = 1
 		relative_position_id = CHI_crackdown_on_corruption_in_recruitment
-		cost = 10
+		cost = 5
 		available = {
 		}
 			   	 
@@ -10088,7 +10101,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		relative_position_id = CHI_reorganise_the_train
-		cost = 10
+		cost = 5
 		available = {
 		}
 			   	 
@@ -10137,7 +10150,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = CHI_focus_on_meritocratic_principles
 
-		cost = 10
+		cost = 5
 
 		available = {
 			OR = {
@@ -14972,8 +14985,8 @@ focus = CHI_long_range }
 		completion_reward = {
 			add_tech_bonus = {
 				name = CHI_invite_foreign_experts
-				bonus = 0.5
-				uses = 3
+				bonus = 1
+				uses = 4
 				category = industry
 			}
 
@@ -15476,7 +15489,7 @@ focus = CHI_long_range }
 		id = CHI_found_a_modern_fertiliser_plant
 		icon = GFX_focus_CHI_found_fertiliser_plant
 		prerequisite = { focus = CHI_develop_the_chemical_industry }
-		mutually_exclusive = { focus = CHI_import_fertilisers }
+		
 		x = -1
 		y = 1
 		relative_position_id = CHI_develop_the_chemical_industry
@@ -15531,7 +15544,7 @@ focus = CHI_long_range }
 		id = CHI_import_fertilisers
 		icon = GFX_focus_CHI_import_fertilisers
 		prerequisite = { focus = CHI_develop_the_chemical_industry }
-		mutually_exclusive = { focus = CHI_found_a_modern_fertiliser_plant }
+		
 		x = 1
 		y = 1
 		relative_position_id = CHI_develop_the_chemical_industry

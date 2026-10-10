@@ -6573,6 +6573,8 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER}
 
 		completion_reward = {
+			add_potential_special_forces_tree = yes
+
 			add_to_variable = { ITA_rm_special_forces_cap = 0.02 }
 			add_to_variable = { ITA_rm_amphibious_invasion = 0.05 }
 			add_to_variable = { ITA_rm_naval_invasion_capacity = 2 }
@@ -15740,18 +15742,9 @@ focus_tree = {
 		cost = 5
 
 		bypass = {
-			is_in_faction = yes
-			is_in_faction_with = GER
 		}
 
 		available = {
-			NOT = { has_war_with = GER }
-			GER = {
-				is_faction_leader = yes
-				is_subject = no
-			}
-			is_subject = no
-			NOT = { has_country_flag = ENG_ditched_by_the_germans_flag }
 		}
 
 		search_filters = {FOCUS_FILTER_INDUSTRY}

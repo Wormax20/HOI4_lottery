@@ -4358,7 +4358,7 @@ focus_tree = {
         y = 1
         relative_position_id = RAJ_appoint_a_c_suite
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -5144,7 +5144,7 @@ focus_tree = {
         y = 1
         relative_position_id = RAJ_circuvment_demobilization_restrictions
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -5583,7 +5583,7 @@ focus_tree = {
         y = 1
         relative_position_id = RAJ_vertical_integration
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -5792,7 +5792,7 @@ focus_tree = {
         y = 2
         relative_position_id = RAJ_special_economic_zones
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -5836,7 +5836,7 @@ focus_tree = {
         y = 1
         relative_position_id = RAJ_restrictive_administration_budget
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -6442,7 +6442,7 @@ focus_tree = {
         y = 1
         relative_position_id = RAJ_appoint_a_c_suite
 
-        cost = 5
+        cost = 10
 
         ai_will_do = {
             factor = 1
@@ -16208,6 +16208,7 @@ focus = {
 	search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
+        add_research_slot = 1
 		add_dynamic_modifier = { modifier = RAJ_a_loyal_government }
 
 		custom_effect_tooltip = generic_skip_one_line_tt
@@ -16846,9 +16847,9 @@ focus = {
 	x = 5
 	y = 1
 	relative_position_id = RAJ_work_with_local_leaders
-	cost = 5
+	cost = 10
 
-	mutually_exclusive = { focus = RAJ_expand_the_zamindari_system }
+	
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
@@ -17002,7 +17003,7 @@ focus = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = {
 				idea = idea_RAJ_great_depression_2
-				days = 1095
+				years = 1
 			}
 		}
 
@@ -17072,7 +17073,7 @@ focus = {
 	x = 1
 	y = 1
 	relative_position_id = RAJ_curtail_the_zamindars
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_STABILITY }
 
@@ -17094,9 +17095,9 @@ focus = {
 	x = 4
 	y = 0
 	relative_position_id = RAJ_curtail_the_zamindars
-	cost = 5
+	cost = 10
 
-	mutually_exclusive = { focus = RAJ_curtail_the_zamindars }
+	
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
@@ -17132,7 +17133,7 @@ focus = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = {
 				idea = idea_RAJ_great_depression_2
-				days = 1095
+				years = 1
 			}
 		}
 

@@ -596,14 +596,6 @@ focus_tree = {
 			}
 			set_country_flag = KimKorea_east_organization
 			add_ideas = KimKorea_focus_Prod5
-			add_offsite_building = {
-				type = industrial_complex
-				level = 3
-			}
-			add_offsite_building = {
-				type = arms_factory
-				level = 2
-			}
 		}
 	}
 	focus = {
@@ -650,14 +642,6 @@ focus_tree = {
 		completion_reward = { 
 			custom_effect_tooltip = KimKorea_Political_tt
 			add_to_variable = {
-				KimKorea_Political_stability_factor = 0.10
-				tooltip = stability_factor_tt
-			}
-			add_to_variable = {
-				KimKorea_Political_war_support_factor = 0.10
-				tooltip = war_support_factor_tt
-			}
-			add_to_variable = {
 				KimKorea_Political_command_power_gain_mult = 0.25
 				tooltip = command_power_gain_mult_tt
 			}
@@ -689,14 +673,6 @@ focus_tree = {
 			add_to_variable = {
 				KimKorea_Political_war_support_factor = 0.10
 				tooltip = war_support_factor_tt
-			}
-			add_to_variable = {
-				KimKorea_Political_command_power_gain_mult = 0.25
-				tooltip = command_power_gain_mult_tt
-			}
-			add_to_variable = {
-				KimKorea_Political_max_command_power_mult = 0.25
-				tooltip = max_command_power_mult_tt
 			}
 		}
 	}
@@ -947,7 +923,7 @@ focus_tree = {
 			focus = KimKorea_focus_IChi_8_3
 		}
 		completion_reward = { 
-			add_political_power = 100
+			add_political_power = 150
 			set_capital = {
 				state = 527
 			}
@@ -1197,7 +1173,7 @@ focus_tree = {
 		completion_reward = { 
 			custom_effect_tooltip = KimKorea_Factory_tt
 			add_to_variable = {
-				KimKorea_Factory_production_factory_efficiency_gain_factor = 0.20
+				KimKorea_Factory_production_factory_efficiency_gain_factor = 0.10
 				tooltip = production_factory_efficiency_gain_factor_tt
 			}
 			add_to_variable = {
@@ -1231,7 +1207,7 @@ focus_tree = {
 		completion_reward = { 
 			custom_effect_tooltip = KimKorea_Factory_tt
 			add_to_variable = {
-				KimKorea_Factory_production_factory_max_efficiency_factor = 0.20
+				KimKorea_Factory_production_factory_max_efficiency_factor = 0.10
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
 			add_to_variable = {
@@ -1782,7 +1758,7 @@ focus_tree = {
 	focus = {
 		id = KimKorea_Army_focus_2
 		icon = GFX_goal_generic_allies_build_infantry
-		cost = 5
+		cost = 10
 		x = 0
 		y = 2
 		available = {
@@ -2054,7 +2030,7 @@ focus_tree = {
 	focus = {
 		id = KimKorea_Army_focus_3_1_4
 		icon = GFX_focus_generic_support_the_left_right
-		cost = 5
+		cost = 10
 		x = -2
 		y = 6
 		available = {
@@ -2312,7 +2288,7 @@ focus_tree = {
 	focus = {
 		id = KimKorea_Army_focus_3_2_4
 		icon = GFX_focus_generic_support_the_left_right
-		cost = 5
+		cost = 10
 		x = 2
 		y = 6
 		available = {
@@ -2485,7 +2461,7 @@ focus_tree = {
 				tooltip = army_speed_factor_tt
 			}
 			add_to_variable = {
-				KimKorea_Army_supply_consumption_factor = -0.20
+				KimKorea_Army_supply_consumption_factor = -0.10
 				tooltip = supply_consumption_factor_tt
 			}
 		}
@@ -2645,7 +2621,7 @@ focus_tree = {
 		id = KimKorea_AirForce_focus_5
 		icon = GFX_goal_continuous_air_production
 		cost = 10
-		x = -1
+		x = -2
 		y = 3
 		available = {
 			is_ai = no
@@ -3244,7 +3220,7 @@ focus_tree = {
 	focus = {
 		id = KimKorea_Navy_focus_4
 		icon = GFX_focus_generic_destroyer
-		cost = 5
+		cost = 10
 		x = 0
 		y = 4
 		available = {
@@ -3391,7 +3367,7 @@ focus_tree = {
 	focus = {
 		id = KimKorea_Navy_focus_6
 		icon = GFX_focus_generic_large_navy
-		cost = 5
+		cost = 10
 		x = 0
 		y = 6
 		available = {
@@ -4080,7 +4056,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		available = {
-			is_ai = no
+			always = no
 		}
 		relative_position_id = KimKorea_focus_IChi
 		mutually_exclusive = { focus = KimKorea_focus_IChi_1 }

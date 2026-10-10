@@ -126,7 +126,7 @@ YJ_calculate_factory_balance_effect = {
        	 set_variable = { global.YJ_axis_advantage = 0 }
     	}
 
-		divide_variable = { var = global.YJ_axis_advantage value = 500 }
+		divide_variable = { var = global.YJ_axis_advantage value = 1000 }
 
 			if = {
 			limit = {
@@ -147,7 +147,7 @@ YJ_calculate_factory_balance_effect = {
 			set_variable = { global.YJ_allie_advantage = 0 }
 		}
 
-		divide_variable = { var = global.YJ_allie_advantage value = 500 }
+		divide_variable = { var = global.YJ_allie_advantage value = 1000 }
 
 			if = {
 			limit = {
