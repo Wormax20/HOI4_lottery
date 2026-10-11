@@ -991,40 +991,40 @@ KoKi_YJ_decisions_categories = {
 	}
 
 	KoKi_YJ_ROM_decisions_03 = {
-	icon = GFX_decision_generic_form_nation
-	allowed = {
-		original_tag = ROM
-	}
-	available = {
-			date > 1938.1.1
-			has_idea = YJ_ROM_3_ideas
-			FROM = { NOT = { has_idea = YJ_ROM_03_ideas } }
-	}
-	visible = {
-		original_tag = ROM
-	}
-	target_trigger = {
-		FROM = {
-			is_ai = no
-			is_in_faction_with = ROOT
+		icon = GFX_decision_generic_form_nation
+		allowed = {
+			original_tag = ROM
 		}
-	}
-	cost = 150
-	days_remove = 0
-	days_re_enable = 0
-	modifier = {
-	}
-	complete_effect = {
-		FROM = {
-			if = {
-				limit = { NOT = { has_idea = YJ_ROM_03_ideas } }
-				add_timed_idea = {
-					idea = YJ_ROM_03_ideas
-					days = 90
+		available = {
+				date > 1938.1.1
+				has_idea = YJ_ROM_3_ideas
+				FROM = { NOT = { has_idea = YJ_ROM_03_ideas } }
+		}
+		visible = {
+			original_tag = ROM
+		}
+		target_trigger = {
+			FROM = {
+				is_ai = no
+				is_in_faction_with = ROOT
+			}
+		}
+		cost = 150
+		days_remove = 0
+		days_re_enable = 0
+		modifier = {
+		}
+		complete_effect = {
+			FROM = {
+				if = {
+					limit = { NOT = { has_idea = YJ_ROM_03_ideas } }
+					add_timed_idea = {
+						idea = YJ_ROM_03_ideas
+						days = 90
+					}
 				}
 			}
 		}
-	}
 		cancel_trigger = {
 		}
 		cancel_effect = {
@@ -1037,42 +1037,42 @@ KoKi_YJ_decisions_categories = {
 	}
 
 	KoKi_YJ_USA_decisions = {
-	icon = GFX_decision_generic_form_nation
-	allowed = {
-		original_tag = USA
-	}
-	available = {
-		date > 1938.1.1
-		has_war = yes
-		FROM = {
+		icon = GFX_decision_generic_form_nation
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1938.1.1
 			has_war = yes
-		}
-	}
-	visible = {
-		original_tag = USA
-	}
-	target_trigger = {
-		FROM = {
-			is_ai = no
-			is_in_faction_with = ROOT
-			NOT = {
-				has_idea = YJ_USA_6_ideas
+			FROM = {
+				has_war = yes
 			}
 		}
-	}
-	cost = 100
-	days_remove = 0
-	days_re_enable = 0
-	modifier = {
-	}
-	complete_effect = {
-		From = {
-			add_timed_idea = {
-				idea = YJ_USA_6_ideas
-				days = 60
+		visible = {
+			original_tag = USA
+		}
+		target_trigger = {
+			FROM = {
+				is_ai = no
+				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = YJ_USA_6_ideas
+				}
 			}
 		}
-	}
+		cost = 100
+		days_remove = 0
+		days_re_enable = 0
+		modifier = {
+		}
+		complete_effect = {
+			From = {
+				add_timed_idea = {
+					idea = YJ_USA_6_ideas
+					days = 60
+				}
+			}
+		}
 		cancel_trigger = {
 		}
 		cancel_effect = {
@@ -1358,6 +1358,7 @@ KoKi_YJ_decisions_categories = {
 		}
 
 		visible = {
+			original_tag = JAP
 			NOT = {
 				524 = {
 					is_controlled_by = JAP
