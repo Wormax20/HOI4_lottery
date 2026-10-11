@@ -536,17 +536,15 @@ ITA_savoia_marchetti_organization = {
 		position = { x=3 y=0 }  
 		relative_position_id = generic_mio_trait_bomber_specialization
 		available = {
-			FROM = { has_tech = experimental_rockets }
 		}
 		
-		#any_parent = { generic_mio_trait_narrow_build }
 		
 		limit_to_equipment_type = { mio_cat_eq_all_small_plane }
 		equipment_bonus = {
 			reliability = 0.1
 		}
 		production_bonus = {
-			production_cost_factor = -0.05
+			production_cost_factor = -0.10
 		}
 	}
 
