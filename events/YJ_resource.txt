@@ -10,21 +10,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_steel min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_steel
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_steel_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_steel_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_steel_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.10.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_steel_target@ROOT
 			}
 			add_resource = {
 				type = steel
 				amount = ROOT.YJ_rng_steel
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_steel_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -43,21 +69,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_oil min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_oil
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_oil_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_oil_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_oil_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.11.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_oil_target@ROOT
 			}
 			add_resource = {
 				type = oil
 				amount = ROOT.YJ_rng_oil
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_oil_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -76,21 +128,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_tungsten min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_tungsten
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_tungsten_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_tungsten_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_tungsten_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.12.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_tungsten_target@ROOT
 			}
 			add_resource = {
 				type = tungsten
 				amount = ROOT.YJ_rng_tungsten
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_tungsten_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -109,21 +187,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_chromium min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_chromium
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_chromium_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_chromium_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_chromium_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.13.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_chromium_target@ROOT
 			}
 			add_resource = {
 				type = chromium
 				amount = ROOT.YJ_rng_chromium
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_chromium_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -142,21 +246,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_rubber min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_rubber
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_rubber_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_rubber_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_rubber_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.14.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_rubber_target@ROOT
 			}
 			add_resource = {
 				type = rubber
 				amount = ROOT.YJ_rng_rubber
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_rubber_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -175,21 +305,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_aluminium min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_aluminium
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_aluminium_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_aluminium_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_aluminium_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.15.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_aluminium_target@ROOT
 			}
 			add_resource = {
 				type = aluminium
 				amount = ROOT.YJ_rng_aluminium
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_aluminium_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -208,21 +364,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_coal min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_coal
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_coal_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_coal_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_coal_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.16.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_coal_target@ROOT
 			}
 			add_resource = {
 				type = coal
 				amount = ROOT.YJ_rng_coal
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_coal_target@ROOT
 			}
 		}
 		ai_chance = {
@@ -241,16 +423,39 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_all min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_all
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_all_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_all_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_all_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.17.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_all_target@ROOT
 			}
 			add_resource = {
 				type = oil
@@ -292,6 +497,9 @@ country_event = {
 				amount = ROOT.YJ_rng_all
 				state = THIS
 			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_all_target@ROOT
+			}
 		}
 		ai_chance = {
 			factor = 100
@@ -309,21 +517,47 @@ country_event = {
 	immediate = {
 		set_variable_to_random = { var = ROOT.YJ_rng_bread min = 10 max = 50 }
 		round_variable = ROOT.YJ_rng_bread
+		random_controlled_state = {
+			limit = {
+				is_core_of = ROOT
+				is_owned_by = ROOT
+				ROOT = {
+					has_railway_connection = {
+						start_state = ROOT.capital
+						target_state = PREV
+						build_only_on_allied = yes
+					}
+				}
+			}
+			set_state_flag = YJ_resource_bread_target@ROOT
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_state = { has_state_flag = YJ_resource_bread_target@ROOT }
+				}
+			}
+			capital_scope = {
+				set_state_flag = YJ_resource_bread_target@ROOT
+			}
+		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp_resource.18.a
 		clr_country_flag = YJ_resource_get_flag
 
-		random_controlled_state = {
+		every_state = {
 			limit = {
-				is_core_of = ROOT
-				is_owned_by = ROOT
+				has_state_flag = YJ_resource_bread_target@ROOT
 			}
 			add_resource = {
 				type = bread
 				amount = ROOT.YJ_rng_bread
 				state = THIS
+			}
+			hidden_effect = {
+				clr_state_flag = YJ_resource_bread_target@ROOT
 			}
 		}
 		ai_chance = {

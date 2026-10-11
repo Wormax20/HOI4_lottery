@@ -339,44 +339,54 @@ country_event = {
 		name = KoKi_YJ_pp.20.a
 		add_stability = -0.1
 		add_war_support = -0.1
-		random_core_state = {
-			limit = {
-				industrial_complex > 0
+		for_loop_effect = {
+			end = 2
+			value = YJ_pp_factory_loss_index
+			if = {
+				limit = {
+					any_controlled_state = {
+						industrial_complex > 0
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						industrial_complex > 0
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = -1
+						instant_build = yes
+					}
+				}
 			}
-			add_building_construction = {
-				type = industrial_complex
-				level = -1
-				instant_build = yes
+			else = {
+				add_offsite_building = {
+					type = industrial_complex
+					level = -1
+				}
 			}
-		}
-		random_core_state = {
-			limit = {
-				arms_factory > 0
+			if = {
+				limit = {
+					any_controlled_state = {
+						arms_factory > 0
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						arms_factory > 0
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = -1
+						instant_build = yes
+					}
+				}
 			}
-			add_building_construction = {
-				type = arms_factory
-				level = -1
-				instant_build = yes
-			}
-		}
-		random_core_state = {
-			limit = {
-				industrial_complex > 0
-			}
-			add_building_construction = {
-				type = industrial_complex
-				level = -1
-				instant_build = yes
-			}
-		}
-		random_core_state = {
-			limit = {
-				arms_factory > 0
-			}
-			add_building_construction = {
-				type = arms_factory
-				level = -1
-				instant_build = yes
+			else = {
+				add_offsite_building = {
+					type = arms_factory
+					level = -1
+				}
 			}
 		}
 		if = {
@@ -729,33 +739,71 @@ country_event = {
 					tag = ROOT
 				}
 			}
-			country_event = {
-				id = KoKi_YJ_pp.29_1
-			}
+			set_country_flag = YJ_pp_29_target@ROOT
 		}
 	}
 
 	option = {
 		name = KoKi_YJ_pp.29.a
-		add_offsite_building = {
-			type = industrial_complex
-			level = -5
-		}
-		add_offsite_building = {
-			type = arms_factory
-			level = -5
-		}
-		effect_tooltip = {
-			random_country = {
+		for_loop_effect = {
+			end = 5
+			value = YJ_pp_factory_loss_index
+			if = {
 				limit = {
-					is_ai = no
-					NOT = {
-						tag = ROOT
+					any_controlled_state = {
+						industrial_complex > 0
 					}
 				}
-				country_event = {
-					id = KoKi_YJ_pp.29_1
+				random_controlled_state = {
+					limit = {
+						industrial_complex > 0
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = -1
+						instant_build = yes
+					}
 				}
+			}
+			else = {
+				add_offsite_building = {
+					type = industrial_complex
+					level = -1
+				}
+			}
+			if = {
+				limit = {
+					any_controlled_state = {
+						arms_factory > 0
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						arms_factory > 0
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = -1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				add_offsite_building = {
+					type = arms_factory
+					level = -1
+				}
+			}
+		}
+		every_country = {
+			limit = {
+				has_country_flag = YJ_pp_29_target@ROOT
+			}
+			country_event = {
+				id = KoKi_YJ_pp.29_1
+			}
+			hidden_effect = {
+				clr_country_flag = YJ_pp_29_target@ROOT
 			}
 		}
 		if = {

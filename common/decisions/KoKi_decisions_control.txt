@@ -309,20 +309,29 @@ KoKi_YJ_decisions_categories = {
 		modifier = {
 		}
 		complete_effect = {
-		    hidden_effect = {
-			    KoKi_YJ_decisions_pp = yes
-
-				###待更新pp抽獎國家隨機
-				#KoKi_YJ_decisions_pp_RANDOM_COUNTRY = yes
-
-
-				add_to_variable = {
-					KoKi_YJ_decisions_pp = 1
+			hidden_effect = {
+				if = {
+					limit = {
+						#懲罰每個秒抽獎的人
+						date < 1937.1.2
+					}
+					country_event = { id = KoKi_YJ_pp.8 }
 				}
-				set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
-				round_variable = YJ_rng
-				log = "value1 : [?YJ_rng]"
+				else = {
+					KoKi_YJ_decisions_pp = yes
+
+					###待更新pp抽獎國家隨機
+					#KoKi_YJ_decisions_pp_RANDOM_COUNTRY = yes
+
+					add_to_variable = {
+						KoKi_YJ_decisions_pp = 1
+					}
+					set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
+					round_variable = YJ_rng
+					log = "value1 : [?YJ_rng]"
+				}
 		    }
+
 		}
 		cancel_trigger = {
 		}
@@ -707,21 +716,30 @@ KoKi_YJ_decisions_categories = {
 			NOT = { has_idea = YJ_9_ideas }
 		}
 		is_good = yes
-		days_mission_timeout = 180
+		days_mission_timeout = 90
 		fire_only_once = no
 
 		timeout_effect = {
 			if = {
 				limit = { has_idea = YJ_9_ideas }
 				random_list = {
+					seed = random
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = infantry_weapons } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = infantry_weapons } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = support_tech } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = support_tech } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = armor } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = armor } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = artillery } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = artillery } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = air_equipment } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = air_equipment } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = naval_equipment } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = naval_equipment } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = industry } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = industry } }
 					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = electronics } }
+					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = electronics } }
 				}
 				hidden_effect = {
 					activate_mission = DGL_180d_research_bonus
