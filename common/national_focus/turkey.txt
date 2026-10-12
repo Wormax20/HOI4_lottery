@@ -6899,6 +6899,12 @@ focus_tree = {
 
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
+			add_tech_bonus = {
+				name = armor
+				bonus = 1
+				uses = 1
+				category = armor
+			}
 			random_owned_controlled_state = {
 				limit = {
 					free_building_slots = {
@@ -6981,6 +6987,12 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_tech_bonus = {
+				name = armor
+				bonus = 1
+				uses = 1
+				category = armor
+			}
 			add_ideas = TUR_tuz_golu_training_facility
 			custom_effect_tooltip = TUR_unlock_camelry_effect_tt
 			hidden_effect = {

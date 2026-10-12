@@ -3,36 +3,11 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					OR = {
-						has_dynamic_modifier = {
-							modifier = YJ_ITA_1_ideas
-						}
-						has_dynamic_modifier = {
-							modifier = YJ_ITA_4_ideas
-						}
-					}
-					NOT = { has_country_flag = Beta_ITA_Demo_1_Flag }
-				}
-				set_country_flag = Beta_ITA_Demo_1_Flag
-			}
-			else_if = {
-				limit = {
 					has_dynamic_modifier = {
 						modifier = YJ_ITA_1_ideas
 					}
-					has_idea = YJ_ITA_01_ideas
-					has_country_flag = Beta_ITA_Demo_1_Flag
 				}
 				KoKi_YJ_ITA_event_1_scripted_effects = yes
-				clr_country_flag = Beta_ITA_Demo_1_Flag
-			}
-			else_if = {
-				limit = {
-					has_idea = YJ_ITA_02_ideas
-					has_country_flag = Beta_ITA_Demo_2_Flag
-				}
-				country_event = KoKi_YJ_ITA_event.1015
-				clr_country_flag = Beta_ITA_Demo_2_Flag
 			}
 			if = {
 				limit = {

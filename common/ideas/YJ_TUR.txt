@@ -17,8 +17,8 @@ ideas = {
 			modifier = {
 				custom_modifier_tooltip = YJ_TUR_1_ideas_tt
 				political_power_factor = 0.15
-				stability_weekly = 0.01
-				war_support_weekly = 0.01
+				stability_weekly = 0.002
+				war_support_weekly = 0.002
 				consumer_goods_factor = -0.15
 				consumer_goods_expected_value = -0.15
 				production_factory_max_efficiency_factor = 0.1
@@ -69,13 +69,12 @@ ideas = {
 				army_org_factor = 0.1
 				army_morale_factor = 0.1
 				min_export = -0.1
-				local_resources_factor = 0.2
+				local_resources_factor = 0.1
 			}
 			equipment_bonus = {
 				armor = {
 					hard_attack = 0.05
 					soft_attack = 0.05
-					build_cost_ic = -0.05
 					instant = yes
 				}
 				artillery_equipment = {

@@ -94,38 +94,21 @@ ideas = {
 			picture = ITA_impero_italiano
 
 			modifier = {
-				air_attack_factor = 0.10
-				air_defence_factor = 0.10
-				air_intercept_efficiency = 0.10
-				air_agility_factor = 0.10
-				air_range_factor = 0.10
-				air_maximum_speed_factor = 0.1
+				local_resources_factor = 0.1
+				resource_trade_cost_bonus_per_factory = 2
+				required_garrison_factor = -0.50
+				resistance_target = -0.2
+				resistance_decay = 0.2
+				resistance_growth = -0.2
 			}
 			equipment_bonus = {
 				fighter = {
 					build_cost_ic = -0.10
 					air_attack = 0.05
 					air_defence = 0.05
+					air_agility = 0.05
+					air_range = 0.05
 				}
-			}
-		}
-
-		YJ_ITA_04_ideas = {
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-
-			picture = ITA_impero_italiano
-
-			modifier = {
-				custom_modifier_tooltip = YJ_ITA_04_ideas_tt
 			}
 		}
 
@@ -143,11 +126,9 @@ ideas = {
 
 			picture = ITA_impero_italiano
 			modifier = {
-				conscription = 0.05
-				mobilization_speed = 0.25
-				supply_consumption_factor = -0.20
-				army_strength_factor = 0.10
-				army_org_factor = 0.10
+				conscription = 0.01
+				supply_consumption_factor = -0.10
+				army_org_factor = 0.05
 			}
 			targeted_modifier = {
 				tag = SOV

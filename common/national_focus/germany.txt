@@ -448,7 +448,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-
 			random_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -804,7 +803,7 @@ focus_tree = {
 			add_tech_bonus = {
 				name = GER_wirtschaftswunder
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = industry
 			}
 
@@ -847,13 +846,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = industry_bonus
-      			bonus = 1.0
-      			uses = 1
-        		category = industry
-			}
-
 			random_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT
@@ -909,12 +901,6 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			add_tech_bonus = {
-				name = industry_bonus
-      			bonus = 1.0
-      			uses = 1
-        		category = industry
-			}
 			random_core_state = {
 				limit = {
 					is_fully_controlled_by = ROOT

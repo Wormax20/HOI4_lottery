@@ -723,7 +723,7 @@ SOV_YJ_scripted_effects = {
 ITA_YJ_scripted_effects = {
 	random_list = {
 		
-		16.6 = {
+		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ITA_01_ideas
@@ -733,7 +733,7 @@ ITA_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ITA_event.1011
 		}
-		16.6 = {
+		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ITA_01_ideas
@@ -743,7 +743,7 @@ ITA_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ITA_event.1012
 		}
-		16.6 = {
+		20 = {
 			modifier = {
 				OR = {
 					has_dynamic_modifier = {
@@ -760,7 +760,7 @@ ITA_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ITA_event.104
 		}
-		16.6 = {
+		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ITA_03_ideas
@@ -775,7 +775,7 @@ ITA_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ITA_event.1013
 		}
-		16.6 = {
+		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ITA_2_ideas
@@ -789,29 +789,6 @@ ITA_YJ_scripted_effects = {
 				factor = 0
 			}
 			country_event = KoKi_YJ_ITA_event.102
-		}
-		16.6 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_ITA_04_ideas
-					has_idea = YJ_ITA_05_ideas
-					NOT = {
-						OR = {
-							has_idea = YJ_ITA_01_ideas
-							has_idea = YJ_ITA_02_ideas
-						}
-					}
-				}
-				factor = 0
-			}
-			if = {
-				limit = { has_idea = YJ_ITA_01_ideas }
-				country_event = KoKi_YJ_ITA_event.1014
-			}
-			if = {
-				limit = { has_idea = YJ_ITA_02_ideas }
-				country_event = KoKi_YJ_ITA_event.1015
-			}
 		}
 	}
 }
@@ -2604,32 +2581,24 @@ KoKi_YJ_ITA_event_1_scripted_effects = {
 			set_variable = { KoKi_YJ_ITA_event_1_industrial_capacity_dockyard = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_production_factory_efficiency_gain_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_production_speed_buildings_factor = 0 }
-			set_variable = { KoKi_YJ_ITA_event_1_production_lack_of_resource_penalty_factor = 0 }
 
 			set_variable = { KoKi_YJ_ITA_event_1_army_attack_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_army_defence_factor = 0.1 }
-			set_variable = { KoKi_YJ_ITA_event_1_breakthrough_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_naval_damage_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_naval_defense_factor = 0.1 }
-			set_variable = { KoKi_YJ_ITA_event_1_naval_speed_factor = 0.1 }
-			set_variable = { KoKi_YJ_ITA_event_1_air_defence_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_air_agility_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_air_maximum_speed_factor = 0.1 }
 		}
 		50 = {
 			set_variable = { KoKi_YJ_ITA_event_1_industrial_capacity_factory = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_industrial_capacity_dockyard = 0.1 }
-			set_variable = { KoKi_YJ_ITA_event_1_production_factory_efficiency_gain_factor = 0.2 }
+			set_variable = { KoKi_YJ_ITA_event_1_production_factory_efficiency_gain_factor = 0.1 }
 			set_variable = { KoKi_YJ_ITA_event_1_production_speed_buildings_factor = 0.1 }
-			set_variable = { KoKi_YJ_ITA_event_1_production_lack_of_resource_penalty_factor = -0.3 }
 
 			set_variable = { KoKi_YJ_ITA_event_1_army_attack_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_army_defence_factor = 0 }
-			set_variable = { KoKi_YJ_ITA_event_1_breakthrough_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_naval_damage_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_naval_defense_factor = 0 }
-			set_variable = { KoKi_YJ_ITA_event_1_naval_speed_factor = 0 }
-			set_variable = { KoKi_YJ_ITA_event_1_air_defence_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_air_agility_factor = 0 }
 			set_variable = { KoKi_YJ_ITA_event_1_air_maximum_speed_factor = 0 }
 		}
