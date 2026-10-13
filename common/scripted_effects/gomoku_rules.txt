@@ -1,0 +1,189 @@
+# Freestyle 15x15 Gomoku. Index = file + 15 * rank; +1 Black, -1 White.
+# No forbidden moves. Five or more connected stones win.
+gomoku_setup_board = {
+    clear_array = global.gomoku_board
+    resize_array = { array = global.gomoku_board size = 225 value = 0 }
+    clear_array = global.gomoku_legal
+    resize_array = { array = global.gomoku_legal size = 225 value = 1 }
+    clear_array = global.gomoku_frames
+    resize_array = { array = global.gomoku_frames size = 225 value = 1 }
+    set_variable = { global.gomoku_status = 2 }
+    set_variable = { global.gomoku_turn = 1 }
+    set_variable = { global.gomoku_ply = 0 }
+    set_variable = { global.gomoku_selected = -1 }
+    set_variable = { global.gomoku_last_from = -1 }
+    set_variable = { global.gomoku_last_to = -1 }
+    set_variable = { global.gomoku_in_check = 0 }
+}
+
+gomoku_test_move = {
+    set_temp_variable = { gomoku_legal_move = 0 }
+    if = {
+        limit = {
+            check_variable = { global.gomoku_status = 2 }
+            check_variable = { var = gomoku_to value = 0 compare = greater_than_or_equals }
+            check_variable = { gomoku_to < 225 }
+            OR = {
+                check_variable = { global.gomoku_turn = 1 }
+                check_variable = { global.gomoku_turn = -1 }
+            }
+        }
+        set_temp_variable = { gr_fraction = gomoku_to }
+        modulo_temp_variable = { var = gr_fraction value = 1 }
+        if = {
+            limit = { check_variable = { gr_fraction = 0 } }
+            if = {
+                limit = { check_variable = { global.gomoku_board^gomoku_to = 0 } }
+                set_temp_variable = { gomoku_legal_move = 1 }
+            }
+        }
+    }
+}
+
+# Read-only line evaluation. The center is treated as gr_eval_side, so it works
+# for a candidate empty point and for a stone just placed. Four neighbors in
+# either direction are sufficient to detect any line of at least five.
+# Inputs: gr_eval_square, gr_eval_side. Outputs: gr_eval_win, gr_eval_score.
+gomoku_evaluate_point = {
+    set_temp_variable = { gr_eval_file = gr_eval_square }
+    modulo_temp_variable = { var = gr_eval_file value = 15 }
+    set_temp_variable = { gr_eval_rank = gr_eval_square }
+    subtract_from_temp_variable = { gr_eval_rank = gr_eval_file }
+    divide_temp_variable = { gr_eval_rank = 15 }
+    set_temp_variable = { gr_eval_win = 0 }
+    set_temp_variable = { gr_eval_score = 0 }
+    set_temp_variable = { gr_stop_directions = 0 }
+    for_loop_effect = {
+        start = 0 end = 4 value = gr_direction break = gr_stop_directions
+        set_temp_variable = { gr_dx = 1 }
+        set_temp_variable = { gr_dy = 0 }
+        if = {
+            limit = { check_variable = { gr_direction = 1 } }
+            set_temp_variable = { gr_dx = 0 }
+            set_temp_variable = { gr_dy = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { gr_direction = 2 } }
+            set_temp_variable = { gr_dy = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { gr_direction = 3 } }
+            set_temp_variable = { gr_dy = -1 }
+        }
+        set_temp_variable = { gr_length = 1 }
+        set_temp_variable = { gr_open = 0 }
+        set_temp_variable = { gr_stop_sides = 0 }
+        for_loop_effect = {
+            start = -1 end = 2 add = 2 value = gr_sign break = gr_stop_sides
+            set_temp_variable = { gr_x = gr_eval_file }
+            set_temp_variable = { gr_y = gr_eval_rank }
+            set_temp_variable = { gr_step_x = gr_dx }
+            multiply_temp_variable = { gr_step_x = gr_sign }
+            set_temp_variable = { gr_step_y = gr_dy }
+            multiply_temp_variable = { gr_step_y = gr_sign }
+            set_temp_variable = { gr_stop_line = 0 }
+            for_loop_effect = {
+                start = 0 end = 4 value = gr_distance break = gr_stop_line
+                add_to_temp_variable = { gr_x = gr_step_x }
+                add_to_temp_variable = { gr_y = gr_step_y }
+                if = {
+                    limit = {
+                        check_variable = { var = gr_x value = 0 compare = greater_than_or_equals }
+                        check_variable = { gr_x < 15 }
+                        check_variable = { var = gr_y value = 0 compare = greater_than_or_equals }
+                        check_variable = { gr_y < 15 }
+                    }
+                    set_temp_variable = { gr_index = gr_y }
+                    multiply_temp_variable = { gr_index = 15 }
+                    add_to_temp_variable = { gr_index = gr_x }
+                    if = {
+                        limit = { check_variable = { global.gomoku_board^gr_index = gr_eval_side } }
+                        add_to_temp_variable = { gr_length = 1 }
+                    }
+                    else = {
+                        if = {
+                            limit = { check_variable = { global.gomoku_board^gr_index = 0 } }
+                            add_to_temp_variable = { gr_open = 1 }
+                        }
+                        set_temp_variable = { gr_stop_line = 1 }
+                    }
+                }
+                else = { set_temp_variable = { gr_stop_line = 1 } }
+            }
+        }
+        if = {
+            limit = { check_variable = { gr_length > 4 } }
+            set_temp_variable = { gr_eval_win = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { gr_open > 0 } }
+            set_temp_variable = { gr_line_score = 1 }
+            if = {
+                limit = { check_variable = { gr_length = 2 } }
+                set_temp_variable = { gr_line_score = 10 }
+            }
+            else_if = {
+                limit = { check_variable = { gr_length = 3 } }
+                set_temp_variable = { gr_line_score = 150 }
+            }
+            else_if = {
+                limit = { check_variable = { gr_length = 4 } }
+                set_temp_variable = { gr_line_score = 3000 }
+            }
+            if = {
+                limit = { check_variable = { gr_open = 2 } }
+                multiply_temp_variable = { gr_line_score = 6 }
+            }
+            add_to_temp_variable = { gr_eval_score = gr_line_score }
+        }
+    }
+}
+
+gomoku_refresh_legal = {
+    set_temp_variable = { gr_stop_legal = 0 }
+    for_loop_effect = {
+        start = 0 end = 225 value = gr_legal_i break = gr_stop_legal
+        set_variable = { global.gomoku_legal^gr_legal_i = 0 }
+        if = {
+            limit = {
+                check_variable = { global.gomoku_status = 2 }
+                check_variable = { global.gomoku_board^gr_legal_i = 0 }
+            }
+            set_variable = { global.gomoku_legal^gr_legal_i = 1 }
+        }
+    }
+}
+
+gomoku_try_move = {
+    set_temp_variable = { gomoku_move_ok = 0 }
+    gomoku_test_move = yes
+    if = {
+        limit = { check_variable = { gomoku_legal_move = 1 } }
+        set_variable = { global.gomoku_board^gomoku_to = global.gomoku_turn }
+        if = {
+            limit = { check_variable = { global.gomoku_turn = 1 } }
+            set_variable = { global.gomoku_frames^gomoku_to = 2 }
+        }
+        else = { set_variable = { global.gomoku_frames^gomoku_to = 3 } }
+        set_variable = { global.gomoku_last_to = gomoku_to }
+        add_to_variable = { global.gomoku_ply = 1 }
+        set_temp_variable = { gr_eval_square = gomoku_to }
+        set_temp_variable = { gr_eval_side = global.gomoku_turn }
+        gomoku_evaluate_point = yes
+        if = {
+            limit = { check_variable = { gr_eval_win = 1 } }
+            if = {
+                limit = { check_variable = { global.gomoku_turn = 1 } }
+                set_variable = { global.gomoku_status = 3 }
+            }
+            else = { set_variable = { global.gomoku_status = 4 } }
+        }
+        else_if = {
+            limit = { check_variable = { global.gomoku_ply > 224 } }
+            set_variable = { global.gomoku_status = 6 }
+        }
+        multiply_variable = { global.gomoku_turn = -1 }
+        gomoku_refresh_legal = yes
+        set_temp_variable = { gomoku_move_ok = 1 }
+    }
+}

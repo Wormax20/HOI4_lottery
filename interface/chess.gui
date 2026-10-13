@@ -1,0 +1,6056 @@
+guiTypes = {
+	containerWindowType = {
+		name = "chess_window"
+		size = { width = 790 height = 610 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "chess_background" quadTextureSprite = "GFX_chess_panel" }
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 28 y = 17 }
+			font = "hoi_24header"
+			text = "CHESS_TITLE"
+			maxWidth = 362
+			maxHeight = 32
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "subtitle"
+			position = { x = 29 y = 49 }
+			font = "hoi_16mbs"
+			text = "CHESS_SUBTITLE"
+			maxWidth = 700
+			maxHeight = 23
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "chess_nav_chess"
+			position = { x = 401 y = 17 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_CHESS"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "chess_nav_gomoku"
+			position = { x = 513 y = 17 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_GOMOKU"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "chess_nav_xiangqi"
+			position = { x = 625 y = 17 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_XIANGQI"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "close"
+			position = { x = 747 y = 17 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = "CHESS_CLOSE_TT"
+		}
+		instantTextBoxType = {
+			name = "black_name"
+			position = { x = 38 y = 88 }
+			font = "hoi_18mbs"
+			text = "CHESS_BLACK_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "white_name"
+			position = { x = 38 y = 546 }
+			font = "hoi_18mbs"
+			text = "CHESS_WHITE_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_0"
+			position = { x = 11 y = 482 }
+			font = "hoi_16mbs"
+			text = "1"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_1"
+			position = { x = 11 y = 432 }
+			font = "hoi_16mbs"
+			text = "2"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_2"
+			position = { x = 11 y = 382 }
+			font = "hoi_16mbs"
+			text = "3"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_3"
+			position = { x = 11 y = 332 }
+			font = "hoi_16mbs"
+			text = "4"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_4"
+			position = { x = 11 y = 282 }
+			font = "hoi_16mbs"
+			text = "5"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_5"
+			position = { x = 11 y = 232 }
+			font = "hoi_16mbs"
+			text = "6"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_6"
+			position = { x = 11 y = 182 }
+			font = "hoi_16mbs"
+			text = "7"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_7"
+			position = { x = 11 y = 132 }
+			font = "hoi_16mbs"
+			text = "8"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_0"
+			position = { x = 38 y = 524 }
+			font = "hoi_16mbs"
+			text = "a"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_1"
+			position = { x = 88 y = 524 }
+			font = "hoi_16mbs"
+			text = "b"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_2"
+			position = { x = 138 y = 524 }
+			font = "hoi_16mbs"
+			text = "c"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_3"
+			position = { x = 188 y = 524 }
+			font = "hoi_16mbs"
+			text = "d"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_4"
+			position = { x = 238 y = 524 }
+			font = "hoi_16mbs"
+			text = "e"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_5"
+			position = { x = 288 y = 524 }
+			font = "hoi_16mbs"
+			text = "f"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_6"
+			position = { x = 338 y = 524 }
+			font = "hoi_16mbs"
+			text = "g"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_7"
+			position = { x = 388 y = 524 }
+			font = "hoi_16mbs"
+			text = "h"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_0"
+			position = { x = 38 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_0"
+		}
+		iconType = {
+			name = "last_0"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_0"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_0"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_0"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_0"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_1"
+			position = { x = 88 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_1"
+		}
+		iconType = {
+			name = "last_1"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_1"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_1"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_1"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_1"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_2"
+			position = { x = 138 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_2"
+		}
+		iconType = {
+			name = "last_2"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_2"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_2"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_2"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_2"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_3"
+			position = { x = 188 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_3"
+		}
+		iconType = {
+			name = "last_3"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_3"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_3"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_3"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_3"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_4"
+			position = { x = 238 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_4"
+		}
+		iconType = {
+			name = "last_4"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_4"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_4"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_4"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_4"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_5"
+			position = { x = 288 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_5"
+		}
+		iconType = {
+			name = "last_5"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_5"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_5"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_5"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_5"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_6"
+			position = { x = 338 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_6"
+		}
+		iconType = {
+			name = "last_6"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_6"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_6"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_6"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_6"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_7"
+			position = { x = 388 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_7"
+		}
+		iconType = {
+			name = "last_7"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_7"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_7"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_7"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_7"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_8"
+			position = { x = 38 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_8"
+		}
+		iconType = {
+			name = "last_8"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_8"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_8"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_8"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_8"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_9"
+			position = { x = 88 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_9"
+		}
+		iconType = {
+			name = "last_9"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_9"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_9"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_9"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_9"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_10"
+			position = { x = 138 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_10"
+		}
+		iconType = {
+			name = "last_10"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_10"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_10"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_10"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_10"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_11"
+			position = { x = 188 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_11"
+		}
+		iconType = {
+			name = "last_11"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_11"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_11"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_11"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_11"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_12"
+			position = { x = 238 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_12"
+		}
+		iconType = {
+			name = "last_12"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_12"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_12"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_12"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_12"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_13"
+			position = { x = 288 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_13"
+		}
+		iconType = {
+			name = "last_13"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_13"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_13"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_13"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_13"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_14"
+			position = { x = 338 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_14"
+		}
+		iconType = {
+			name = "last_14"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_14"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_14"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_14"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_14"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_15"
+			position = { x = 388 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_15"
+		}
+		iconType = {
+			name = "last_15"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_15"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_15"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_15"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_15"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_16"
+			position = { x = 38 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_16"
+		}
+		iconType = {
+			name = "last_16"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_16"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_16"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_16"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_16"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_17"
+			position = { x = 88 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_17"
+		}
+		iconType = {
+			name = "last_17"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_17"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_17"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_17"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_17"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_18"
+			position = { x = 138 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_18"
+		}
+		iconType = {
+			name = "last_18"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_18"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_18"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_18"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_18"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_19"
+			position = { x = 188 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_19"
+		}
+		iconType = {
+			name = "last_19"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_19"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_19"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_19"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_19"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_20"
+			position = { x = 238 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_20"
+		}
+		iconType = {
+			name = "last_20"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_20"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_20"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_20"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_20"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_21"
+			position = { x = 288 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_21"
+		}
+		iconType = {
+			name = "last_21"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_21"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_21"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_21"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_21"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_22"
+			position = { x = 338 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_22"
+		}
+		iconType = {
+			name = "last_22"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_22"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_22"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_22"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_22"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_23"
+			position = { x = 388 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_23"
+		}
+		iconType = {
+			name = "last_23"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_23"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_23"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_23"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_23"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_24"
+			position = { x = 38 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_24"
+		}
+		iconType = {
+			name = "last_24"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_24"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_24"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_24"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_24"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_25"
+			position = { x = 88 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_25"
+		}
+		iconType = {
+			name = "last_25"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_25"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_25"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_25"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_25"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_26"
+			position = { x = 138 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_26"
+		}
+		iconType = {
+			name = "last_26"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_26"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_26"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_26"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_26"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_27"
+			position = { x = 188 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_27"
+		}
+		iconType = {
+			name = "last_27"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_27"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_27"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_27"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_27"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_28"
+			position = { x = 238 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_28"
+		}
+		iconType = {
+			name = "last_28"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_28"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_28"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_28"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_28"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_29"
+			position = { x = 288 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_29"
+		}
+		iconType = {
+			name = "last_29"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_29"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_29"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_29"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_29"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_30"
+			position = { x = 338 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_30"
+		}
+		iconType = {
+			name = "last_30"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_30"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_30"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_30"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_30"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_31"
+			position = { x = 388 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_31"
+		}
+		iconType = {
+			name = "last_31"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_31"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_31"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_31"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_31"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_32"
+			position = { x = 38 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_32"
+		}
+		iconType = {
+			name = "last_32"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_32"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_32"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_32"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_32"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_33"
+			position = { x = 88 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_33"
+		}
+		iconType = {
+			name = "last_33"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_33"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_33"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_33"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_33"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_34"
+			position = { x = 138 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_34"
+		}
+		iconType = {
+			name = "last_34"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_34"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_34"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_34"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_34"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_35"
+			position = { x = 188 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_35"
+		}
+		iconType = {
+			name = "last_35"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_35"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_35"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_35"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_35"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_36"
+			position = { x = 238 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_36"
+		}
+		iconType = {
+			name = "last_36"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_36"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_36"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_36"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_36"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_37"
+			position = { x = 288 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_37"
+		}
+		iconType = {
+			name = "last_37"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_37"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_37"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_37"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_37"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_38"
+			position = { x = 338 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_38"
+		}
+		iconType = {
+			name = "last_38"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_38"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_38"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_38"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_38"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_39"
+			position = { x = 388 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_39"
+		}
+		iconType = {
+			name = "last_39"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_39"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_39"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_39"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_39"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_40"
+			position = { x = 38 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_40"
+		}
+		iconType = {
+			name = "last_40"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_40"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_40"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_40"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_40"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_41"
+			position = { x = 88 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_41"
+		}
+		iconType = {
+			name = "last_41"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_41"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_41"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_41"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_41"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_42"
+			position = { x = 138 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_42"
+		}
+		iconType = {
+			name = "last_42"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_42"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_42"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_42"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_42"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_43"
+			position = { x = 188 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_43"
+		}
+		iconType = {
+			name = "last_43"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_43"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_43"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_43"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_43"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_44"
+			position = { x = 238 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_44"
+		}
+		iconType = {
+			name = "last_44"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_44"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_44"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_44"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_44"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_45"
+			position = { x = 288 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_45"
+		}
+		iconType = {
+			name = "last_45"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_45"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_45"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_45"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_45"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_46"
+			position = { x = 338 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_46"
+		}
+		iconType = {
+			name = "last_46"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_46"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_46"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_46"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_46"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_47"
+			position = { x = 388 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_47"
+		}
+		iconType = {
+			name = "last_47"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_47"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_47"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_47"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_47"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_48"
+			position = { x = 38 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_48"
+		}
+		iconType = {
+			name = "last_48"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_48"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_48"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_48"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_48"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_49"
+			position = { x = 88 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_49"
+		}
+		iconType = {
+			name = "last_49"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_49"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_49"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_49"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_49"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_50"
+			position = { x = 138 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_50"
+		}
+		iconType = {
+			name = "last_50"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_50"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_50"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_50"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_50"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_51"
+			position = { x = 188 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_51"
+		}
+		iconType = {
+			name = "last_51"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_51"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_51"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_51"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_51"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_52"
+			position = { x = 238 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_52"
+		}
+		iconType = {
+			name = "last_52"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_52"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_52"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_52"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_52"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_53"
+			position = { x = 288 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_53"
+		}
+		iconType = {
+			name = "last_53"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_53"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_53"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_53"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_53"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_54"
+			position = { x = 338 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_54"
+		}
+		iconType = {
+			name = "last_54"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_54"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_54"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_54"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_54"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_55"
+			position = { x = 388 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_55"
+		}
+		iconType = {
+			name = "last_55"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_55"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_55"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_55"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_55"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_56"
+			position = { x = 38 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_56"
+		}
+		iconType = {
+			name = "last_56"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_56"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_56"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_56"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_56"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_57"
+			position = { x = 88 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_57"
+		}
+		iconType = {
+			name = "last_57"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_57"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_57"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_57"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_57"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_58"
+			position = { x = 138 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_58"
+		}
+		iconType = {
+			name = "last_58"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_58"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_58"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_58"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_58"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_59"
+			position = { x = 188 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_59"
+		}
+		iconType = {
+			name = "last_59"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_59"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_59"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_59"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_59"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_60"
+			position = { x = 238 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_60"
+		}
+		iconType = {
+			name = "last_60"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_60"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_60"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_60"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_60"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_61"
+			position = { x = 288 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_61"
+		}
+		iconType = {
+			name = "last_61"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_61"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_61"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_61"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_61"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_62"
+			position = { x = 338 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_62"
+		}
+		iconType = {
+			name = "last_62"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_62"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_62"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_62"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_62"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_63"
+			position = { x = 388 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_63"
+		}
+		iconType = {
+			name = "last_63"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_63"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_63"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_63"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_63"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "black_name_black"
+			position = { x = 38 y = 546 }
+			font = "hoi_18mbs"
+			text = "CHESS_BLACK_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "white_name_black"
+			position = { x = 38 y = 88 }
+			font = "hoi_18mbs"
+			text = "CHESS_WHITE_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_0_black"
+			position = { x = 11 y = 132 }
+			font = "hoi_16mbs"
+			text = "1"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_1_black"
+			position = { x = 11 y = 182 }
+			font = "hoi_16mbs"
+			text = "2"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_2_black"
+			position = { x = 11 y = 232 }
+			font = "hoi_16mbs"
+			text = "3"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_3_black"
+			position = { x = 11 y = 282 }
+			font = "hoi_16mbs"
+			text = "4"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_4_black"
+			position = { x = 11 y = 332 }
+			font = "hoi_16mbs"
+			text = "5"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_5_black"
+			position = { x = 11 y = 382 }
+			font = "hoi_16mbs"
+			text = "6"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_6_black"
+			position = { x = 11 y = 432 }
+			font = "hoi_16mbs"
+			text = "7"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rank_7_black"
+			position = { x = 11 y = 482 }
+			font = "hoi_16mbs"
+			text = "8"
+			maxWidth = 19
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_0_black"
+			position = { x = 388 y = 524 }
+			font = "hoi_16mbs"
+			text = "a"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_1_black"
+			position = { x = 338 y = 524 }
+			font = "hoi_16mbs"
+			text = "b"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_2_black"
+			position = { x = 288 y = 524 }
+			font = "hoi_16mbs"
+			text = "c"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_3_black"
+			position = { x = 238 y = 524 }
+			font = "hoi_16mbs"
+			text = "d"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_4_black"
+			position = { x = 188 y = 524 }
+			font = "hoi_16mbs"
+			text = "e"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_5_black"
+			position = { x = 138 y = 524 }
+			font = "hoi_16mbs"
+			text = "f"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_6_black"
+			position = { x = 88 y = 524 }
+			font = "hoi_16mbs"
+			text = "g"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "file_7_black"
+			position = { x = 38 y = 524 }
+			font = "hoi_16mbs"
+			text = "h"
+			maxWidth = 50
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_0_black"
+			position = { x = 388 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_0"
+		}
+		iconType = {
+			name = "last_0_black"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_0_black"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_0_black"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_0_black"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_0_black"
+			position = { x = 388 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_1_black"
+			position = { x = 338 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_1"
+		}
+		iconType = {
+			name = "last_1_black"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_1_black"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_1_black"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_1_black"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_1_black"
+			position = { x = 338 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_2_black"
+			position = { x = 288 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_2"
+		}
+		iconType = {
+			name = "last_2_black"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_2_black"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_2_black"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_2_black"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_2_black"
+			position = { x = 288 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_3_black"
+			position = { x = 238 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_3"
+		}
+		iconType = {
+			name = "last_3_black"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_3_black"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_3_black"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_3_black"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_3_black"
+			position = { x = 238 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_4_black"
+			position = { x = 188 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_4"
+		}
+		iconType = {
+			name = "last_4_black"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_4_black"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_4_black"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_4_black"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_4_black"
+			position = { x = 188 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_5_black"
+			position = { x = 138 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_5"
+		}
+		iconType = {
+			name = "last_5_black"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_5_black"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_5_black"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_5_black"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_5_black"
+			position = { x = 138 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_6_black"
+			position = { x = 88 y = 118 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_6"
+		}
+		iconType = {
+			name = "last_6_black"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_6_black"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_6_black"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_6_black"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_6_black"
+			position = { x = 88 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_7_black"
+			position = { x = 38 y = 118 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_7"
+		}
+		iconType = {
+			name = "last_7_black"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_7_black"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_7_black"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_7_black"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_7_black"
+			position = { x = 38 y = 118 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_8_black"
+			position = { x = 388 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_8"
+		}
+		iconType = {
+			name = "last_8_black"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_8_black"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_8_black"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_8_black"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_8_black"
+			position = { x = 388 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_9_black"
+			position = { x = 338 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_9"
+		}
+		iconType = {
+			name = "last_9_black"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_9_black"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_9_black"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_9_black"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_9_black"
+			position = { x = 338 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_10_black"
+			position = { x = 288 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_10"
+		}
+		iconType = {
+			name = "last_10_black"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_10_black"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_10_black"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_10_black"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_10_black"
+			position = { x = 288 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_11_black"
+			position = { x = 238 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_11"
+		}
+		iconType = {
+			name = "last_11_black"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_11_black"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_11_black"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_11_black"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_11_black"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_12_black"
+			position = { x = 188 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_12"
+		}
+		iconType = {
+			name = "last_12_black"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_12_black"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_12_black"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_12_black"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_12_black"
+			position = { x = 188 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_13_black"
+			position = { x = 138 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_13"
+		}
+		iconType = {
+			name = "last_13_black"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_13_black"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_13_black"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_13_black"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_13_black"
+			position = { x = 138 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_14_black"
+			position = { x = 88 y = 168 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_14"
+		}
+		iconType = {
+			name = "last_14_black"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_14_black"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_14_black"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_14_black"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_14_black"
+			position = { x = 88 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_15_black"
+			position = { x = 38 y = 168 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_15"
+		}
+		iconType = {
+			name = "last_15_black"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_15_black"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_15_black"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_15_black"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_15_black"
+			position = { x = 38 y = 168 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_16_black"
+			position = { x = 388 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_16"
+		}
+		iconType = {
+			name = "last_16_black"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_16_black"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_16_black"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_16_black"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_16_black"
+			position = { x = 388 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_17_black"
+			position = { x = 338 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_17"
+		}
+		iconType = {
+			name = "last_17_black"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_17_black"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_17_black"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_17_black"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_17_black"
+			position = { x = 338 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_18_black"
+			position = { x = 288 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_18"
+		}
+		iconType = {
+			name = "last_18_black"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_18_black"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_18_black"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_18_black"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_18_black"
+			position = { x = 288 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_19_black"
+			position = { x = 238 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_19"
+		}
+		iconType = {
+			name = "last_19_black"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_19_black"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_19_black"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_19_black"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_19_black"
+			position = { x = 238 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_20_black"
+			position = { x = 188 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_20"
+		}
+		iconType = {
+			name = "last_20_black"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_20_black"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_20_black"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_20_black"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_20_black"
+			position = { x = 188 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_21_black"
+			position = { x = 138 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_21"
+		}
+		iconType = {
+			name = "last_21_black"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_21_black"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_21_black"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_21_black"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_21_black"
+			position = { x = 138 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_22_black"
+			position = { x = 88 y = 218 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_22"
+		}
+		iconType = {
+			name = "last_22_black"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_22_black"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_22_black"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_22_black"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_22_black"
+			position = { x = 88 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_23_black"
+			position = { x = 38 y = 218 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_23"
+		}
+		iconType = {
+			name = "last_23_black"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_23_black"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_23_black"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_23_black"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_23_black"
+			position = { x = 38 y = 218 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_24_black"
+			position = { x = 388 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_24"
+		}
+		iconType = {
+			name = "last_24_black"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_24_black"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_24_black"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_24_black"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_24_black"
+			position = { x = 388 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_25_black"
+			position = { x = 338 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_25"
+		}
+		iconType = {
+			name = "last_25_black"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_25_black"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_25_black"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_25_black"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_25_black"
+			position = { x = 338 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_26_black"
+			position = { x = 288 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_26"
+		}
+		iconType = {
+			name = "last_26_black"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_26_black"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_26_black"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_26_black"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_26_black"
+			position = { x = 288 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_27_black"
+			position = { x = 238 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_27"
+		}
+		iconType = {
+			name = "last_27_black"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_27_black"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_27_black"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_27_black"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_27_black"
+			position = { x = 238 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_28_black"
+			position = { x = 188 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_28"
+		}
+		iconType = {
+			name = "last_28_black"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_28_black"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_28_black"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_28_black"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_28_black"
+			position = { x = 188 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_29_black"
+			position = { x = 138 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_29"
+		}
+		iconType = {
+			name = "last_29_black"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_29_black"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_29_black"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_29_black"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_29_black"
+			position = { x = 138 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_30_black"
+			position = { x = 88 y = 268 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_30"
+		}
+		iconType = {
+			name = "last_30_black"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_30_black"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_30_black"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_30_black"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_30_black"
+			position = { x = 88 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_31_black"
+			position = { x = 38 y = 268 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_31"
+		}
+		iconType = {
+			name = "last_31_black"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_31_black"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_31_black"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_31_black"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_31_black"
+			position = { x = 38 y = 268 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_32_black"
+			position = { x = 388 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_32"
+		}
+		iconType = {
+			name = "last_32_black"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_32_black"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_32_black"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_32_black"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_32_black"
+			position = { x = 388 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_33_black"
+			position = { x = 338 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_33"
+		}
+		iconType = {
+			name = "last_33_black"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_33_black"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_33_black"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_33_black"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_33_black"
+			position = { x = 338 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_34_black"
+			position = { x = 288 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_34"
+		}
+		iconType = {
+			name = "last_34_black"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_34_black"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_34_black"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_34_black"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_34_black"
+			position = { x = 288 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_35_black"
+			position = { x = 238 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_35"
+		}
+		iconType = {
+			name = "last_35_black"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_35_black"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_35_black"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_35_black"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_35_black"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_36_black"
+			position = { x = 188 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_36"
+		}
+		iconType = {
+			name = "last_36_black"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_36_black"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_36_black"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_36_black"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_36_black"
+			position = { x = 188 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_37_black"
+			position = { x = 138 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_37"
+		}
+		iconType = {
+			name = "last_37_black"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_37_black"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_37_black"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_37_black"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_37_black"
+			position = { x = 138 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_38_black"
+			position = { x = 88 y = 318 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_38"
+		}
+		iconType = {
+			name = "last_38_black"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_38_black"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_38_black"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_38_black"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_38_black"
+			position = { x = 88 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_39_black"
+			position = { x = 38 y = 318 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_39"
+		}
+		iconType = {
+			name = "last_39_black"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_39_black"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_39_black"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_39_black"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_39_black"
+			position = { x = 38 y = 318 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_40_black"
+			position = { x = 388 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_40"
+		}
+		iconType = {
+			name = "last_40_black"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_40_black"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_40_black"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_40_black"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_40_black"
+			position = { x = 388 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_41_black"
+			position = { x = 338 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_41"
+		}
+		iconType = {
+			name = "last_41_black"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_41_black"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_41_black"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_41_black"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_41_black"
+			position = { x = 338 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_42_black"
+			position = { x = 288 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_42"
+		}
+		iconType = {
+			name = "last_42_black"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_42_black"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_42_black"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_42_black"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_42_black"
+			position = { x = 288 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_43_black"
+			position = { x = 238 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_43"
+		}
+		iconType = {
+			name = "last_43_black"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_43_black"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_43_black"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_43_black"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_43_black"
+			position = { x = 238 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_44_black"
+			position = { x = 188 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_44"
+		}
+		iconType = {
+			name = "last_44_black"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_44_black"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_44_black"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_44_black"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_44_black"
+			position = { x = 188 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_45_black"
+			position = { x = 138 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_45"
+		}
+		iconType = {
+			name = "last_45_black"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_45_black"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_45_black"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_45_black"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_45_black"
+			position = { x = 138 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_46_black"
+			position = { x = 88 y = 368 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_46"
+		}
+		iconType = {
+			name = "last_46_black"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_46_black"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_46_black"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_46_black"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_46_black"
+			position = { x = 88 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_47_black"
+			position = { x = 38 y = 368 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_47"
+		}
+		iconType = {
+			name = "last_47_black"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_47_black"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_47_black"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_47_black"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_47_black"
+			position = { x = 38 y = 368 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_48_black"
+			position = { x = 388 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_48"
+		}
+		iconType = {
+			name = "last_48_black"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_48_black"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_48_black"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_48_black"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_48_black"
+			position = { x = 388 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_49_black"
+			position = { x = 338 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_49"
+		}
+		iconType = {
+			name = "last_49_black"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_49_black"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_49_black"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_49_black"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_49_black"
+			position = { x = 338 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_50_black"
+			position = { x = 288 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_50"
+		}
+		iconType = {
+			name = "last_50_black"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_50_black"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_50_black"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_50_black"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_50_black"
+			position = { x = 288 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_51_black"
+			position = { x = 238 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_51"
+		}
+		iconType = {
+			name = "last_51_black"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_51_black"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_51_black"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_51_black"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_51_black"
+			position = { x = 238 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_52_black"
+			position = { x = 188 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_52"
+		}
+		iconType = {
+			name = "last_52_black"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_52_black"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_52_black"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_52_black"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_52_black"
+			position = { x = 188 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_53_black"
+			position = { x = 138 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_53"
+		}
+		iconType = {
+			name = "last_53_black"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_53_black"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_53_black"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_53_black"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_53_black"
+			position = { x = 138 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_54_black"
+			position = { x = 88 y = 418 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_54"
+		}
+		iconType = {
+			name = "last_54_black"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_54_black"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_54_black"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_54_black"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_54_black"
+			position = { x = 88 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_55_black"
+			position = { x = 38 y = 418 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_55"
+		}
+		iconType = {
+			name = "last_55_black"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_55_black"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_55_black"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_55_black"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_55_black"
+			position = { x = 38 y = 418 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_56_black"
+			position = { x = 388 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_56"
+		}
+		iconType = {
+			name = "last_56_black"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_56_black"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_56_black"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_56_black"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_56_black"
+			position = { x = 388 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_57_black"
+			position = { x = 338 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_57"
+		}
+		iconType = {
+			name = "last_57_black"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_57_black"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_57_black"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_57_black"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_57_black"
+			position = { x = 338 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_58_black"
+			position = { x = 288 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_58"
+		}
+		iconType = {
+			name = "last_58_black"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_58_black"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_58_black"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_58_black"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_58_black"
+			position = { x = 288 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_59_black"
+			position = { x = 238 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_59"
+		}
+		iconType = {
+			name = "last_59_black"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_59_black"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_59_black"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_59_black"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_59_black"
+			position = { x = 238 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_60_black"
+			position = { x = 188 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_60"
+		}
+		iconType = {
+			name = "last_60_black"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_60_black"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_60_black"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_60_black"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_60_black"
+			position = { x = 188 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_61_black"
+			position = { x = 138 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_61"
+		}
+		iconType = {
+			name = "last_61_black"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_61_black"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_61_black"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_61_black"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_61_black"
+			position = { x = 138 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_62_black"
+			position = { x = 88 y = 468 }
+			quadTextureSprite = "GFX_chess_square_light"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_62"
+		}
+		iconType = {
+			name = "last_62_black"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_62_black"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_62_black"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_62_black"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_62_black"
+			position = { x = 88 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "square_63_black"
+			position = { x = 38 y = 468 }
+			quadTextureSprite = "GFX_chess_square_dark"
+			clicksound = chess_select
+			pdx_tooltip = "CHESS_SQUARE_63"
+		}
+		iconType = {
+			name = "last_63_black"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "selected_63_black"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "piece_63_black"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "legal_63_black"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_legal"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "capture_63_black"
+			position = { x = 38 y = 468 }
+			spriteType = "GFX_chess_capture"
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "empty_help"
+			position = { x = 79 y = 269 }
+			font = "hoi_18mbs"
+			text = "CHESS_EMPTY_HELP"
+			maxWidth = 318
+			maxHeight = 104
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "mode"
+			position = { x = 481 y = 110 }
+			font = "hoi_18mbs"
+			text = "CHESS_MODE"
+			maxWidth = 266
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "role"
+			position = { x = 481 y = 142 }
+			font = "hoi_16mbs"
+			text = "CHESS_ROLE"
+			maxWidth = 266
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "status"
+			position = { x = 481 y = 181 }
+			font = "hoi_24header"
+			text = "CHESS_STATUS"
+			maxWidth = 266
+			maxHeight = 64
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "check"
+			position = { x = 481 y = 245 }
+			font = "hoi_16mbs"
+			text = "CHESS_CHECK"
+			maxWidth = 266
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "promotion_title"
+			position = { x = 481 y = 285 }
+			font = "hoi_16mbs"
+			text = "CHESS_PROMOTION"
+			maxWidth = 266
+			maxHeight = 23
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "promote_queen"
+			position = { x = 481 y = 313 }
+			quadTextureSprite = "GFX_chess_promotion"
+			clicksound = chess_select
+			buttonText = "CHESS_QUEEN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_PROMOTION_TT"
+		}
+		iconType = {
+			name = "promote_queen_selected"
+			position = { x = 481 y = 313 }
+			spriteType = "GFX_chess_promotion_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "promote_rook"
+			position = { x = 549 y = 313 }
+			quadTextureSprite = "GFX_chess_promotion"
+			clicksound = chess_select
+			buttonText = "CHESS_ROOK"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_PROMOTION_TT"
+		}
+		iconType = {
+			name = "promote_rook_selected"
+			position = { x = 549 y = 313 }
+			spriteType = "GFX_chess_promotion_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "promote_bishop"
+			position = { x = 617 y = 313 }
+			quadTextureSprite = "GFX_chess_promotion"
+			clicksound = chess_select
+			buttonText = "CHESS_BISHOP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_PROMOTION_TT"
+		}
+		iconType = {
+			name = "promote_bishop_selected"
+			position = { x = 617 y = 313 }
+			spriteType = "GFX_chess_promotion_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "promote_knight"
+			position = { x = 685 y = 313 }
+			quadTextureSprite = "GFX_chess_promotion"
+			clicksound = chess_select
+			buttonText = "CHESS_KNIGHT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_PROMOTION_TT"
+		}
+		iconType = {
+			name = "promote_knight_selected"
+			position = { x = 685 y = 313 }
+			spriteType = "GFX_chess_promotion_selected"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "create_pvp"
+			position = { x = 481 y = 382 }
+			quadTextureSprite = "GFX_chess_button"
+			clicksound = chess_select
+			buttonText = "CHESS_CREATE_PVP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_CREATE_PVP_TT"
+		}
+		buttonType = {
+			name = "create_ai"
+			position = { x = 618 y = 382 }
+			quadTextureSprite = "GFX_chess_button"
+			clicksound = chess_select
+			buttonText = "CHESS_CREATE_AI"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_CREATE_AI_TT"
+		}
+		buttonType = {
+			name = "join_pvp"
+			position = { x = 481 y = 424 }
+			quadTextureSprite = "GFX_chess_button_wide"
+			clicksound = chess_select
+			buttonText = "CHESS_JOIN_PVP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_JOIN_PVP_TT"
+		}
+		buttonType = {
+			name = "resign"
+			position = { x = 481 y = 469 }
+			quadTextureSprite = "GFX_chess_button_danger"
+			clicksound = chess_select
+			buttonText = "CHESS_RESIGN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_RESIGN_TT"
+		}
+		buttonType = {
+			name = "offer_draw"
+			position = { x = 618 y = 469 }
+			quadTextureSprite = "GFX_chess_button"
+			clicksound = chess_select
+			buttonText = "CHESS_OFFER_DRAW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_OFFER_DRAW_TT"
+		}
+		buttonType = {
+			name = "accept_draw"
+			position = { x = 618 y = 469 }
+			quadTextureSprite = "GFX_chess_button"
+			clicksound = chess_select
+			buttonText = "CHESS_ACCEPT_DRAW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_ACCEPT_DRAW_TT"
+		}
+		buttonType = {
+			name = "end_match"
+			position = { x = 481 y = 512 }
+			quadTextureSprite = "GFX_chess_button_wide"
+			clicksound = chess_select
+			buttonText = "CHESS_END_MATCH"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_END_MATCH_TT"
+		}
+		instantTextBoxType = {
+			name = "footer"
+			position = { x = 29 y = 579 }
+			font = "hoi_16mbs"
+			text = "CHESS_FOOTER"
+			maxWidth = 733
+			maxHeight = 24
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "chess_launcher_window"
+		position = { x = -116 y = 86 }
+		orientation = upper_right
+		size = { width = 92 height = 30 }
+		buttonType = {
+			name = "open"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_chess_launcher"
+			clicksound = chess_select
+			buttonText = "CHESS_LAUNCHER"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_OPEN_DESC"
+		}
+	}
+}

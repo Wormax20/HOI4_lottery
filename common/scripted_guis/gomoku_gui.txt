@@ -1,0 +1,1420 @@
+scripted_gui = {
+	gomoku_gui = {
+		context_type = player_context
+		window_name = "gomoku_window"
+		ai_enabled = { always = no }
+		visible = { has_country_flag = gomoku_window_open }
+		effects = {
+			gomoku_nav_chess_click = { chess_open_window = yes }
+			gomoku_nav_gomoku_click = { gomoku_open_window = yes }
+			gomoku_nav_xiangqi_click = { xiangqi_open_window = yes }
+			gomoku_close_click = { gomoku_close_window = yes }
+			gomoku_square_0_click = { set_temp_variable = { gomoku_square = 0 } gomoku_square_click = yes }
+			gomoku_square_1_click = { set_temp_variable = { gomoku_square = 1 } gomoku_square_click = yes }
+			gomoku_square_2_click = { set_temp_variable = { gomoku_square = 2 } gomoku_square_click = yes }
+			gomoku_square_3_click = { set_temp_variable = { gomoku_square = 3 } gomoku_square_click = yes }
+			gomoku_square_4_click = { set_temp_variable = { gomoku_square = 4 } gomoku_square_click = yes }
+			gomoku_square_5_click = { set_temp_variable = { gomoku_square = 5 } gomoku_square_click = yes }
+			gomoku_square_6_click = { set_temp_variable = { gomoku_square = 6 } gomoku_square_click = yes }
+			gomoku_square_7_click = { set_temp_variable = { gomoku_square = 7 } gomoku_square_click = yes }
+			gomoku_square_8_click = { set_temp_variable = { gomoku_square = 8 } gomoku_square_click = yes }
+			gomoku_square_9_click = { set_temp_variable = { gomoku_square = 9 } gomoku_square_click = yes }
+			gomoku_square_10_click = { set_temp_variable = { gomoku_square = 10 } gomoku_square_click = yes }
+			gomoku_square_11_click = { set_temp_variable = { gomoku_square = 11 } gomoku_square_click = yes }
+			gomoku_square_12_click = { set_temp_variable = { gomoku_square = 12 } gomoku_square_click = yes }
+			gomoku_square_13_click = { set_temp_variable = { gomoku_square = 13 } gomoku_square_click = yes }
+			gomoku_square_14_click = { set_temp_variable = { gomoku_square = 14 } gomoku_square_click = yes }
+			gomoku_square_15_click = { set_temp_variable = { gomoku_square = 15 } gomoku_square_click = yes }
+			gomoku_square_16_click = { set_temp_variable = { gomoku_square = 16 } gomoku_square_click = yes }
+			gomoku_square_17_click = { set_temp_variable = { gomoku_square = 17 } gomoku_square_click = yes }
+			gomoku_square_18_click = { set_temp_variable = { gomoku_square = 18 } gomoku_square_click = yes }
+			gomoku_square_19_click = { set_temp_variable = { gomoku_square = 19 } gomoku_square_click = yes }
+			gomoku_square_20_click = { set_temp_variable = { gomoku_square = 20 } gomoku_square_click = yes }
+			gomoku_square_21_click = { set_temp_variable = { gomoku_square = 21 } gomoku_square_click = yes }
+			gomoku_square_22_click = { set_temp_variable = { gomoku_square = 22 } gomoku_square_click = yes }
+			gomoku_square_23_click = { set_temp_variable = { gomoku_square = 23 } gomoku_square_click = yes }
+			gomoku_square_24_click = { set_temp_variable = { gomoku_square = 24 } gomoku_square_click = yes }
+			gomoku_square_25_click = { set_temp_variable = { gomoku_square = 25 } gomoku_square_click = yes }
+			gomoku_square_26_click = { set_temp_variable = { gomoku_square = 26 } gomoku_square_click = yes }
+			gomoku_square_27_click = { set_temp_variable = { gomoku_square = 27 } gomoku_square_click = yes }
+			gomoku_square_28_click = { set_temp_variable = { gomoku_square = 28 } gomoku_square_click = yes }
+			gomoku_square_29_click = { set_temp_variable = { gomoku_square = 29 } gomoku_square_click = yes }
+			gomoku_square_30_click = { set_temp_variable = { gomoku_square = 30 } gomoku_square_click = yes }
+			gomoku_square_31_click = { set_temp_variable = { gomoku_square = 31 } gomoku_square_click = yes }
+			gomoku_square_32_click = { set_temp_variable = { gomoku_square = 32 } gomoku_square_click = yes }
+			gomoku_square_33_click = { set_temp_variable = { gomoku_square = 33 } gomoku_square_click = yes }
+			gomoku_square_34_click = { set_temp_variable = { gomoku_square = 34 } gomoku_square_click = yes }
+			gomoku_square_35_click = { set_temp_variable = { gomoku_square = 35 } gomoku_square_click = yes }
+			gomoku_square_36_click = { set_temp_variable = { gomoku_square = 36 } gomoku_square_click = yes }
+			gomoku_square_37_click = { set_temp_variable = { gomoku_square = 37 } gomoku_square_click = yes }
+			gomoku_square_38_click = { set_temp_variable = { gomoku_square = 38 } gomoku_square_click = yes }
+			gomoku_square_39_click = { set_temp_variable = { gomoku_square = 39 } gomoku_square_click = yes }
+			gomoku_square_40_click = { set_temp_variable = { gomoku_square = 40 } gomoku_square_click = yes }
+			gomoku_square_41_click = { set_temp_variable = { gomoku_square = 41 } gomoku_square_click = yes }
+			gomoku_square_42_click = { set_temp_variable = { gomoku_square = 42 } gomoku_square_click = yes }
+			gomoku_square_43_click = { set_temp_variable = { gomoku_square = 43 } gomoku_square_click = yes }
+			gomoku_square_44_click = { set_temp_variable = { gomoku_square = 44 } gomoku_square_click = yes }
+			gomoku_square_45_click = { set_temp_variable = { gomoku_square = 45 } gomoku_square_click = yes }
+			gomoku_square_46_click = { set_temp_variable = { gomoku_square = 46 } gomoku_square_click = yes }
+			gomoku_square_47_click = { set_temp_variable = { gomoku_square = 47 } gomoku_square_click = yes }
+			gomoku_square_48_click = { set_temp_variable = { gomoku_square = 48 } gomoku_square_click = yes }
+			gomoku_square_49_click = { set_temp_variable = { gomoku_square = 49 } gomoku_square_click = yes }
+			gomoku_square_50_click = { set_temp_variable = { gomoku_square = 50 } gomoku_square_click = yes }
+			gomoku_square_51_click = { set_temp_variable = { gomoku_square = 51 } gomoku_square_click = yes }
+			gomoku_square_52_click = { set_temp_variable = { gomoku_square = 52 } gomoku_square_click = yes }
+			gomoku_square_53_click = { set_temp_variable = { gomoku_square = 53 } gomoku_square_click = yes }
+			gomoku_square_54_click = { set_temp_variable = { gomoku_square = 54 } gomoku_square_click = yes }
+			gomoku_square_55_click = { set_temp_variable = { gomoku_square = 55 } gomoku_square_click = yes }
+			gomoku_square_56_click = { set_temp_variable = { gomoku_square = 56 } gomoku_square_click = yes }
+			gomoku_square_57_click = { set_temp_variable = { gomoku_square = 57 } gomoku_square_click = yes }
+			gomoku_square_58_click = { set_temp_variable = { gomoku_square = 58 } gomoku_square_click = yes }
+			gomoku_square_59_click = { set_temp_variable = { gomoku_square = 59 } gomoku_square_click = yes }
+			gomoku_square_60_click = { set_temp_variable = { gomoku_square = 60 } gomoku_square_click = yes }
+			gomoku_square_61_click = { set_temp_variable = { gomoku_square = 61 } gomoku_square_click = yes }
+			gomoku_square_62_click = { set_temp_variable = { gomoku_square = 62 } gomoku_square_click = yes }
+			gomoku_square_63_click = { set_temp_variable = { gomoku_square = 63 } gomoku_square_click = yes }
+			gomoku_square_64_click = { set_temp_variable = { gomoku_square = 64 } gomoku_square_click = yes }
+			gomoku_square_65_click = { set_temp_variable = { gomoku_square = 65 } gomoku_square_click = yes }
+			gomoku_square_66_click = { set_temp_variable = { gomoku_square = 66 } gomoku_square_click = yes }
+			gomoku_square_67_click = { set_temp_variable = { gomoku_square = 67 } gomoku_square_click = yes }
+			gomoku_square_68_click = { set_temp_variable = { gomoku_square = 68 } gomoku_square_click = yes }
+			gomoku_square_69_click = { set_temp_variable = { gomoku_square = 69 } gomoku_square_click = yes }
+			gomoku_square_70_click = { set_temp_variable = { gomoku_square = 70 } gomoku_square_click = yes }
+			gomoku_square_71_click = { set_temp_variable = { gomoku_square = 71 } gomoku_square_click = yes }
+			gomoku_square_72_click = { set_temp_variable = { gomoku_square = 72 } gomoku_square_click = yes }
+			gomoku_square_73_click = { set_temp_variable = { gomoku_square = 73 } gomoku_square_click = yes }
+			gomoku_square_74_click = { set_temp_variable = { gomoku_square = 74 } gomoku_square_click = yes }
+			gomoku_square_75_click = { set_temp_variable = { gomoku_square = 75 } gomoku_square_click = yes }
+			gomoku_square_76_click = { set_temp_variable = { gomoku_square = 76 } gomoku_square_click = yes }
+			gomoku_square_77_click = { set_temp_variable = { gomoku_square = 77 } gomoku_square_click = yes }
+			gomoku_square_78_click = { set_temp_variable = { gomoku_square = 78 } gomoku_square_click = yes }
+			gomoku_square_79_click = { set_temp_variable = { gomoku_square = 79 } gomoku_square_click = yes }
+			gomoku_square_80_click = { set_temp_variable = { gomoku_square = 80 } gomoku_square_click = yes }
+			gomoku_square_81_click = { set_temp_variable = { gomoku_square = 81 } gomoku_square_click = yes }
+			gomoku_square_82_click = { set_temp_variable = { gomoku_square = 82 } gomoku_square_click = yes }
+			gomoku_square_83_click = { set_temp_variable = { gomoku_square = 83 } gomoku_square_click = yes }
+			gomoku_square_84_click = { set_temp_variable = { gomoku_square = 84 } gomoku_square_click = yes }
+			gomoku_square_85_click = { set_temp_variable = { gomoku_square = 85 } gomoku_square_click = yes }
+			gomoku_square_86_click = { set_temp_variable = { gomoku_square = 86 } gomoku_square_click = yes }
+			gomoku_square_87_click = { set_temp_variable = { gomoku_square = 87 } gomoku_square_click = yes }
+			gomoku_square_88_click = { set_temp_variable = { gomoku_square = 88 } gomoku_square_click = yes }
+			gomoku_square_89_click = { set_temp_variable = { gomoku_square = 89 } gomoku_square_click = yes }
+			gomoku_square_90_click = { set_temp_variable = { gomoku_square = 90 } gomoku_square_click = yes }
+			gomoku_square_91_click = { set_temp_variable = { gomoku_square = 91 } gomoku_square_click = yes }
+			gomoku_square_92_click = { set_temp_variable = { gomoku_square = 92 } gomoku_square_click = yes }
+			gomoku_square_93_click = { set_temp_variable = { gomoku_square = 93 } gomoku_square_click = yes }
+			gomoku_square_94_click = { set_temp_variable = { gomoku_square = 94 } gomoku_square_click = yes }
+			gomoku_square_95_click = { set_temp_variable = { gomoku_square = 95 } gomoku_square_click = yes }
+			gomoku_square_96_click = { set_temp_variable = { gomoku_square = 96 } gomoku_square_click = yes }
+			gomoku_square_97_click = { set_temp_variable = { gomoku_square = 97 } gomoku_square_click = yes }
+			gomoku_square_98_click = { set_temp_variable = { gomoku_square = 98 } gomoku_square_click = yes }
+			gomoku_square_99_click = { set_temp_variable = { gomoku_square = 99 } gomoku_square_click = yes }
+			gomoku_square_100_click = { set_temp_variable = { gomoku_square = 100 } gomoku_square_click = yes }
+			gomoku_square_101_click = { set_temp_variable = { gomoku_square = 101 } gomoku_square_click = yes }
+			gomoku_square_102_click = { set_temp_variable = { gomoku_square = 102 } gomoku_square_click = yes }
+			gomoku_square_103_click = { set_temp_variable = { gomoku_square = 103 } gomoku_square_click = yes }
+			gomoku_square_104_click = { set_temp_variable = { gomoku_square = 104 } gomoku_square_click = yes }
+			gomoku_square_105_click = { set_temp_variable = { gomoku_square = 105 } gomoku_square_click = yes }
+			gomoku_square_106_click = { set_temp_variable = { gomoku_square = 106 } gomoku_square_click = yes }
+			gomoku_square_107_click = { set_temp_variable = { gomoku_square = 107 } gomoku_square_click = yes }
+			gomoku_square_108_click = { set_temp_variable = { gomoku_square = 108 } gomoku_square_click = yes }
+			gomoku_square_109_click = { set_temp_variable = { gomoku_square = 109 } gomoku_square_click = yes }
+			gomoku_square_110_click = { set_temp_variable = { gomoku_square = 110 } gomoku_square_click = yes }
+			gomoku_square_111_click = { set_temp_variable = { gomoku_square = 111 } gomoku_square_click = yes }
+			gomoku_square_112_click = { set_temp_variable = { gomoku_square = 112 } gomoku_square_click = yes }
+			gomoku_square_113_click = { set_temp_variable = { gomoku_square = 113 } gomoku_square_click = yes }
+			gomoku_square_114_click = { set_temp_variable = { gomoku_square = 114 } gomoku_square_click = yes }
+			gomoku_square_115_click = { set_temp_variable = { gomoku_square = 115 } gomoku_square_click = yes }
+			gomoku_square_116_click = { set_temp_variable = { gomoku_square = 116 } gomoku_square_click = yes }
+			gomoku_square_117_click = { set_temp_variable = { gomoku_square = 117 } gomoku_square_click = yes }
+			gomoku_square_118_click = { set_temp_variable = { gomoku_square = 118 } gomoku_square_click = yes }
+			gomoku_square_119_click = { set_temp_variable = { gomoku_square = 119 } gomoku_square_click = yes }
+			gomoku_square_120_click = { set_temp_variable = { gomoku_square = 120 } gomoku_square_click = yes }
+			gomoku_square_121_click = { set_temp_variable = { gomoku_square = 121 } gomoku_square_click = yes }
+			gomoku_square_122_click = { set_temp_variable = { gomoku_square = 122 } gomoku_square_click = yes }
+			gomoku_square_123_click = { set_temp_variable = { gomoku_square = 123 } gomoku_square_click = yes }
+			gomoku_square_124_click = { set_temp_variable = { gomoku_square = 124 } gomoku_square_click = yes }
+			gomoku_square_125_click = { set_temp_variable = { gomoku_square = 125 } gomoku_square_click = yes }
+			gomoku_square_126_click = { set_temp_variable = { gomoku_square = 126 } gomoku_square_click = yes }
+			gomoku_square_127_click = { set_temp_variable = { gomoku_square = 127 } gomoku_square_click = yes }
+			gomoku_square_128_click = { set_temp_variable = { gomoku_square = 128 } gomoku_square_click = yes }
+			gomoku_square_129_click = { set_temp_variable = { gomoku_square = 129 } gomoku_square_click = yes }
+			gomoku_square_130_click = { set_temp_variable = { gomoku_square = 130 } gomoku_square_click = yes }
+			gomoku_square_131_click = { set_temp_variable = { gomoku_square = 131 } gomoku_square_click = yes }
+			gomoku_square_132_click = { set_temp_variable = { gomoku_square = 132 } gomoku_square_click = yes }
+			gomoku_square_133_click = { set_temp_variable = { gomoku_square = 133 } gomoku_square_click = yes }
+			gomoku_square_134_click = { set_temp_variable = { gomoku_square = 134 } gomoku_square_click = yes }
+			gomoku_square_135_click = { set_temp_variable = { gomoku_square = 135 } gomoku_square_click = yes }
+			gomoku_square_136_click = { set_temp_variable = { gomoku_square = 136 } gomoku_square_click = yes }
+			gomoku_square_137_click = { set_temp_variable = { gomoku_square = 137 } gomoku_square_click = yes }
+			gomoku_square_138_click = { set_temp_variable = { gomoku_square = 138 } gomoku_square_click = yes }
+			gomoku_square_139_click = { set_temp_variable = { gomoku_square = 139 } gomoku_square_click = yes }
+			gomoku_square_140_click = { set_temp_variable = { gomoku_square = 140 } gomoku_square_click = yes }
+			gomoku_square_141_click = { set_temp_variable = { gomoku_square = 141 } gomoku_square_click = yes }
+			gomoku_square_142_click = { set_temp_variable = { gomoku_square = 142 } gomoku_square_click = yes }
+			gomoku_square_143_click = { set_temp_variable = { gomoku_square = 143 } gomoku_square_click = yes }
+			gomoku_square_144_click = { set_temp_variable = { gomoku_square = 144 } gomoku_square_click = yes }
+			gomoku_square_145_click = { set_temp_variable = { gomoku_square = 145 } gomoku_square_click = yes }
+			gomoku_square_146_click = { set_temp_variable = { gomoku_square = 146 } gomoku_square_click = yes }
+			gomoku_square_147_click = { set_temp_variable = { gomoku_square = 147 } gomoku_square_click = yes }
+			gomoku_square_148_click = { set_temp_variable = { gomoku_square = 148 } gomoku_square_click = yes }
+			gomoku_square_149_click = { set_temp_variable = { gomoku_square = 149 } gomoku_square_click = yes }
+			gomoku_square_150_click = { set_temp_variable = { gomoku_square = 150 } gomoku_square_click = yes }
+			gomoku_square_151_click = { set_temp_variable = { gomoku_square = 151 } gomoku_square_click = yes }
+			gomoku_square_152_click = { set_temp_variable = { gomoku_square = 152 } gomoku_square_click = yes }
+			gomoku_square_153_click = { set_temp_variable = { gomoku_square = 153 } gomoku_square_click = yes }
+			gomoku_square_154_click = { set_temp_variable = { gomoku_square = 154 } gomoku_square_click = yes }
+			gomoku_square_155_click = { set_temp_variable = { gomoku_square = 155 } gomoku_square_click = yes }
+			gomoku_square_156_click = { set_temp_variable = { gomoku_square = 156 } gomoku_square_click = yes }
+			gomoku_square_157_click = { set_temp_variable = { gomoku_square = 157 } gomoku_square_click = yes }
+			gomoku_square_158_click = { set_temp_variable = { gomoku_square = 158 } gomoku_square_click = yes }
+			gomoku_square_159_click = { set_temp_variable = { gomoku_square = 159 } gomoku_square_click = yes }
+			gomoku_square_160_click = { set_temp_variable = { gomoku_square = 160 } gomoku_square_click = yes }
+			gomoku_square_161_click = { set_temp_variable = { gomoku_square = 161 } gomoku_square_click = yes }
+			gomoku_square_162_click = { set_temp_variable = { gomoku_square = 162 } gomoku_square_click = yes }
+			gomoku_square_163_click = { set_temp_variable = { gomoku_square = 163 } gomoku_square_click = yes }
+			gomoku_square_164_click = { set_temp_variable = { gomoku_square = 164 } gomoku_square_click = yes }
+			gomoku_square_165_click = { set_temp_variable = { gomoku_square = 165 } gomoku_square_click = yes }
+			gomoku_square_166_click = { set_temp_variable = { gomoku_square = 166 } gomoku_square_click = yes }
+			gomoku_square_167_click = { set_temp_variable = { gomoku_square = 167 } gomoku_square_click = yes }
+			gomoku_square_168_click = { set_temp_variable = { gomoku_square = 168 } gomoku_square_click = yes }
+			gomoku_square_169_click = { set_temp_variable = { gomoku_square = 169 } gomoku_square_click = yes }
+			gomoku_square_170_click = { set_temp_variable = { gomoku_square = 170 } gomoku_square_click = yes }
+			gomoku_square_171_click = { set_temp_variable = { gomoku_square = 171 } gomoku_square_click = yes }
+			gomoku_square_172_click = { set_temp_variable = { gomoku_square = 172 } gomoku_square_click = yes }
+			gomoku_square_173_click = { set_temp_variable = { gomoku_square = 173 } gomoku_square_click = yes }
+			gomoku_square_174_click = { set_temp_variable = { gomoku_square = 174 } gomoku_square_click = yes }
+			gomoku_square_175_click = { set_temp_variable = { gomoku_square = 175 } gomoku_square_click = yes }
+			gomoku_square_176_click = { set_temp_variable = { gomoku_square = 176 } gomoku_square_click = yes }
+			gomoku_square_177_click = { set_temp_variable = { gomoku_square = 177 } gomoku_square_click = yes }
+			gomoku_square_178_click = { set_temp_variable = { gomoku_square = 178 } gomoku_square_click = yes }
+			gomoku_square_179_click = { set_temp_variable = { gomoku_square = 179 } gomoku_square_click = yes }
+			gomoku_square_180_click = { set_temp_variable = { gomoku_square = 180 } gomoku_square_click = yes }
+			gomoku_square_181_click = { set_temp_variable = { gomoku_square = 181 } gomoku_square_click = yes }
+			gomoku_square_182_click = { set_temp_variable = { gomoku_square = 182 } gomoku_square_click = yes }
+			gomoku_square_183_click = { set_temp_variable = { gomoku_square = 183 } gomoku_square_click = yes }
+			gomoku_square_184_click = { set_temp_variable = { gomoku_square = 184 } gomoku_square_click = yes }
+			gomoku_square_185_click = { set_temp_variable = { gomoku_square = 185 } gomoku_square_click = yes }
+			gomoku_square_186_click = { set_temp_variable = { gomoku_square = 186 } gomoku_square_click = yes }
+			gomoku_square_187_click = { set_temp_variable = { gomoku_square = 187 } gomoku_square_click = yes }
+			gomoku_square_188_click = { set_temp_variable = { gomoku_square = 188 } gomoku_square_click = yes }
+			gomoku_square_189_click = { set_temp_variable = { gomoku_square = 189 } gomoku_square_click = yes }
+			gomoku_square_190_click = { set_temp_variable = { gomoku_square = 190 } gomoku_square_click = yes }
+			gomoku_square_191_click = { set_temp_variable = { gomoku_square = 191 } gomoku_square_click = yes }
+			gomoku_square_192_click = { set_temp_variable = { gomoku_square = 192 } gomoku_square_click = yes }
+			gomoku_square_193_click = { set_temp_variable = { gomoku_square = 193 } gomoku_square_click = yes }
+			gomoku_square_194_click = { set_temp_variable = { gomoku_square = 194 } gomoku_square_click = yes }
+			gomoku_square_195_click = { set_temp_variable = { gomoku_square = 195 } gomoku_square_click = yes }
+			gomoku_square_196_click = { set_temp_variable = { gomoku_square = 196 } gomoku_square_click = yes }
+			gomoku_square_197_click = { set_temp_variable = { gomoku_square = 197 } gomoku_square_click = yes }
+			gomoku_square_198_click = { set_temp_variable = { gomoku_square = 198 } gomoku_square_click = yes }
+			gomoku_square_199_click = { set_temp_variable = { gomoku_square = 199 } gomoku_square_click = yes }
+			gomoku_square_200_click = { set_temp_variable = { gomoku_square = 200 } gomoku_square_click = yes }
+			gomoku_square_201_click = { set_temp_variable = { gomoku_square = 201 } gomoku_square_click = yes }
+			gomoku_square_202_click = { set_temp_variable = { gomoku_square = 202 } gomoku_square_click = yes }
+			gomoku_square_203_click = { set_temp_variable = { gomoku_square = 203 } gomoku_square_click = yes }
+			gomoku_square_204_click = { set_temp_variable = { gomoku_square = 204 } gomoku_square_click = yes }
+			gomoku_square_205_click = { set_temp_variable = { gomoku_square = 205 } gomoku_square_click = yes }
+			gomoku_square_206_click = { set_temp_variable = { gomoku_square = 206 } gomoku_square_click = yes }
+			gomoku_square_207_click = { set_temp_variable = { gomoku_square = 207 } gomoku_square_click = yes }
+			gomoku_square_208_click = { set_temp_variable = { gomoku_square = 208 } gomoku_square_click = yes }
+			gomoku_square_209_click = { set_temp_variable = { gomoku_square = 209 } gomoku_square_click = yes }
+			gomoku_square_210_click = { set_temp_variable = { gomoku_square = 210 } gomoku_square_click = yes }
+			gomoku_square_211_click = { set_temp_variable = { gomoku_square = 211 } gomoku_square_click = yes }
+			gomoku_square_212_click = { set_temp_variable = { gomoku_square = 212 } gomoku_square_click = yes }
+			gomoku_square_213_click = { set_temp_variable = { gomoku_square = 213 } gomoku_square_click = yes }
+			gomoku_square_214_click = { set_temp_variable = { gomoku_square = 214 } gomoku_square_click = yes }
+			gomoku_square_215_click = { set_temp_variable = { gomoku_square = 215 } gomoku_square_click = yes }
+			gomoku_square_216_click = { set_temp_variable = { gomoku_square = 216 } gomoku_square_click = yes }
+			gomoku_square_217_click = { set_temp_variable = { gomoku_square = 217 } gomoku_square_click = yes }
+			gomoku_square_218_click = { set_temp_variable = { gomoku_square = 218 } gomoku_square_click = yes }
+			gomoku_square_219_click = { set_temp_variable = { gomoku_square = 219 } gomoku_square_click = yes }
+			gomoku_square_220_click = { set_temp_variable = { gomoku_square = 220 } gomoku_square_click = yes }
+			gomoku_square_221_click = { set_temp_variable = { gomoku_square = 221 } gomoku_square_click = yes }
+			gomoku_square_222_click = { set_temp_variable = { gomoku_square = 222 } gomoku_square_click = yes }
+			gomoku_square_223_click = { set_temp_variable = { gomoku_square = 223 } gomoku_square_click = yes }
+			gomoku_square_224_click = { set_temp_variable = { gomoku_square = 224 } gomoku_square_click = yes }
+			gomoku_create_pvp_click = { gomoku_create_pvp = yes }
+			gomoku_create_ai_click = { gomoku_create_ai = yes }
+			gomoku_join_click = { gomoku_join_pvp = yes }
+			gomoku_resign_click = { gomoku_resign = yes }
+			gomoku_offer_draw_click = { gomoku_offer_draw = yes }
+			gomoku_accept_draw_click = { gomoku_accept_draw = yes }
+			gomoku_end_click = { gomoku_end_match = yes }
+		}
+		triggers = {
+			gomoku_nav_chess_click_enabled = { always = yes }
+			gomoku_nav_gomoku_click_enabled = { always = no }
+			gomoku_nav_xiangqi_click_enabled = { always = yes }
+			gomoku_first_name_visible = { always = yes }
+			gomoku_second_name_visible = { always = yes }
+			gomoku_file_0_visible = { always = yes }
+			gomoku_file_1_visible = { always = yes }
+			gomoku_file_2_visible = { always = yes }
+			gomoku_file_3_visible = { always = yes }
+			gomoku_file_4_visible = { always = yes }
+			gomoku_file_5_visible = { always = yes }
+			gomoku_file_6_visible = { always = yes }
+			gomoku_file_7_visible = { always = yes }
+			gomoku_file_8_visible = { always = yes }
+			gomoku_file_9_visible = { always = yes }
+			gomoku_file_10_visible = { always = yes }
+			gomoku_file_11_visible = { always = yes }
+			gomoku_file_12_visible = { always = yes }
+			gomoku_file_13_visible = { always = yes }
+			gomoku_file_14_visible = { always = yes }
+			gomoku_rank_0_visible = { always = yes }
+			gomoku_rank_1_visible = { always = yes }
+			gomoku_rank_2_visible = { always = yes }
+			gomoku_rank_3_visible = { always = yes }
+			gomoku_rank_4_visible = { always = yes }
+			gomoku_rank_5_visible = { always = yes }
+			gomoku_rank_6_visible = { always = yes }
+			gomoku_rank_7_visible = { always = yes }
+			gomoku_rank_8_visible = { always = yes }
+			gomoku_rank_9_visible = { always = yes }
+			gomoku_rank_10_visible = { always = yes }
+			gomoku_rank_11_visible = { always = yes }
+			gomoku_rank_12_visible = { always = yes }
+			gomoku_rank_13_visible = { always = yes }
+			gomoku_rank_14_visible = { always = yes }
+			gomoku_square_0_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_0_visible = { always = yes }
+			gomoku_piece_0_visible = { always = yes }
+			gomoku_last_0_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 0 } }
+			gomoku_square_1_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_1_visible = { always = yes }
+			gomoku_piece_1_visible = { always = yes }
+			gomoku_last_1_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 1 } }
+			gomoku_square_2_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_2_visible = { always = yes }
+			gomoku_piece_2_visible = { always = yes }
+			gomoku_last_2_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 2 } }
+			gomoku_square_3_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_3_visible = { always = yes }
+			gomoku_piece_3_visible = { always = yes }
+			gomoku_last_3_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 3 } }
+			gomoku_square_4_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_4_visible = { always = yes }
+			gomoku_piece_4_visible = { always = yes }
+			gomoku_last_4_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 4 } }
+			gomoku_square_5_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_5_visible = { always = yes }
+			gomoku_piece_5_visible = { always = yes }
+			gomoku_last_5_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 5 } }
+			gomoku_square_6_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_6_visible = { always = yes }
+			gomoku_piece_6_visible = { always = yes }
+			gomoku_last_6_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 6 } }
+			gomoku_square_7_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_7_visible = { always = yes }
+			gomoku_piece_7_visible = { always = yes }
+			gomoku_last_7_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 7 } }
+			gomoku_square_8_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_8_visible = { always = yes }
+			gomoku_piece_8_visible = { always = yes }
+			gomoku_last_8_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 8 } }
+			gomoku_square_9_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_9_visible = { always = yes }
+			gomoku_piece_9_visible = { always = yes }
+			gomoku_last_9_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 9 } }
+			gomoku_square_10_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_10_visible = { always = yes }
+			gomoku_piece_10_visible = { always = yes }
+			gomoku_last_10_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 10 } }
+			gomoku_square_11_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_11_visible = { always = yes }
+			gomoku_piece_11_visible = { always = yes }
+			gomoku_last_11_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 11 } }
+			gomoku_square_12_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_12_visible = { always = yes }
+			gomoku_piece_12_visible = { always = yes }
+			gomoku_last_12_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 12 } }
+			gomoku_square_13_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_13_visible = { always = yes }
+			gomoku_piece_13_visible = { always = yes }
+			gomoku_last_13_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 13 } }
+			gomoku_square_14_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_14_visible = { always = yes }
+			gomoku_piece_14_visible = { always = yes }
+			gomoku_last_14_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 14 } }
+			gomoku_square_15_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_15_visible = { always = yes }
+			gomoku_piece_15_visible = { always = yes }
+			gomoku_last_15_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 15 } }
+			gomoku_square_16_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_16_visible = { always = yes }
+			gomoku_piece_16_visible = { always = yes }
+			gomoku_last_16_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 16 } }
+			gomoku_square_17_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_17_visible = { always = yes }
+			gomoku_piece_17_visible = { always = yes }
+			gomoku_last_17_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 17 } }
+			gomoku_square_18_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_18_visible = { always = yes }
+			gomoku_piece_18_visible = { always = yes }
+			gomoku_last_18_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 18 } }
+			gomoku_square_19_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_19_visible = { always = yes }
+			gomoku_piece_19_visible = { always = yes }
+			gomoku_last_19_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 19 } }
+			gomoku_square_20_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_20_visible = { always = yes }
+			gomoku_piece_20_visible = { always = yes }
+			gomoku_last_20_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 20 } }
+			gomoku_square_21_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_21_visible = { always = yes }
+			gomoku_piece_21_visible = { always = yes }
+			gomoku_last_21_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 21 } }
+			gomoku_square_22_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_22_visible = { always = yes }
+			gomoku_piece_22_visible = { always = yes }
+			gomoku_last_22_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 22 } }
+			gomoku_square_23_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_23_visible = { always = yes }
+			gomoku_piece_23_visible = { always = yes }
+			gomoku_last_23_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 23 } }
+			gomoku_square_24_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_24_visible = { always = yes }
+			gomoku_piece_24_visible = { always = yes }
+			gomoku_last_24_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 24 } }
+			gomoku_square_25_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_25_visible = { always = yes }
+			gomoku_piece_25_visible = { always = yes }
+			gomoku_last_25_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 25 } }
+			gomoku_square_26_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_26_visible = { always = yes }
+			gomoku_piece_26_visible = { always = yes }
+			gomoku_last_26_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 26 } }
+			gomoku_square_27_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_27_visible = { always = yes }
+			gomoku_piece_27_visible = { always = yes }
+			gomoku_last_27_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 27 } }
+			gomoku_square_28_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_28_visible = { always = yes }
+			gomoku_piece_28_visible = { always = yes }
+			gomoku_last_28_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 28 } }
+			gomoku_square_29_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_29_visible = { always = yes }
+			gomoku_piece_29_visible = { always = yes }
+			gomoku_last_29_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 29 } }
+			gomoku_square_30_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_30_visible = { always = yes }
+			gomoku_piece_30_visible = { always = yes }
+			gomoku_last_30_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 30 } }
+			gomoku_square_31_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_31_visible = { always = yes }
+			gomoku_piece_31_visible = { always = yes }
+			gomoku_last_31_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 31 } }
+			gomoku_square_32_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_32_visible = { always = yes }
+			gomoku_piece_32_visible = { always = yes }
+			gomoku_last_32_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 32 } }
+			gomoku_square_33_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_33_visible = { always = yes }
+			gomoku_piece_33_visible = { always = yes }
+			gomoku_last_33_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 33 } }
+			gomoku_square_34_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_34_visible = { always = yes }
+			gomoku_piece_34_visible = { always = yes }
+			gomoku_last_34_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 34 } }
+			gomoku_square_35_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_35_visible = { always = yes }
+			gomoku_piece_35_visible = { always = yes }
+			gomoku_last_35_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 35 } }
+			gomoku_square_36_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_36_visible = { always = yes }
+			gomoku_piece_36_visible = { always = yes }
+			gomoku_last_36_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 36 } }
+			gomoku_square_37_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_37_visible = { always = yes }
+			gomoku_piece_37_visible = { always = yes }
+			gomoku_last_37_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 37 } }
+			gomoku_square_38_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_38_visible = { always = yes }
+			gomoku_piece_38_visible = { always = yes }
+			gomoku_last_38_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 38 } }
+			gomoku_square_39_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_39_visible = { always = yes }
+			gomoku_piece_39_visible = { always = yes }
+			gomoku_last_39_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 39 } }
+			gomoku_square_40_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_40_visible = { always = yes }
+			gomoku_piece_40_visible = { always = yes }
+			gomoku_last_40_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 40 } }
+			gomoku_square_41_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_41_visible = { always = yes }
+			gomoku_piece_41_visible = { always = yes }
+			gomoku_last_41_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 41 } }
+			gomoku_square_42_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_42_visible = { always = yes }
+			gomoku_piece_42_visible = { always = yes }
+			gomoku_last_42_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 42 } }
+			gomoku_square_43_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_43_visible = { always = yes }
+			gomoku_piece_43_visible = { always = yes }
+			gomoku_last_43_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 43 } }
+			gomoku_square_44_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_44_visible = { always = yes }
+			gomoku_piece_44_visible = { always = yes }
+			gomoku_last_44_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 44 } }
+			gomoku_square_45_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_45_visible = { always = yes }
+			gomoku_piece_45_visible = { always = yes }
+			gomoku_last_45_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 45 } }
+			gomoku_square_46_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_46_visible = { always = yes }
+			gomoku_piece_46_visible = { always = yes }
+			gomoku_last_46_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 46 } }
+			gomoku_square_47_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_47_visible = { always = yes }
+			gomoku_piece_47_visible = { always = yes }
+			gomoku_last_47_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 47 } }
+			gomoku_square_48_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_48_visible = { always = yes }
+			gomoku_piece_48_visible = { always = yes }
+			gomoku_last_48_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 48 } }
+			gomoku_square_49_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_49_visible = { always = yes }
+			gomoku_piece_49_visible = { always = yes }
+			gomoku_last_49_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 49 } }
+			gomoku_square_50_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_50_visible = { always = yes }
+			gomoku_piece_50_visible = { always = yes }
+			gomoku_last_50_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 50 } }
+			gomoku_square_51_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_51_visible = { always = yes }
+			gomoku_piece_51_visible = { always = yes }
+			gomoku_last_51_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 51 } }
+			gomoku_square_52_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_52_visible = { always = yes }
+			gomoku_piece_52_visible = { always = yes }
+			gomoku_last_52_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 52 } }
+			gomoku_square_53_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_53_visible = { always = yes }
+			gomoku_piece_53_visible = { always = yes }
+			gomoku_last_53_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 53 } }
+			gomoku_square_54_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_54_visible = { always = yes }
+			gomoku_piece_54_visible = { always = yes }
+			gomoku_last_54_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 54 } }
+			gomoku_square_55_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_55_visible = { always = yes }
+			gomoku_piece_55_visible = { always = yes }
+			gomoku_last_55_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 55 } }
+			gomoku_square_56_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_56_visible = { always = yes }
+			gomoku_piece_56_visible = { always = yes }
+			gomoku_last_56_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 56 } }
+			gomoku_square_57_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_57_visible = { always = yes }
+			gomoku_piece_57_visible = { always = yes }
+			gomoku_last_57_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 57 } }
+			gomoku_square_58_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_58_visible = { always = yes }
+			gomoku_piece_58_visible = { always = yes }
+			gomoku_last_58_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 58 } }
+			gomoku_square_59_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_59_visible = { always = yes }
+			gomoku_piece_59_visible = { always = yes }
+			gomoku_last_59_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 59 } }
+			gomoku_square_60_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_60_visible = { always = yes }
+			gomoku_piece_60_visible = { always = yes }
+			gomoku_last_60_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 60 } }
+			gomoku_square_61_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_61_visible = { always = yes }
+			gomoku_piece_61_visible = { always = yes }
+			gomoku_last_61_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 61 } }
+			gomoku_square_62_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_62_visible = { always = yes }
+			gomoku_piece_62_visible = { always = yes }
+			gomoku_last_62_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 62 } }
+			gomoku_square_63_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_63_visible = { always = yes }
+			gomoku_piece_63_visible = { always = yes }
+			gomoku_last_63_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 63 } }
+			gomoku_square_64_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_64_visible = { always = yes }
+			gomoku_piece_64_visible = { always = yes }
+			gomoku_last_64_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 64 } }
+			gomoku_square_65_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_65_visible = { always = yes }
+			gomoku_piece_65_visible = { always = yes }
+			gomoku_last_65_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 65 } }
+			gomoku_square_66_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_66_visible = { always = yes }
+			gomoku_piece_66_visible = { always = yes }
+			gomoku_last_66_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 66 } }
+			gomoku_square_67_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_67_visible = { always = yes }
+			gomoku_piece_67_visible = { always = yes }
+			gomoku_last_67_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 67 } }
+			gomoku_square_68_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_68_visible = { always = yes }
+			gomoku_piece_68_visible = { always = yes }
+			gomoku_last_68_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 68 } }
+			gomoku_square_69_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_69_visible = { always = yes }
+			gomoku_piece_69_visible = { always = yes }
+			gomoku_last_69_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 69 } }
+			gomoku_square_70_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_70_visible = { always = yes }
+			gomoku_piece_70_visible = { always = yes }
+			gomoku_last_70_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 70 } }
+			gomoku_square_71_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_71_visible = { always = yes }
+			gomoku_piece_71_visible = { always = yes }
+			gomoku_last_71_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 71 } }
+			gomoku_square_72_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_72_visible = { always = yes }
+			gomoku_piece_72_visible = { always = yes }
+			gomoku_last_72_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 72 } }
+			gomoku_square_73_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_73_visible = { always = yes }
+			gomoku_piece_73_visible = { always = yes }
+			gomoku_last_73_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 73 } }
+			gomoku_square_74_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_74_visible = { always = yes }
+			gomoku_piece_74_visible = { always = yes }
+			gomoku_last_74_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 74 } }
+			gomoku_square_75_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_75_visible = { always = yes }
+			gomoku_piece_75_visible = { always = yes }
+			gomoku_last_75_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 75 } }
+			gomoku_square_76_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_76_visible = { always = yes }
+			gomoku_piece_76_visible = { always = yes }
+			gomoku_last_76_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 76 } }
+			gomoku_square_77_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_77_visible = { always = yes }
+			gomoku_piece_77_visible = { always = yes }
+			gomoku_last_77_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 77 } }
+			gomoku_square_78_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_78_visible = { always = yes }
+			gomoku_piece_78_visible = { always = yes }
+			gomoku_last_78_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 78 } }
+			gomoku_square_79_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_79_visible = { always = yes }
+			gomoku_piece_79_visible = { always = yes }
+			gomoku_last_79_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 79 } }
+			gomoku_square_80_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_80_visible = { always = yes }
+			gomoku_piece_80_visible = { always = yes }
+			gomoku_last_80_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 80 } }
+			gomoku_square_81_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_81_visible = { always = yes }
+			gomoku_piece_81_visible = { always = yes }
+			gomoku_last_81_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 81 } }
+			gomoku_square_82_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_82_visible = { always = yes }
+			gomoku_piece_82_visible = { always = yes }
+			gomoku_last_82_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 82 } }
+			gomoku_square_83_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_83_visible = { always = yes }
+			gomoku_piece_83_visible = { always = yes }
+			gomoku_last_83_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 83 } }
+			gomoku_square_84_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_84_visible = { always = yes }
+			gomoku_piece_84_visible = { always = yes }
+			gomoku_last_84_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 84 } }
+			gomoku_square_85_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_85_visible = { always = yes }
+			gomoku_piece_85_visible = { always = yes }
+			gomoku_last_85_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 85 } }
+			gomoku_square_86_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_86_visible = { always = yes }
+			gomoku_piece_86_visible = { always = yes }
+			gomoku_last_86_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 86 } }
+			gomoku_square_87_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_87_visible = { always = yes }
+			gomoku_piece_87_visible = { always = yes }
+			gomoku_last_87_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 87 } }
+			gomoku_square_88_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_88_visible = { always = yes }
+			gomoku_piece_88_visible = { always = yes }
+			gomoku_last_88_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 88 } }
+			gomoku_square_89_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_89_visible = { always = yes }
+			gomoku_piece_89_visible = { always = yes }
+			gomoku_last_89_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 89 } }
+			gomoku_square_90_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_90_visible = { always = yes }
+			gomoku_piece_90_visible = { always = yes }
+			gomoku_last_90_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 90 } }
+			gomoku_square_91_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_91_visible = { always = yes }
+			gomoku_piece_91_visible = { always = yes }
+			gomoku_last_91_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 91 } }
+			gomoku_square_92_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_92_visible = { always = yes }
+			gomoku_piece_92_visible = { always = yes }
+			gomoku_last_92_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 92 } }
+			gomoku_square_93_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_93_visible = { always = yes }
+			gomoku_piece_93_visible = { always = yes }
+			gomoku_last_93_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 93 } }
+			gomoku_square_94_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_94_visible = { always = yes }
+			gomoku_piece_94_visible = { always = yes }
+			gomoku_last_94_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 94 } }
+			gomoku_square_95_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_95_visible = { always = yes }
+			gomoku_piece_95_visible = { always = yes }
+			gomoku_last_95_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 95 } }
+			gomoku_square_96_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_96_visible = { always = yes }
+			gomoku_piece_96_visible = { always = yes }
+			gomoku_last_96_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 96 } }
+			gomoku_square_97_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_97_visible = { always = yes }
+			gomoku_piece_97_visible = { always = yes }
+			gomoku_last_97_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 97 } }
+			gomoku_square_98_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_98_visible = { always = yes }
+			gomoku_piece_98_visible = { always = yes }
+			gomoku_last_98_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 98 } }
+			gomoku_square_99_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_99_visible = { always = yes }
+			gomoku_piece_99_visible = { always = yes }
+			gomoku_last_99_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 99 } }
+			gomoku_square_100_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_100_visible = { always = yes }
+			gomoku_piece_100_visible = { always = yes }
+			gomoku_last_100_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 100 } }
+			gomoku_square_101_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_101_visible = { always = yes }
+			gomoku_piece_101_visible = { always = yes }
+			gomoku_last_101_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 101 } }
+			gomoku_square_102_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_102_visible = { always = yes }
+			gomoku_piece_102_visible = { always = yes }
+			gomoku_last_102_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 102 } }
+			gomoku_square_103_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_103_visible = { always = yes }
+			gomoku_piece_103_visible = { always = yes }
+			gomoku_last_103_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 103 } }
+			gomoku_square_104_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_104_visible = { always = yes }
+			gomoku_piece_104_visible = { always = yes }
+			gomoku_last_104_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 104 } }
+			gomoku_square_105_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_105_visible = { always = yes }
+			gomoku_piece_105_visible = { always = yes }
+			gomoku_last_105_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 105 } }
+			gomoku_square_106_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_106_visible = { always = yes }
+			gomoku_piece_106_visible = { always = yes }
+			gomoku_last_106_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 106 } }
+			gomoku_square_107_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_107_visible = { always = yes }
+			gomoku_piece_107_visible = { always = yes }
+			gomoku_last_107_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 107 } }
+			gomoku_square_108_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_108_visible = { always = yes }
+			gomoku_piece_108_visible = { always = yes }
+			gomoku_last_108_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 108 } }
+			gomoku_square_109_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_109_visible = { always = yes }
+			gomoku_piece_109_visible = { always = yes }
+			gomoku_last_109_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 109 } }
+			gomoku_square_110_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_110_visible = { always = yes }
+			gomoku_piece_110_visible = { always = yes }
+			gomoku_last_110_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 110 } }
+			gomoku_square_111_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_111_visible = { always = yes }
+			gomoku_piece_111_visible = { always = yes }
+			gomoku_last_111_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 111 } }
+			gomoku_square_112_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_112_visible = { always = yes }
+			gomoku_piece_112_visible = { always = yes }
+			gomoku_last_112_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 112 } }
+			gomoku_square_113_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_113_visible = { always = yes }
+			gomoku_piece_113_visible = { always = yes }
+			gomoku_last_113_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 113 } }
+			gomoku_square_114_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_114_visible = { always = yes }
+			gomoku_piece_114_visible = { always = yes }
+			gomoku_last_114_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 114 } }
+			gomoku_square_115_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_115_visible = { always = yes }
+			gomoku_piece_115_visible = { always = yes }
+			gomoku_last_115_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 115 } }
+			gomoku_square_116_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_116_visible = { always = yes }
+			gomoku_piece_116_visible = { always = yes }
+			gomoku_last_116_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 116 } }
+			gomoku_square_117_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_117_visible = { always = yes }
+			gomoku_piece_117_visible = { always = yes }
+			gomoku_last_117_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 117 } }
+			gomoku_square_118_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_118_visible = { always = yes }
+			gomoku_piece_118_visible = { always = yes }
+			gomoku_last_118_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 118 } }
+			gomoku_square_119_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_119_visible = { always = yes }
+			gomoku_piece_119_visible = { always = yes }
+			gomoku_last_119_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 119 } }
+			gomoku_square_120_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_120_visible = { always = yes }
+			gomoku_piece_120_visible = { always = yes }
+			gomoku_last_120_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 120 } }
+			gomoku_square_121_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_121_visible = { always = yes }
+			gomoku_piece_121_visible = { always = yes }
+			gomoku_last_121_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 121 } }
+			gomoku_square_122_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_122_visible = { always = yes }
+			gomoku_piece_122_visible = { always = yes }
+			gomoku_last_122_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 122 } }
+			gomoku_square_123_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_123_visible = { always = yes }
+			gomoku_piece_123_visible = { always = yes }
+			gomoku_last_123_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 123 } }
+			gomoku_square_124_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_124_visible = { always = yes }
+			gomoku_piece_124_visible = { always = yes }
+			gomoku_last_124_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 124 } }
+			gomoku_square_125_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_125_visible = { always = yes }
+			gomoku_piece_125_visible = { always = yes }
+			gomoku_last_125_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 125 } }
+			gomoku_square_126_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_126_visible = { always = yes }
+			gomoku_piece_126_visible = { always = yes }
+			gomoku_last_126_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 126 } }
+			gomoku_square_127_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_127_visible = { always = yes }
+			gomoku_piece_127_visible = { always = yes }
+			gomoku_last_127_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 127 } }
+			gomoku_square_128_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_128_visible = { always = yes }
+			gomoku_piece_128_visible = { always = yes }
+			gomoku_last_128_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 128 } }
+			gomoku_square_129_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_129_visible = { always = yes }
+			gomoku_piece_129_visible = { always = yes }
+			gomoku_last_129_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 129 } }
+			gomoku_square_130_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_130_visible = { always = yes }
+			gomoku_piece_130_visible = { always = yes }
+			gomoku_last_130_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 130 } }
+			gomoku_square_131_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_131_visible = { always = yes }
+			gomoku_piece_131_visible = { always = yes }
+			gomoku_last_131_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 131 } }
+			gomoku_square_132_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_132_visible = { always = yes }
+			gomoku_piece_132_visible = { always = yes }
+			gomoku_last_132_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 132 } }
+			gomoku_square_133_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_133_visible = { always = yes }
+			gomoku_piece_133_visible = { always = yes }
+			gomoku_last_133_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 133 } }
+			gomoku_square_134_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_134_visible = { always = yes }
+			gomoku_piece_134_visible = { always = yes }
+			gomoku_last_134_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 134 } }
+			gomoku_square_135_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_135_visible = { always = yes }
+			gomoku_piece_135_visible = { always = yes }
+			gomoku_last_135_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 135 } }
+			gomoku_square_136_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_136_visible = { always = yes }
+			gomoku_piece_136_visible = { always = yes }
+			gomoku_last_136_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 136 } }
+			gomoku_square_137_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_137_visible = { always = yes }
+			gomoku_piece_137_visible = { always = yes }
+			gomoku_last_137_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 137 } }
+			gomoku_square_138_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_138_visible = { always = yes }
+			gomoku_piece_138_visible = { always = yes }
+			gomoku_last_138_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 138 } }
+			gomoku_square_139_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_139_visible = { always = yes }
+			gomoku_piece_139_visible = { always = yes }
+			gomoku_last_139_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 139 } }
+			gomoku_square_140_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_140_visible = { always = yes }
+			gomoku_piece_140_visible = { always = yes }
+			gomoku_last_140_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 140 } }
+			gomoku_square_141_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_141_visible = { always = yes }
+			gomoku_piece_141_visible = { always = yes }
+			gomoku_last_141_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 141 } }
+			gomoku_square_142_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_142_visible = { always = yes }
+			gomoku_piece_142_visible = { always = yes }
+			gomoku_last_142_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 142 } }
+			gomoku_square_143_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_143_visible = { always = yes }
+			gomoku_piece_143_visible = { always = yes }
+			gomoku_last_143_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 143 } }
+			gomoku_square_144_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_144_visible = { always = yes }
+			gomoku_piece_144_visible = { always = yes }
+			gomoku_last_144_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 144 } }
+			gomoku_square_145_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_145_visible = { always = yes }
+			gomoku_piece_145_visible = { always = yes }
+			gomoku_last_145_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 145 } }
+			gomoku_square_146_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_146_visible = { always = yes }
+			gomoku_piece_146_visible = { always = yes }
+			gomoku_last_146_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 146 } }
+			gomoku_square_147_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_147_visible = { always = yes }
+			gomoku_piece_147_visible = { always = yes }
+			gomoku_last_147_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 147 } }
+			gomoku_square_148_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_148_visible = { always = yes }
+			gomoku_piece_148_visible = { always = yes }
+			gomoku_last_148_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 148 } }
+			gomoku_square_149_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_149_visible = { always = yes }
+			gomoku_piece_149_visible = { always = yes }
+			gomoku_last_149_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 149 } }
+			gomoku_square_150_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_150_visible = { always = yes }
+			gomoku_piece_150_visible = { always = yes }
+			gomoku_last_150_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 150 } }
+			gomoku_square_151_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_151_visible = { always = yes }
+			gomoku_piece_151_visible = { always = yes }
+			gomoku_last_151_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 151 } }
+			gomoku_square_152_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_152_visible = { always = yes }
+			gomoku_piece_152_visible = { always = yes }
+			gomoku_last_152_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 152 } }
+			gomoku_square_153_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_153_visible = { always = yes }
+			gomoku_piece_153_visible = { always = yes }
+			gomoku_last_153_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 153 } }
+			gomoku_square_154_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_154_visible = { always = yes }
+			gomoku_piece_154_visible = { always = yes }
+			gomoku_last_154_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 154 } }
+			gomoku_square_155_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_155_visible = { always = yes }
+			gomoku_piece_155_visible = { always = yes }
+			gomoku_last_155_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 155 } }
+			gomoku_square_156_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_156_visible = { always = yes }
+			gomoku_piece_156_visible = { always = yes }
+			gomoku_last_156_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 156 } }
+			gomoku_square_157_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_157_visible = { always = yes }
+			gomoku_piece_157_visible = { always = yes }
+			gomoku_last_157_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 157 } }
+			gomoku_square_158_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_158_visible = { always = yes }
+			gomoku_piece_158_visible = { always = yes }
+			gomoku_last_158_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 158 } }
+			gomoku_square_159_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_159_visible = { always = yes }
+			gomoku_piece_159_visible = { always = yes }
+			gomoku_last_159_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 159 } }
+			gomoku_square_160_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_160_visible = { always = yes }
+			gomoku_piece_160_visible = { always = yes }
+			gomoku_last_160_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 160 } }
+			gomoku_square_161_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_161_visible = { always = yes }
+			gomoku_piece_161_visible = { always = yes }
+			gomoku_last_161_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 161 } }
+			gomoku_square_162_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_162_visible = { always = yes }
+			gomoku_piece_162_visible = { always = yes }
+			gomoku_last_162_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 162 } }
+			gomoku_square_163_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_163_visible = { always = yes }
+			gomoku_piece_163_visible = { always = yes }
+			gomoku_last_163_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 163 } }
+			gomoku_square_164_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_164_visible = { always = yes }
+			gomoku_piece_164_visible = { always = yes }
+			gomoku_last_164_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 164 } }
+			gomoku_square_165_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_165_visible = { always = yes }
+			gomoku_piece_165_visible = { always = yes }
+			gomoku_last_165_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 165 } }
+			gomoku_square_166_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_166_visible = { always = yes }
+			gomoku_piece_166_visible = { always = yes }
+			gomoku_last_166_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 166 } }
+			gomoku_square_167_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_167_visible = { always = yes }
+			gomoku_piece_167_visible = { always = yes }
+			gomoku_last_167_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 167 } }
+			gomoku_square_168_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_168_visible = { always = yes }
+			gomoku_piece_168_visible = { always = yes }
+			gomoku_last_168_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 168 } }
+			gomoku_square_169_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_169_visible = { always = yes }
+			gomoku_piece_169_visible = { always = yes }
+			gomoku_last_169_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 169 } }
+			gomoku_square_170_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_170_visible = { always = yes }
+			gomoku_piece_170_visible = { always = yes }
+			gomoku_last_170_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 170 } }
+			gomoku_square_171_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_171_visible = { always = yes }
+			gomoku_piece_171_visible = { always = yes }
+			gomoku_last_171_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 171 } }
+			gomoku_square_172_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_172_visible = { always = yes }
+			gomoku_piece_172_visible = { always = yes }
+			gomoku_last_172_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 172 } }
+			gomoku_square_173_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_173_visible = { always = yes }
+			gomoku_piece_173_visible = { always = yes }
+			gomoku_last_173_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 173 } }
+			gomoku_square_174_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_174_visible = { always = yes }
+			gomoku_piece_174_visible = { always = yes }
+			gomoku_last_174_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 174 } }
+			gomoku_square_175_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_175_visible = { always = yes }
+			gomoku_piece_175_visible = { always = yes }
+			gomoku_last_175_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 175 } }
+			gomoku_square_176_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_176_visible = { always = yes }
+			gomoku_piece_176_visible = { always = yes }
+			gomoku_last_176_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 176 } }
+			gomoku_square_177_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_177_visible = { always = yes }
+			gomoku_piece_177_visible = { always = yes }
+			gomoku_last_177_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 177 } }
+			gomoku_square_178_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_178_visible = { always = yes }
+			gomoku_piece_178_visible = { always = yes }
+			gomoku_last_178_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 178 } }
+			gomoku_square_179_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_179_visible = { always = yes }
+			gomoku_piece_179_visible = { always = yes }
+			gomoku_last_179_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 179 } }
+			gomoku_square_180_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_180_visible = { always = yes }
+			gomoku_piece_180_visible = { always = yes }
+			gomoku_last_180_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 180 } }
+			gomoku_square_181_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_181_visible = { always = yes }
+			gomoku_piece_181_visible = { always = yes }
+			gomoku_last_181_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 181 } }
+			gomoku_square_182_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_182_visible = { always = yes }
+			gomoku_piece_182_visible = { always = yes }
+			gomoku_last_182_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 182 } }
+			gomoku_square_183_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_183_visible = { always = yes }
+			gomoku_piece_183_visible = { always = yes }
+			gomoku_last_183_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 183 } }
+			gomoku_square_184_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_184_visible = { always = yes }
+			gomoku_piece_184_visible = { always = yes }
+			gomoku_last_184_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 184 } }
+			gomoku_square_185_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_185_visible = { always = yes }
+			gomoku_piece_185_visible = { always = yes }
+			gomoku_last_185_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 185 } }
+			gomoku_square_186_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_186_visible = { always = yes }
+			gomoku_piece_186_visible = { always = yes }
+			gomoku_last_186_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 186 } }
+			gomoku_square_187_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_187_visible = { always = yes }
+			gomoku_piece_187_visible = { always = yes }
+			gomoku_last_187_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 187 } }
+			gomoku_square_188_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_188_visible = { always = yes }
+			gomoku_piece_188_visible = { always = yes }
+			gomoku_last_188_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 188 } }
+			gomoku_square_189_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_189_visible = { always = yes }
+			gomoku_piece_189_visible = { always = yes }
+			gomoku_last_189_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 189 } }
+			gomoku_square_190_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_190_visible = { always = yes }
+			gomoku_piece_190_visible = { always = yes }
+			gomoku_last_190_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 190 } }
+			gomoku_square_191_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_191_visible = { always = yes }
+			gomoku_piece_191_visible = { always = yes }
+			gomoku_last_191_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 191 } }
+			gomoku_square_192_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_192_visible = { always = yes }
+			gomoku_piece_192_visible = { always = yes }
+			gomoku_last_192_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 192 } }
+			gomoku_square_193_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_193_visible = { always = yes }
+			gomoku_piece_193_visible = { always = yes }
+			gomoku_last_193_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 193 } }
+			gomoku_square_194_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_194_visible = { always = yes }
+			gomoku_piece_194_visible = { always = yes }
+			gomoku_last_194_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 194 } }
+			gomoku_square_195_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_195_visible = { always = yes }
+			gomoku_piece_195_visible = { always = yes }
+			gomoku_last_195_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 195 } }
+			gomoku_square_196_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_196_visible = { always = yes }
+			gomoku_piece_196_visible = { always = yes }
+			gomoku_last_196_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 196 } }
+			gomoku_square_197_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_197_visible = { always = yes }
+			gomoku_piece_197_visible = { always = yes }
+			gomoku_last_197_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 197 } }
+			gomoku_square_198_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_198_visible = { always = yes }
+			gomoku_piece_198_visible = { always = yes }
+			gomoku_last_198_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 198 } }
+			gomoku_square_199_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_199_visible = { always = yes }
+			gomoku_piece_199_visible = { always = yes }
+			gomoku_last_199_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 199 } }
+			gomoku_square_200_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_200_visible = { always = yes }
+			gomoku_piece_200_visible = { always = yes }
+			gomoku_last_200_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 200 } }
+			gomoku_square_201_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_201_visible = { always = yes }
+			gomoku_piece_201_visible = { always = yes }
+			gomoku_last_201_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 201 } }
+			gomoku_square_202_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_202_visible = { always = yes }
+			gomoku_piece_202_visible = { always = yes }
+			gomoku_last_202_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 202 } }
+			gomoku_square_203_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_203_visible = { always = yes }
+			gomoku_piece_203_visible = { always = yes }
+			gomoku_last_203_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 203 } }
+			gomoku_square_204_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_204_visible = { always = yes }
+			gomoku_piece_204_visible = { always = yes }
+			gomoku_last_204_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 204 } }
+			gomoku_square_205_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_205_visible = { always = yes }
+			gomoku_piece_205_visible = { always = yes }
+			gomoku_last_205_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 205 } }
+			gomoku_square_206_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_206_visible = { always = yes }
+			gomoku_piece_206_visible = { always = yes }
+			gomoku_last_206_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 206 } }
+			gomoku_square_207_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_207_visible = { always = yes }
+			gomoku_piece_207_visible = { always = yes }
+			gomoku_last_207_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 207 } }
+			gomoku_square_208_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_208_visible = { always = yes }
+			gomoku_piece_208_visible = { always = yes }
+			gomoku_last_208_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 208 } }
+			gomoku_square_209_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_209_visible = { always = yes }
+			gomoku_piece_209_visible = { always = yes }
+			gomoku_last_209_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 209 } }
+			gomoku_square_210_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_210_visible = { always = yes }
+			gomoku_piece_210_visible = { always = yes }
+			gomoku_last_210_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 210 } }
+			gomoku_square_211_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_211_visible = { always = yes }
+			gomoku_piece_211_visible = { always = yes }
+			gomoku_last_211_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 211 } }
+			gomoku_square_212_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_212_visible = { always = yes }
+			gomoku_piece_212_visible = { always = yes }
+			gomoku_last_212_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 212 } }
+			gomoku_square_213_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_213_visible = { always = yes }
+			gomoku_piece_213_visible = { always = yes }
+			gomoku_last_213_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 213 } }
+			gomoku_square_214_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_214_visible = { always = yes }
+			gomoku_piece_214_visible = { always = yes }
+			gomoku_last_214_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 214 } }
+			gomoku_square_215_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_215_visible = { always = yes }
+			gomoku_piece_215_visible = { always = yes }
+			gomoku_last_215_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 215 } }
+			gomoku_square_216_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_216_visible = { always = yes }
+			gomoku_piece_216_visible = { always = yes }
+			gomoku_last_216_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 216 } }
+			gomoku_square_217_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_217_visible = { always = yes }
+			gomoku_piece_217_visible = { always = yes }
+			gomoku_last_217_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 217 } }
+			gomoku_square_218_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_218_visible = { always = yes }
+			gomoku_piece_218_visible = { always = yes }
+			gomoku_last_218_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 218 } }
+			gomoku_square_219_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_219_visible = { always = yes }
+			gomoku_piece_219_visible = { always = yes }
+			gomoku_last_219_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 219 } }
+			gomoku_square_220_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_220_visible = { always = yes }
+			gomoku_piece_220_visible = { always = yes }
+			gomoku_last_220_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 220 } }
+			gomoku_square_221_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_221_visible = { always = yes }
+			gomoku_piece_221_visible = { always = yes }
+			gomoku_last_221_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 221 } }
+			gomoku_square_222_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_222_visible = { always = yes }
+			gomoku_piece_222_visible = { always = yes }
+			gomoku_last_222_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 222 } }
+			gomoku_square_223_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_223_visible = { always = yes }
+			gomoku_piece_223_visible = { always = yes }
+			gomoku_last_223_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 223 } }
+			gomoku_square_224_click_enabled = { always = yes gomoku_can_play_trigger = yes }
+			gomoku_square_224_visible = { always = yes }
+			gomoku_piece_224_visible = { always = yes }
+			gomoku_last_224_visible = { check_variable = { var = global.gomoku_status value = 1 compare = greater_than } check_variable = { global.gomoku_last_to = 224 } }
+			gomoku_empty_help_visible = { check_variable = { global.gomoku_status = 0 } }
+			gomoku_create_pvp_click_enabled = { is_ai = no check_variable = { global.gomoku_status = 0 } }
+			gomoku_create_ai_click_enabled = { is_ai = no check_variable = { global.gomoku_status = 0 } }
+			gomoku_join_click_enabled = { is_ai = no check_variable = { global.gomoku_status = 1 } NOT = { gomoku_is_player_trigger = yes } }
+			gomoku_resign_click_enabled = { gomoku_is_player_trigger = yes check_variable = { global.gomoku_status = 2 } }
+			gomoku_offer_draw_click_enabled = { gomoku_is_player_trigger = yes check_variable = { global.gomoku_status = 2 } check_variable = { global.gomoku_mode = 1 } check_variable = { global.gomoku_draw_offer = 0 } }
+			gomoku_offer_draw_visible = { NOT = { gomoku_is_player_trigger = yes check_variable = { global.gomoku_status = 2 } check_variable = { global.gomoku_mode = 1 } OR = { AND = { has_country_flag = gomoku_first_player check_variable = { global.gomoku_draw_offer = -1 } } AND = { has_country_flag = gomoku_second_player check_variable = { global.gomoku_draw_offer = 1 } } } } }
+			gomoku_accept_draw_click_enabled = { gomoku_is_player_trigger = yes check_variable = { global.gomoku_status = 2 } check_variable = { global.gomoku_mode = 1 } OR = { AND = { has_country_flag = gomoku_first_player check_variable = { global.gomoku_draw_offer = -1 } } AND = { has_country_flag = gomoku_second_player check_variable = { global.gomoku_draw_offer = 1 } } } }
+			gomoku_accept_draw_visible = { gomoku_is_player_trigger = yes check_variable = { global.gomoku_status = 2 } check_variable = { global.gomoku_mode = 1 } OR = { AND = { has_country_flag = gomoku_first_player check_variable = { global.gomoku_draw_offer = -1 } } AND = { has_country_flag = gomoku_second_player check_variable = { global.gomoku_draw_offer = 1 } } } }
+			gomoku_end_click_enabled = { gomoku_is_player_trigger = yes check_variable = { var = global.gomoku_status value = 0 compare = greater_than } }
+		}
+		properties = {
+			gomoku_piece_0 = { frame = global.gomoku_frames^0 }
+			gomoku_piece_1 = { frame = global.gomoku_frames^1 }
+			gomoku_piece_2 = { frame = global.gomoku_frames^2 }
+			gomoku_piece_3 = { frame = global.gomoku_frames^3 }
+			gomoku_piece_4 = { frame = global.gomoku_frames^4 }
+			gomoku_piece_5 = { frame = global.gomoku_frames^5 }
+			gomoku_piece_6 = { frame = global.gomoku_frames^6 }
+			gomoku_piece_7 = { frame = global.gomoku_frames^7 }
+			gomoku_piece_8 = { frame = global.gomoku_frames^8 }
+			gomoku_piece_9 = { frame = global.gomoku_frames^9 }
+			gomoku_piece_10 = { frame = global.gomoku_frames^10 }
+			gomoku_piece_11 = { frame = global.gomoku_frames^11 }
+			gomoku_piece_12 = { frame = global.gomoku_frames^12 }
+			gomoku_piece_13 = { frame = global.gomoku_frames^13 }
+			gomoku_piece_14 = { frame = global.gomoku_frames^14 }
+			gomoku_piece_15 = { frame = global.gomoku_frames^15 }
+			gomoku_piece_16 = { frame = global.gomoku_frames^16 }
+			gomoku_piece_17 = { frame = global.gomoku_frames^17 }
+			gomoku_piece_18 = { frame = global.gomoku_frames^18 }
+			gomoku_piece_19 = { frame = global.gomoku_frames^19 }
+			gomoku_piece_20 = { frame = global.gomoku_frames^20 }
+			gomoku_piece_21 = { frame = global.gomoku_frames^21 }
+			gomoku_piece_22 = { frame = global.gomoku_frames^22 }
+			gomoku_piece_23 = { frame = global.gomoku_frames^23 }
+			gomoku_piece_24 = { frame = global.gomoku_frames^24 }
+			gomoku_piece_25 = { frame = global.gomoku_frames^25 }
+			gomoku_piece_26 = { frame = global.gomoku_frames^26 }
+			gomoku_piece_27 = { frame = global.gomoku_frames^27 }
+			gomoku_piece_28 = { frame = global.gomoku_frames^28 }
+			gomoku_piece_29 = { frame = global.gomoku_frames^29 }
+			gomoku_piece_30 = { frame = global.gomoku_frames^30 }
+			gomoku_piece_31 = { frame = global.gomoku_frames^31 }
+			gomoku_piece_32 = { frame = global.gomoku_frames^32 }
+			gomoku_piece_33 = { frame = global.gomoku_frames^33 }
+			gomoku_piece_34 = { frame = global.gomoku_frames^34 }
+			gomoku_piece_35 = { frame = global.gomoku_frames^35 }
+			gomoku_piece_36 = { frame = global.gomoku_frames^36 }
+			gomoku_piece_37 = { frame = global.gomoku_frames^37 }
+			gomoku_piece_38 = { frame = global.gomoku_frames^38 }
+			gomoku_piece_39 = { frame = global.gomoku_frames^39 }
+			gomoku_piece_40 = { frame = global.gomoku_frames^40 }
+			gomoku_piece_41 = { frame = global.gomoku_frames^41 }
+			gomoku_piece_42 = { frame = global.gomoku_frames^42 }
+			gomoku_piece_43 = { frame = global.gomoku_frames^43 }
+			gomoku_piece_44 = { frame = global.gomoku_frames^44 }
+			gomoku_piece_45 = { frame = global.gomoku_frames^45 }
+			gomoku_piece_46 = { frame = global.gomoku_frames^46 }
+			gomoku_piece_47 = { frame = global.gomoku_frames^47 }
+			gomoku_piece_48 = { frame = global.gomoku_frames^48 }
+			gomoku_piece_49 = { frame = global.gomoku_frames^49 }
+			gomoku_piece_50 = { frame = global.gomoku_frames^50 }
+			gomoku_piece_51 = { frame = global.gomoku_frames^51 }
+			gomoku_piece_52 = { frame = global.gomoku_frames^52 }
+			gomoku_piece_53 = { frame = global.gomoku_frames^53 }
+			gomoku_piece_54 = { frame = global.gomoku_frames^54 }
+			gomoku_piece_55 = { frame = global.gomoku_frames^55 }
+			gomoku_piece_56 = { frame = global.gomoku_frames^56 }
+			gomoku_piece_57 = { frame = global.gomoku_frames^57 }
+			gomoku_piece_58 = { frame = global.gomoku_frames^58 }
+			gomoku_piece_59 = { frame = global.gomoku_frames^59 }
+			gomoku_piece_60 = { frame = global.gomoku_frames^60 }
+			gomoku_piece_61 = { frame = global.gomoku_frames^61 }
+			gomoku_piece_62 = { frame = global.gomoku_frames^62 }
+			gomoku_piece_63 = { frame = global.gomoku_frames^63 }
+			gomoku_piece_64 = { frame = global.gomoku_frames^64 }
+			gomoku_piece_65 = { frame = global.gomoku_frames^65 }
+			gomoku_piece_66 = { frame = global.gomoku_frames^66 }
+			gomoku_piece_67 = { frame = global.gomoku_frames^67 }
+			gomoku_piece_68 = { frame = global.gomoku_frames^68 }
+			gomoku_piece_69 = { frame = global.gomoku_frames^69 }
+			gomoku_piece_70 = { frame = global.gomoku_frames^70 }
+			gomoku_piece_71 = { frame = global.gomoku_frames^71 }
+			gomoku_piece_72 = { frame = global.gomoku_frames^72 }
+			gomoku_piece_73 = { frame = global.gomoku_frames^73 }
+			gomoku_piece_74 = { frame = global.gomoku_frames^74 }
+			gomoku_piece_75 = { frame = global.gomoku_frames^75 }
+			gomoku_piece_76 = { frame = global.gomoku_frames^76 }
+			gomoku_piece_77 = { frame = global.gomoku_frames^77 }
+			gomoku_piece_78 = { frame = global.gomoku_frames^78 }
+			gomoku_piece_79 = { frame = global.gomoku_frames^79 }
+			gomoku_piece_80 = { frame = global.gomoku_frames^80 }
+			gomoku_piece_81 = { frame = global.gomoku_frames^81 }
+			gomoku_piece_82 = { frame = global.gomoku_frames^82 }
+			gomoku_piece_83 = { frame = global.gomoku_frames^83 }
+			gomoku_piece_84 = { frame = global.gomoku_frames^84 }
+			gomoku_piece_85 = { frame = global.gomoku_frames^85 }
+			gomoku_piece_86 = { frame = global.gomoku_frames^86 }
+			gomoku_piece_87 = { frame = global.gomoku_frames^87 }
+			gomoku_piece_88 = { frame = global.gomoku_frames^88 }
+			gomoku_piece_89 = { frame = global.gomoku_frames^89 }
+			gomoku_piece_90 = { frame = global.gomoku_frames^90 }
+			gomoku_piece_91 = { frame = global.gomoku_frames^91 }
+			gomoku_piece_92 = { frame = global.gomoku_frames^92 }
+			gomoku_piece_93 = { frame = global.gomoku_frames^93 }
+			gomoku_piece_94 = { frame = global.gomoku_frames^94 }
+			gomoku_piece_95 = { frame = global.gomoku_frames^95 }
+			gomoku_piece_96 = { frame = global.gomoku_frames^96 }
+			gomoku_piece_97 = { frame = global.gomoku_frames^97 }
+			gomoku_piece_98 = { frame = global.gomoku_frames^98 }
+			gomoku_piece_99 = { frame = global.gomoku_frames^99 }
+			gomoku_piece_100 = { frame = global.gomoku_frames^100 }
+			gomoku_piece_101 = { frame = global.gomoku_frames^101 }
+			gomoku_piece_102 = { frame = global.gomoku_frames^102 }
+			gomoku_piece_103 = { frame = global.gomoku_frames^103 }
+			gomoku_piece_104 = { frame = global.gomoku_frames^104 }
+			gomoku_piece_105 = { frame = global.gomoku_frames^105 }
+			gomoku_piece_106 = { frame = global.gomoku_frames^106 }
+			gomoku_piece_107 = { frame = global.gomoku_frames^107 }
+			gomoku_piece_108 = { frame = global.gomoku_frames^108 }
+			gomoku_piece_109 = { frame = global.gomoku_frames^109 }
+			gomoku_piece_110 = { frame = global.gomoku_frames^110 }
+			gomoku_piece_111 = { frame = global.gomoku_frames^111 }
+			gomoku_piece_112 = { frame = global.gomoku_frames^112 }
+			gomoku_piece_113 = { frame = global.gomoku_frames^113 }
+			gomoku_piece_114 = { frame = global.gomoku_frames^114 }
+			gomoku_piece_115 = { frame = global.gomoku_frames^115 }
+			gomoku_piece_116 = { frame = global.gomoku_frames^116 }
+			gomoku_piece_117 = { frame = global.gomoku_frames^117 }
+			gomoku_piece_118 = { frame = global.gomoku_frames^118 }
+			gomoku_piece_119 = { frame = global.gomoku_frames^119 }
+			gomoku_piece_120 = { frame = global.gomoku_frames^120 }
+			gomoku_piece_121 = { frame = global.gomoku_frames^121 }
+			gomoku_piece_122 = { frame = global.gomoku_frames^122 }
+			gomoku_piece_123 = { frame = global.gomoku_frames^123 }
+			gomoku_piece_124 = { frame = global.gomoku_frames^124 }
+			gomoku_piece_125 = { frame = global.gomoku_frames^125 }
+			gomoku_piece_126 = { frame = global.gomoku_frames^126 }
+			gomoku_piece_127 = { frame = global.gomoku_frames^127 }
+			gomoku_piece_128 = { frame = global.gomoku_frames^128 }
+			gomoku_piece_129 = { frame = global.gomoku_frames^129 }
+			gomoku_piece_130 = { frame = global.gomoku_frames^130 }
+			gomoku_piece_131 = { frame = global.gomoku_frames^131 }
+			gomoku_piece_132 = { frame = global.gomoku_frames^132 }
+			gomoku_piece_133 = { frame = global.gomoku_frames^133 }
+			gomoku_piece_134 = { frame = global.gomoku_frames^134 }
+			gomoku_piece_135 = { frame = global.gomoku_frames^135 }
+			gomoku_piece_136 = { frame = global.gomoku_frames^136 }
+			gomoku_piece_137 = { frame = global.gomoku_frames^137 }
+			gomoku_piece_138 = { frame = global.gomoku_frames^138 }
+			gomoku_piece_139 = { frame = global.gomoku_frames^139 }
+			gomoku_piece_140 = { frame = global.gomoku_frames^140 }
+			gomoku_piece_141 = { frame = global.gomoku_frames^141 }
+			gomoku_piece_142 = { frame = global.gomoku_frames^142 }
+			gomoku_piece_143 = { frame = global.gomoku_frames^143 }
+			gomoku_piece_144 = { frame = global.gomoku_frames^144 }
+			gomoku_piece_145 = { frame = global.gomoku_frames^145 }
+			gomoku_piece_146 = { frame = global.gomoku_frames^146 }
+			gomoku_piece_147 = { frame = global.gomoku_frames^147 }
+			gomoku_piece_148 = { frame = global.gomoku_frames^148 }
+			gomoku_piece_149 = { frame = global.gomoku_frames^149 }
+			gomoku_piece_150 = { frame = global.gomoku_frames^150 }
+			gomoku_piece_151 = { frame = global.gomoku_frames^151 }
+			gomoku_piece_152 = { frame = global.gomoku_frames^152 }
+			gomoku_piece_153 = { frame = global.gomoku_frames^153 }
+			gomoku_piece_154 = { frame = global.gomoku_frames^154 }
+			gomoku_piece_155 = { frame = global.gomoku_frames^155 }
+			gomoku_piece_156 = { frame = global.gomoku_frames^156 }
+			gomoku_piece_157 = { frame = global.gomoku_frames^157 }
+			gomoku_piece_158 = { frame = global.gomoku_frames^158 }
+			gomoku_piece_159 = { frame = global.gomoku_frames^159 }
+			gomoku_piece_160 = { frame = global.gomoku_frames^160 }
+			gomoku_piece_161 = { frame = global.gomoku_frames^161 }
+			gomoku_piece_162 = { frame = global.gomoku_frames^162 }
+			gomoku_piece_163 = { frame = global.gomoku_frames^163 }
+			gomoku_piece_164 = { frame = global.gomoku_frames^164 }
+			gomoku_piece_165 = { frame = global.gomoku_frames^165 }
+			gomoku_piece_166 = { frame = global.gomoku_frames^166 }
+			gomoku_piece_167 = { frame = global.gomoku_frames^167 }
+			gomoku_piece_168 = { frame = global.gomoku_frames^168 }
+			gomoku_piece_169 = { frame = global.gomoku_frames^169 }
+			gomoku_piece_170 = { frame = global.gomoku_frames^170 }
+			gomoku_piece_171 = { frame = global.gomoku_frames^171 }
+			gomoku_piece_172 = { frame = global.gomoku_frames^172 }
+			gomoku_piece_173 = { frame = global.gomoku_frames^173 }
+			gomoku_piece_174 = { frame = global.gomoku_frames^174 }
+			gomoku_piece_175 = { frame = global.gomoku_frames^175 }
+			gomoku_piece_176 = { frame = global.gomoku_frames^176 }
+			gomoku_piece_177 = { frame = global.gomoku_frames^177 }
+			gomoku_piece_178 = { frame = global.gomoku_frames^178 }
+			gomoku_piece_179 = { frame = global.gomoku_frames^179 }
+			gomoku_piece_180 = { frame = global.gomoku_frames^180 }
+			gomoku_piece_181 = { frame = global.gomoku_frames^181 }
+			gomoku_piece_182 = { frame = global.gomoku_frames^182 }
+			gomoku_piece_183 = { frame = global.gomoku_frames^183 }
+			gomoku_piece_184 = { frame = global.gomoku_frames^184 }
+			gomoku_piece_185 = { frame = global.gomoku_frames^185 }
+			gomoku_piece_186 = { frame = global.gomoku_frames^186 }
+			gomoku_piece_187 = { frame = global.gomoku_frames^187 }
+			gomoku_piece_188 = { frame = global.gomoku_frames^188 }
+			gomoku_piece_189 = { frame = global.gomoku_frames^189 }
+			gomoku_piece_190 = { frame = global.gomoku_frames^190 }
+			gomoku_piece_191 = { frame = global.gomoku_frames^191 }
+			gomoku_piece_192 = { frame = global.gomoku_frames^192 }
+			gomoku_piece_193 = { frame = global.gomoku_frames^193 }
+			gomoku_piece_194 = { frame = global.gomoku_frames^194 }
+			gomoku_piece_195 = { frame = global.gomoku_frames^195 }
+			gomoku_piece_196 = { frame = global.gomoku_frames^196 }
+			gomoku_piece_197 = { frame = global.gomoku_frames^197 }
+			gomoku_piece_198 = { frame = global.gomoku_frames^198 }
+			gomoku_piece_199 = { frame = global.gomoku_frames^199 }
+			gomoku_piece_200 = { frame = global.gomoku_frames^200 }
+			gomoku_piece_201 = { frame = global.gomoku_frames^201 }
+			gomoku_piece_202 = { frame = global.gomoku_frames^202 }
+			gomoku_piece_203 = { frame = global.gomoku_frames^203 }
+			gomoku_piece_204 = { frame = global.gomoku_frames^204 }
+			gomoku_piece_205 = { frame = global.gomoku_frames^205 }
+			gomoku_piece_206 = { frame = global.gomoku_frames^206 }
+			gomoku_piece_207 = { frame = global.gomoku_frames^207 }
+			gomoku_piece_208 = { frame = global.gomoku_frames^208 }
+			gomoku_piece_209 = { frame = global.gomoku_frames^209 }
+			gomoku_piece_210 = { frame = global.gomoku_frames^210 }
+			gomoku_piece_211 = { frame = global.gomoku_frames^211 }
+			gomoku_piece_212 = { frame = global.gomoku_frames^212 }
+			gomoku_piece_213 = { frame = global.gomoku_frames^213 }
+			gomoku_piece_214 = { frame = global.gomoku_frames^214 }
+			gomoku_piece_215 = { frame = global.gomoku_frames^215 }
+			gomoku_piece_216 = { frame = global.gomoku_frames^216 }
+			gomoku_piece_217 = { frame = global.gomoku_frames^217 }
+			gomoku_piece_218 = { frame = global.gomoku_frames^218 }
+			gomoku_piece_219 = { frame = global.gomoku_frames^219 }
+			gomoku_piece_220 = { frame = global.gomoku_frames^220 }
+			gomoku_piece_221 = { frame = global.gomoku_frames^221 }
+			gomoku_piece_222 = { frame = global.gomoku_frames^222 }
+			gomoku_piece_223 = { frame = global.gomoku_frames^223 }
+			gomoku_piece_224 = { frame = global.gomoku_frames^224 }
+		}
+	}
+}

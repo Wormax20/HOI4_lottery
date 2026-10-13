@@ -732,15 +732,18 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		random_country = {
-			limit = {
-				is_ai = no
-				NOT = {
-					tag = ROOT
+		hidden_effect = {
+			random_country = {
+				limit = {
+					is_ai = no
+					NOT = {
+						tag = ROOT
+					}
 				}
+				set_country_flag = YJ_pp_29_target@ROOT
 			}
-			set_country_flag = YJ_pp_29_target@ROOT
 		}
+		
 	}
 
 	option = {

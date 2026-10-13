@@ -1,0 +1,114 @@
+# Deterministic White opponent. Examine only empty points next to a stone.
+# Immediate win > block immediate loss > contiguous/open line score + locality.
+gomoku_ai_count_neighbors = {
+    set_temp_variable = { ga_neighbors = 0 }
+    set_temp_variable = { ga_stop_neighbor_x = 0 }
+    for_loop_effect = {
+        start = -1 end = 2 value = ga_neighbor_dx break = ga_stop_neighbor_x
+        set_temp_variable = { ga_stop_neighbor_y = 0 }
+        for_loop_effect = {
+            start = -1 end = 2 value = ga_neighbor_dy break = ga_stop_neighbor_y
+            set_temp_variable = { ga_neighbor_x = ga_file }
+            add_to_temp_variable = { ga_neighbor_x = ga_neighbor_dx }
+            set_temp_variable = { ga_neighbor_y = ga_rank }
+            add_to_temp_variable = { ga_neighbor_y = ga_neighbor_dy }
+            if = {
+                limit = {
+                    check_variable = { var = ga_neighbor_x value = 0 compare = greater_than_or_equals }
+                    check_variable = { ga_neighbor_x < 15 }
+                    check_variable = { var = ga_neighbor_y value = 0 compare = greater_than_or_equals }
+                    check_variable = { ga_neighbor_y < 15 }
+                }
+                set_temp_variable = { ga_neighbor_i = ga_neighbor_y }
+                multiply_temp_variable = { ga_neighbor_i = 15 }
+                add_to_temp_variable = { ga_neighbor_i = ga_neighbor_x }
+                if = {
+                    limit = { NOT = { check_variable = { global.gomoku_board^ga_neighbor_i = 0 } } }
+                    add_to_temp_variable = { ga_neighbors = 1 }
+                }
+            }
+        }
+    }
+}
+
+gomoku_ai_evaluate_candidate = {
+    set_temp_variable = { gr_eval_square = ga_i }
+    set_temp_variable = { gr_eval_side = -1 }
+    gomoku_evaluate_point = yes
+    set_temp_variable = { ga_own_win = gr_eval_win }
+    set_temp_variable = { ga_score = gr_eval_score }
+    multiply_temp_variable = { ga_score = 2 }
+    set_temp_variable = { gr_eval_side = 1 }
+    gomoku_evaluate_point = yes
+    add_to_temp_variable = { ga_score = gr_eval_score }
+    if = {
+        limit = { check_variable = { ga_own_win = 1 } }
+        set_temp_variable = { ga_score = 1000000 }
+    }
+    else_if = {
+        limit = { check_variable = { gr_eval_win = 1 } }
+        add_to_temp_variable = { ga_score = 500000 }
+    }
+    else = {
+        set_temp_variable = { ga_center_x = ga_file }
+        subtract_from_temp_variable = { ga_center_x = 7 }
+        if = {
+            limit = { check_variable = { ga_center_x < 0 } }
+            multiply_temp_variable = { ga_center_x = -1 }
+        }
+        set_temp_variable = { ga_center_y = ga_rank }
+        subtract_from_temp_variable = { ga_center_y = 7 }
+        if = {
+            limit = { check_variable = { ga_center_y < 0 } }
+            multiply_temp_variable = { ga_center_y = -1 }
+        }
+        subtract_from_temp_variable = { ga_score = ga_center_x }
+        subtract_from_temp_variable = { ga_score = ga_center_y }
+        add_to_temp_variable = { ga_score = ga_neighbors }
+    }
+    if = {
+        limit = { check_variable = { ga_score > ga_best_score } }
+        set_temp_variable = { ga_best_score = ga_score }
+        set_temp_variable = { ga_best_to = ga_i }
+    }
+}
+
+gomoku_ai_move = {
+    if = {
+        limit = {
+            check_variable = { global.gomoku_mode = 2 }
+            check_variable = { global.gomoku_status = 2 }
+            check_variable = { global.gomoku_turn = -1 }
+        }
+        set_temp_variable = { ga_best_to = -1 }
+        set_temp_variable = { ga_best_score = -1000000 }
+        if = {
+            limit = { check_variable = { global.gomoku_ply = 0 } }
+            set_temp_variable = { ga_best_to = 112 }
+        }
+        else = {
+            set_temp_variable = { ga_stop_candidates = 0 }
+            for_loop_effect = {
+                start = 0 end = 225 value = ga_i break = ga_stop_candidates
+                if = {
+                    limit = { check_variable = { global.gomoku_board^ga_i = 0 } }
+                    set_temp_variable = { ga_file = ga_i }
+                    modulo_temp_variable = { var = ga_file value = 15 }
+                    set_temp_variable = { ga_rank = ga_i }
+                    subtract_from_temp_variable = { ga_rank = ga_file }
+                    divide_temp_variable = { ga_rank = 15 }
+                    gomoku_ai_count_neighbors = yes
+                    if = {
+                        limit = { check_variable = { ga_neighbors > 0 } }
+                        gomoku_ai_evaluate_candidate = yes
+                    }
+                }
+            }
+        }
+        if = {
+            limit = { check_variable = { var = ga_best_to value = 0 compare = greater_than_or_equals } }
+            set_temp_variable = { gomoku_to = ga_best_to }
+            gomoku_try_move = yes
+        }
+    }
+}

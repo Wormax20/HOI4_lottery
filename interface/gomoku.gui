@@ -1,0 +1,5289 @@
+guiTypes = {
+	containerWindowType = {
+		name = "gomoku_window"
+		size = { width = 860 height = 640 }
+		orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		background = { name = "gomoku_background" quadTextureSprite = "GFX_bg_panel" }
+		instantTextBoxType = {
+			name = "gomoku_title"
+			position = { x = 28 y = 17 }
+			font = "hoi_24header"
+			text = "GOMOKU_TITLE"
+			maxWidth = 362
+			maxHeight = 32
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_subtitle"
+			position = { x = 29 y = 49 }
+			font = "hoi_16mbs"
+			text = "BG_SUBTITLE"
+			maxWidth = 780
+			maxHeight = 23
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_nav_chess"
+			position = { x = 401 y = 17 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_CHESS"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "gomoku_nav_gomoku"
+			position = { x = 513 y = 17 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_GOMOKU"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "gomoku_nav_xiangqi"
+			position = { x = 625 y = 17 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_XIANGQI"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "gomoku_close"
+			position = { x = 817 y = 17 }
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = "CHESS_CLOSE_TT"
+		}
+		iconType = {
+			name = "gomoku_board_background"
+			position = { x = 34 y = 120 }
+			spriteType = "GFX_bg_gomoku_board"
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_first_name"
+			position = { x = 38 y = 565 }
+			font = "hoi_18mbs"
+			text = "GOMOKU_FIRST_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_second_name"
+			position = { x = 38 y = 88 }
+			font = "hoi_18mbs"
+			text = "GOMOKU_SECOND_NAME"
+			maxWidth = 410
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_0"
+			position = { x = 46 y = 537 }
+			font = "hoi_16mbs"
+			text = "a"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_1"
+			position = { x = 72 y = 537 }
+			font = "hoi_16mbs"
+			text = "b"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_2"
+			position = { x = 98 y = 537 }
+			font = "hoi_16mbs"
+			text = "c"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_3"
+			position = { x = 124 y = 537 }
+			font = "hoi_16mbs"
+			text = "d"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_4"
+			position = { x = 150 y = 537 }
+			font = "hoi_16mbs"
+			text = "e"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_5"
+			position = { x = 176 y = 537 }
+			font = "hoi_16mbs"
+			text = "f"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_6"
+			position = { x = 202 y = 537 }
+			font = "hoi_16mbs"
+			text = "g"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_7"
+			position = { x = 228 y = 537 }
+			font = "hoi_16mbs"
+			text = "h"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_8"
+			position = { x = 254 y = 537 }
+			font = "hoi_16mbs"
+			text = "i"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_9"
+			position = { x = 280 y = 537 }
+			font = "hoi_16mbs"
+			text = "j"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_10"
+			position = { x = 306 y = 537 }
+			font = "hoi_16mbs"
+			text = "k"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_11"
+			position = { x = 332 y = 537 }
+			font = "hoi_16mbs"
+			text = "l"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_12"
+			position = { x = 358 y = 537 }
+			font = "hoi_16mbs"
+			text = "m"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_13"
+			position = { x = 384 y = 537 }
+			font = "hoi_16mbs"
+			text = "n"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_file_14"
+			position = { x = 410 y = 537 }
+			font = "hoi_16mbs"
+			text = "o"
+			maxWidth = 26
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_0"
+			position = { x = 7 y = 498 }
+			font = "hoi_16mbs"
+			text = "1"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_1"
+			position = { x = 7 y = 472 }
+			font = "hoi_16mbs"
+			text = "2"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_2"
+			position = { x = 7 y = 446 }
+			font = "hoi_16mbs"
+			text = "3"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_3"
+			position = { x = 7 y = 420 }
+			font = "hoi_16mbs"
+			text = "4"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_4"
+			position = { x = 7 y = 394 }
+			font = "hoi_16mbs"
+			text = "5"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_5"
+			position = { x = 7 y = 368 }
+			font = "hoi_16mbs"
+			text = "6"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_6"
+			position = { x = 7 y = 342 }
+			font = "hoi_16mbs"
+			text = "7"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_7"
+			position = { x = 7 y = 316 }
+			font = "hoi_16mbs"
+			text = "8"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_8"
+			position = { x = 7 y = 290 }
+			font = "hoi_16mbs"
+			text = "9"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_9"
+			position = { x = 7 y = 264 }
+			font = "hoi_16mbs"
+			text = "10"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_10"
+			position = { x = 7 y = 238 }
+			font = "hoi_16mbs"
+			text = "11"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_11"
+			position = { x = 7 y = 212 }
+			font = "hoi_16mbs"
+			text = "12"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_12"
+			position = { x = 7 y = 186 }
+			font = "hoi_16mbs"
+			text = "13"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_13"
+			position = { x = 7 y = 160 }
+			font = "hoi_16mbs"
+			text = "14"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_rank_14"
+			position = { x = 7 y = 134 }
+			font = "hoi_16mbs"
+			text = "15"
+			maxWidth = 24
+			maxHeight = 22
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_0"
+			position = { x = 46 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_0"
+		}
+		iconType = {
+			name = "gomoku_piece_0"
+			position = { x = 46 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_0"
+			position = { x = 46 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_1"
+			position = { x = 72 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_1"
+		}
+		iconType = {
+			name = "gomoku_piece_1"
+			position = { x = 72 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_1"
+			position = { x = 72 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_2"
+			position = { x = 98 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_2"
+		}
+		iconType = {
+			name = "gomoku_piece_2"
+			position = { x = 98 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_2"
+			position = { x = 98 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_3"
+			position = { x = 124 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_3"
+		}
+		iconType = {
+			name = "gomoku_piece_3"
+			position = { x = 124 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_3"
+			position = { x = 124 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_4"
+			position = { x = 150 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_4"
+		}
+		iconType = {
+			name = "gomoku_piece_4"
+			position = { x = 150 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_4"
+			position = { x = 150 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_5"
+			position = { x = 176 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_5"
+		}
+		iconType = {
+			name = "gomoku_piece_5"
+			position = { x = 176 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_5"
+			position = { x = 176 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_6"
+			position = { x = 202 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_6"
+		}
+		iconType = {
+			name = "gomoku_piece_6"
+			position = { x = 202 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_6"
+			position = { x = 202 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_7"
+			position = { x = 228 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_7"
+		}
+		iconType = {
+			name = "gomoku_piece_7"
+			position = { x = 228 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_7"
+			position = { x = 228 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_8"
+			position = { x = 254 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_8"
+		}
+		iconType = {
+			name = "gomoku_piece_8"
+			position = { x = 254 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_8"
+			position = { x = 254 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_9"
+			position = { x = 280 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_9"
+		}
+		iconType = {
+			name = "gomoku_piece_9"
+			position = { x = 280 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_9"
+			position = { x = 280 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_10"
+			position = { x = 306 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_10"
+		}
+		iconType = {
+			name = "gomoku_piece_10"
+			position = { x = 306 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_10"
+			position = { x = 306 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_11"
+			position = { x = 332 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_11"
+		}
+		iconType = {
+			name = "gomoku_piece_11"
+			position = { x = 332 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_11"
+			position = { x = 332 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_12"
+			position = { x = 358 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_12"
+		}
+		iconType = {
+			name = "gomoku_piece_12"
+			position = { x = 358 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_12"
+			position = { x = 358 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_13"
+			position = { x = 384 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_13"
+		}
+		iconType = {
+			name = "gomoku_piece_13"
+			position = { x = 384 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_13"
+			position = { x = 384 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_14"
+			position = { x = 410 y = 496 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_14"
+		}
+		iconType = {
+			name = "gomoku_piece_14"
+			position = { x = 410 y = 496 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_14"
+			position = { x = 410 y = 496 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_15"
+			position = { x = 46 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_15"
+		}
+		iconType = {
+			name = "gomoku_piece_15"
+			position = { x = 46 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_15"
+			position = { x = 46 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_16"
+			position = { x = 72 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_16"
+		}
+		iconType = {
+			name = "gomoku_piece_16"
+			position = { x = 72 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_16"
+			position = { x = 72 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_17"
+			position = { x = 98 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_17"
+		}
+		iconType = {
+			name = "gomoku_piece_17"
+			position = { x = 98 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_17"
+			position = { x = 98 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_18"
+			position = { x = 124 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_18"
+		}
+		iconType = {
+			name = "gomoku_piece_18"
+			position = { x = 124 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_18"
+			position = { x = 124 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_19"
+			position = { x = 150 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_19"
+		}
+		iconType = {
+			name = "gomoku_piece_19"
+			position = { x = 150 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_19"
+			position = { x = 150 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_20"
+			position = { x = 176 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_20"
+		}
+		iconType = {
+			name = "gomoku_piece_20"
+			position = { x = 176 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_20"
+			position = { x = 176 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_21"
+			position = { x = 202 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_21"
+		}
+		iconType = {
+			name = "gomoku_piece_21"
+			position = { x = 202 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_21"
+			position = { x = 202 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_22"
+			position = { x = 228 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_22"
+		}
+		iconType = {
+			name = "gomoku_piece_22"
+			position = { x = 228 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_22"
+			position = { x = 228 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_23"
+			position = { x = 254 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_23"
+		}
+		iconType = {
+			name = "gomoku_piece_23"
+			position = { x = 254 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_23"
+			position = { x = 254 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_24"
+			position = { x = 280 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_24"
+		}
+		iconType = {
+			name = "gomoku_piece_24"
+			position = { x = 280 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_24"
+			position = { x = 280 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_25"
+			position = { x = 306 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_25"
+		}
+		iconType = {
+			name = "gomoku_piece_25"
+			position = { x = 306 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_25"
+			position = { x = 306 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_26"
+			position = { x = 332 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_26"
+		}
+		iconType = {
+			name = "gomoku_piece_26"
+			position = { x = 332 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_26"
+			position = { x = 332 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_27"
+			position = { x = 358 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_27"
+		}
+		iconType = {
+			name = "gomoku_piece_27"
+			position = { x = 358 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_27"
+			position = { x = 358 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_28"
+			position = { x = 384 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_28"
+		}
+		iconType = {
+			name = "gomoku_piece_28"
+			position = { x = 384 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_28"
+			position = { x = 384 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_29"
+			position = { x = 410 y = 470 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_29"
+		}
+		iconType = {
+			name = "gomoku_piece_29"
+			position = { x = 410 y = 470 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_29"
+			position = { x = 410 y = 470 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_30"
+			position = { x = 46 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_30"
+		}
+		iconType = {
+			name = "gomoku_piece_30"
+			position = { x = 46 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_30"
+			position = { x = 46 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_31"
+			position = { x = 72 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_31"
+		}
+		iconType = {
+			name = "gomoku_piece_31"
+			position = { x = 72 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_31"
+			position = { x = 72 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_32"
+			position = { x = 98 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_32"
+		}
+		iconType = {
+			name = "gomoku_piece_32"
+			position = { x = 98 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_32"
+			position = { x = 98 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_33"
+			position = { x = 124 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_33"
+		}
+		iconType = {
+			name = "gomoku_piece_33"
+			position = { x = 124 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_33"
+			position = { x = 124 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_34"
+			position = { x = 150 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_34"
+		}
+		iconType = {
+			name = "gomoku_piece_34"
+			position = { x = 150 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_34"
+			position = { x = 150 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_35"
+			position = { x = 176 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_35"
+		}
+		iconType = {
+			name = "gomoku_piece_35"
+			position = { x = 176 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_35"
+			position = { x = 176 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_36"
+			position = { x = 202 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_36"
+		}
+		iconType = {
+			name = "gomoku_piece_36"
+			position = { x = 202 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_36"
+			position = { x = 202 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_37"
+			position = { x = 228 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_37"
+		}
+		iconType = {
+			name = "gomoku_piece_37"
+			position = { x = 228 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_37"
+			position = { x = 228 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_38"
+			position = { x = 254 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_38"
+		}
+		iconType = {
+			name = "gomoku_piece_38"
+			position = { x = 254 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_38"
+			position = { x = 254 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_39"
+			position = { x = 280 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_39"
+		}
+		iconType = {
+			name = "gomoku_piece_39"
+			position = { x = 280 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_39"
+			position = { x = 280 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_40"
+			position = { x = 306 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_40"
+		}
+		iconType = {
+			name = "gomoku_piece_40"
+			position = { x = 306 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_40"
+			position = { x = 306 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_41"
+			position = { x = 332 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_41"
+		}
+		iconType = {
+			name = "gomoku_piece_41"
+			position = { x = 332 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_41"
+			position = { x = 332 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_42"
+			position = { x = 358 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_42"
+		}
+		iconType = {
+			name = "gomoku_piece_42"
+			position = { x = 358 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_42"
+			position = { x = 358 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_43"
+			position = { x = 384 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_43"
+		}
+		iconType = {
+			name = "gomoku_piece_43"
+			position = { x = 384 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_43"
+			position = { x = 384 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_44"
+			position = { x = 410 y = 444 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_44"
+		}
+		iconType = {
+			name = "gomoku_piece_44"
+			position = { x = 410 y = 444 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_44"
+			position = { x = 410 y = 444 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_45"
+			position = { x = 46 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_45"
+		}
+		iconType = {
+			name = "gomoku_piece_45"
+			position = { x = 46 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_45"
+			position = { x = 46 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_46"
+			position = { x = 72 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_46"
+		}
+		iconType = {
+			name = "gomoku_piece_46"
+			position = { x = 72 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_46"
+			position = { x = 72 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_47"
+			position = { x = 98 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_47"
+		}
+		iconType = {
+			name = "gomoku_piece_47"
+			position = { x = 98 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_47"
+			position = { x = 98 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_48"
+			position = { x = 124 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_48"
+		}
+		iconType = {
+			name = "gomoku_piece_48"
+			position = { x = 124 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_48"
+			position = { x = 124 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_49"
+			position = { x = 150 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_49"
+		}
+		iconType = {
+			name = "gomoku_piece_49"
+			position = { x = 150 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_49"
+			position = { x = 150 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_50"
+			position = { x = 176 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_50"
+		}
+		iconType = {
+			name = "gomoku_piece_50"
+			position = { x = 176 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_50"
+			position = { x = 176 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_51"
+			position = { x = 202 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_51"
+		}
+		iconType = {
+			name = "gomoku_piece_51"
+			position = { x = 202 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_51"
+			position = { x = 202 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_52"
+			position = { x = 228 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_52"
+		}
+		iconType = {
+			name = "gomoku_piece_52"
+			position = { x = 228 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_52"
+			position = { x = 228 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_53"
+			position = { x = 254 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_53"
+		}
+		iconType = {
+			name = "gomoku_piece_53"
+			position = { x = 254 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_53"
+			position = { x = 254 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_54"
+			position = { x = 280 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_54"
+		}
+		iconType = {
+			name = "gomoku_piece_54"
+			position = { x = 280 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_54"
+			position = { x = 280 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_55"
+			position = { x = 306 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_55"
+		}
+		iconType = {
+			name = "gomoku_piece_55"
+			position = { x = 306 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_55"
+			position = { x = 306 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_56"
+			position = { x = 332 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_56"
+		}
+		iconType = {
+			name = "gomoku_piece_56"
+			position = { x = 332 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_56"
+			position = { x = 332 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_57"
+			position = { x = 358 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_57"
+		}
+		iconType = {
+			name = "gomoku_piece_57"
+			position = { x = 358 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_57"
+			position = { x = 358 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_58"
+			position = { x = 384 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_58"
+		}
+		iconType = {
+			name = "gomoku_piece_58"
+			position = { x = 384 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_58"
+			position = { x = 384 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_59"
+			position = { x = 410 y = 418 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_59"
+		}
+		iconType = {
+			name = "gomoku_piece_59"
+			position = { x = 410 y = 418 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_59"
+			position = { x = 410 y = 418 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_60"
+			position = { x = 46 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_60"
+		}
+		iconType = {
+			name = "gomoku_piece_60"
+			position = { x = 46 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_60"
+			position = { x = 46 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_61"
+			position = { x = 72 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_61"
+		}
+		iconType = {
+			name = "gomoku_piece_61"
+			position = { x = 72 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_61"
+			position = { x = 72 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_62"
+			position = { x = 98 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_62"
+		}
+		iconType = {
+			name = "gomoku_piece_62"
+			position = { x = 98 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_62"
+			position = { x = 98 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_63"
+			position = { x = 124 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_63"
+		}
+		iconType = {
+			name = "gomoku_piece_63"
+			position = { x = 124 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_63"
+			position = { x = 124 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_64"
+			position = { x = 150 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_64"
+		}
+		iconType = {
+			name = "gomoku_piece_64"
+			position = { x = 150 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_64"
+			position = { x = 150 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_65"
+			position = { x = 176 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_65"
+		}
+		iconType = {
+			name = "gomoku_piece_65"
+			position = { x = 176 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_65"
+			position = { x = 176 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_66"
+			position = { x = 202 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_66"
+		}
+		iconType = {
+			name = "gomoku_piece_66"
+			position = { x = 202 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_66"
+			position = { x = 202 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_67"
+			position = { x = 228 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_67"
+		}
+		iconType = {
+			name = "gomoku_piece_67"
+			position = { x = 228 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_67"
+			position = { x = 228 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_68"
+			position = { x = 254 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_68"
+		}
+		iconType = {
+			name = "gomoku_piece_68"
+			position = { x = 254 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_68"
+			position = { x = 254 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_69"
+			position = { x = 280 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_69"
+		}
+		iconType = {
+			name = "gomoku_piece_69"
+			position = { x = 280 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_69"
+			position = { x = 280 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_70"
+			position = { x = 306 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_70"
+		}
+		iconType = {
+			name = "gomoku_piece_70"
+			position = { x = 306 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_70"
+			position = { x = 306 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_71"
+			position = { x = 332 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_71"
+		}
+		iconType = {
+			name = "gomoku_piece_71"
+			position = { x = 332 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_71"
+			position = { x = 332 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_72"
+			position = { x = 358 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_72"
+		}
+		iconType = {
+			name = "gomoku_piece_72"
+			position = { x = 358 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_72"
+			position = { x = 358 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_73"
+			position = { x = 384 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_73"
+		}
+		iconType = {
+			name = "gomoku_piece_73"
+			position = { x = 384 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_73"
+			position = { x = 384 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_74"
+			position = { x = 410 y = 392 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_74"
+		}
+		iconType = {
+			name = "gomoku_piece_74"
+			position = { x = 410 y = 392 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_74"
+			position = { x = 410 y = 392 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_75"
+			position = { x = 46 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_75"
+		}
+		iconType = {
+			name = "gomoku_piece_75"
+			position = { x = 46 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_75"
+			position = { x = 46 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_76"
+			position = { x = 72 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_76"
+		}
+		iconType = {
+			name = "gomoku_piece_76"
+			position = { x = 72 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_76"
+			position = { x = 72 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_77"
+			position = { x = 98 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_77"
+		}
+		iconType = {
+			name = "gomoku_piece_77"
+			position = { x = 98 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_77"
+			position = { x = 98 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_78"
+			position = { x = 124 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_78"
+		}
+		iconType = {
+			name = "gomoku_piece_78"
+			position = { x = 124 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_78"
+			position = { x = 124 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_79"
+			position = { x = 150 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_79"
+		}
+		iconType = {
+			name = "gomoku_piece_79"
+			position = { x = 150 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_79"
+			position = { x = 150 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_80"
+			position = { x = 176 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_80"
+		}
+		iconType = {
+			name = "gomoku_piece_80"
+			position = { x = 176 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_80"
+			position = { x = 176 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_81"
+			position = { x = 202 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_81"
+		}
+		iconType = {
+			name = "gomoku_piece_81"
+			position = { x = 202 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_81"
+			position = { x = 202 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_82"
+			position = { x = 228 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_82"
+		}
+		iconType = {
+			name = "gomoku_piece_82"
+			position = { x = 228 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_82"
+			position = { x = 228 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_83"
+			position = { x = 254 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_83"
+		}
+		iconType = {
+			name = "gomoku_piece_83"
+			position = { x = 254 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_83"
+			position = { x = 254 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_84"
+			position = { x = 280 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_84"
+		}
+		iconType = {
+			name = "gomoku_piece_84"
+			position = { x = 280 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_84"
+			position = { x = 280 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_85"
+			position = { x = 306 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_85"
+		}
+		iconType = {
+			name = "gomoku_piece_85"
+			position = { x = 306 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_85"
+			position = { x = 306 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_86"
+			position = { x = 332 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_86"
+		}
+		iconType = {
+			name = "gomoku_piece_86"
+			position = { x = 332 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_86"
+			position = { x = 332 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_87"
+			position = { x = 358 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_87"
+		}
+		iconType = {
+			name = "gomoku_piece_87"
+			position = { x = 358 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_87"
+			position = { x = 358 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_88"
+			position = { x = 384 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_88"
+		}
+		iconType = {
+			name = "gomoku_piece_88"
+			position = { x = 384 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_88"
+			position = { x = 384 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_89"
+			position = { x = 410 y = 366 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_89"
+		}
+		iconType = {
+			name = "gomoku_piece_89"
+			position = { x = 410 y = 366 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_89"
+			position = { x = 410 y = 366 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_90"
+			position = { x = 46 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_90"
+		}
+		iconType = {
+			name = "gomoku_piece_90"
+			position = { x = 46 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_90"
+			position = { x = 46 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_91"
+			position = { x = 72 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_91"
+		}
+		iconType = {
+			name = "gomoku_piece_91"
+			position = { x = 72 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_91"
+			position = { x = 72 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_92"
+			position = { x = 98 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_92"
+		}
+		iconType = {
+			name = "gomoku_piece_92"
+			position = { x = 98 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_92"
+			position = { x = 98 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_93"
+			position = { x = 124 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_93"
+		}
+		iconType = {
+			name = "gomoku_piece_93"
+			position = { x = 124 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_93"
+			position = { x = 124 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_94"
+			position = { x = 150 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_94"
+		}
+		iconType = {
+			name = "gomoku_piece_94"
+			position = { x = 150 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_94"
+			position = { x = 150 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_95"
+			position = { x = 176 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_95"
+		}
+		iconType = {
+			name = "gomoku_piece_95"
+			position = { x = 176 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_95"
+			position = { x = 176 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_96"
+			position = { x = 202 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_96"
+		}
+		iconType = {
+			name = "gomoku_piece_96"
+			position = { x = 202 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_96"
+			position = { x = 202 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_97"
+			position = { x = 228 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_97"
+		}
+		iconType = {
+			name = "gomoku_piece_97"
+			position = { x = 228 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_97"
+			position = { x = 228 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_98"
+			position = { x = 254 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_98"
+		}
+		iconType = {
+			name = "gomoku_piece_98"
+			position = { x = 254 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_98"
+			position = { x = 254 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_99"
+			position = { x = 280 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_99"
+		}
+		iconType = {
+			name = "gomoku_piece_99"
+			position = { x = 280 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_99"
+			position = { x = 280 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_100"
+			position = { x = 306 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_100"
+		}
+		iconType = {
+			name = "gomoku_piece_100"
+			position = { x = 306 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_100"
+			position = { x = 306 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_101"
+			position = { x = 332 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_101"
+		}
+		iconType = {
+			name = "gomoku_piece_101"
+			position = { x = 332 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_101"
+			position = { x = 332 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_102"
+			position = { x = 358 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_102"
+		}
+		iconType = {
+			name = "gomoku_piece_102"
+			position = { x = 358 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_102"
+			position = { x = 358 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_103"
+			position = { x = 384 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_103"
+		}
+		iconType = {
+			name = "gomoku_piece_103"
+			position = { x = 384 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_103"
+			position = { x = 384 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_104"
+			position = { x = 410 y = 340 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_104"
+		}
+		iconType = {
+			name = "gomoku_piece_104"
+			position = { x = 410 y = 340 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_104"
+			position = { x = 410 y = 340 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_105"
+			position = { x = 46 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_105"
+		}
+		iconType = {
+			name = "gomoku_piece_105"
+			position = { x = 46 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_105"
+			position = { x = 46 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_106"
+			position = { x = 72 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_106"
+		}
+		iconType = {
+			name = "gomoku_piece_106"
+			position = { x = 72 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_106"
+			position = { x = 72 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_107"
+			position = { x = 98 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_107"
+		}
+		iconType = {
+			name = "gomoku_piece_107"
+			position = { x = 98 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_107"
+			position = { x = 98 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_108"
+			position = { x = 124 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_108"
+		}
+		iconType = {
+			name = "gomoku_piece_108"
+			position = { x = 124 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_108"
+			position = { x = 124 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_109"
+			position = { x = 150 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_109"
+		}
+		iconType = {
+			name = "gomoku_piece_109"
+			position = { x = 150 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_109"
+			position = { x = 150 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_110"
+			position = { x = 176 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_110"
+		}
+		iconType = {
+			name = "gomoku_piece_110"
+			position = { x = 176 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_110"
+			position = { x = 176 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_111"
+			position = { x = 202 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_111"
+		}
+		iconType = {
+			name = "gomoku_piece_111"
+			position = { x = 202 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_111"
+			position = { x = 202 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_112"
+			position = { x = 228 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_112"
+		}
+		iconType = {
+			name = "gomoku_piece_112"
+			position = { x = 228 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_112"
+			position = { x = 228 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_113"
+			position = { x = 254 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_113"
+		}
+		iconType = {
+			name = "gomoku_piece_113"
+			position = { x = 254 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_113"
+			position = { x = 254 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_114"
+			position = { x = 280 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_114"
+		}
+		iconType = {
+			name = "gomoku_piece_114"
+			position = { x = 280 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_114"
+			position = { x = 280 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_115"
+			position = { x = 306 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_115"
+		}
+		iconType = {
+			name = "gomoku_piece_115"
+			position = { x = 306 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_115"
+			position = { x = 306 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_116"
+			position = { x = 332 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_116"
+		}
+		iconType = {
+			name = "gomoku_piece_116"
+			position = { x = 332 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_116"
+			position = { x = 332 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_117"
+			position = { x = 358 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_117"
+		}
+		iconType = {
+			name = "gomoku_piece_117"
+			position = { x = 358 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_117"
+			position = { x = 358 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_118"
+			position = { x = 384 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_118"
+		}
+		iconType = {
+			name = "gomoku_piece_118"
+			position = { x = 384 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_118"
+			position = { x = 384 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_119"
+			position = { x = 410 y = 314 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_119"
+		}
+		iconType = {
+			name = "gomoku_piece_119"
+			position = { x = 410 y = 314 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_119"
+			position = { x = 410 y = 314 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_120"
+			position = { x = 46 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_120"
+		}
+		iconType = {
+			name = "gomoku_piece_120"
+			position = { x = 46 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_120"
+			position = { x = 46 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_121"
+			position = { x = 72 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_121"
+		}
+		iconType = {
+			name = "gomoku_piece_121"
+			position = { x = 72 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_121"
+			position = { x = 72 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_122"
+			position = { x = 98 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_122"
+		}
+		iconType = {
+			name = "gomoku_piece_122"
+			position = { x = 98 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_122"
+			position = { x = 98 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_123"
+			position = { x = 124 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_123"
+		}
+		iconType = {
+			name = "gomoku_piece_123"
+			position = { x = 124 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_123"
+			position = { x = 124 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_124"
+			position = { x = 150 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_124"
+		}
+		iconType = {
+			name = "gomoku_piece_124"
+			position = { x = 150 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_124"
+			position = { x = 150 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_125"
+			position = { x = 176 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_125"
+		}
+		iconType = {
+			name = "gomoku_piece_125"
+			position = { x = 176 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_125"
+			position = { x = 176 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_126"
+			position = { x = 202 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_126"
+		}
+		iconType = {
+			name = "gomoku_piece_126"
+			position = { x = 202 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_126"
+			position = { x = 202 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_127"
+			position = { x = 228 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_127"
+		}
+		iconType = {
+			name = "gomoku_piece_127"
+			position = { x = 228 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_127"
+			position = { x = 228 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_128"
+			position = { x = 254 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_128"
+		}
+		iconType = {
+			name = "gomoku_piece_128"
+			position = { x = 254 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_128"
+			position = { x = 254 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_129"
+			position = { x = 280 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_129"
+		}
+		iconType = {
+			name = "gomoku_piece_129"
+			position = { x = 280 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_129"
+			position = { x = 280 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_130"
+			position = { x = 306 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_130"
+		}
+		iconType = {
+			name = "gomoku_piece_130"
+			position = { x = 306 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_130"
+			position = { x = 306 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_131"
+			position = { x = 332 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_131"
+		}
+		iconType = {
+			name = "gomoku_piece_131"
+			position = { x = 332 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_131"
+			position = { x = 332 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_132"
+			position = { x = 358 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_132"
+		}
+		iconType = {
+			name = "gomoku_piece_132"
+			position = { x = 358 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_132"
+			position = { x = 358 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_133"
+			position = { x = 384 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_133"
+		}
+		iconType = {
+			name = "gomoku_piece_133"
+			position = { x = 384 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_133"
+			position = { x = 384 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_134"
+			position = { x = 410 y = 288 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_134"
+		}
+		iconType = {
+			name = "gomoku_piece_134"
+			position = { x = 410 y = 288 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_134"
+			position = { x = 410 y = 288 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_135"
+			position = { x = 46 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_135"
+		}
+		iconType = {
+			name = "gomoku_piece_135"
+			position = { x = 46 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_135"
+			position = { x = 46 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_136"
+			position = { x = 72 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_136"
+		}
+		iconType = {
+			name = "gomoku_piece_136"
+			position = { x = 72 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_136"
+			position = { x = 72 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_137"
+			position = { x = 98 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_137"
+		}
+		iconType = {
+			name = "gomoku_piece_137"
+			position = { x = 98 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_137"
+			position = { x = 98 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_138"
+			position = { x = 124 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_138"
+		}
+		iconType = {
+			name = "gomoku_piece_138"
+			position = { x = 124 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_138"
+			position = { x = 124 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_139"
+			position = { x = 150 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_139"
+		}
+		iconType = {
+			name = "gomoku_piece_139"
+			position = { x = 150 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_139"
+			position = { x = 150 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_140"
+			position = { x = 176 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_140"
+		}
+		iconType = {
+			name = "gomoku_piece_140"
+			position = { x = 176 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_140"
+			position = { x = 176 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_141"
+			position = { x = 202 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_141"
+		}
+		iconType = {
+			name = "gomoku_piece_141"
+			position = { x = 202 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_141"
+			position = { x = 202 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_142"
+			position = { x = 228 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_142"
+		}
+		iconType = {
+			name = "gomoku_piece_142"
+			position = { x = 228 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_142"
+			position = { x = 228 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_143"
+			position = { x = 254 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_143"
+		}
+		iconType = {
+			name = "gomoku_piece_143"
+			position = { x = 254 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_143"
+			position = { x = 254 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_144"
+			position = { x = 280 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_144"
+		}
+		iconType = {
+			name = "gomoku_piece_144"
+			position = { x = 280 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_144"
+			position = { x = 280 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_145"
+			position = { x = 306 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_145"
+		}
+		iconType = {
+			name = "gomoku_piece_145"
+			position = { x = 306 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_145"
+			position = { x = 306 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_146"
+			position = { x = 332 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_146"
+		}
+		iconType = {
+			name = "gomoku_piece_146"
+			position = { x = 332 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_146"
+			position = { x = 332 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_147"
+			position = { x = 358 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_147"
+		}
+		iconType = {
+			name = "gomoku_piece_147"
+			position = { x = 358 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_147"
+			position = { x = 358 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_148"
+			position = { x = 384 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_148"
+		}
+		iconType = {
+			name = "gomoku_piece_148"
+			position = { x = 384 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_148"
+			position = { x = 384 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_149"
+			position = { x = 410 y = 262 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_149"
+		}
+		iconType = {
+			name = "gomoku_piece_149"
+			position = { x = 410 y = 262 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_149"
+			position = { x = 410 y = 262 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_150"
+			position = { x = 46 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_150"
+		}
+		iconType = {
+			name = "gomoku_piece_150"
+			position = { x = 46 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_150"
+			position = { x = 46 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_151"
+			position = { x = 72 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_151"
+		}
+		iconType = {
+			name = "gomoku_piece_151"
+			position = { x = 72 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_151"
+			position = { x = 72 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_152"
+			position = { x = 98 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_152"
+		}
+		iconType = {
+			name = "gomoku_piece_152"
+			position = { x = 98 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_152"
+			position = { x = 98 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_153"
+			position = { x = 124 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_153"
+		}
+		iconType = {
+			name = "gomoku_piece_153"
+			position = { x = 124 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_153"
+			position = { x = 124 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_154"
+			position = { x = 150 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_154"
+		}
+		iconType = {
+			name = "gomoku_piece_154"
+			position = { x = 150 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_154"
+			position = { x = 150 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_155"
+			position = { x = 176 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_155"
+		}
+		iconType = {
+			name = "gomoku_piece_155"
+			position = { x = 176 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_155"
+			position = { x = 176 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_156"
+			position = { x = 202 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_156"
+		}
+		iconType = {
+			name = "gomoku_piece_156"
+			position = { x = 202 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_156"
+			position = { x = 202 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_157"
+			position = { x = 228 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_157"
+		}
+		iconType = {
+			name = "gomoku_piece_157"
+			position = { x = 228 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_157"
+			position = { x = 228 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_158"
+			position = { x = 254 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_158"
+		}
+		iconType = {
+			name = "gomoku_piece_158"
+			position = { x = 254 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_158"
+			position = { x = 254 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_159"
+			position = { x = 280 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_159"
+		}
+		iconType = {
+			name = "gomoku_piece_159"
+			position = { x = 280 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_159"
+			position = { x = 280 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_160"
+			position = { x = 306 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_160"
+		}
+		iconType = {
+			name = "gomoku_piece_160"
+			position = { x = 306 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_160"
+			position = { x = 306 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_161"
+			position = { x = 332 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_161"
+		}
+		iconType = {
+			name = "gomoku_piece_161"
+			position = { x = 332 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_161"
+			position = { x = 332 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_162"
+			position = { x = 358 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_162"
+		}
+		iconType = {
+			name = "gomoku_piece_162"
+			position = { x = 358 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_162"
+			position = { x = 358 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_163"
+			position = { x = 384 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_163"
+		}
+		iconType = {
+			name = "gomoku_piece_163"
+			position = { x = 384 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_163"
+			position = { x = 384 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_164"
+			position = { x = 410 y = 236 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_164"
+		}
+		iconType = {
+			name = "gomoku_piece_164"
+			position = { x = 410 y = 236 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_164"
+			position = { x = 410 y = 236 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_165"
+			position = { x = 46 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_165"
+		}
+		iconType = {
+			name = "gomoku_piece_165"
+			position = { x = 46 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_165"
+			position = { x = 46 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_166"
+			position = { x = 72 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_166"
+		}
+		iconType = {
+			name = "gomoku_piece_166"
+			position = { x = 72 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_166"
+			position = { x = 72 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_167"
+			position = { x = 98 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_167"
+		}
+		iconType = {
+			name = "gomoku_piece_167"
+			position = { x = 98 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_167"
+			position = { x = 98 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_168"
+			position = { x = 124 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_168"
+		}
+		iconType = {
+			name = "gomoku_piece_168"
+			position = { x = 124 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_168"
+			position = { x = 124 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_169"
+			position = { x = 150 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_169"
+		}
+		iconType = {
+			name = "gomoku_piece_169"
+			position = { x = 150 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_169"
+			position = { x = 150 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_170"
+			position = { x = 176 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_170"
+		}
+		iconType = {
+			name = "gomoku_piece_170"
+			position = { x = 176 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_170"
+			position = { x = 176 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_171"
+			position = { x = 202 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_171"
+		}
+		iconType = {
+			name = "gomoku_piece_171"
+			position = { x = 202 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_171"
+			position = { x = 202 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_172"
+			position = { x = 228 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_172"
+		}
+		iconType = {
+			name = "gomoku_piece_172"
+			position = { x = 228 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_172"
+			position = { x = 228 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_173"
+			position = { x = 254 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_173"
+		}
+		iconType = {
+			name = "gomoku_piece_173"
+			position = { x = 254 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_173"
+			position = { x = 254 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_174"
+			position = { x = 280 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_174"
+		}
+		iconType = {
+			name = "gomoku_piece_174"
+			position = { x = 280 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_174"
+			position = { x = 280 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_175"
+			position = { x = 306 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_175"
+		}
+		iconType = {
+			name = "gomoku_piece_175"
+			position = { x = 306 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_175"
+			position = { x = 306 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_176"
+			position = { x = 332 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_176"
+		}
+		iconType = {
+			name = "gomoku_piece_176"
+			position = { x = 332 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_176"
+			position = { x = 332 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_177"
+			position = { x = 358 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_177"
+		}
+		iconType = {
+			name = "gomoku_piece_177"
+			position = { x = 358 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_177"
+			position = { x = 358 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_178"
+			position = { x = 384 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_178"
+		}
+		iconType = {
+			name = "gomoku_piece_178"
+			position = { x = 384 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_178"
+			position = { x = 384 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_179"
+			position = { x = 410 y = 210 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_179"
+		}
+		iconType = {
+			name = "gomoku_piece_179"
+			position = { x = 410 y = 210 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_179"
+			position = { x = 410 y = 210 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_180"
+			position = { x = 46 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_180"
+		}
+		iconType = {
+			name = "gomoku_piece_180"
+			position = { x = 46 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_180"
+			position = { x = 46 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_181"
+			position = { x = 72 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_181"
+		}
+		iconType = {
+			name = "gomoku_piece_181"
+			position = { x = 72 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_181"
+			position = { x = 72 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_182"
+			position = { x = 98 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_182"
+		}
+		iconType = {
+			name = "gomoku_piece_182"
+			position = { x = 98 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_182"
+			position = { x = 98 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_183"
+			position = { x = 124 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_183"
+		}
+		iconType = {
+			name = "gomoku_piece_183"
+			position = { x = 124 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_183"
+			position = { x = 124 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_184"
+			position = { x = 150 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_184"
+		}
+		iconType = {
+			name = "gomoku_piece_184"
+			position = { x = 150 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_184"
+			position = { x = 150 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_185"
+			position = { x = 176 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_185"
+		}
+		iconType = {
+			name = "gomoku_piece_185"
+			position = { x = 176 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_185"
+			position = { x = 176 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_186"
+			position = { x = 202 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_186"
+		}
+		iconType = {
+			name = "gomoku_piece_186"
+			position = { x = 202 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_186"
+			position = { x = 202 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_187"
+			position = { x = 228 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_187"
+		}
+		iconType = {
+			name = "gomoku_piece_187"
+			position = { x = 228 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_187"
+			position = { x = 228 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_188"
+			position = { x = 254 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_188"
+		}
+		iconType = {
+			name = "gomoku_piece_188"
+			position = { x = 254 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_188"
+			position = { x = 254 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_189"
+			position = { x = 280 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_189"
+		}
+		iconType = {
+			name = "gomoku_piece_189"
+			position = { x = 280 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_189"
+			position = { x = 280 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_190"
+			position = { x = 306 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_190"
+		}
+		iconType = {
+			name = "gomoku_piece_190"
+			position = { x = 306 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_190"
+			position = { x = 306 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_191"
+			position = { x = 332 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_191"
+		}
+		iconType = {
+			name = "gomoku_piece_191"
+			position = { x = 332 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_191"
+			position = { x = 332 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_192"
+			position = { x = 358 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_192"
+		}
+		iconType = {
+			name = "gomoku_piece_192"
+			position = { x = 358 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_192"
+			position = { x = 358 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_193"
+			position = { x = 384 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_193"
+		}
+		iconType = {
+			name = "gomoku_piece_193"
+			position = { x = 384 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_193"
+			position = { x = 384 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_194"
+			position = { x = 410 y = 184 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_194"
+		}
+		iconType = {
+			name = "gomoku_piece_194"
+			position = { x = 410 y = 184 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_194"
+			position = { x = 410 y = 184 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_195"
+			position = { x = 46 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_195"
+		}
+		iconType = {
+			name = "gomoku_piece_195"
+			position = { x = 46 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_195"
+			position = { x = 46 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_196"
+			position = { x = 72 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_196"
+		}
+		iconType = {
+			name = "gomoku_piece_196"
+			position = { x = 72 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_196"
+			position = { x = 72 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_197"
+			position = { x = 98 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_197"
+		}
+		iconType = {
+			name = "gomoku_piece_197"
+			position = { x = 98 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_197"
+			position = { x = 98 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_198"
+			position = { x = 124 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_198"
+		}
+		iconType = {
+			name = "gomoku_piece_198"
+			position = { x = 124 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_198"
+			position = { x = 124 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_199"
+			position = { x = 150 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_199"
+		}
+		iconType = {
+			name = "gomoku_piece_199"
+			position = { x = 150 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_199"
+			position = { x = 150 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_200"
+			position = { x = 176 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_200"
+		}
+		iconType = {
+			name = "gomoku_piece_200"
+			position = { x = 176 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_200"
+			position = { x = 176 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_201"
+			position = { x = 202 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_201"
+		}
+		iconType = {
+			name = "gomoku_piece_201"
+			position = { x = 202 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_201"
+			position = { x = 202 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_202"
+			position = { x = 228 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_202"
+		}
+		iconType = {
+			name = "gomoku_piece_202"
+			position = { x = 228 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_202"
+			position = { x = 228 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_203"
+			position = { x = 254 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_203"
+		}
+		iconType = {
+			name = "gomoku_piece_203"
+			position = { x = 254 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_203"
+			position = { x = 254 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_204"
+			position = { x = 280 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_204"
+		}
+		iconType = {
+			name = "gomoku_piece_204"
+			position = { x = 280 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_204"
+			position = { x = 280 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_205"
+			position = { x = 306 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_205"
+		}
+		iconType = {
+			name = "gomoku_piece_205"
+			position = { x = 306 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_205"
+			position = { x = 306 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_206"
+			position = { x = 332 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_206"
+		}
+		iconType = {
+			name = "gomoku_piece_206"
+			position = { x = 332 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_206"
+			position = { x = 332 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_207"
+			position = { x = 358 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_207"
+		}
+		iconType = {
+			name = "gomoku_piece_207"
+			position = { x = 358 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_207"
+			position = { x = 358 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_208"
+			position = { x = 384 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_208"
+		}
+		iconType = {
+			name = "gomoku_piece_208"
+			position = { x = 384 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_208"
+			position = { x = 384 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_209"
+			position = { x = 410 y = 158 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_209"
+		}
+		iconType = {
+			name = "gomoku_piece_209"
+			position = { x = 410 y = 158 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_209"
+			position = { x = 410 y = 158 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_210"
+			position = { x = 46 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_210"
+		}
+		iconType = {
+			name = "gomoku_piece_210"
+			position = { x = 46 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_210"
+			position = { x = 46 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_211"
+			position = { x = 72 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_211"
+		}
+		iconType = {
+			name = "gomoku_piece_211"
+			position = { x = 72 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_211"
+			position = { x = 72 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_212"
+			position = { x = 98 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_212"
+		}
+		iconType = {
+			name = "gomoku_piece_212"
+			position = { x = 98 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_212"
+			position = { x = 98 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_213"
+			position = { x = 124 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_213"
+		}
+		iconType = {
+			name = "gomoku_piece_213"
+			position = { x = 124 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_213"
+			position = { x = 124 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_214"
+			position = { x = 150 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_214"
+		}
+		iconType = {
+			name = "gomoku_piece_214"
+			position = { x = 150 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_214"
+			position = { x = 150 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_215"
+			position = { x = 176 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_215"
+		}
+		iconType = {
+			name = "gomoku_piece_215"
+			position = { x = 176 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_215"
+			position = { x = 176 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_216"
+			position = { x = 202 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_216"
+		}
+		iconType = {
+			name = "gomoku_piece_216"
+			position = { x = 202 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_216"
+			position = { x = 202 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_217"
+			position = { x = 228 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_217"
+		}
+		iconType = {
+			name = "gomoku_piece_217"
+			position = { x = 228 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_217"
+			position = { x = 228 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_218"
+			position = { x = 254 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_218"
+		}
+		iconType = {
+			name = "gomoku_piece_218"
+			position = { x = 254 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_218"
+			position = { x = 254 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_219"
+			position = { x = 280 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_219"
+		}
+		iconType = {
+			name = "gomoku_piece_219"
+			position = { x = 280 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_219"
+			position = { x = 280 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_220"
+			position = { x = 306 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_220"
+		}
+		iconType = {
+			name = "gomoku_piece_220"
+			position = { x = 306 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_220"
+			position = { x = 306 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_221"
+			position = { x = 332 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_221"
+		}
+		iconType = {
+			name = "gomoku_piece_221"
+			position = { x = 332 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_221"
+			position = { x = 332 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_222"
+			position = { x = 358 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_222"
+		}
+		iconType = {
+			name = "gomoku_piece_222"
+			position = { x = 358 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_222"
+			position = { x = 358 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_223"
+			position = { x = 384 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_223"
+		}
+		iconType = {
+			name = "gomoku_piece_223"
+			position = { x = 384 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_223"
+			position = { x = 384 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_square_224"
+			position = { x = 410 y = 132 }
+			quadTextureSprite = "GFX_bg_gomoku_hit"
+			clicksound = chess_select
+			pdx_tooltip = "GOMOKU_SQUARE_224"
+		}
+		iconType = {
+			name = "gomoku_piece_224"
+			position = { x = 410 y = 132 }
+			spriteType = "GFX_bg_gomoku_pieces"
+			frame = 1
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "gomoku_last_224"
+			position = { x = 410 y = 132 }
+			spriteType = "GFX_bg_gomoku_last"
+			frame = 1
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_empty_help"
+			position = { x = 70 y = 287 }
+			font = "hoi_18mbs"
+			text = "BG_EMPTY_HELP"
+			maxWidth = 340
+			maxHeight = 92
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_mode"
+			position = { x = 481 y = 110 }
+			font = "hoi_18mbs"
+			text = "GOMOKU_MODE"
+			maxWidth = 346
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_role"
+			position = { x = 481 y = 142 }
+			font = "hoi_16mbs"
+			text = "GOMOKU_ROLE"
+			maxWidth = 346
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_status"
+			position = { x = 481 y = 181 }
+			font = "hoi_24header"
+			text = "GOMOKU_STATUS"
+			maxWidth = 346
+			maxHeight = 64
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_info"
+			position = { x = 481 y = 245 }
+			font = "hoi_16mbs"
+			text = "GOMOKU_INFO"
+			maxWidth = 346
+			maxHeight = 26
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "gomoku_help"
+			position = { x = 481 y = 287 }
+			font = "hoi_16mbs"
+			text = "GOMOKU_HELP"
+			maxWidth = 346
+			maxHeight = 72
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "gomoku_create_pvp"
+			position = { x = 481 y = 382 }
+			quadTextureSprite = "GFX_bg_button"
+			clicksound = chess_select
+			buttonText = "BG_CREATE_PVP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_CREATE_PVP_TT"
+		}
+		buttonType = {
+			name = "gomoku_create_ai"
+			position = { x = 661 y = 382 }
+			quadTextureSprite = "GFX_bg_button"
+			clicksound = chess_select
+			buttonText = "BG_CREATE_AI"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_CREATE_AI_TT"
+		}
+		buttonType = {
+			name = "gomoku_join"
+			position = { x = 481 y = 427 }
+			quadTextureSprite = "GFX_bg_button_wide"
+			clicksound = chess_select
+			buttonText = "GOMOKU_JOIN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_JOIN_TT"
+		}
+		buttonType = {
+			name = "gomoku_resign"
+			position = { x = 481 y = 472 }
+			quadTextureSprite = "GFX_bg_danger"
+			clicksound = chess_select
+			buttonText = "CHESS_RESIGN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_RESIGN_TT"
+		}
+		buttonType = {
+			name = "gomoku_offer_draw"
+			position = { x = 661 y = 472 }
+			quadTextureSprite = "GFX_bg_button"
+			clicksound = chess_select
+			buttonText = "CHESS_OFFER_DRAW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_OFFER_DRAW_TT"
+		}
+		buttonType = {
+			name = "gomoku_accept_draw"
+			position = { x = 661 y = 472 }
+			quadTextureSprite = "GFX_bg_button"
+			clicksound = chess_select
+			buttonText = "CHESS_ACCEPT_DRAW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_ACCEPT_DRAW_TT"
+		}
+		buttonType = {
+			name = "gomoku_end"
+			position = { x = 481 y = 517 }
+			quadTextureSprite = "GFX_bg_button_wide"
+			clicksound = chess_select
+			buttonText = "CHESS_END_MATCH"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CHESS_END_MATCH_TT"
+		}
+		instantTextBoxType = {
+			name = "gomoku_footer"
+			position = { x = 28 y = 608 }
+			font = "hoi_16mbs"
+			text = "GOMOKU_FOOTER"
+			maxWidth = 804
+			maxHeight = 25
+			format = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

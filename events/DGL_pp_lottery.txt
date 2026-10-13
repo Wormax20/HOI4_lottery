@@ -1,0 +1,14 @@
+add_namespace = DGL_pp_lottery
+
+country_event = {
+	id = DGL_pp_lottery.1
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_flag = DGL_pp_lottery_pending
+		NOT = { has_country_flag = DGL_pp_lottery_waiting }
+	}
+	immediate = {
+		DGL_pp_lottery_confirm_effect = yes
+	}
+}

@@ -1,0 +1,84 @@
+DGL_pp_lottery_start_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = DGL_pp_lottery_pending } }
+		clear_variable = DGL_pp_reward_id
+		if = {
+			limit = {
+				AND = {
+					date < 1937.1.2
+					is_debug = no
+				}
+			}
+			set_variable = { DGL_pp_reward_id = 8 }
+		}
+		else = {
+			KoKi_YJ_decisions_pp = yes
+			add_to_variable = { KoKi_YJ_decisions_pp = 1 }
+			set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
+			round_variable = YJ_rng
+			log = "value1 : [?YJ_rng]"
+		}
+		set_country_flag = DGL_pp_lottery_pending
+		set_country_flag = DGL_pp_lottery_open
+		set_country_flag = { flag = DGL_pp_lottery_waiting days = 5 }
+		country_event = { id = DGL_pp_lottery.1 days = 5 }
+	}
+}
+
+DGL_pp_lottery_confirm_effect = {
+	if = {
+		limit = { has_country_flag = DGL_pp_lottery_pending }
+		clr_country_flag = DGL_pp_lottery_pending
+		clr_country_flag = DGL_pp_lottery_open
+		clr_country_flag = DGL_pp_lottery_waiting
+		if = { limit = { check_variable = { DGL_pp_reward_id = 1 } } country_event = { id = KoKi_YJ_pp.1 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 2 } } country_event = { id = KoKi_YJ_pp.2 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 3 } } country_event = { id = KoKi_YJ_pp.3 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 4 } } country_event = { id = KoKi_YJ_pp.4 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 5 } } country_event = { id = KoKi_YJ_pp.5 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 6 } } country_event = { id = KoKi_YJ_pp.6 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 7 } } country_event = { id = KoKi_YJ_pp.7 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 8 } } country_event = { id = KoKi_YJ_pp.8 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 9 } } country_event = { id = KoKi_YJ_pp.9 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 18 } } country_event = { id = KoKi_YJ_pp.18 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 19 } } country_event = { id = KoKi_YJ_pp.19 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 20 } } country_event = { id = KoKi_YJ_pp.20 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 21 } } country_event = { id = KoKi_YJ_pp.21 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 22 } } country_event = { id = KoKi_YJ_pp.22 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 23 } } country_event = { id = KoKi_YJ_pp.23 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 24 } } country_event = { id = KoKi_YJ_pp.24 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 25 } } country_event = { id = KoKi_YJ_pp.25 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 26 } } country_event = { id = KoKi_YJ_pp.26 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 27 } } country_event = { id = KoKi_YJ_pp.27 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 28 } } country_event = { id = KoKi_YJ_pp.28 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 29 } } country_event = { id = KoKi_YJ_pp.29 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 30 } } country_event = { id = KoKi_YJ_pp.30 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 31 } } country_event = { id = KoKi_YJ_pp.31 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 32 } } country_event = { id = KoKi_YJ_pp.32 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 33 } } country_event = { id = KoKi_YJ_pp.33 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 34 } } country_event = { id = KoKi_YJ_pp.34 } }
+		else_if = { limit = { check_variable = { DGL_pp_reward_id = 35 } } country_event = { id = KoKi_YJ_pp.35 } }
+		clear_variable = DGL_pp_reward_id
+	}
+}
+
+DGL_pp_lottery_toggle_effect = {
+	if = {
+		limit = { has_country_flag = DGL_pp_lottery_open }
+		clr_country_flag = DGL_pp_lottery_open
+	}
+	else = {
+		set_country_flag = DGL_pp_lottery_open
+	}
+}
+
+DGL_pp_lottery_refresh_effect = {
+	if = {
+		limit = {
+			has_country_flag = DGL_pp_lottery_open
+			NOT = { has_country_flag = DGL_pp_lottery_pending }
+		}
+		set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
+		round_variable = YJ_rng
+	}
+}

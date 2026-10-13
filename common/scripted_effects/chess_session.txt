@@ -1,0 +1,260 @@
+# One synchronized table per save. Every interaction executes in player context.
+chess_update_display = {
+    resize_array = { array = global.chess_frames size = 64 value = 1 }
+    for_loop_effect = {
+        start = 0 end = 64 value = cs_i break = cs_stop_display
+        set_temp_variable = { cs_piece = global.chess_board^cs_i }
+        if = {
+            limit = { check_variable = { cs_piece < 0 } }
+            multiply_temp_variable = { cs_piece = -1 }
+            add_to_temp_variable = { cs_piece = 7 }
+        }
+        else = { add_to_temp_variable = { cs_piece = 1 } }
+        set_variable = { global.chess_frames^cs_i = cs_piece }
+    }
+    add_to_variable = { global.chess_revision = 1 }
+}
+
+chess_clear_selection = {
+    set_variable = { global.chess_selected = -1 }
+    clear_array = global.chess_legal
+    resize_array = { array = global.chess_legal size = 64 value = 0 }
+}
+
+chess_open_window = {
+    clr_country_flag = gomoku_window_open
+    clr_country_flag = xiangqi_window_open
+    set_country_flag = chess_window_open
+    if = {
+        limit = { NOT = { has_variable = global.chess_status } }
+        set_variable = { global.chess_status = 0 }
+        set_variable = { global.chess_selected = -1 }
+        set_variable = { global.chess_last_from = -1 }
+        set_variable = { global.chess_last_to = -1 }
+        resize_array = { array = global.chess_board size = 64 value = 0 }
+        resize_array = { array = global.chess_legal size = 64 value = 0 }
+        chess_update_display = yes
+    }
+    add_to_variable = { global.chess_revision = 1 }
+}
+
+chess_close_window = {
+    clr_country_flag = chess_window_open
+    add_to_variable = { global.chess_revision = 1 }
+}
+
+chess_clear_seats = {
+    every_country = {
+        clr_country_flag = chess_white_player
+        clr_country_flag = chess_black_player
+    }
+    clear_variable = global.chess_white_country
+    clear_variable = global.chess_black_country
+}
+
+chess_prepare_session = {
+    chess_clear_seats = yes
+    chess_setup_board = yes
+    set_country_flag = chess_white_player
+    set_country_flag = chess_window_open
+    set_variable = { global.chess_white_country = THIS }
+    set_variable = { global.chess_promotion = 5 }
+    set_variable = { global.chess_draw_offer = 0 }
+    add_to_variable = { global.chess_match_id = 1 }
+}
+
+chess_create_pvp = {
+    if = {
+        limit = { is_ai = no check_variable = { global.chess_status = 0 } }
+        chess_prepare_session = yes
+        set_variable = { global.chess_mode = 1 }
+        set_variable = { global.chess_status = 1 }
+        chess_update_display = yes
+    }
+}
+
+chess_join_pvp = {
+    if = {
+        limit = {
+            is_ai = no
+            check_variable = { global.chess_mode = 1 }
+            check_variable = { global.chess_status = 1 }
+            NOT = { chess_is_player_trigger = yes }
+        }
+        set_country_flag = chess_black_player
+        set_country_flag = chess_window_open
+        set_variable = { global.chess_black_country = THIS }
+        set_variable = { global.chess_status = 2 }
+        chess_update_display = yes
+    }
+}
+
+chess_create_ai = {
+    if = {
+        limit = { is_ai = no check_variable = { global.chess_status = 0 } }
+        chess_prepare_session = yes
+        set_variable = { global.chess_mode = 2 }
+        chess_update_display = yes
+    }
+}
+
+chess_square_click = {
+    if = {
+        limit = {
+            chess_can_play_trigger = yes
+            check_variable = { var = chess_square value = 0 compare = greater_than_or_equals }
+            check_variable = { chess_square < 64 }
+        }
+        set_temp_variable = { cs_sound = 0 }
+        set_temp_variable = { cs_clicked_piece = global.chess_board^chess_square }
+        multiply_temp_variable = { cs_clicked_piece = global.chess_turn }
+        if = {
+            limit = { check_variable = { global.chess_selected = chess_square } }
+            chess_clear_selection = yes
+        }
+        else_if = {
+            limit = { check_variable = { cs_clicked_piece > 0 } }
+            chess_select_square = yes
+        }
+        else_if = {
+            limit = { check_variable = { var = global.chess_selected value = 0 compare = greater_than_or_equals } }
+            set_temp_variable = { chess_from = global.chess_selected }
+            set_temp_variable = { chess_to = chess_square }
+            set_temp_variable = { chess_promotion = global.chess_promotion }
+            chess_snapshot_capture = yes
+            chess_try_move = yes
+            if = {
+                limit = { check_variable = { chess_move_ok = 1 } }
+                chess_note_move_sound = yes
+                set_variable = { global.chess_draw_offer = 0 }
+                chess_clear_selection = yes
+                if = {
+                    limit = {
+                        check_variable = { global.chess_mode = 2 }
+                        check_variable = { global.chess_status = 2 }
+                        check_variable = { global.chess_turn = -1 }
+                    }
+                    chess_ai_move = yes
+                }
+            }
+        }
+        chess_play_action_sound = yes
+        chess_update_display = yes
+    }
+}
+
+chess_offer_draw = {
+    if = {
+        limit = {
+            is_ai = no
+            chess_is_player_trigger = yes
+            check_variable = { global.chess_status = 2 }
+            check_variable = { global.chess_mode = 1 }
+        }
+        if = {
+            limit = { has_country_flag = chess_white_player }
+            set_variable = { global.chess_draw_offer = 1 }
+        }
+        else = { set_variable = { global.chess_draw_offer = -1 } }
+        add_to_variable = { global.chess_revision = 1 }
+    }
+}
+
+chess_accept_draw = {
+    if = {
+        limit = {
+            is_ai = no
+            check_variable = { global.chess_status = 2 }
+            check_variable = { global.chess_mode = 1 }
+            OR = {
+                AND = {
+                    has_country_flag = chess_white_player
+                    check_variable = { global.chess_draw_offer = -1 }
+                }
+                AND = {
+                    has_country_flag = chess_black_player
+                    check_variable = { global.chess_draw_offer = 1 }
+                }
+            }
+        }
+        set_variable = { global.chess_status = 6 }
+        set_temp_variable = { cs_sound = 4 }
+        chess_play_action_sound = yes
+        set_variable = { global.chess_draw_offer = 0 }
+        chess_clear_selection = yes
+        add_to_variable = { global.chess_revision = 1 }
+    }
+}
+
+chess_end_match = {
+    if = {
+        limit = {
+            is_ai = no
+            chess_is_player_trigger = yes
+            check_variable = { global.chess_status > 0 }
+            NOT = { has_country_flag = chess_confirmation_pending }
+        }
+        set_country_flag = chess_confirmation_pending
+        set_variable = { chess_confirmation_id = global.chess_match_id }
+        country_event = { id = chess.1 }
+    }
+}
+
+chess_confirm_end_match = {
+    if = {
+        limit = {
+            chess_is_player_trigger = yes
+            check_variable = { chess_confirmation_id = global.chess_match_id }
+        }
+        chess_clear_seats = yes
+        set_variable = { global.chess_status = 0 }
+        set_variable = { global.chess_mode = 0 }
+        set_variable = { global.chess_draw_offer = 0 }
+        set_variable = { global.chess_in_check = 0 }
+        set_variable = { global.chess_ply = 0 }
+        set_variable = { global.chess_last_from = -1 }
+        set_variable = { global.chess_last_to = -1 }
+        clear_array = global.chess_board
+        resize_array = { array = global.chess_board size = 64 value = 0 }
+        chess_clear_selection = yes
+        chess_update_display = yes
+    }
+    clear_variable = chess_confirmation_id
+    clr_country_flag = chess_confirmation_pending
+}
+
+chess_resign = {
+    if = {
+        limit = {
+            is_ai = no
+            chess_is_player_trigger = yes
+            check_variable = { global.chess_status = 2 }
+            NOT = { has_country_flag = chess_confirmation_pending }
+        }
+        set_country_flag = chess_confirmation_pending
+        set_variable = { chess_confirmation_id = global.chess_match_id }
+        country_event = { id = chess.2 }
+    }
+}
+
+chess_confirm_resign = {
+    if = {
+        limit = {
+            chess_is_player_trigger = yes
+            check_variable = { global.chess_status = 2 }
+            check_variable = { chess_confirmation_id = global.chess_match_id }
+        }
+        if = {
+            limit = { has_country_flag = chess_white_player }
+            set_variable = { global.chess_status = 4 }
+        }
+        else = { set_variable = { global.chess_status = 3 } }
+        set_temp_variable = { cs_sound = 4 }
+        chess_play_action_sound = yes
+        set_variable = { global.chess_draw_offer = 0 }
+        chess_clear_selection = yes
+        add_to_variable = { global.chess_revision = 1 }
+    }
+    clear_variable = chess_confirmation_id
+    clr_country_flag = chess_confirmation_pending
+}

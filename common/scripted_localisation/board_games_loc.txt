@@ -1,0 +1,208 @@
+defined_text = {
+	name = GetGomokuMode
+	text = {
+		trigger = { check_variable = { global.gomoku_mode = 1 } }
+		localization_key = BG_MODE_PVP
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_mode = 2 } }
+		localization_key = BG_MODE_AI
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = BG_MODE_NONE
+	}
+}
+defined_text = {
+	name = GetGomokuRole
+	text = {
+		trigger = { has_country_flag = gomoku_first_player }
+		localization_key = GOMOKU_ROLE_FIRST
+	}
+	text = {
+		trigger = { has_country_flag = gomoku_second_player }
+		localization_key = GOMOKU_ROLE_SECOND
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = BG_SPECTATOR
+	}
+}
+defined_text = {
+	name = GetGomokuStatus
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 0 } }
+		localization_key = BG_IDLE
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 1 } }
+		localization_key = GOMOKU_WAITING
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 3 } }
+		localization_key = GOMOKU_WIN_FIRST
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 4 } }
+		localization_key = GOMOKU_WIN_SECOND
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 6 } }
+		localization_key = BG_DRAW
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_turn = 1 } }
+		localization_key = GOMOKU_TURN_FIRST
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GOMOKU_TURN_SECOND
+	}
+}
+defined_text = {
+	name = GetGomokuInfo
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 2 } NOT = { check_variable = { global.gomoku_draw_offer = 0 } } }
+		localization_key = BG_DRAW_PENDING
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GOMOKU_PLY
+	}
+}
+defined_text = {
+	name = GetGomokuFirstName
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 0 } }
+		localization_key = BG_SEAT_EMPTY
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GOMOKU_FIRST_COUNTRY
+	}
+}
+defined_text = {
+	name = GetGomokuSecondName
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 0 } }
+		localization_key = BG_SEAT_EMPTY
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_mode = 2 } }
+		localization_key = BG_AI_NAME
+	}
+	text = {
+		trigger = { check_variable = { global.gomoku_status = 1 } }
+		localization_key = BG_SEAT_WAITING
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = GOMOKU_SECOND_COUNTRY
+	}
+}
+defined_text = {
+	name = GetXiangqiMode
+	text = {
+		trigger = { check_variable = { global.xiangqi_mode = 1 } }
+		localization_key = BG_MODE_PVP
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_mode = 2 } }
+		localization_key = BG_MODE_AI
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = BG_MODE_NONE
+	}
+}
+defined_text = {
+	name = GetXiangqiRole
+	text = {
+		trigger = { has_country_flag = xiangqi_first_player }
+		localization_key = XIANGQI_ROLE_FIRST
+	}
+	text = {
+		trigger = { has_country_flag = xiangqi_second_player }
+		localization_key = XIANGQI_ROLE_SECOND
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = BG_SPECTATOR
+	}
+}
+defined_text = {
+	name = GetXiangqiStatus
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 0 } }
+		localization_key = BG_IDLE
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 1 } }
+		localization_key = XIANGQI_WAITING
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 3 } }
+		localization_key = XIANGQI_WIN_FIRST
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 4 } }
+		localization_key = XIANGQI_WIN_SECOND
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 6 } }
+		localization_key = BG_DRAW
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_turn = 1 } }
+		localization_key = XIANGQI_TURN_FIRST
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = XIANGQI_TURN_SECOND
+	}
+}
+defined_text = {
+	name = GetXiangqiInfo
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 2 } check_variable = { global.xiangqi_in_check = 1 } }
+		localization_key = XIANGQI_CHECK
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 2 } NOT = { check_variable = { global.xiangqi_draw_offer = 0 } } }
+		localization_key = BG_DRAW_PENDING
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = XIANGQI_PLY
+	}
+}
+defined_text = {
+	name = GetXiangqiFirstName
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 0 } }
+		localization_key = BG_SEAT_EMPTY
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = XIANGQI_FIRST_COUNTRY
+	}
+}
+defined_text = {
+	name = GetXiangqiSecondName
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 0 } }
+		localization_key = BG_SEAT_EMPTY
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_mode = 2 } }
+		localization_key = BG_AI_NAME
+	}
+	text = {
+		trigger = { check_variable = { global.xiangqi_status = 1 } }
+		localization_key = BG_SEAT_WAITING
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = XIANGQI_SECOND_COUNTRY
+	}
+}

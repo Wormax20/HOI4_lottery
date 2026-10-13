@@ -1,0 +1,31 @@
+# Seat ownership and turn checks are repeated inside effects, not only in GUI.
+chess_can_hear_trigger = {
+    is_ai = no
+    OR = {
+        chess_is_player_trigger = yes
+        has_country_flag = chess_window_open
+    }
+}
+
+chess_is_player_trigger = {
+    OR = {
+        has_country_flag = chess_white_player
+        has_country_flag = chess_black_player
+    }
+}
+
+chess_can_play_trigger = {
+    is_ai = no
+    check_variable = { global.chess_status = 2 }
+    OR = {
+        AND = {
+            has_country_flag = chess_white_player
+            check_variable = { global.chess_turn = 1 }
+        }
+        AND = {
+            has_country_flag = chess_black_player
+            check_variable = { global.chess_mode = 1 }
+            check_variable = { global.chess_turn = -1 }
+        }
+    }
+}

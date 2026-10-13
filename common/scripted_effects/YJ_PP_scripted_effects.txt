@@ -5,9 +5,14 @@ KoKi_YJ_decisions_pp = {
                 has_country_flag = LGS_on
                 check_variable = { LGS_pp_lot > 1 }
             }
-            if = { limit = { check_variable = { YJ_rng2 = 1 } } country_event = KoKi_YJ_pp.1 } #goodgood
-            else_if = { limit = { check_variable = { YJ_rng2 = 2 } } country_event = KoKi_YJ_pp.2 } #goodgood
-            else_if = { limit = { check_variable = { YJ_rng2 = 3 } } country_event = KoKi_YJ_pp.19 } #goodgood
+            if = {
+                limit = { OR = { check_variable = { YJ_rng2 < 1 } check_variable = { YJ_rng2 > 3 } } }
+                set_variable_to_random = { var = YJ_rng2 min = 1 max = 3 }
+                round_variable = YJ_rng2
+            }
+            if = { limit = { check_variable = { YJ_rng2 = 1 } } set_variable = { DGL_pp_reward_id = 1 } } #goodgood
+            else_if = { limit = { check_variable = { YJ_rng2 = 2 } } set_variable = { DGL_pp_reward_id = 2 } } #goodgood
+            else_if = { limit = { check_variable = { YJ_rng2 = 3 } } set_variable = { DGL_pp_reward_id = 19 } } #goodgood
             set_variable_to_random = { var = YJ_rng2 min = 1 max = 3 }
             round_variable = YJ_rng2
             log = "value1 : [?YJ_rng2]"
@@ -18,37 +23,42 @@ KoKi_YJ_decisions_pp = {
                 has_country_flag = LGS_on
                 has_country_flag = LGS_nuke
             }
-            country_event = KoKi_YJ_pp.19
+            set_variable = { DGL_pp_reward_id = 19 }
             clr_country_flag = LGS_nuke
         }
         else = {
-            if = { limit = { check_variable = { YJ_rng = 1 } } country_event = KoKi_YJ_pp.1 } #goodgood
-            else_if = { limit = { check_variable = { YJ_rng = 2 } } country_event = KoKi_YJ_pp.2 } #goodgood
-            else_if = { limit = { check_variable = { YJ_rng = 3 } } country_event = KoKi_YJ_pp.3 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 4 } } country_event = KoKi_YJ_pp.4 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 5 } } country_event = KoKi_YJ_pp.6 } #bad
-            else_if = { limit = { check_variable = { YJ_rng = 6 } } country_event = KoKi_YJ_pp.5 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 7 } } country_event = KoKi_YJ_pp.7 } #bad
-            else_if = { limit = { check_variable = { YJ_rng = 8 } } country_event = KoKi_YJ_pp.9 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 9 } } country_event = KoKi_YJ_pp.21 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 10 } } country_event = KoKi_YJ_pp.22 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 11 } } country_event = KoKi_YJ_pp.8 } #badbad
-            else_if = { limit = { check_variable = { YJ_rng = 12 } } country_event = KoKi_YJ_pp.23 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 13 } } country_event = KoKi_YJ_pp.24 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 14 } } country_event = KoKi_YJ_pp.25 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 15 } } country_event = KoKi_YJ_pp.26 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 16 } } country_event = KoKi_YJ_pp.27 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 17 } } country_event = KoKi_YJ_pp.28 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 18 } } country_event = KoKi_YJ_pp.18 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 19 } } country_event = KoKi_YJ_pp.19 } #goodgood
-            else_if = { limit = { check_variable = { YJ_rng = 20 } } country_event = KoKi_YJ_pp.20 } #bad
-            else_if = { limit = { check_variable = { YJ_rng = 21 } } country_event = KoKi_YJ_pp.29 } #bad
-            else_if = { limit = { check_variable = { YJ_rng = 22 } } country_event = KoKi_YJ_pp.30 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 23 } } country_event = KoKi_YJ_pp.31 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 24 } } country_event = KoKi_YJ_pp.32 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 25 } } country_event = KoKi_YJ_pp.33 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 26 } } country_event = KoKi_YJ_pp.34 } #good
-            else_if = { limit = { check_variable = { YJ_rng = 27 } } country_event = KoKi_YJ_pp.35 } #good
+            if = {
+                limit = { OR = { check_variable = { YJ_rng < 1 } check_variable = { YJ_rng > 27 } } }
+                set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
+                round_variable = YJ_rng
+            }
+            if = { limit = { check_variable = { YJ_rng = 1 } } set_variable = { DGL_pp_reward_id = 1 } } #goodgood
+            else_if = { limit = { check_variable = { YJ_rng = 2 } } set_variable = { DGL_pp_reward_id = 2 } } #goodgood
+            else_if = { limit = { check_variable = { YJ_rng = 3 } } set_variable = { DGL_pp_reward_id = 3 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 4 } } set_variable = { DGL_pp_reward_id = 4 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 5 } } set_variable = { DGL_pp_reward_id = 6 } } #bad
+            else_if = { limit = { check_variable = { YJ_rng = 6 } } set_variable = { DGL_pp_reward_id = 5 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 7 } } set_variable = { DGL_pp_reward_id = 7 } } #bad
+            else_if = { limit = { check_variable = { YJ_rng = 8 } } set_variable = { DGL_pp_reward_id = 9 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 9 } } set_variable = { DGL_pp_reward_id = 21 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 10 } } set_variable = { DGL_pp_reward_id = 22 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 11 } } set_variable = { DGL_pp_reward_id = 8 } } #badbad
+            else_if = { limit = { check_variable = { YJ_rng = 12 } } set_variable = { DGL_pp_reward_id = 23 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 13 } } set_variable = { DGL_pp_reward_id = 24 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 14 } } set_variable = { DGL_pp_reward_id = 25 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 15 } } set_variable = { DGL_pp_reward_id = 26 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 16 } } set_variable = { DGL_pp_reward_id = 27 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 17 } } set_variable = { DGL_pp_reward_id = 28 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 18 } } set_variable = { DGL_pp_reward_id = 18 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 19 } } set_variable = { DGL_pp_reward_id = 19 } } #goodgood
+            else_if = { limit = { check_variable = { YJ_rng = 20 } } set_variable = { DGL_pp_reward_id = 20 } } #bad
+            else_if = { limit = { check_variable = { YJ_rng = 21 } } set_variable = { DGL_pp_reward_id = 29 } } #bad
+            else_if = { limit = { check_variable = { YJ_rng = 22 } } set_variable = { DGL_pp_reward_id = 30 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 23 } } set_variable = { DGL_pp_reward_id = 31 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 24 } } set_variable = { DGL_pp_reward_id = 32 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 25 } } set_variable = { DGL_pp_reward_id = 33 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 26 } } set_variable = { DGL_pp_reward_id = 34 } } #good
+            else_if = { limit = { check_variable = { YJ_rng = 27 } } set_variable = { DGL_pp_reward_id = 35 } } #good
         }
     }
 }

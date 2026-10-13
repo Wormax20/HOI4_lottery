@@ -279,12 +279,26 @@ KoKi_YJ_decisions_categories = {
 		priority = 99999
 	}
 
+	DGL_pp_lottery_toggle = {
+		icon = GFX_decision_generic_form_nation
+		visible = { is_ai = no }
+		cost = 0
+		complete_effect = {
+			hidden_effect = { DGL_pp_lottery_toggle_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
 		KoKi_YJ_decisions_pp = {
 		icon = GFX_decision_generic_form_nation
 		allowed = {
 			always = yes
 		}
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = DGL_pp_lottery_not_pending
+				NOT = { has_country_flag = DGL_pp_lottery_pending }
+			}
 			OR = {
 				hidden_trigger = {
 					is_debug = yes
@@ -302,7 +316,7 @@ KoKi_YJ_decisions_categories = {
 
 		}
 		visible = {
-
+			NOT = { has_country_flag = DGL_pp_lottery_pending }
 		}
 		cost = YJ_country_cost
 		days_remove = 15
@@ -310,26 +324,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				if = {
-					limit = {
-						#懲罰每個秒抽獎的人
-						date < 1937.1.2
-					}
-					country_event = { id = KoKi_YJ_pp.8 }
-				}
-				else = {
-					KoKi_YJ_decisions_pp = yes
-
-					###待更新pp抽獎國家隨機
-					#KoKi_YJ_decisions_pp_RANDOM_COUNTRY = yes
-
-					add_to_variable = {
-						KoKi_YJ_decisions_pp = 1
-					}
-					set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
-					round_variable = YJ_rng
-					log = "value1 : [?YJ_rng]"
-				}
+				DGL_pp_lottery_start_effect = yes
 		    }
 
 		}
@@ -724,21 +719,21 @@ KoKi_YJ_decisions_categories = {
 				limit = { has_idea = YJ_9_ideas }
 				random_list = {
 					seed = random
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = infantry_weapons } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = infantry_weapons } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = infantry_weapons } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = support_tech } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = support_tech } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = support_tech } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = armor } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = armor } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = armor } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = artillery } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = artillery } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = artillery } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = air_equipment } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = air_equipment } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = air_equipment } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = naval_equipment } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = naval_equipment } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = naval_equipment } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = industry } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = industry } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = industry } }
-					1 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = electronics } }
+					3 = { add_tech_bonus = { name = DGL_random_research_bonus bonus = 1.0 uses = 1 category = electronics } }
 					1 = { add_tech_bonus = { name = DGL_random_research_ahead_bonus ahead_reduction = 1 uses = 1 category = electronics } }
 				}
 				hidden_effect = {

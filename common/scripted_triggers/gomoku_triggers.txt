@@ -1,0 +1,31 @@
+# Seat ownership and turn checks are repeated inside effects, not only in GUI.
+gomoku_can_hear_trigger = {
+    is_ai = no
+    OR = {
+        gomoku_is_player_trigger = yes
+        has_country_flag = gomoku_window_open
+    }
+}
+
+gomoku_is_player_trigger = {
+    OR = {
+        has_country_flag = gomoku_first_player
+        has_country_flag = gomoku_second_player
+    }
+}
+
+gomoku_can_play_trigger = {
+    is_ai = no
+    check_variable = { global.gomoku_status = 2 }
+    OR = {
+        AND = {
+            has_country_flag = gomoku_first_player
+            check_variable = { global.gomoku_turn = 1 }
+        }
+        AND = {
+            has_country_flag = gomoku_second_player
+            check_variable = { global.gomoku_mode = 1 }
+            check_variable = { global.gomoku_turn = -1 }
+        }
+    }
+}

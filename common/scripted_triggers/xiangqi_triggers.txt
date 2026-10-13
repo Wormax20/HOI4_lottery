@@ -1,0 +1,31 @@
+# Seat ownership and turn checks are repeated inside effects, not only in GUI.
+xiangqi_can_hear_trigger = {
+    is_ai = no
+    OR = {
+        xiangqi_is_player_trigger = yes
+        has_country_flag = xiangqi_window_open
+    }
+}
+
+xiangqi_is_player_trigger = {
+    OR = {
+        has_country_flag = xiangqi_first_player
+        has_country_flag = xiangqi_second_player
+    }
+}
+
+xiangqi_can_play_trigger = {
+    is_ai = no
+    check_variable = { global.xiangqi_status = 2 }
+    OR = {
+        AND = {
+            has_country_flag = xiangqi_first_player
+            check_variable = { global.xiangqi_turn = 1 }
+        }
+        AND = {
+            has_country_flag = xiangqi_second_player
+            check_variable = { global.xiangqi_mode = 1 }
+            check_variable = { global.xiangqi_turn = -1 }
+        }
+    }
+}

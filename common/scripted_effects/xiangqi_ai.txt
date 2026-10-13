@@ -1,0 +1,93 @@
+# Deterministic one-ply black opponent. No events, sounds, seats or external engine.
+# Legal candidates alone are scored; ties retain the first board-order candidate.
+xiangqi_ai_piece_value = {
+    if = { limit = { check_variable = { xa_piece < 0 } } multiply_temp_variable = { xa_piece = -1 } }
+    set_temp_variable = { xa_value = 0 }
+    if = { limit = { check_variable = { xa_piece = 1 } } set_temp_variable = { xa_value = 100 } }
+    else_if = { limit = { check_variable = { xa_piece = 2 } } set_temp_variable = { xa_value = 400 } }
+    else_if = { limit = { check_variable = { xa_piece = 3 } } set_temp_variable = { xa_value = 200 } }
+    else_if = { limit = { check_variable = { xa_piece = 4 } } set_temp_variable = { xa_value = 900 } }
+    else_if = { limit = { check_variable = { xa_piece = 5 } } set_temp_variable = { xa_value = 450 } }
+    else_if = { limit = { check_variable = { xa_piece = 6 } } set_temp_variable = { xa_value = 200 } }
+    else_if = { limit = { check_variable = { xa_piece = 7 } } set_temp_variable = { xa_value = 20000 } }
+}
+
+xiangqi_ai_score = {
+    set_temp_variable = { xa_saved_from = global.xiangqi_board^xa_from }
+    set_temp_variable = { xa_saved_to = global.xiangqi_board^xa_to }
+    set_temp_variable = { xa_piece = xa_saved_to }
+    xiangqi_ai_piece_value = yes
+    set_temp_variable = { xa_score = xa_value }
+    set_temp_variable = { xa_file = xa_to }
+    modulo_temp_variable = { var = xa_file value = 9 }
+    set_temp_variable = { xa_rank = xa_to }
+    subtract_from_temp_variable = { xa_rank = xa_file }
+    divide_temp_variable = { xa_rank = 9 }
+    subtract_from_temp_variable = { xa_file = 4 }
+    if = { limit = { check_variable = { xa_file < 0 } } multiply_temp_variable = { xa_file = -1 } }
+    if = {
+        limit = { NOT = { check_variable = { xa_saved_from = -7 } } }
+        subtract_from_temp_variable = { xa_score = xa_file }
+        subtract_from_temp_variable = { xa_score = xa_rank }
+    }
+    else = { subtract_from_temp_variable = { xa_score = 10 } }
+    if = {
+        limit = { check_variable = { xa_saved_from = -1 } check_variable = { xa_rank < 5 } }
+        add_to_temp_variable = { xa_score = 12 }
+    }
+    # Detect an attacked landing square in the resulting position, not the old one.
+    set_variable = { global.xiangqi_board^xa_from = 0 }
+    set_variable = { global.xiangqi_board^xa_to = xa_saved_from }
+    set_temp_variable = { xr_a_square = xa_to }
+    set_temp_variable = { xr_a_side = 1 }
+    xiangqi_square_attacked = yes
+    if = {
+        limit = { check_variable = { xr_a_attacked = 1 } NOT = { check_variable = { xa_saved_from = -7 } } }
+        set_temp_variable = { xa_piece = xa_saved_from }
+        xiangqi_ai_piece_value = yes
+        subtract_from_temp_variable = { xa_score = xa_value }
+    }
+    set_variable = { global.xiangqi_board^xa_from = xa_saved_from }
+    set_variable = { global.xiangqi_board^xa_to = xa_saved_to }
+}
+
+xiangqi_ai_move = {
+    set_temp_variable = { xiangqi_move_ok = 0 }
+    if = {
+        limit = { check_variable = { global.xiangqi_status = 2 } check_variable = { global.xiangqi_turn = -1 } }
+        set_temp_variable = { xa_best_score = -100000 }
+        set_temp_variable = { xa_best_from = -1 }
+        set_temp_variable = { xa_best_to = -1 }
+        set_temp_variable = { xa_stop_from = 0 }
+        set_temp_variable = { xa_stop_to = 0 }
+        for_loop_effect = {
+            start = 0 end = 90 value = xa_from break = xa_stop_from
+            if = {
+                limit = { check_variable = { global.xiangqi_board^xa_from < 0 } }
+                for_loop_effect = {
+                    start = 0 end = 90 value = xa_to break = xa_stop_to
+                    set_temp_variable = { xiangqi_from = xa_from }
+                    set_temp_variable = { xiangqi_to = xa_to }
+                    xiangqi_test_move = yes
+                    if = {
+                        limit = { check_variable = { xiangqi_legal_move = 1 } }
+                        xiangqi_ai_score = yes
+                        if = {
+                            limit = { check_variable = { xa_score > xa_best_score } }
+                            set_temp_variable = { xa_best_score = xa_score }
+                            set_temp_variable = { xa_best_from = xa_from }
+                            set_temp_variable = { xa_best_to = xa_to }
+                        }
+                    }
+                }
+            }
+        }
+        if = {
+            limit = { check_variable = { xa_best_from > -1 } }
+            set_temp_variable = { xiangqi_from = xa_best_from }
+            set_temp_variable = { xiangqi_to = xa_best_to }
+            xiangqi_try_move = yes
+        }
+        else = { xiangqi_refresh_status = yes }
+    }
+}

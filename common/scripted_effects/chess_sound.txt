@@ -1,0 +1,69 @@
+# A human move and the immediate AI reply share one cue, using the highest
+# priority result. Audio is local to human participants or an open spectator UI.
+chess_snapshot_capture = {
+    set_temp_variable = { cs_capture = 0 }
+    if = {
+        limit = { NOT = { check_variable = { global.chess_board^chess_to = 0 } } }
+        set_temp_variable = { cs_capture = 1 }
+    }
+    else_if = {
+        limit = {
+            check_variable = { chess_to = global.chess_ep }
+            OR = {
+                check_variable = { global.chess_board^chess_from = 1 }
+                check_variable = { global.chess_board^chess_from = -1 }
+            }
+        }
+        set_temp_variable = { cs_capture = 1 }
+    }
+}
+
+chess_note_move_sound = {
+    if = {
+        limit = { check_variable = { cs_sound < 1 } }
+        set_temp_variable = { cs_sound = 1 }
+    }
+    if = {
+        limit = { check_variable = { cs_capture = 1 } check_variable = { cs_sound < 2 } }
+        set_temp_variable = { cs_sound = 2 }
+    }
+    if = {
+        limit = { check_variable = { global.chess_in_check = 1 } check_variable = { cs_sound < 3 } }
+        set_temp_variable = { cs_sound = 3 }
+    }
+    if = {
+        limit = { check_variable = { global.chess_status > 2 } }
+        set_temp_variable = { cs_sound = 4 }
+    }
+}
+
+chess_play_action_sound = {
+    if = {
+        limit = { check_variable = { cs_sound = 1 } }
+        every_country = {
+            limit = { chess_can_hear_trigger = yes }
+            scoped_sound_effect = chess_move
+        }
+    }
+    else_if = {
+        limit = { check_variable = { cs_sound = 2 } }
+        every_country = {
+            limit = { chess_can_hear_trigger = yes }
+            scoped_sound_effect = chess_capture
+        }
+    }
+    else_if = {
+        limit = { check_variable = { cs_sound = 3 } }
+        every_country = {
+            limit = { chess_can_hear_trigger = yes }
+            scoped_sound_effect = chess_check
+        }
+    }
+    else_if = {
+        limit = { check_variable = { cs_sound = 4 } }
+        every_country = {
+            limit = { chess_can_hear_trigger = yes }
+            scoped_sound_effect = chess_game_over
+        }
+    }
+}

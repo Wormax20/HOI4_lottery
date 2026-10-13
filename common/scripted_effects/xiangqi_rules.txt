@@ -1,0 +1,415 @@
+# Xiangqi: a1=0, i10=89; red positive, black negative.
+# 1 pawn, 2 horse, 3 elephant, 4 chariot, 5 cannon, 6 advisor, 7 general.
+# Local movement/check rules; perpetual-check/chase adjudication is not automatic.
+# Public inputs: temporary xiangqi_from/to. Test returns xiangqi_legal_move.
+# Scratch namespaces xr_g (geometry), xr_a (attacks), xr_m (move), xr_s (status).
+
+xiangqi_setup_board = {
+    clear_array = global.xiangqi_board
+    resize_array = { global.xiangqi_board = 90 }
+    set_variable = { global.xiangqi_board^0 = 4 }
+    set_variable = { global.xiangqi_board^1 = 2 }
+    set_variable = { global.xiangqi_board^2 = 3 }
+    set_variable = { global.xiangqi_board^3 = 6 }
+    set_variable = { global.xiangqi_board^4 = 7 }
+    set_variable = { global.xiangqi_board^5 = 6 }
+    set_variable = { global.xiangqi_board^6 = 3 }
+    set_variable = { global.xiangqi_board^7 = 2 }
+    set_variable = { global.xiangqi_board^8 = 4 }
+    set_variable = { global.xiangqi_board^19 = 5 }
+    set_variable = { global.xiangqi_board^25 = 5 }
+    set_variable = { global.xiangqi_board^27 = 1 }
+    set_variable = { global.xiangqi_board^29 = 1 }
+    set_variable = { global.xiangqi_board^31 = 1 }
+    set_variable = { global.xiangqi_board^33 = 1 }
+    set_variable = { global.xiangqi_board^35 = 1 }
+    set_temp_variable = { xr_setup_break = 0 }
+    for_loop_effect = {
+        start = 0 end = 36 value = xr_setup_from break = xr_setup_break
+        set_temp_variable = { xr_setup_to = 89 }
+        subtract_from_temp_variable = { xr_setup_to = xr_setup_from }
+        set_temp_variable = { xr_setup_piece = global.xiangqi_board^xr_setup_from }
+        multiply_temp_variable = { xr_setup_piece = -1 }
+        set_variable = { global.xiangqi_board^xr_setup_to = xr_setup_piece }
+    }
+    set_variable = { global.xiangqi_turn = 1 }
+    set_variable = { global.xiangqi_status = 2 }
+    set_variable = { global.xiangqi_ply = 0 }
+    set_variable = { global.xiangqi_selected = -1 }
+    set_variable = { global.xiangqi_last_from = -1 }
+    set_variable = { global.xiangqi_last_to = -1 }
+    set_variable = { global.xiangqi_in_check = 0 }
+    clear_array = global.xiangqi_legal
+    resize_array = { global.xiangqi_legal = 90 }
+    clear_array = global.xiangqi_frames
+    resize_array = { global.xiangqi_frames = 90 }
+    xiangqi_refresh_frames = yes
+}
+
+xiangqi_refresh_frames = {
+    set_temp_variable = { xr_f_break = 0 }
+    for_loop_effect = {
+        start = 0 end = 90 value = xr_f_square break = xr_f_break
+        set_temp_variable = { xr_f_piece = global.xiangqi_board^xr_f_square }
+        set_temp_variable = { xr_f_frame = 1 }
+        if = {
+            limit = { check_variable = { xr_f_piece > 0 } }
+            set_temp_variable = { xr_f_frame = xr_f_piece }
+            add_to_temp_variable = { xr_f_frame = 1 }
+        }
+        else_if = {
+            limit = { check_variable = { xr_f_piece < 0 } }
+            set_temp_variable = { xr_f_frame = xr_f_piece }
+            multiply_temp_variable = { xr_f_frame = -1 }
+            add_to_temp_variable = { xr_f_frame = 8 }
+        }
+        set_variable = { global.xiangqi_frames^xr_f_square = xr_f_frame }
+    }
+}
+
+# Geometric movement. Inputs xr_g_from/to/side and xr_g_attack (0=move,1=attack).
+# The attack mode enables a general's open-file threat against the other general.
+# Ownership, board bounds and self-check are validated by the public move effect.
+xiangqi_geometry = {
+    set_temp_variable = { xr_g_allowed = 0 }
+    set_temp_variable = { xr_g_type = global.xiangqi_board^xr_g_from }
+    multiply_temp_variable = { xr_g_type = xr_g_side }
+    set_temp_variable = { xr_g_target = global.xiangqi_board^xr_g_to }
+    set_temp_variable = { xr_g_fx = xr_g_from }
+    modulo_temp_variable = { var = xr_g_fx value = 9 }
+    set_temp_variable = { xr_g_fy = xr_g_from }
+    subtract_from_temp_variable = { xr_g_fy = xr_g_fx }
+    divide_temp_variable = { xr_g_fy = 9 }
+    set_temp_variable = { xr_g_tx = xr_g_to }
+    modulo_temp_variable = { var = xr_g_tx value = 9 }
+    set_temp_variable = { xr_g_ty = xr_g_to }
+    subtract_from_temp_variable = { xr_g_ty = xr_g_tx }
+    divide_temp_variable = { xr_g_ty = 9 }
+    set_temp_variable = { xr_g_dx = xr_g_tx }
+    subtract_from_temp_variable = { xr_g_dx = xr_g_fx }
+    set_temp_variable = { xr_g_dy = xr_g_ty }
+    subtract_from_temp_variable = { xr_g_dy = xr_g_fy }
+    set_temp_variable = { xr_g_ax = xr_g_dx }
+    if = { limit = { check_variable = { xr_g_ax < 0 } } multiply_temp_variable = { xr_g_ax = -1 } }
+    set_temp_variable = { xr_g_ay = xr_g_dy }
+    if = { limit = { check_variable = { xr_g_ay < 0 } } multiply_temp_variable = { xr_g_ay = -1 } }
+    if = {
+        limit = { NOT = { check_variable = { xr_g_from = xr_g_to } } }
+        if = {
+            limit = { check_variable = { xr_g_type = 1 } }
+            if = {
+                limit = { check_variable = { xr_g_dx = 0 } check_variable = { xr_g_dy = xr_g_side } }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+            if = {
+                limit = {
+                    check_variable = { xr_g_ax = 1 } check_variable = { xr_g_dy = 0 }
+                    OR = {
+                        AND = { check_variable = { xr_g_side = 1 } check_variable = { xr_g_fy > 4 } }
+                        AND = { check_variable = { xr_g_side = -1 } check_variable = { xr_g_fy < 5 } }
+                    }
+                }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+        }
+        else_if = {
+            limit = {
+                check_variable = { xr_g_type = 2 }
+                OR = {
+                    AND = { check_variable = { xr_g_ax = 2 } check_variable = { xr_g_ay = 1 } }
+                    AND = { check_variable = { xr_g_ax = 1 } check_variable = { xr_g_ay = 2 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { xr_g_ax = 2 } }
+                set_temp_variable = { xr_g_leg = xr_g_dx }
+                divide_temp_variable = { xr_g_leg = 2 }
+            }
+            else = {
+                set_temp_variable = { xr_g_leg = xr_g_dy }
+                divide_temp_variable = { xr_g_leg = 2 }
+                multiply_temp_variable = { xr_g_leg = 9 }
+            }
+            add_to_temp_variable = { xr_g_leg = xr_g_from }
+            if = { limit = { check_variable = { global.xiangqi_board^xr_g_leg = 0 } } set_temp_variable = { xr_g_allowed = 1 } }
+        }
+        else_if = {
+            limit = {
+                check_variable = { xr_g_type = 3 }
+                check_variable = { xr_g_ax = 2 } check_variable = { xr_g_ay = 2 }
+                OR = {
+                    AND = { check_variable = { xr_g_side = 1 } check_variable = { xr_g_ty < 5 } }
+                    AND = { check_variable = { xr_g_side = -1 } check_variable = { xr_g_ty > 4 } }
+                }
+            }
+            set_temp_variable = { xr_g_eye = xr_g_dy }
+            multiply_temp_variable = { xr_g_eye = 9 }
+            add_to_temp_variable = { xr_g_eye = xr_g_dx }
+            divide_temp_variable = { xr_g_eye = 2 }
+            add_to_temp_variable = { xr_g_eye = xr_g_from }
+            if = { limit = { check_variable = { global.xiangqi_board^xr_g_eye = 0 } } set_temp_variable = { xr_g_allowed = 1 } }
+        }
+        else_if = {
+            limit = {
+                OR = { check_variable = { xr_g_type = 6 } check_variable = { xr_g_type = 7 } }
+                check_variable = { xr_g_tx > 2 } check_variable = { xr_g_tx < 6 }
+                OR = {
+                    AND = { check_variable = { xr_g_side = 1 } check_variable = { xr_g_ty < 3 } }
+                    AND = { check_variable = { xr_g_side = -1 } check_variable = { xr_g_ty > 6 } }
+                }
+            }
+            if = {
+                limit = { check_variable = { xr_g_type = 6 } check_variable = { xr_g_ax = 1 } check_variable = { xr_g_ay = 1 } }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+            if = {
+                limit = {
+                    check_variable = { xr_g_type = 7 }
+                    OR = {
+                        AND = { check_variable = { xr_g_ax = 1 } check_variable = { xr_g_ay = 0 } }
+                        AND = { check_variable = { xr_g_ax = 0 } check_variable = { xr_g_ay = 1 } }
+                    }
+                }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+        }
+        # Rook/cannon lines and the flying-general rule share a screen counter.
+        set_temp_variable = { xr_g_target_side = xr_g_target }
+        multiply_temp_variable = { xr_g_target_side = xr_g_side }
+        if = {
+            limit = {
+                OR = { check_variable = { xr_g_dx = 0 } check_variable = { xr_g_dy = 0 } }
+                OR = {
+                    check_variable = { xr_g_type = 4 }
+                    check_variable = { xr_g_type = 5 }
+                    AND = {
+                        check_variable = { xr_g_type = 7 } check_variable = { xr_g_attack = 1 }
+                        check_variable = { xr_g_dx = 0 } check_variable = { xr_g_target_side = -7 }
+                    }
+                }
+            }
+            set_temp_variable = { xr_g_step = 0 }
+            if = { limit = { check_variable = { xr_g_dx > 0 } } set_temp_variable = { xr_g_step = 1 } }
+            if = { limit = { check_variable = { xr_g_dx < 0 } } set_temp_variable = { xr_g_step = -1 } }
+            if = { limit = { check_variable = { xr_g_dy > 0 } } set_temp_variable = { xr_g_step = 9 } }
+            if = { limit = { check_variable = { xr_g_dy < 0 } } set_temp_variable = { xr_g_step = -9 } }
+            set_temp_variable = { xr_g_cursor = xr_g_from }
+            add_to_temp_variable = { xr_g_cursor = xr_g_step }
+            set_temp_variable = { xr_g_screens = 0 }
+            set_temp_variable = { xr_g_stop = 0 }
+            while_loop_effect = {
+                break = xr_g_stop
+                limit = {
+                    NOT = { check_variable = { xr_g_cursor = xr_g_to } }
+                    check_variable = { xr_g_screens < 2 }
+                }
+                if = {
+                    limit = { NOT = { check_variable = { global.xiangqi_board^xr_g_cursor = 0 } } }
+                    add_to_temp_variable = { xr_g_screens = 1 }
+                }
+                add_to_temp_variable = { xr_g_cursor = xr_g_step }
+            }
+            if = {
+                limit = {
+                    check_variable = { xr_g_screens = 0 }
+                    OR = {
+                        check_variable = { xr_g_type = 4 }
+                        check_variable = { xr_g_type = 7 }
+                        AND = { check_variable = { xr_g_type = 5 } check_variable = { xr_g_target = 0 } }
+                    }
+                }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+            if = {
+                limit = {
+                    check_variable = { xr_g_type = 5 } check_variable = { xr_g_screens = 1 }
+                    NOT = { check_variable = { xr_g_target = 0 } }
+                }
+                set_temp_variable = { xr_g_allowed = 1 }
+            }
+        }
+    }
+}
+
+# Input xr_a_square, xr_a_side; output xr_a_attacked. No persistent changes.
+xiangqi_square_attacked = {
+    set_temp_variable = { xr_a_attacked = 0 }
+    for_loop_effect = {
+        start = 0 end = 90 value = xr_a_from break = xr_a_attacked
+        set_temp_variable = { xr_a_piece = global.xiangqi_board^xr_a_from }
+        multiply_temp_variable = { xr_a_piece = xr_a_side }
+        if = {
+            limit = { check_variable = { xr_a_piece > 0 } }
+            set_temp_variable = { xr_g_from = xr_a_from }
+            set_temp_variable = { xr_g_to = xr_a_square }
+            set_temp_variable = { xr_g_side = xr_a_side }
+            set_temp_variable = { xr_g_attack = 1 }
+            xiangqi_geometry = yes
+            if = { limit = { check_variable = { xr_g_allowed = 1 } } set_temp_variable = { xr_a_attacked = 1 } }
+        }
+    }
+}
+
+xiangqi_test_move = {
+    set_temp_variable = { xiangqi_legal_move = 0 }
+    if = {
+        limit = {
+            check_variable = { global.xiangqi_board^num = 90 }
+            check_variable = { xiangqi_from > -1 } check_variable = { xiangqi_from < 90 }
+            check_variable = { xiangqi_to > -1 } check_variable = { xiangqi_to < 90 }
+            NOT = { check_variable = { xiangqi_from = xiangqi_to } }
+            OR = { check_variable = { global.xiangqi_turn = 1 } check_variable = { global.xiangqi_turn = -1 } }
+        }
+        set_temp_variable = { xr_m_piece = global.xiangqi_board^xiangqi_from }
+        set_temp_variable = { xr_m_target = global.xiangqi_board^xiangqi_to }
+        set_temp_variable = { xr_m_type = xr_m_piece }
+        multiply_temp_variable = { xr_m_type = global.xiangqi_turn }
+        set_temp_variable = { xr_m_target_side = xr_m_target }
+        multiply_temp_variable = { xr_m_target_side = global.xiangqi_turn }
+        if = {
+            limit = {
+                check_variable = { xr_m_type > 0 } check_variable = { xr_m_target_side < 1 }
+                NOT = { check_variable = { xr_m_target_side = -7 } }
+            }
+            set_temp_variable = { xr_g_from = xiangqi_from }
+            set_temp_variable = { xr_g_to = xiangqi_to }
+            set_temp_variable = { xr_g_side = global.xiangqi_turn }
+            set_temp_variable = { xr_g_attack = 0 }
+            xiangqi_geometry = yes
+            if = {
+                limit = { check_variable = { xr_g_allowed = 1 } }
+                set_variable = { global.xiangqi_board^xiangqi_from = 0 }
+                set_variable = { global.xiangqi_board^xiangqi_to = xr_m_piece }
+                set_temp_variable = { xr_m_king = global.xiangqi_turn }
+                multiply_temp_variable = { xr_m_king = 7 }
+                set_temp_variable = { xr_m_found = 0 }
+                for_loop_effect = {
+                    start = 0 end = 90 value = xr_m_find break = xr_m_found
+                    if = {
+                        limit = { check_variable = { global.xiangqi_board^xr_m_find = xr_m_king } }
+                        set_temp_variable = { xr_m_found = 1 }
+                        set_temp_variable = { xr_a_square = xr_m_find }
+                    }
+                }
+                if = {
+                    limit = { check_variable = { xr_m_found = 1 } }
+                    set_temp_variable = { xr_a_side = global.xiangqi_turn }
+                    multiply_temp_variable = { xr_a_side = -1 }
+                    xiangqi_square_attacked = yes
+                    if = { limit = { check_variable = { xr_a_attacked = 0 } } set_temp_variable = { xiangqi_legal_move = 1 } }
+                }
+                set_variable = { global.xiangqi_board^xiangqi_from = xr_m_piece }
+                set_variable = { global.xiangqi_board^xiangqi_to = xr_m_target }
+            }
+        }
+    }
+}
+
+xiangqi_build_legal = {
+    clear_array = global.xiangqi_legal
+    resize_array = { global.xiangqi_legal = 90 }
+    set_temp_variable = { xr_b_saved_to = xiangqi_to }
+    set_temp_variable = { xr_b_stop = 0 }
+    for_loop_effect = {
+        start = 0 end = 90 value = xr_b_to break = xr_b_stop
+        set_temp_variable = { xiangqi_to = xr_b_to }
+        xiangqi_test_move = yes
+        set_variable = { global.xiangqi_legal^xr_b_to = xiangqi_legal_move }
+    }
+    set_temp_variable = { xiangqi_to = xr_b_saved_to }
+}
+
+xiangqi_select_square = {
+    if = {
+        limit = {
+            check_variable = { global.xiangqi_status = 2 }
+            check_variable = { xiangqi_square > -1 } check_variable = { xiangqi_square < 90 }
+        }
+        set_temp_variable = { xr_select_piece = global.xiangqi_board^xiangqi_square }
+        multiply_temp_variable = { xr_select_piece = global.xiangqi_turn }
+        if = {
+            limit = { check_variable = { xr_select_piece > 0 } }
+            set_variable = { global.xiangqi_selected = xiangqi_square }
+            set_temp_variable = { xr_select_saved_from = xiangqi_from }
+            set_temp_variable = { xiangqi_from = xiangqi_square }
+            xiangqi_build_legal = yes
+            set_temp_variable = { xiangqi_from = xr_select_saved_from }
+        }
+    }
+}
+
+xiangqi_try_move = {
+    set_temp_variable = { xiangqi_move_ok = 0 }
+    set_temp_variable = { xiangqi_captured = 0 }
+    if = {
+        limit = { check_variable = { global.xiangqi_status = 2 } }
+        xiangqi_test_move = yes
+        if = {
+            limit = { check_variable = { xiangqi_legal_move = 1 } }
+            set_temp_variable = { xiangqi_captured = xr_m_target }
+            set_variable = { global.xiangqi_board^xiangqi_from = 0 }
+            set_variable = { global.xiangqi_board^xiangqi_to = xr_m_piece }
+            set_variable = { global.xiangqi_last_from = xiangqi_from }
+            set_variable = { global.xiangqi_last_to = xiangqi_to }
+            set_variable = { global.xiangqi_selected = -1 }
+            clear_array = global.xiangqi_legal
+            resize_array = { global.xiangqi_legal = 90 }
+            add_to_variable = { global.xiangqi_ply = 1 }
+            multiply_variable = { global.xiangqi_turn = -1 }
+            xiangqi_refresh_status = yes
+            xiangqi_refresh_frames = yes
+            set_temp_variable = { xiangqi_move_ok = 1 }
+        }
+    }
+}
+
+xiangqi_refresh_status = {
+    set_temp_variable = { xr_s_saved_from = xiangqi_from }
+    set_temp_variable = { xr_s_saved_to = xiangqi_to }
+    set_variable = { global.xiangqi_status = 2 }
+    set_variable = { global.xiangqi_in_check = 0 }
+    set_temp_variable = { xr_s_king = global.xiangqi_turn }
+    multiply_temp_variable = { xr_s_king = 7 }
+    set_temp_variable = { xr_s_found = 0 }
+    for_loop_effect = {
+        start = 0 end = 90 value = xr_s_square break = xr_s_found
+        if = {
+            limit = { check_variable = { global.xiangqi_board^xr_s_square = xr_s_king } }
+            set_temp_variable = { xr_s_found = 1 }
+            set_temp_variable = { xr_a_square = xr_s_square }
+        }
+    }
+    if = {
+        limit = { check_variable = { xr_s_found = 1 } }
+        set_temp_variable = { xr_a_side = global.xiangqi_turn }
+        multiply_temp_variable = { xr_a_side = -1 }
+        xiangqi_square_attacked = yes
+        set_variable = { global.xiangqi_in_check = xr_a_attacked }
+    }
+    set_temp_variable = { xr_s_has_move = 0 }
+    for_loop_effect = {
+        start = 0 end = 90 value = xr_s_from break = xr_s_has_move
+        set_temp_variable = { xr_s_piece = global.xiangqi_board^xr_s_from }
+        multiply_temp_variable = { xr_s_piece = global.xiangqi_turn }
+        if = {
+            limit = { check_variable = { xr_s_piece > 0 } }
+            for_loop_effect = {
+                start = 0 end = 90 value = xr_s_to break = xr_s_has_move
+                set_temp_variable = { xiangqi_from = xr_s_from }
+                set_temp_variable = { xiangqi_to = xr_s_to }
+                xiangqi_test_move = yes
+                if = { limit = { check_variable = { xiangqi_legal_move = 1 } } set_temp_variable = { xr_s_has_move = 1 } }
+            }
+        }
+    }
+    if = {
+        limit = { check_variable = { xr_s_has_move = 0 } }
+        if = {
+            limit = { check_variable = { global.xiangqi_turn = 1 } }
+            set_variable = { global.xiangqi_status = 4 }
+        }
+        else = { set_variable = { global.xiangqi_status = 3 } }
+    }
+    set_temp_variable = { xiangqi_from = xr_s_saved_from }
+    set_temp_variable = { xiangqi_to = xr_s_saved_to }
+}

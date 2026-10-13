@@ -1,0 +1,1651 @@
+scripted_gui = {
+	chess_gui = {
+		context_type = player_context
+		window_name = "chess_window"
+		ai_enabled = { always = no }
+		visible = { has_country_flag = chess_window_open }
+		effects = {
+			close_click = { chess_close_window = yes }
+			create_pvp_click = { chess_create_pvp = yes }
+			create_ai_click = { chess_create_ai = yes }
+			join_pvp_click = { chess_join_pvp = yes }
+			resign_click = { chess_resign = yes }
+			offer_draw_click = { chess_offer_draw = yes }
+			accept_draw_click = { chess_accept_draw = yes }
+			end_match_click = { chess_end_match = yes }
+			chess_nav_chess_click = { chess_open_window = yes }
+			chess_nav_gomoku_click = { gomoku_open_window = yes }
+			chess_nav_xiangqi_click = { xiangqi_open_window = yes }
+			promote_queen_click = {
+				if = {
+					limit = { chess_can_play_trigger = yes }
+					set_variable = { global.chess_promotion = 5 }
+					add_to_variable = { global.chess_revision = 1 }
+				}
+			}
+			promote_rook_click = {
+				if = {
+					limit = { chess_can_play_trigger = yes }
+					set_variable = { global.chess_promotion = 4 }
+					add_to_variable = { global.chess_revision = 1 }
+				}
+			}
+			promote_bishop_click = {
+				if = {
+					limit = { chess_can_play_trigger = yes }
+					set_variable = { global.chess_promotion = 3 }
+					add_to_variable = { global.chess_revision = 1 }
+				}
+			}
+			promote_knight_click = {
+				if = {
+					limit = { chess_can_play_trigger = yes }
+					set_variable = { global.chess_promotion = 2 }
+					add_to_variable = { global.chess_revision = 1 }
+				}
+			}
+			square_0_click = {
+				set_temp_variable = { chess_square = 0 }
+				chess_square_click = yes
+			}
+			square_1_click = {
+				set_temp_variable = { chess_square = 1 }
+				chess_square_click = yes
+			}
+			square_2_click = {
+				set_temp_variable = { chess_square = 2 }
+				chess_square_click = yes
+			}
+			square_3_click = {
+				set_temp_variable = { chess_square = 3 }
+				chess_square_click = yes
+			}
+			square_4_click = {
+				set_temp_variable = { chess_square = 4 }
+				chess_square_click = yes
+			}
+			square_5_click = {
+				set_temp_variable = { chess_square = 5 }
+				chess_square_click = yes
+			}
+			square_6_click = {
+				set_temp_variable = { chess_square = 6 }
+				chess_square_click = yes
+			}
+			square_7_click = {
+				set_temp_variable = { chess_square = 7 }
+				chess_square_click = yes
+			}
+			square_8_click = {
+				set_temp_variable = { chess_square = 8 }
+				chess_square_click = yes
+			}
+			square_9_click = {
+				set_temp_variable = { chess_square = 9 }
+				chess_square_click = yes
+			}
+			square_10_click = {
+				set_temp_variable = { chess_square = 10 }
+				chess_square_click = yes
+			}
+			square_11_click = {
+				set_temp_variable = { chess_square = 11 }
+				chess_square_click = yes
+			}
+			square_12_click = {
+				set_temp_variable = { chess_square = 12 }
+				chess_square_click = yes
+			}
+			square_13_click = {
+				set_temp_variable = { chess_square = 13 }
+				chess_square_click = yes
+			}
+			square_14_click = {
+				set_temp_variable = { chess_square = 14 }
+				chess_square_click = yes
+			}
+			square_15_click = {
+				set_temp_variable = { chess_square = 15 }
+				chess_square_click = yes
+			}
+			square_16_click = {
+				set_temp_variable = { chess_square = 16 }
+				chess_square_click = yes
+			}
+			square_17_click = {
+				set_temp_variable = { chess_square = 17 }
+				chess_square_click = yes
+			}
+			square_18_click = {
+				set_temp_variable = { chess_square = 18 }
+				chess_square_click = yes
+			}
+			square_19_click = {
+				set_temp_variable = { chess_square = 19 }
+				chess_square_click = yes
+			}
+			square_20_click = {
+				set_temp_variable = { chess_square = 20 }
+				chess_square_click = yes
+			}
+			square_21_click = {
+				set_temp_variable = { chess_square = 21 }
+				chess_square_click = yes
+			}
+			square_22_click = {
+				set_temp_variable = { chess_square = 22 }
+				chess_square_click = yes
+			}
+			square_23_click = {
+				set_temp_variable = { chess_square = 23 }
+				chess_square_click = yes
+			}
+			square_24_click = {
+				set_temp_variable = { chess_square = 24 }
+				chess_square_click = yes
+			}
+			square_25_click = {
+				set_temp_variable = { chess_square = 25 }
+				chess_square_click = yes
+			}
+			square_26_click = {
+				set_temp_variable = { chess_square = 26 }
+				chess_square_click = yes
+			}
+			square_27_click = {
+				set_temp_variable = { chess_square = 27 }
+				chess_square_click = yes
+			}
+			square_28_click = {
+				set_temp_variable = { chess_square = 28 }
+				chess_square_click = yes
+			}
+			square_29_click = {
+				set_temp_variable = { chess_square = 29 }
+				chess_square_click = yes
+			}
+			square_30_click = {
+				set_temp_variable = { chess_square = 30 }
+				chess_square_click = yes
+			}
+			square_31_click = {
+				set_temp_variable = { chess_square = 31 }
+				chess_square_click = yes
+			}
+			square_32_click = {
+				set_temp_variable = { chess_square = 32 }
+				chess_square_click = yes
+			}
+			square_33_click = {
+				set_temp_variable = { chess_square = 33 }
+				chess_square_click = yes
+			}
+			square_34_click = {
+				set_temp_variable = { chess_square = 34 }
+				chess_square_click = yes
+			}
+			square_35_click = {
+				set_temp_variable = { chess_square = 35 }
+				chess_square_click = yes
+			}
+			square_36_click = {
+				set_temp_variable = { chess_square = 36 }
+				chess_square_click = yes
+			}
+			square_37_click = {
+				set_temp_variable = { chess_square = 37 }
+				chess_square_click = yes
+			}
+			square_38_click = {
+				set_temp_variable = { chess_square = 38 }
+				chess_square_click = yes
+			}
+			square_39_click = {
+				set_temp_variable = { chess_square = 39 }
+				chess_square_click = yes
+			}
+			square_40_click = {
+				set_temp_variable = { chess_square = 40 }
+				chess_square_click = yes
+			}
+			square_41_click = {
+				set_temp_variable = { chess_square = 41 }
+				chess_square_click = yes
+			}
+			square_42_click = {
+				set_temp_variable = { chess_square = 42 }
+				chess_square_click = yes
+			}
+			square_43_click = {
+				set_temp_variable = { chess_square = 43 }
+				chess_square_click = yes
+			}
+			square_44_click = {
+				set_temp_variable = { chess_square = 44 }
+				chess_square_click = yes
+			}
+			square_45_click = {
+				set_temp_variable = { chess_square = 45 }
+				chess_square_click = yes
+			}
+			square_46_click = {
+				set_temp_variable = { chess_square = 46 }
+				chess_square_click = yes
+			}
+			square_47_click = {
+				set_temp_variable = { chess_square = 47 }
+				chess_square_click = yes
+			}
+			square_48_click = {
+				set_temp_variable = { chess_square = 48 }
+				chess_square_click = yes
+			}
+			square_49_click = {
+				set_temp_variable = { chess_square = 49 }
+				chess_square_click = yes
+			}
+			square_50_click = {
+				set_temp_variable = { chess_square = 50 }
+				chess_square_click = yes
+			}
+			square_51_click = {
+				set_temp_variable = { chess_square = 51 }
+				chess_square_click = yes
+			}
+			square_52_click = {
+				set_temp_variable = { chess_square = 52 }
+				chess_square_click = yes
+			}
+			square_53_click = {
+				set_temp_variable = { chess_square = 53 }
+				chess_square_click = yes
+			}
+			square_54_click = {
+				set_temp_variable = { chess_square = 54 }
+				chess_square_click = yes
+			}
+			square_55_click = {
+				set_temp_variable = { chess_square = 55 }
+				chess_square_click = yes
+			}
+			square_56_click = {
+				set_temp_variable = { chess_square = 56 }
+				chess_square_click = yes
+			}
+			square_57_click = {
+				set_temp_variable = { chess_square = 57 }
+				chess_square_click = yes
+			}
+			square_58_click = {
+				set_temp_variable = { chess_square = 58 }
+				chess_square_click = yes
+			}
+			square_59_click = {
+				set_temp_variable = { chess_square = 59 }
+				chess_square_click = yes
+			}
+			square_60_click = {
+				set_temp_variable = { chess_square = 60 }
+				chess_square_click = yes
+			}
+			square_61_click = {
+				set_temp_variable = { chess_square = 61 }
+				chess_square_click = yes
+			}
+			square_62_click = {
+				set_temp_variable = { chess_square = 62 }
+				chess_square_click = yes
+			}
+			square_63_click = {
+				set_temp_variable = { chess_square = 63 }
+				chess_square_click = yes
+			}
+			square_0_black_click = {
+				set_temp_variable = { chess_square = 0 }
+				chess_square_click = yes
+			}
+			square_1_black_click = {
+				set_temp_variable = { chess_square = 1 }
+				chess_square_click = yes
+			}
+			square_2_black_click = {
+				set_temp_variable = { chess_square = 2 }
+				chess_square_click = yes
+			}
+			square_3_black_click = {
+				set_temp_variable = { chess_square = 3 }
+				chess_square_click = yes
+			}
+			square_4_black_click = {
+				set_temp_variable = { chess_square = 4 }
+				chess_square_click = yes
+			}
+			square_5_black_click = {
+				set_temp_variable = { chess_square = 5 }
+				chess_square_click = yes
+			}
+			square_6_black_click = {
+				set_temp_variable = { chess_square = 6 }
+				chess_square_click = yes
+			}
+			square_7_black_click = {
+				set_temp_variable = { chess_square = 7 }
+				chess_square_click = yes
+			}
+			square_8_black_click = {
+				set_temp_variable = { chess_square = 8 }
+				chess_square_click = yes
+			}
+			square_9_black_click = {
+				set_temp_variable = { chess_square = 9 }
+				chess_square_click = yes
+			}
+			square_10_black_click = {
+				set_temp_variable = { chess_square = 10 }
+				chess_square_click = yes
+			}
+			square_11_black_click = {
+				set_temp_variable = { chess_square = 11 }
+				chess_square_click = yes
+			}
+			square_12_black_click = {
+				set_temp_variable = { chess_square = 12 }
+				chess_square_click = yes
+			}
+			square_13_black_click = {
+				set_temp_variable = { chess_square = 13 }
+				chess_square_click = yes
+			}
+			square_14_black_click = {
+				set_temp_variable = { chess_square = 14 }
+				chess_square_click = yes
+			}
+			square_15_black_click = {
+				set_temp_variable = { chess_square = 15 }
+				chess_square_click = yes
+			}
+			square_16_black_click = {
+				set_temp_variable = { chess_square = 16 }
+				chess_square_click = yes
+			}
+			square_17_black_click = {
+				set_temp_variable = { chess_square = 17 }
+				chess_square_click = yes
+			}
+			square_18_black_click = {
+				set_temp_variable = { chess_square = 18 }
+				chess_square_click = yes
+			}
+			square_19_black_click = {
+				set_temp_variable = { chess_square = 19 }
+				chess_square_click = yes
+			}
+			square_20_black_click = {
+				set_temp_variable = { chess_square = 20 }
+				chess_square_click = yes
+			}
+			square_21_black_click = {
+				set_temp_variable = { chess_square = 21 }
+				chess_square_click = yes
+			}
+			square_22_black_click = {
+				set_temp_variable = { chess_square = 22 }
+				chess_square_click = yes
+			}
+			square_23_black_click = {
+				set_temp_variable = { chess_square = 23 }
+				chess_square_click = yes
+			}
+			square_24_black_click = {
+				set_temp_variable = { chess_square = 24 }
+				chess_square_click = yes
+			}
+			square_25_black_click = {
+				set_temp_variable = { chess_square = 25 }
+				chess_square_click = yes
+			}
+			square_26_black_click = {
+				set_temp_variable = { chess_square = 26 }
+				chess_square_click = yes
+			}
+			square_27_black_click = {
+				set_temp_variable = { chess_square = 27 }
+				chess_square_click = yes
+			}
+			square_28_black_click = {
+				set_temp_variable = { chess_square = 28 }
+				chess_square_click = yes
+			}
+			square_29_black_click = {
+				set_temp_variable = { chess_square = 29 }
+				chess_square_click = yes
+			}
+			square_30_black_click = {
+				set_temp_variable = { chess_square = 30 }
+				chess_square_click = yes
+			}
+			square_31_black_click = {
+				set_temp_variable = { chess_square = 31 }
+				chess_square_click = yes
+			}
+			square_32_black_click = {
+				set_temp_variable = { chess_square = 32 }
+				chess_square_click = yes
+			}
+			square_33_black_click = {
+				set_temp_variable = { chess_square = 33 }
+				chess_square_click = yes
+			}
+			square_34_black_click = {
+				set_temp_variable = { chess_square = 34 }
+				chess_square_click = yes
+			}
+			square_35_black_click = {
+				set_temp_variable = { chess_square = 35 }
+				chess_square_click = yes
+			}
+			square_36_black_click = {
+				set_temp_variable = { chess_square = 36 }
+				chess_square_click = yes
+			}
+			square_37_black_click = {
+				set_temp_variable = { chess_square = 37 }
+				chess_square_click = yes
+			}
+			square_38_black_click = {
+				set_temp_variable = { chess_square = 38 }
+				chess_square_click = yes
+			}
+			square_39_black_click = {
+				set_temp_variable = { chess_square = 39 }
+				chess_square_click = yes
+			}
+			square_40_black_click = {
+				set_temp_variable = { chess_square = 40 }
+				chess_square_click = yes
+			}
+			square_41_black_click = {
+				set_temp_variable = { chess_square = 41 }
+				chess_square_click = yes
+			}
+			square_42_black_click = {
+				set_temp_variable = { chess_square = 42 }
+				chess_square_click = yes
+			}
+			square_43_black_click = {
+				set_temp_variable = { chess_square = 43 }
+				chess_square_click = yes
+			}
+			square_44_black_click = {
+				set_temp_variable = { chess_square = 44 }
+				chess_square_click = yes
+			}
+			square_45_black_click = {
+				set_temp_variable = { chess_square = 45 }
+				chess_square_click = yes
+			}
+			square_46_black_click = {
+				set_temp_variable = { chess_square = 46 }
+				chess_square_click = yes
+			}
+			square_47_black_click = {
+				set_temp_variable = { chess_square = 47 }
+				chess_square_click = yes
+			}
+			square_48_black_click = {
+				set_temp_variable = { chess_square = 48 }
+				chess_square_click = yes
+			}
+			square_49_black_click = {
+				set_temp_variable = { chess_square = 49 }
+				chess_square_click = yes
+			}
+			square_50_black_click = {
+				set_temp_variable = { chess_square = 50 }
+				chess_square_click = yes
+			}
+			square_51_black_click = {
+				set_temp_variable = { chess_square = 51 }
+				chess_square_click = yes
+			}
+			square_52_black_click = {
+				set_temp_variable = { chess_square = 52 }
+				chess_square_click = yes
+			}
+			square_53_black_click = {
+				set_temp_variable = { chess_square = 53 }
+				chess_square_click = yes
+			}
+			square_54_black_click = {
+				set_temp_variable = { chess_square = 54 }
+				chess_square_click = yes
+			}
+			square_55_black_click = {
+				set_temp_variable = { chess_square = 55 }
+				chess_square_click = yes
+			}
+			square_56_black_click = {
+				set_temp_variable = { chess_square = 56 }
+				chess_square_click = yes
+			}
+			square_57_black_click = {
+				set_temp_variable = { chess_square = 57 }
+				chess_square_click = yes
+			}
+			square_58_black_click = {
+				set_temp_variable = { chess_square = 58 }
+				chess_square_click = yes
+			}
+			square_59_black_click = {
+				set_temp_variable = { chess_square = 59 }
+				chess_square_click = yes
+			}
+			square_60_black_click = {
+				set_temp_variable = { chess_square = 60 }
+				chess_square_click = yes
+			}
+			square_61_black_click = {
+				set_temp_variable = { chess_square = 61 }
+				chess_square_click = yes
+			}
+			square_62_black_click = {
+				set_temp_variable = { chess_square = 62 }
+				chess_square_click = yes
+			}
+			square_63_black_click = {
+				set_temp_variable = { chess_square = 63 }
+				chess_square_click = yes
+			}
+		}
+		triggers = {
+			chess_nav_chess_click_enabled = { always = no }
+			create_pvp_click_enabled = { is_ai = no check_variable = { global.chess_status = 0 } }
+			create_ai_click_enabled = { is_ai = no check_variable = { global.chess_status = 0 } }
+			join_pvp_click_enabled = { is_ai = no check_variable = { global.chess_status = 1 } NOT = { has_country_flag = chess_white_player } }
+			resign_click_enabled = { chess_is_player_trigger = yes check_variable = { global.chess_status = 2 } }
+			end_match_click_enabled = { chess_is_player_trigger = yes check_variable = { var = global.chess_status value = 0 compare = greater_than } }
+			accept_draw_visible = { chess_is_player_trigger = yes check_variable = { global.chess_status = 2 } OR = { AND = { has_country_flag = chess_white_player check_variable = { global.chess_draw_offer = -1 } } AND = { has_country_flag = chess_black_player check_variable = { global.chess_draw_offer = 1 } } } }
+			accept_draw_click_enabled = { chess_is_player_trigger = yes check_variable = { global.chess_status = 2 } check_variable = { global.chess_mode = 1 } OR = { AND = { has_country_flag = chess_white_player check_variable = { global.chess_draw_offer = -1 } } AND = { has_country_flag = chess_black_player check_variable = { global.chess_draw_offer = 1 } } } }
+			offer_draw_visible = { NOT = { AND = { chess_is_player_trigger = yes check_variable = { global.chess_status = 2 } OR = { AND = { has_country_flag = chess_white_player check_variable = { global.chess_draw_offer = -1 } } AND = { has_country_flag = chess_black_player check_variable = { global.chess_draw_offer = 1 } } } } } }
+			offer_draw_click_enabled = { chess_is_player_trigger = yes check_variable = { global.chess_status = 2 } check_variable = { global.chess_mode = 1 } check_variable = { global.chess_draw_offer = 0 } }
+			empty_help_visible = { check_variable = { global.chess_status = 0 } }
+			promote_queen_click_enabled = { chess_can_play_trigger = yes }
+			promote_queen_selected_visible = { check_variable = { global.chess_promotion = 5 } }
+			promote_rook_click_enabled = { chess_can_play_trigger = yes }
+			promote_rook_selected_visible = { check_variable = { global.chess_promotion = 4 } }
+			promote_bishop_click_enabled = { chess_can_play_trigger = yes }
+			promote_bishop_selected_visible = { check_variable = { global.chess_promotion = 3 } }
+			promote_knight_click_enabled = { chess_can_play_trigger = yes }
+			promote_knight_selected_visible = { check_variable = { global.chess_promotion = 2 } }
+			black_name_visible = { NOT = { has_country_flag = chess_black_player } }
+			white_name_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_0_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_1_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_2_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_3_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_4_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_5_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_6_visible = { NOT = { has_country_flag = chess_black_player } }
+			rank_7_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_0_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_1_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_2_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_3_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_4_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_5_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_6_visible = { NOT = { has_country_flag = chess_black_player } }
+			file_7_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_0_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_0_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_0_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_0_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 0 } check_variable = { global.chess_last_to = 0 } } }
+			selected_0_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 0 } }
+			legal_0_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^0 = 1 } check_variable = { global.chess_board^0 = 0 } }
+			capture_0_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^0 = 1 } NOT = { check_variable = { global.chess_board^0 = 0 } } }
+			square_1_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_1_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_1_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_1_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 1 } check_variable = { global.chess_last_to = 1 } } }
+			selected_1_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 1 } }
+			legal_1_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^1 = 1 } check_variable = { global.chess_board^1 = 0 } }
+			capture_1_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^1 = 1 } NOT = { check_variable = { global.chess_board^1 = 0 } } }
+			square_2_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_2_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_2_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_2_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 2 } check_variable = { global.chess_last_to = 2 } } }
+			selected_2_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 2 } }
+			legal_2_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^2 = 1 } check_variable = { global.chess_board^2 = 0 } }
+			capture_2_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^2 = 1 } NOT = { check_variable = { global.chess_board^2 = 0 } } }
+			square_3_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_3_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_3_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_3_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 3 } check_variable = { global.chess_last_to = 3 } } }
+			selected_3_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 3 } }
+			legal_3_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^3 = 1 } check_variable = { global.chess_board^3 = 0 } }
+			capture_3_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^3 = 1 } NOT = { check_variable = { global.chess_board^3 = 0 } } }
+			square_4_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_4_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_4_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_4_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 4 } check_variable = { global.chess_last_to = 4 } } }
+			selected_4_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 4 } }
+			legal_4_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^4 = 1 } check_variable = { global.chess_board^4 = 0 } }
+			capture_4_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^4 = 1 } NOT = { check_variable = { global.chess_board^4 = 0 } } }
+			square_5_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_5_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_5_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_5_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 5 } check_variable = { global.chess_last_to = 5 } } }
+			selected_5_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 5 } }
+			legal_5_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^5 = 1 } check_variable = { global.chess_board^5 = 0 } }
+			capture_5_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^5 = 1 } NOT = { check_variable = { global.chess_board^5 = 0 } } }
+			square_6_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_6_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_6_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_6_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 6 } check_variable = { global.chess_last_to = 6 } } }
+			selected_6_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 6 } }
+			legal_6_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^6 = 1 } check_variable = { global.chess_board^6 = 0 } }
+			capture_6_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^6 = 1 } NOT = { check_variable = { global.chess_board^6 = 0 } } }
+			square_7_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_7_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_7_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_7_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 7 } check_variable = { global.chess_last_to = 7 } } }
+			selected_7_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 7 } }
+			legal_7_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^7 = 1 } check_variable = { global.chess_board^7 = 0 } }
+			capture_7_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^7 = 1 } NOT = { check_variable = { global.chess_board^7 = 0 } } }
+			square_8_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_8_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_8_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_8_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 8 } check_variable = { global.chess_last_to = 8 } } }
+			selected_8_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 8 } }
+			legal_8_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^8 = 1 } check_variable = { global.chess_board^8 = 0 } }
+			capture_8_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^8 = 1 } NOT = { check_variable = { global.chess_board^8 = 0 } } }
+			square_9_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_9_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_9_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_9_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 9 } check_variable = { global.chess_last_to = 9 } } }
+			selected_9_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 9 } }
+			legal_9_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^9 = 1 } check_variable = { global.chess_board^9 = 0 } }
+			capture_9_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^9 = 1 } NOT = { check_variable = { global.chess_board^9 = 0 } } }
+			square_10_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_10_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_10_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_10_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 10 } check_variable = { global.chess_last_to = 10 } } }
+			selected_10_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 10 } }
+			legal_10_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^10 = 1 } check_variable = { global.chess_board^10 = 0 } }
+			capture_10_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^10 = 1 } NOT = { check_variable = { global.chess_board^10 = 0 } } }
+			square_11_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_11_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_11_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_11_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 11 } check_variable = { global.chess_last_to = 11 } } }
+			selected_11_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 11 } }
+			legal_11_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^11 = 1 } check_variable = { global.chess_board^11 = 0 } }
+			capture_11_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^11 = 1 } NOT = { check_variable = { global.chess_board^11 = 0 } } }
+			square_12_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_12_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_12_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_12_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 12 } check_variable = { global.chess_last_to = 12 } } }
+			selected_12_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 12 } }
+			legal_12_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^12 = 1 } check_variable = { global.chess_board^12 = 0 } }
+			capture_12_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^12 = 1 } NOT = { check_variable = { global.chess_board^12 = 0 } } }
+			square_13_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_13_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_13_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_13_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 13 } check_variable = { global.chess_last_to = 13 } } }
+			selected_13_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 13 } }
+			legal_13_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^13 = 1 } check_variable = { global.chess_board^13 = 0 } }
+			capture_13_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^13 = 1 } NOT = { check_variable = { global.chess_board^13 = 0 } } }
+			square_14_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_14_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_14_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_14_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 14 } check_variable = { global.chess_last_to = 14 } } }
+			selected_14_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 14 } }
+			legal_14_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^14 = 1 } check_variable = { global.chess_board^14 = 0 } }
+			capture_14_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^14 = 1 } NOT = { check_variable = { global.chess_board^14 = 0 } } }
+			square_15_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_15_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_15_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_15_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 15 } check_variable = { global.chess_last_to = 15 } } }
+			selected_15_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 15 } }
+			legal_15_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^15 = 1 } check_variable = { global.chess_board^15 = 0 } }
+			capture_15_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^15 = 1 } NOT = { check_variable = { global.chess_board^15 = 0 } } }
+			square_16_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_16_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_16_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_16_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 16 } check_variable = { global.chess_last_to = 16 } } }
+			selected_16_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 16 } }
+			legal_16_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^16 = 1 } check_variable = { global.chess_board^16 = 0 } }
+			capture_16_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^16 = 1 } NOT = { check_variable = { global.chess_board^16 = 0 } } }
+			square_17_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_17_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_17_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_17_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 17 } check_variable = { global.chess_last_to = 17 } } }
+			selected_17_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 17 } }
+			legal_17_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^17 = 1 } check_variable = { global.chess_board^17 = 0 } }
+			capture_17_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^17 = 1 } NOT = { check_variable = { global.chess_board^17 = 0 } } }
+			square_18_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_18_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_18_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_18_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 18 } check_variable = { global.chess_last_to = 18 } } }
+			selected_18_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 18 } }
+			legal_18_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^18 = 1 } check_variable = { global.chess_board^18 = 0 } }
+			capture_18_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^18 = 1 } NOT = { check_variable = { global.chess_board^18 = 0 } } }
+			square_19_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_19_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_19_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_19_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 19 } check_variable = { global.chess_last_to = 19 } } }
+			selected_19_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 19 } }
+			legal_19_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^19 = 1 } check_variable = { global.chess_board^19 = 0 } }
+			capture_19_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^19 = 1 } NOT = { check_variable = { global.chess_board^19 = 0 } } }
+			square_20_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_20_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_20_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_20_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 20 } check_variable = { global.chess_last_to = 20 } } }
+			selected_20_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 20 } }
+			legal_20_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^20 = 1 } check_variable = { global.chess_board^20 = 0 } }
+			capture_20_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^20 = 1 } NOT = { check_variable = { global.chess_board^20 = 0 } } }
+			square_21_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_21_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_21_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_21_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 21 } check_variable = { global.chess_last_to = 21 } } }
+			selected_21_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 21 } }
+			legal_21_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^21 = 1 } check_variable = { global.chess_board^21 = 0 } }
+			capture_21_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^21 = 1 } NOT = { check_variable = { global.chess_board^21 = 0 } } }
+			square_22_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_22_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_22_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_22_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 22 } check_variable = { global.chess_last_to = 22 } } }
+			selected_22_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 22 } }
+			legal_22_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^22 = 1 } check_variable = { global.chess_board^22 = 0 } }
+			capture_22_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^22 = 1 } NOT = { check_variable = { global.chess_board^22 = 0 } } }
+			square_23_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_23_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_23_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_23_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 23 } check_variable = { global.chess_last_to = 23 } } }
+			selected_23_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 23 } }
+			legal_23_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^23 = 1 } check_variable = { global.chess_board^23 = 0 } }
+			capture_23_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^23 = 1 } NOT = { check_variable = { global.chess_board^23 = 0 } } }
+			square_24_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_24_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_24_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_24_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 24 } check_variable = { global.chess_last_to = 24 } } }
+			selected_24_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 24 } }
+			legal_24_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^24 = 1 } check_variable = { global.chess_board^24 = 0 } }
+			capture_24_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^24 = 1 } NOT = { check_variable = { global.chess_board^24 = 0 } } }
+			square_25_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_25_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_25_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_25_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 25 } check_variable = { global.chess_last_to = 25 } } }
+			selected_25_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 25 } }
+			legal_25_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^25 = 1 } check_variable = { global.chess_board^25 = 0 } }
+			capture_25_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^25 = 1 } NOT = { check_variable = { global.chess_board^25 = 0 } } }
+			square_26_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_26_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_26_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_26_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 26 } check_variable = { global.chess_last_to = 26 } } }
+			selected_26_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 26 } }
+			legal_26_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^26 = 1 } check_variable = { global.chess_board^26 = 0 } }
+			capture_26_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^26 = 1 } NOT = { check_variable = { global.chess_board^26 = 0 } } }
+			square_27_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_27_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_27_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_27_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 27 } check_variable = { global.chess_last_to = 27 } } }
+			selected_27_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 27 } }
+			legal_27_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^27 = 1 } check_variable = { global.chess_board^27 = 0 } }
+			capture_27_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^27 = 1 } NOT = { check_variable = { global.chess_board^27 = 0 } } }
+			square_28_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_28_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_28_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_28_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 28 } check_variable = { global.chess_last_to = 28 } } }
+			selected_28_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 28 } }
+			legal_28_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^28 = 1 } check_variable = { global.chess_board^28 = 0 } }
+			capture_28_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^28 = 1 } NOT = { check_variable = { global.chess_board^28 = 0 } } }
+			square_29_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_29_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_29_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_29_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 29 } check_variable = { global.chess_last_to = 29 } } }
+			selected_29_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 29 } }
+			legal_29_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^29 = 1 } check_variable = { global.chess_board^29 = 0 } }
+			capture_29_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^29 = 1 } NOT = { check_variable = { global.chess_board^29 = 0 } } }
+			square_30_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_30_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_30_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_30_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 30 } check_variable = { global.chess_last_to = 30 } } }
+			selected_30_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 30 } }
+			legal_30_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^30 = 1 } check_variable = { global.chess_board^30 = 0 } }
+			capture_30_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^30 = 1 } NOT = { check_variable = { global.chess_board^30 = 0 } } }
+			square_31_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_31_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_31_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_31_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 31 } check_variable = { global.chess_last_to = 31 } } }
+			selected_31_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 31 } }
+			legal_31_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^31 = 1 } check_variable = { global.chess_board^31 = 0 } }
+			capture_31_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^31 = 1 } NOT = { check_variable = { global.chess_board^31 = 0 } } }
+			square_32_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_32_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_32_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_32_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 32 } check_variable = { global.chess_last_to = 32 } } }
+			selected_32_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 32 } }
+			legal_32_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^32 = 1 } check_variable = { global.chess_board^32 = 0 } }
+			capture_32_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^32 = 1 } NOT = { check_variable = { global.chess_board^32 = 0 } } }
+			square_33_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_33_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_33_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_33_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 33 } check_variable = { global.chess_last_to = 33 } } }
+			selected_33_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 33 } }
+			legal_33_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^33 = 1 } check_variable = { global.chess_board^33 = 0 } }
+			capture_33_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^33 = 1 } NOT = { check_variable = { global.chess_board^33 = 0 } } }
+			square_34_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_34_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_34_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_34_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 34 } check_variable = { global.chess_last_to = 34 } } }
+			selected_34_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 34 } }
+			legal_34_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^34 = 1 } check_variable = { global.chess_board^34 = 0 } }
+			capture_34_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^34 = 1 } NOT = { check_variable = { global.chess_board^34 = 0 } } }
+			square_35_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_35_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_35_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_35_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 35 } check_variable = { global.chess_last_to = 35 } } }
+			selected_35_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 35 } }
+			legal_35_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^35 = 1 } check_variable = { global.chess_board^35 = 0 } }
+			capture_35_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^35 = 1 } NOT = { check_variable = { global.chess_board^35 = 0 } } }
+			square_36_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_36_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_36_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_36_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 36 } check_variable = { global.chess_last_to = 36 } } }
+			selected_36_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 36 } }
+			legal_36_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^36 = 1 } check_variable = { global.chess_board^36 = 0 } }
+			capture_36_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^36 = 1 } NOT = { check_variable = { global.chess_board^36 = 0 } } }
+			square_37_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_37_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_37_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_37_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 37 } check_variable = { global.chess_last_to = 37 } } }
+			selected_37_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 37 } }
+			legal_37_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^37 = 1 } check_variable = { global.chess_board^37 = 0 } }
+			capture_37_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^37 = 1 } NOT = { check_variable = { global.chess_board^37 = 0 } } }
+			square_38_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_38_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_38_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_38_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 38 } check_variable = { global.chess_last_to = 38 } } }
+			selected_38_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 38 } }
+			legal_38_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^38 = 1 } check_variable = { global.chess_board^38 = 0 } }
+			capture_38_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^38 = 1 } NOT = { check_variable = { global.chess_board^38 = 0 } } }
+			square_39_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_39_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_39_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_39_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 39 } check_variable = { global.chess_last_to = 39 } } }
+			selected_39_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 39 } }
+			legal_39_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^39 = 1 } check_variable = { global.chess_board^39 = 0 } }
+			capture_39_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^39 = 1 } NOT = { check_variable = { global.chess_board^39 = 0 } } }
+			square_40_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_40_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_40_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_40_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 40 } check_variable = { global.chess_last_to = 40 } } }
+			selected_40_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 40 } }
+			legal_40_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^40 = 1 } check_variable = { global.chess_board^40 = 0 } }
+			capture_40_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^40 = 1 } NOT = { check_variable = { global.chess_board^40 = 0 } } }
+			square_41_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_41_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_41_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_41_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 41 } check_variable = { global.chess_last_to = 41 } } }
+			selected_41_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 41 } }
+			legal_41_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^41 = 1 } check_variable = { global.chess_board^41 = 0 } }
+			capture_41_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^41 = 1 } NOT = { check_variable = { global.chess_board^41 = 0 } } }
+			square_42_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_42_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_42_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_42_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 42 } check_variable = { global.chess_last_to = 42 } } }
+			selected_42_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 42 } }
+			legal_42_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^42 = 1 } check_variable = { global.chess_board^42 = 0 } }
+			capture_42_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^42 = 1 } NOT = { check_variable = { global.chess_board^42 = 0 } } }
+			square_43_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_43_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_43_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_43_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 43 } check_variable = { global.chess_last_to = 43 } } }
+			selected_43_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 43 } }
+			legal_43_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^43 = 1 } check_variable = { global.chess_board^43 = 0 } }
+			capture_43_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^43 = 1 } NOT = { check_variable = { global.chess_board^43 = 0 } } }
+			square_44_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_44_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_44_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_44_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 44 } check_variable = { global.chess_last_to = 44 } } }
+			selected_44_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 44 } }
+			legal_44_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^44 = 1 } check_variable = { global.chess_board^44 = 0 } }
+			capture_44_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^44 = 1 } NOT = { check_variable = { global.chess_board^44 = 0 } } }
+			square_45_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_45_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_45_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_45_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 45 } check_variable = { global.chess_last_to = 45 } } }
+			selected_45_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 45 } }
+			legal_45_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^45 = 1 } check_variable = { global.chess_board^45 = 0 } }
+			capture_45_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^45 = 1 } NOT = { check_variable = { global.chess_board^45 = 0 } } }
+			square_46_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_46_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_46_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_46_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 46 } check_variable = { global.chess_last_to = 46 } } }
+			selected_46_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 46 } }
+			legal_46_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^46 = 1 } check_variable = { global.chess_board^46 = 0 } }
+			capture_46_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^46 = 1 } NOT = { check_variable = { global.chess_board^46 = 0 } } }
+			square_47_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_47_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_47_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_47_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 47 } check_variable = { global.chess_last_to = 47 } } }
+			selected_47_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 47 } }
+			legal_47_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^47 = 1 } check_variable = { global.chess_board^47 = 0 } }
+			capture_47_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^47 = 1 } NOT = { check_variable = { global.chess_board^47 = 0 } } }
+			square_48_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_48_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_48_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_48_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 48 } check_variable = { global.chess_last_to = 48 } } }
+			selected_48_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 48 } }
+			legal_48_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^48 = 1 } check_variable = { global.chess_board^48 = 0 } }
+			capture_48_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^48 = 1 } NOT = { check_variable = { global.chess_board^48 = 0 } } }
+			square_49_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_49_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_49_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_49_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 49 } check_variable = { global.chess_last_to = 49 } } }
+			selected_49_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 49 } }
+			legal_49_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^49 = 1 } check_variable = { global.chess_board^49 = 0 } }
+			capture_49_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^49 = 1 } NOT = { check_variable = { global.chess_board^49 = 0 } } }
+			square_50_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_50_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_50_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_50_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 50 } check_variable = { global.chess_last_to = 50 } } }
+			selected_50_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 50 } }
+			legal_50_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^50 = 1 } check_variable = { global.chess_board^50 = 0 } }
+			capture_50_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^50 = 1 } NOT = { check_variable = { global.chess_board^50 = 0 } } }
+			square_51_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_51_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_51_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_51_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 51 } check_variable = { global.chess_last_to = 51 } } }
+			selected_51_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 51 } }
+			legal_51_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^51 = 1 } check_variable = { global.chess_board^51 = 0 } }
+			capture_51_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^51 = 1 } NOT = { check_variable = { global.chess_board^51 = 0 } } }
+			square_52_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_52_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_52_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_52_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 52 } check_variable = { global.chess_last_to = 52 } } }
+			selected_52_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 52 } }
+			legal_52_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^52 = 1 } check_variable = { global.chess_board^52 = 0 } }
+			capture_52_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^52 = 1 } NOT = { check_variable = { global.chess_board^52 = 0 } } }
+			square_53_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_53_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_53_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_53_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 53 } check_variable = { global.chess_last_to = 53 } } }
+			selected_53_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 53 } }
+			legal_53_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^53 = 1 } check_variable = { global.chess_board^53 = 0 } }
+			capture_53_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^53 = 1 } NOT = { check_variable = { global.chess_board^53 = 0 } } }
+			square_54_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_54_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_54_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_54_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 54 } check_variable = { global.chess_last_to = 54 } } }
+			selected_54_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 54 } }
+			legal_54_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^54 = 1 } check_variable = { global.chess_board^54 = 0 } }
+			capture_54_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^54 = 1 } NOT = { check_variable = { global.chess_board^54 = 0 } } }
+			square_55_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_55_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_55_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_55_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 55 } check_variable = { global.chess_last_to = 55 } } }
+			selected_55_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 55 } }
+			legal_55_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^55 = 1 } check_variable = { global.chess_board^55 = 0 } }
+			capture_55_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^55 = 1 } NOT = { check_variable = { global.chess_board^55 = 0 } } }
+			square_56_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_56_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_56_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_56_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 56 } check_variable = { global.chess_last_to = 56 } } }
+			selected_56_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 56 } }
+			legal_56_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^56 = 1 } check_variable = { global.chess_board^56 = 0 } }
+			capture_56_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^56 = 1 } NOT = { check_variable = { global.chess_board^56 = 0 } } }
+			square_57_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_57_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_57_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_57_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 57 } check_variable = { global.chess_last_to = 57 } } }
+			selected_57_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 57 } }
+			legal_57_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^57 = 1 } check_variable = { global.chess_board^57 = 0 } }
+			capture_57_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^57 = 1 } NOT = { check_variable = { global.chess_board^57 = 0 } } }
+			square_58_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_58_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_58_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_58_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 58 } check_variable = { global.chess_last_to = 58 } } }
+			selected_58_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 58 } }
+			legal_58_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^58 = 1 } check_variable = { global.chess_board^58 = 0 } }
+			capture_58_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^58 = 1 } NOT = { check_variable = { global.chess_board^58 = 0 } } }
+			square_59_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_59_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_59_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_59_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 59 } check_variable = { global.chess_last_to = 59 } } }
+			selected_59_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 59 } }
+			legal_59_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^59 = 1 } check_variable = { global.chess_board^59 = 0 } }
+			capture_59_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^59 = 1 } NOT = { check_variable = { global.chess_board^59 = 0 } } }
+			square_60_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_60_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_60_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_60_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 60 } check_variable = { global.chess_last_to = 60 } } }
+			selected_60_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 60 } }
+			legal_60_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^60 = 1 } check_variable = { global.chess_board^60 = 0 } }
+			capture_60_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^60 = 1 } NOT = { check_variable = { global.chess_board^60 = 0 } } }
+			square_61_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_61_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_61_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_61_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 61 } check_variable = { global.chess_last_to = 61 } } }
+			selected_61_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 61 } }
+			legal_61_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^61 = 1 } check_variable = { global.chess_board^61 = 0 } }
+			capture_61_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^61 = 1 } NOT = { check_variable = { global.chess_board^61 = 0 } } }
+			square_62_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_62_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_62_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_62_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 62 } check_variable = { global.chess_last_to = 62 } } }
+			selected_62_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 62 } }
+			legal_62_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^62 = 1 } check_variable = { global.chess_board^62 = 0 } }
+			capture_62_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^62 = 1 } NOT = { check_variable = { global.chess_board^62 = 0 } } }
+			square_63_visible = { NOT = { has_country_flag = chess_black_player } }
+			piece_63_visible = { NOT = { has_country_flag = chess_black_player } }
+			square_63_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
+			last_63_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 63 } check_variable = { global.chess_last_to = 63 } } }
+			selected_63_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 63 } }
+			legal_63_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^63 = 1 } check_variable = { global.chess_board^63 = 0 } }
+			capture_63_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^63 = 1 } NOT = { check_variable = { global.chess_board^63 = 0 } } }
+			black_name_black_visible = { has_country_flag = chess_black_player }
+			white_name_black_visible = { has_country_flag = chess_black_player }
+			rank_0_black_visible = { has_country_flag = chess_black_player }
+			rank_1_black_visible = { has_country_flag = chess_black_player }
+			rank_2_black_visible = { has_country_flag = chess_black_player }
+			rank_3_black_visible = { has_country_flag = chess_black_player }
+			rank_4_black_visible = { has_country_flag = chess_black_player }
+			rank_5_black_visible = { has_country_flag = chess_black_player }
+			rank_6_black_visible = { has_country_flag = chess_black_player }
+			rank_7_black_visible = { has_country_flag = chess_black_player }
+			file_0_black_visible = { has_country_flag = chess_black_player }
+			file_1_black_visible = { has_country_flag = chess_black_player }
+			file_2_black_visible = { has_country_flag = chess_black_player }
+			file_3_black_visible = { has_country_flag = chess_black_player }
+			file_4_black_visible = { has_country_flag = chess_black_player }
+			file_5_black_visible = { has_country_flag = chess_black_player }
+			file_6_black_visible = { has_country_flag = chess_black_player }
+			file_7_black_visible = { has_country_flag = chess_black_player }
+			square_0_black_visible = { has_country_flag = chess_black_player }
+			piece_0_black_visible = { has_country_flag = chess_black_player }
+			square_0_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_0_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 0 } check_variable = { global.chess_last_to = 0 } } }
+			selected_0_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 0 } }
+			legal_0_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^0 = 1 } check_variable = { global.chess_board^0 = 0 } }
+			capture_0_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^0 = 1 } NOT = { check_variable = { global.chess_board^0 = 0 } } }
+			square_1_black_visible = { has_country_flag = chess_black_player }
+			piece_1_black_visible = { has_country_flag = chess_black_player }
+			square_1_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_1_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 1 } check_variable = { global.chess_last_to = 1 } } }
+			selected_1_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 1 } }
+			legal_1_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^1 = 1 } check_variable = { global.chess_board^1 = 0 } }
+			capture_1_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^1 = 1 } NOT = { check_variable = { global.chess_board^1 = 0 } } }
+			square_2_black_visible = { has_country_flag = chess_black_player }
+			piece_2_black_visible = { has_country_flag = chess_black_player }
+			square_2_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_2_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 2 } check_variable = { global.chess_last_to = 2 } } }
+			selected_2_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 2 } }
+			legal_2_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^2 = 1 } check_variable = { global.chess_board^2 = 0 } }
+			capture_2_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^2 = 1 } NOT = { check_variable = { global.chess_board^2 = 0 } } }
+			square_3_black_visible = { has_country_flag = chess_black_player }
+			piece_3_black_visible = { has_country_flag = chess_black_player }
+			square_3_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_3_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 3 } check_variable = { global.chess_last_to = 3 } } }
+			selected_3_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 3 } }
+			legal_3_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^3 = 1 } check_variable = { global.chess_board^3 = 0 } }
+			capture_3_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^3 = 1 } NOT = { check_variable = { global.chess_board^3 = 0 } } }
+			square_4_black_visible = { has_country_flag = chess_black_player }
+			piece_4_black_visible = { has_country_flag = chess_black_player }
+			square_4_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_4_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 4 } check_variable = { global.chess_last_to = 4 } } }
+			selected_4_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 4 } }
+			legal_4_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^4 = 1 } check_variable = { global.chess_board^4 = 0 } }
+			capture_4_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^4 = 1 } NOT = { check_variable = { global.chess_board^4 = 0 } } }
+			square_5_black_visible = { has_country_flag = chess_black_player }
+			piece_5_black_visible = { has_country_flag = chess_black_player }
+			square_5_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_5_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 5 } check_variable = { global.chess_last_to = 5 } } }
+			selected_5_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 5 } }
+			legal_5_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^5 = 1 } check_variable = { global.chess_board^5 = 0 } }
+			capture_5_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^5 = 1 } NOT = { check_variable = { global.chess_board^5 = 0 } } }
+			square_6_black_visible = { has_country_flag = chess_black_player }
+			piece_6_black_visible = { has_country_flag = chess_black_player }
+			square_6_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_6_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 6 } check_variable = { global.chess_last_to = 6 } } }
+			selected_6_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 6 } }
+			legal_6_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^6 = 1 } check_variable = { global.chess_board^6 = 0 } }
+			capture_6_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^6 = 1 } NOT = { check_variable = { global.chess_board^6 = 0 } } }
+			square_7_black_visible = { has_country_flag = chess_black_player }
+			piece_7_black_visible = { has_country_flag = chess_black_player }
+			square_7_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_7_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 7 } check_variable = { global.chess_last_to = 7 } } }
+			selected_7_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 7 } }
+			legal_7_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^7 = 1 } check_variable = { global.chess_board^7 = 0 } }
+			capture_7_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^7 = 1 } NOT = { check_variable = { global.chess_board^7 = 0 } } }
+			square_8_black_visible = { has_country_flag = chess_black_player }
+			piece_8_black_visible = { has_country_flag = chess_black_player }
+			square_8_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_8_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 8 } check_variable = { global.chess_last_to = 8 } } }
+			selected_8_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 8 } }
+			legal_8_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^8 = 1 } check_variable = { global.chess_board^8 = 0 } }
+			capture_8_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^8 = 1 } NOT = { check_variable = { global.chess_board^8 = 0 } } }
+			square_9_black_visible = { has_country_flag = chess_black_player }
+			piece_9_black_visible = { has_country_flag = chess_black_player }
+			square_9_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_9_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 9 } check_variable = { global.chess_last_to = 9 } } }
+			selected_9_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 9 } }
+			legal_9_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^9 = 1 } check_variable = { global.chess_board^9 = 0 } }
+			capture_9_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^9 = 1 } NOT = { check_variable = { global.chess_board^9 = 0 } } }
+			square_10_black_visible = { has_country_flag = chess_black_player }
+			piece_10_black_visible = { has_country_flag = chess_black_player }
+			square_10_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_10_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 10 } check_variable = { global.chess_last_to = 10 } } }
+			selected_10_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 10 } }
+			legal_10_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^10 = 1 } check_variable = { global.chess_board^10 = 0 } }
+			capture_10_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^10 = 1 } NOT = { check_variable = { global.chess_board^10 = 0 } } }
+			square_11_black_visible = { has_country_flag = chess_black_player }
+			piece_11_black_visible = { has_country_flag = chess_black_player }
+			square_11_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_11_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 11 } check_variable = { global.chess_last_to = 11 } } }
+			selected_11_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 11 } }
+			legal_11_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^11 = 1 } check_variable = { global.chess_board^11 = 0 } }
+			capture_11_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^11 = 1 } NOT = { check_variable = { global.chess_board^11 = 0 } } }
+			square_12_black_visible = { has_country_flag = chess_black_player }
+			piece_12_black_visible = { has_country_flag = chess_black_player }
+			square_12_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_12_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 12 } check_variable = { global.chess_last_to = 12 } } }
+			selected_12_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 12 } }
+			legal_12_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^12 = 1 } check_variable = { global.chess_board^12 = 0 } }
+			capture_12_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^12 = 1 } NOT = { check_variable = { global.chess_board^12 = 0 } } }
+			square_13_black_visible = { has_country_flag = chess_black_player }
+			piece_13_black_visible = { has_country_flag = chess_black_player }
+			square_13_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_13_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 13 } check_variable = { global.chess_last_to = 13 } } }
+			selected_13_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 13 } }
+			legal_13_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^13 = 1 } check_variable = { global.chess_board^13 = 0 } }
+			capture_13_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^13 = 1 } NOT = { check_variable = { global.chess_board^13 = 0 } } }
+			square_14_black_visible = { has_country_flag = chess_black_player }
+			piece_14_black_visible = { has_country_flag = chess_black_player }
+			square_14_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_14_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 14 } check_variable = { global.chess_last_to = 14 } } }
+			selected_14_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 14 } }
+			legal_14_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^14 = 1 } check_variable = { global.chess_board^14 = 0 } }
+			capture_14_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^14 = 1 } NOT = { check_variable = { global.chess_board^14 = 0 } } }
+			square_15_black_visible = { has_country_flag = chess_black_player }
+			piece_15_black_visible = { has_country_flag = chess_black_player }
+			square_15_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_15_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 15 } check_variable = { global.chess_last_to = 15 } } }
+			selected_15_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 15 } }
+			legal_15_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^15 = 1 } check_variable = { global.chess_board^15 = 0 } }
+			capture_15_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^15 = 1 } NOT = { check_variable = { global.chess_board^15 = 0 } } }
+			square_16_black_visible = { has_country_flag = chess_black_player }
+			piece_16_black_visible = { has_country_flag = chess_black_player }
+			square_16_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_16_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 16 } check_variable = { global.chess_last_to = 16 } } }
+			selected_16_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 16 } }
+			legal_16_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^16 = 1 } check_variable = { global.chess_board^16 = 0 } }
+			capture_16_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^16 = 1 } NOT = { check_variable = { global.chess_board^16 = 0 } } }
+			square_17_black_visible = { has_country_flag = chess_black_player }
+			piece_17_black_visible = { has_country_flag = chess_black_player }
+			square_17_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_17_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 17 } check_variable = { global.chess_last_to = 17 } } }
+			selected_17_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 17 } }
+			legal_17_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^17 = 1 } check_variable = { global.chess_board^17 = 0 } }
+			capture_17_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^17 = 1 } NOT = { check_variable = { global.chess_board^17 = 0 } } }
+			square_18_black_visible = { has_country_flag = chess_black_player }
+			piece_18_black_visible = { has_country_flag = chess_black_player }
+			square_18_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_18_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 18 } check_variable = { global.chess_last_to = 18 } } }
+			selected_18_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 18 } }
+			legal_18_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^18 = 1 } check_variable = { global.chess_board^18 = 0 } }
+			capture_18_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^18 = 1 } NOT = { check_variable = { global.chess_board^18 = 0 } } }
+			square_19_black_visible = { has_country_flag = chess_black_player }
+			piece_19_black_visible = { has_country_flag = chess_black_player }
+			square_19_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_19_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 19 } check_variable = { global.chess_last_to = 19 } } }
+			selected_19_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 19 } }
+			legal_19_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^19 = 1 } check_variable = { global.chess_board^19 = 0 } }
+			capture_19_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^19 = 1 } NOT = { check_variable = { global.chess_board^19 = 0 } } }
+			square_20_black_visible = { has_country_flag = chess_black_player }
+			piece_20_black_visible = { has_country_flag = chess_black_player }
+			square_20_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_20_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 20 } check_variable = { global.chess_last_to = 20 } } }
+			selected_20_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 20 } }
+			legal_20_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^20 = 1 } check_variable = { global.chess_board^20 = 0 } }
+			capture_20_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^20 = 1 } NOT = { check_variable = { global.chess_board^20 = 0 } } }
+			square_21_black_visible = { has_country_flag = chess_black_player }
+			piece_21_black_visible = { has_country_flag = chess_black_player }
+			square_21_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_21_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 21 } check_variable = { global.chess_last_to = 21 } } }
+			selected_21_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 21 } }
+			legal_21_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^21 = 1 } check_variable = { global.chess_board^21 = 0 } }
+			capture_21_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^21 = 1 } NOT = { check_variable = { global.chess_board^21 = 0 } } }
+			square_22_black_visible = { has_country_flag = chess_black_player }
+			piece_22_black_visible = { has_country_flag = chess_black_player }
+			square_22_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_22_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 22 } check_variable = { global.chess_last_to = 22 } } }
+			selected_22_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 22 } }
+			legal_22_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^22 = 1 } check_variable = { global.chess_board^22 = 0 } }
+			capture_22_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^22 = 1 } NOT = { check_variable = { global.chess_board^22 = 0 } } }
+			square_23_black_visible = { has_country_flag = chess_black_player }
+			piece_23_black_visible = { has_country_flag = chess_black_player }
+			square_23_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_23_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 23 } check_variable = { global.chess_last_to = 23 } } }
+			selected_23_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 23 } }
+			legal_23_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^23 = 1 } check_variable = { global.chess_board^23 = 0 } }
+			capture_23_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^23 = 1 } NOT = { check_variable = { global.chess_board^23 = 0 } } }
+			square_24_black_visible = { has_country_flag = chess_black_player }
+			piece_24_black_visible = { has_country_flag = chess_black_player }
+			square_24_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_24_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 24 } check_variable = { global.chess_last_to = 24 } } }
+			selected_24_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 24 } }
+			legal_24_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^24 = 1 } check_variable = { global.chess_board^24 = 0 } }
+			capture_24_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^24 = 1 } NOT = { check_variable = { global.chess_board^24 = 0 } } }
+			square_25_black_visible = { has_country_flag = chess_black_player }
+			piece_25_black_visible = { has_country_flag = chess_black_player }
+			square_25_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_25_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 25 } check_variable = { global.chess_last_to = 25 } } }
+			selected_25_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 25 } }
+			legal_25_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^25 = 1 } check_variable = { global.chess_board^25 = 0 } }
+			capture_25_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^25 = 1 } NOT = { check_variable = { global.chess_board^25 = 0 } } }
+			square_26_black_visible = { has_country_flag = chess_black_player }
+			piece_26_black_visible = { has_country_flag = chess_black_player }
+			square_26_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_26_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 26 } check_variable = { global.chess_last_to = 26 } } }
+			selected_26_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 26 } }
+			legal_26_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^26 = 1 } check_variable = { global.chess_board^26 = 0 } }
+			capture_26_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^26 = 1 } NOT = { check_variable = { global.chess_board^26 = 0 } } }
+			square_27_black_visible = { has_country_flag = chess_black_player }
+			piece_27_black_visible = { has_country_flag = chess_black_player }
+			square_27_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_27_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 27 } check_variable = { global.chess_last_to = 27 } } }
+			selected_27_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 27 } }
+			legal_27_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^27 = 1 } check_variable = { global.chess_board^27 = 0 } }
+			capture_27_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^27 = 1 } NOT = { check_variable = { global.chess_board^27 = 0 } } }
+			square_28_black_visible = { has_country_flag = chess_black_player }
+			piece_28_black_visible = { has_country_flag = chess_black_player }
+			square_28_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_28_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 28 } check_variable = { global.chess_last_to = 28 } } }
+			selected_28_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 28 } }
+			legal_28_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^28 = 1 } check_variable = { global.chess_board^28 = 0 } }
+			capture_28_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^28 = 1 } NOT = { check_variable = { global.chess_board^28 = 0 } } }
+			square_29_black_visible = { has_country_flag = chess_black_player }
+			piece_29_black_visible = { has_country_flag = chess_black_player }
+			square_29_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_29_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 29 } check_variable = { global.chess_last_to = 29 } } }
+			selected_29_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 29 } }
+			legal_29_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^29 = 1 } check_variable = { global.chess_board^29 = 0 } }
+			capture_29_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^29 = 1 } NOT = { check_variable = { global.chess_board^29 = 0 } } }
+			square_30_black_visible = { has_country_flag = chess_black_player }
+			piece_30_black_visible = { has_country_flag = chess_black_player }
+			square_30_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_30_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 30 } check_variable = { global.chess_last_to = 30 } } }
+			selected_30_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 30 } }
+			legal_30_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^30 = 1 } check_variable = { global.chess_board^30 = 0 } }
+			capture_30_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^30 = 1 } NOT = { check_variable = { global.chess_board^30 = 0 } } }
+			square_31_black_visible = { has_country_flag = chess_black_player }
+			piece_31_black_visible = { has_country_flag = chess_black_player }
+			square_31_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_31_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 31 } check_variable = { global.chess_last_to = 31 } } }
+			selected_31_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 31 } }
+			legal_31_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^31 = 1 } check_variable = { global.chess_board^31 = 0 } }
+			capture_31_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^31 = 1 } NOT = { check_variable = { global.chess_board^31 = 0 } } }
+			square_32_black_visible = { has_country_flag = chess_black_player }
+			piece_32_black_visible = { has_country_flag = chess_black_player }
+			square_32_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_32_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 32 } check_variable = { global.chess_last_to = 32 } } }
+			selected_32_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 32 } }
+			legal_32_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^32 = 1 } check_variable = { global.chess_board^32 = 0 } }
+			capture_32_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^32 = 1 } NOT = { check_variable = { global.chess_board^32 = 0 } } }
+			square_33_black_visible = { has_country_flag = chess_black_player }
+			piece_33_black_visible = { has_country_flag = chess_black_player }
+			square_33_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_33_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 33 } check_variable = { global.chess_last_to = 33 } } }
+			selected_33_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 33 } }
+			legal_33_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^33 = 1 } check_variable = { global.chess_board^33 = 0 } }
+			capture_33_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^33 = 1 } NOT = { check_variable = { global.chess_board^33 = 0 } } }
+			square_34_black_visible = { has_country_flag = chess_black_player }
+			piece_34_black_visible = { has_country_flag = chess_black_player }
+			square_34_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_34_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 34 } check_variable = { global.chess_last_to = 34 } } }
+			selected_34_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 34 } }
+			legal_34_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^34 = 1 } check_variable = { global.chess_board^34 = 0 } }
+			capture_34_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^34 = 1 } NOT = { check_variable = { global.chess_board^34 = 0 } } }
+			square_35_black_visible = { has_country_flag = chess_black_player }
+			piece_35_black_visible = { has_country_flag = chess_black_player }
+			square_35_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_35_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 35 } check_variable = { global.chess_last_to = 35 } } }
+			selected_35_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 35 } }
+			legal_35_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^35 = 1 } check_variable = { global.chess_board^35 = 0 } }
+			capture_35_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^35 = 1 } NOT = { check_variable = { global.chess_board^35 = 0 } } }
+			square_36_black_visible = { has_country_flag = chess_black_player }
+			piece_36_black_visible = { has_country_flag = chess_black_player }
+			square_36_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_36_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 36 } check_variable = { global.chess_last_to = 36 } } }
+			selected_36_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 36 } }
+			legal_36_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^36 = 1 } check_variable = { global.chess_board^36 = 0 } }
+			capture_36_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^36 = 1 } NOT = { check_variable = { global.chess_board^36 = 0 } } }
+			square_37_black_visible = { has_country_flag = chess_black_player }
+			piece_37_black_visible = { has_country_flag = chess_black_player }
+			square_37_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_37_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 37 } check_variable = { global.chess_last_to = 37 } } }
+			selected_37_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 37 } }
+			legal_37_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^37 = 1 } check_variable = { global.chess_board^37 = 0 } }
+			capture_37_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^37 = 1 } NOT = { check_variable = { global.chess_board^37 = 0 } } }
+			square_38_black_visible = { has_country_flag = chess_black_player }
+			piece_38_black_visible = { has_country_flag = chess_black_player }
+			square_38_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_38_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 38 } check_variable = { global.chess_last_to = 38 } } }
+			selected_38_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 38 } }
+			legal_38_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^38 = 1 } check_variable = { global.chess_board^38 = 0 } }
+			capture_38_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^38 = 1 } NOT = { check_variable = { global.chess_board^38 = 0 } } }
+			square_39_black_visible = { has_country_flag = chess_black_player }
+			piece_39_black_visible = { has_country_flag = chess_black_player }
+			square_39_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_39_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 39 } check_variable = { global.chess_last_to = 39 } } }
+			selected_39_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 39 } }
+			legal_39_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^39 = 1 } check_variable = { global.chess_board^39 = 0 } }
+			capture_39_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^39 = 1 } NOT = { check_variable = { global.chess_board^39 = 0 } } }
+			square_40_black_visible = { has_country_flag = chess_black_player }
+			piece_40_black_visible = { has_country_flag = chess_black_player }
+			square_40_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_40_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 40 } check_variable = { global.chess_last_to = 40 } } }
+			selected_40_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 40 } }
+			legal_40_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^40 = 1 } check_variable = { global.chess_board^40 = 0 } }
+			capture_40_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^40 = 1 } NOT = { check_variable = { global.chess_board^40 = 0 } } }
+			square_41_black_visible = { has_country_flag = chess_black_player }
+			piece_41_black_visible = { has_country_flag = chess_black_player }
+			square_41_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_41_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 41 } check_variable = { global.chess_last_to = 41 } } }
+			selected_41_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 41 } }
+			legal_41_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^41 = 1 } check_variable = { global.chess_board^41 = 0 } }
+			capture_41_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^41 = 1 } NOT = { check_variable = { global.chess_board^41 = 0 } } }
+			square_42_black_visible = { has_country_flag = chess_black_player }
+			piece_42_black_visible = { has_country_flag = chess_black_player }
+			square_42_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_42_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 42 } check_variable = { global.chess_last_to = 42 } } }
+			selected_42_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 42 } }
+			legal_42_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^42 = 1 } check_variable = { global.chess_board^42 = 0 } }
+			capture_42_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^42 = 1 } NOT = { check_variable = { global.chess_board^42 = 0 } } }
+			square_43_black_visible = { has_country_flag = chess_black_player }
+			piece_43_black_visible = { has_country_flag = chess_black_player }
+			square_43_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_43_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 43 } check_variable = { global.chess_last_to = 43 } } }
+			selected_43_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 43 } }
+			legal_43_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^43 = 1 } check_variable = { global.chess_board^43 = 0 } }
+			capture_43_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^43 = 1 } NOT = { check_variable = { global.chess_board^43 = 0 } } }
+			square_44_black_visible = { has_country_flag = chess_black_player }
+			piece_44_black_visible = { has_country_flag = chess_black_player }
+			square_44_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_44_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 44 } check_variable = { global.chess_last_to = 44 } } }
+			selected_44_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 44 } }
+			legal_44_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^44 = 1 } check_variable = { global.chess_board^44 = 0 } }
+			capture_44_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^44 = 1 } NOT = { check_variable = { global.chess_board^44 = 0 } } }
+			square_45_black_visible = { has_country_flag = chess_black_player }
+			piece_45_black_visible = { has_country_flag = chess_black_player }
+			square_45_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_45_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 45 } check_variable = { global.chess_last_to = 45 } } }
+			selected_45_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 45 } }
+			legal_45_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^45 = 1 } check_variable = { global.chess_board^45 = 0 } }
+			capture_45_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^45 = 1 } NOT = { check_variable = { global.chess_board^45 = 0 } } }
+			square_46_black_visible = { has_country_flag = chess_black_player }
+			piece_46_black_visible = { has_country_flag = chess_black_player }
+			square_46_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_46_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 46 } check_variable = { global.chess_last_to = 46 } } }
+			selected_46_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 46 } }
+			legal_46_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^46 = 1 } check_variable = { global.chess_board^46 = 0 } }
+			capture_46_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^46 = 1 } NOT = { check_variable = { global.chess_board^46 = 0 } } }
+			square_47_black_visible = { has_country_flag = chess_black_player }
+			piece_47_black_visible = { has_country_flag = chess_black_player }
+			square_47_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_47_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 47 } check_variable = { global.chess_last_to = 47 } } }
+			selected_47_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 47 } }
+			legal_47_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^47 = 1 } check_variable = { global.chess_board^47 = 0 } }
+			capture_47_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^47 = 1 } NOT = { check_variable = { global.chess_board^47 = 0 } } }
+			square_48_black_visible = { has_country_flag = chess_black_player }
+			piece_48_black_visible = { has_country_flag = chess_black_player }
+			square_48_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_48_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 48 } check_variable = { global.chess_last_to = 48 } } }
+			selected_48_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 48 } }
+			legal_48_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^48 = 1 } check_variable = { global.chess_board^48 = 0 } }
+			capture_48_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^48 = 1 } NOT = { check_variable = { global.chess_board^48 = 0 } } }
+			square_49_black_visible = { has_country_flag = chess_black_player }
+			piece_49_black_visible = { has_country_flag = chess_black_player }
+			square_49_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_49_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 49 } check_variable = { global.chess_last_to = 49 } } }
+			selected_49_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 49 } }
+			legal_49_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^49 = 1 } check_variable = { global.chess_board^49 = 0 } }
+			capture_49_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^49 = 1 } NOT = { check_variable = { global.chess_board^49 = 0 } } }
+			square_50_black_visible = { has_country_flag = chess_black_player }
+			piece_50_black_visible = { has_country_flag = chess_black_player }
+			square_50_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_50_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 50 } check_variable = { global.chess_last_to = 50 } } }
+			selected_50_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 50 } }
+			legal_50_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^50 = 1 } check_variable = { global.chess_board^50 = 0 } }
+			capture_50_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^50 = 1 } NOT = { check_variable = { global.chess_board^50 = 0 } } }
+			square_51_black_visible = { has_country_flag = chess_black_player }
+			piece_51_black_visible = { has_country_flag = chess_black_player }
+			square_51_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_51_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 51 } check_variable = { global.chess_last_to = 51 } } }
+			selected_51_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 51 } }
+			legal_51_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^51 = 1 } check_variable = { global.chess_board^51 = 0 } }
+			capture_51_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^51 = 1 } NOT = { check_variable = { global.chess_board^51 = 0 } } }
+			square_52_black_visible = { has_country_flag = chess_black_player }
+			piece_52_black_visible = { has_country_flag = chess_black_player }
+			square_52_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_52_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 52 } check_variable = { global.chess_last_to = 52 } } }
+			selected_52_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 52 } }
+			legal_52_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^52 = 1 } check_variable = { global.chess_board^52 = 0 } }
+			capture_52_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^52 = 1 } NOT = { check_variable = { global.chess_board^52 = 0 } } }
+			square_53_black_visible = { has_country_flag = chess_black_player }
+			piece_53_black_visible = { has_country_flag = chess_black_player }
+			square_53_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_53_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 53 } check_variable = { global.chess_last_to = 53 } } }
+			selected_53_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 53 } }
+			legal_53_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^53 = 1 } check_variable = { global.chess_board^53 = 0 } }
+			capture_53_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^53 = 1 } NOT = { check_variable = { global.chess_board^53 = 0 } } }
+			square_54_black_visible = { has_country_flag = chess_black_player }
+			piece_54_black_visible = { has_country_flag = chess_black_player }
+			square_54_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_54_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 54 } check_variable = { global.chess_last_to = 54 } } }
+			selected_54_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 54 } }
+			legal_54_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^54 = 1 } check_variable = { global.chess_board^54 = 0 } }
+			capture_54_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^54 = 1 } NOT = { check_variable = { global.chess_board^54 = 0 } } }
+			square_55_black_visible = { has_country_flag = chess_black_player }
+			piece_55_black_visible = { has_country_flag = chess_black_player }
+			square_55_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_55_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 55 } check_variable = { global.chess_last_to = 55 } } }
+			selected_55_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 55 } }
+			legal_55_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^55 = 1 } check_variable = { global.chess_board^55 = 0 } }
+			capture_55_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^55 = 1 } NOT = { check_variable = { global.chess_board^55 = 0 } } }
+			square_56_black_visible = { has_country_flag = chess_black_player }
+			piece_56_black_visible = { has_country_flag = chess_black_player }
+			square_56_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_56_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 56 } check_variable = { global.chess_last_to = 56 } } }
+			selected_56_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 56 } }
+			legal_56_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^56 = 1 } check_variable = { global.chess_board^56 = 0 } }
+			capture_56_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^56 = 1 } NOT = { check_variable = { global.chess_board^56 = 0 } } }
+			square_57_black_visible = { has_country_flag = chess_black_player }
+			piece_57_black_visible = { has_country_flag = chess_black_player }
+			square_57_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_57_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 57 } check_variable = { global.chess_last_to = 57 } } }
+			selected_57_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 57 } }
+			legal_57_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^57 = 1 } check_variable = { global.chess_board^57 = 0 } }
+			capture_57_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^57 = 1 } NOT = { check_variable = { global.chess_board^57 = 0 } } }
+			square_58_black_visible = { has_country_flag = chess_black_player }
+			piece_58_black_visible = { has_country_flag = chess_black_player }
+			square_58_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_58_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 58 } check_variable = { global.chess_last_to = 58 } } }
+			selected_58_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 58 } }
+			legal_58_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^58 = 1 } check_variable = { global.chess_board^58 = 0 } }
+			capture_58_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^58 = 1 } NOT = { check_variable = { global.chess_board^58 = 0 } } }
+			square_59_black_visible = { has_country_flag = chess_black_player }
+			piece_59_black_visible = { has_country_flag = chess_black_player }
+			square_59_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_59_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 59 } check_variable = { global.chess_last_to = 59 } } }
+			selected_59_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 59 } }
+			legal_59_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^59 = 1 } check_variable = { global.chess_board^59 = 0 } }
+			capture_59_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^59 = 1 } NOT = { check_variable = { global.chess_board^59 = 0 } } }
+			square_60_black_visible = { has_country_flag = chess_black_player }
+			piece_60_black_visible = { has_country_flag = chess_black_player }
+			square_60_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_60_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 60 } check_variable = { global.chess_last_to = 60 } } }
+			selected_60_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 60 } }
+			legal_60_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^60 = 1 } check_variable = { global.chess_board^60 = 0 } }
+			capture_60_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^60 = 1 } NOT = { check_variable = { global.chess_board^60 = 0 } } }
+			square_61_black_visible = { has_country_flag = chess_black_player }
+			piece_61_black_visible = { has_country_flag = chess_black_player }
+			square_61_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_61_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 61 } check_variable = { global.chess_last_to = 61 } } }
+			selected_61_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 61 } }
+			legal_61_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^61 = 1 } check_variable = { global.chess_board^61 = 0 } }
+			capture_61_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^61 = 1 } NOT = { check_variable = { global.chess_board^61 = 0 } } }
+			square_62_black_visible = { has_country_flag = chess_black_player }
+			piece_62_black_visible = { has_country_flag = chess_black_player }
+			square_62_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_62_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 62 } check_variable = { global.chess_last_to = 62 } } }
+			selected_62_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 62 } }
+			legal_62_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^62 = 1 } check_variable = { global.chess_board^62 = 0 } }
+			capture_62_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^62 = 1 } NOT = { check_variable = { global.chess_board^62 = 0 } } }
+			square_63_black_visible = { has_country_flag = chess_black_player }
+			piece_63_black_visible = { has_country_flag = chess_black_player }
+			square_63_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
+			last_63_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 1 compare = greater_than } OR = { check_variable = { global.chess_last_from = 63 } check_variable = { global.chess_last_to = 63 } } }
+			selected_63_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_selected = 63 } }
+			legal_63_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^63 = 1 } check_variable = { global.chess_board^63 = 0 } }
+			capture_63_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^63 = 1 } NOT = { check_variable = { global.chess_board^63 = 0 } } }
+		}
+		properties = {
+			piece_0 = { frame = global.chess_frames^0 }
+			piece_1 = { frame = global.chess_frames^1 }
+			piece_2 = { frame = global.chess_frames^2 }
+			piece_3 = { frame = global.chess_frames^3 }
+			piece_4 = { frame = global.chess_frames^4 }
+			piece_5 = { frame = global.chess_frames^5 }
+			piece_6 = { frame = global.chess_frames^6 }
+			piece_7 = { frame = global.chess_frames^7 }
+			piece_8 = { frame = global.chess_frames^8 }
+			piece_9 = { frame = global.chess_frames^9 }
+			piece_10 = { frame = global.chess_frames^10 }
+			piece_11 = { frame = global.chess_frames^11 }
+			piece_12 = { frame = global.chess_frames^12 }
+			piece_13 = { frame = global.chess_frames^13 }
+			piece_14 = { frame = global.chess_frames^14 }
+			piece_15 = { frame = global.chess_frames^15 }
+			piece_16 = { frame = global.chess_frames^16 }
+			piece_17 = { frame = global.chess_frames^17 }
+			piece_18 = { frame = global.chess_frames^18 }
+			piece_19 = { frame = global.chess_frames^19 }
+			piece_20 = { frame = global.chess_frames^20 }
+			piece_21 = { frame = global.chess_frames^21 }
+			piece_22 = { frame = global.chess_frames^22 }
+			piece_23 = { frame = global.chess_frames^23 }
+			piece_24 = { frame = global.chess_frames^24 }
+			piece_25 = { frame = global.chess_frames^25 }
+			piece_26 = { frame = global.chess_frames^26 }
+			piece_27 = { frame = global.chess_frames^27 }
+			piece_28 = { frame = global.chess_frames^28 }
+			piece_29 = { frame = global.chess_frames^29 }
+			piece_30 = { frame = global.chess_frames^30 }
+			piece_31 = { frame = global.chess_frames^31 }
+			piece_32 = { frame = global.chess_frames^32 }
+			piece_33 = { frame = global.chess_frames^33 }
+			piece_34 = { frame = global.chess_frames^34 }
+			piece_35 = { frame = global.chess_frames^35 }
+			piece_36 = { frame = global.chess_frames^36 }
+			piece_37 = { frame = global.chess_frames^37 }
+			piece_38 = { frame = global.chess_frames^38 }
+			piece_39 = { frame = global.chess_frames^39 }
+			piece_40 = { frame = global.chess_frames^40 }
+			piece_41 = { frame = global.chess_frames^41 }
+			piece_42 = { frame = global.chess_frames^42 }
+			piece_43 = { frame = global.chess_frames^43 }
+			piece_44 = { frame = global.chess_frames^44 }
+			piece_45 = { frame = global.chess_frames^45 }
+			piece_46 = { frame = global.chess_frames^46 }
+			piece_47 = { frame = global.chess_frames^47 }
+			piece_48 = { frame = global.chess_frames^48 }
+			piece_49 = { frame = global.chess_frames^49 }
+			piece_50 = { frame = global.chess_frames^50 }
+			piece_51 = { frame = global.chess_frames^51 }
+			piece_52 = { frame = global.chess_frames^52 }
+			piece_53 = { frame = global.chess_frames^53 }
+			piece_54 = { frame = global.chess_frames^54 }
+			piece_55 = { frame = global.chess_frames^55 }
+			piece_56 = { frame = global.chess_frames^56 }
+			piece_57 = { frame = global.chess_frames^57 }
+			piece_58 = { frame = global.chess_frames^58 }
+			piece_59 = { frame = global.chess_frames^59 }
+			piece_60 = { frame = global.chess_frames^60 }
+			piece_61 = { frame = global.chess_frames^61 }
+			piece_62 = { frame = global.chess_frames^62 }
+			piece_63 = { frame = global.chess_frames^63 }
+			piece_0_black = { frame = global.chess_frames^0 }
+			piece_1_black = { frame = global.chess_frames^1 }
+			piece_2_black = { frame = global.chess_frames^2 }
+			piece_3_black = { frame = global.chess_frames^3 }
+			piece_4_black = { frame = global.chess_frames^4 }
+			piece_5_black = { frame = global.chess_frames^5 }
+			piece_6_black = { frame = global.chess_frames^6 }
+			piece_7_black = { frame = global.chess_frames^7 }
+			piece_8_black = { frame = global.chess_frames^8 }
+			piece_9_black = { frame = global.chess_frames^9 }
+			piece_10_black = { frame = global.chess_frames^10 }
+			piece_11_black = { frame = global.chess_frames^11 }
+			piece_12_black = { frame = global.chess_frames^12 }
+			piece_13_black = { frame = global.chess_frames^13 }
+			piece_14_black = { frame = global.chess_frames^14 }
+			piece_15_black = { frame = global.chess_frames^15 }
+			piece_16_black = { frame = global.chess_frames^16 }
+			piece_17_black = { frame = global.chess_frames^17 }
+			piece_18_black = { frame = global.chess_frames^18 }
+			piece_19_black = { frame = global.chess_frames^19 }
+			piece_20_black = { frame = global.chess_frames^20 }
+			piece_21_black = { frame = global.chess_frames^21 }
+			piece_22_black = { frame = global.chess_frames^22 }
+			piece_23_black = { frame = global.chess_frames^23 }
+			piece_24_black = { frame = global.chess_frames^24 }
+			piece_25_black = { frame = global.chess_frames^25 }
+			piece_26_black = { frame = global.chess_frames^26 }
+			piece_27_black = { frame = global.chess_frames^27 }
+			piece_28_black = { frame = global.chess_frames^28 }
+			piece_29_black = { frame = global.chess_frames^29 }
+			piece_30_black = { frame = global.chess_frames^30 }
+			piece_31_black = { frame = global.chess_frames^31 }
+			piece_32_black = { frame = global.chess_frames^32 }
+			piece_33_black = { frame = global.chess_frames^33 }
+			piece_34_black = { frame = global.chess_frames^34 }
+			piece_35_black = { frame = global.chess_frames^35 }
+			piece_36_black = { frame = global.chess_frames^36 }
+			piece_37_black = { frame = global.chess_frames^37 }
+			piece_38_black = { frame = global.chess_frames^38 }
+			piece_39_black = { frame = global.chess_frames^39 }
+			piece_40_black = { frame = global.chess_frames^40 }
+			piece_41_black = { frame = global.chess_frames^41 }
+			piece_42_black = { frame = global.chess_frames^42 }
+			piece_43_black = { frame = global.chess_frames^43 }
+			piece_44_black = { frame = global.chess_frames^44 }
+			piece_45_black = { frame = global.chess_frames^45 }
+			piece_46_black = { frame = global.chess_frames^46 }
+			piece_47_black = { frame = global.chess_frames^47 }
+			piece_48_black = { frame = global.chess_frames^48 }
+			piece_49_black = { frame = global.chess_frames^49 }
+			piece_50_black = { frame = global.chess_frames^50 }
+			piece_51_black = { frame = global.chess_frames^51 }
+			piece_52_black = { frame = global.chess_frames^52 }
+			piece_53_black = { frame = global.chess_frames^53 }
+			piece_54_black = { frame = global.chess_frames^54 }
+			piece_55_black = { frame = global.chess_frames^55 }
+			piece_56_black = { frame = global.chess_frames^56 }
+			piece_57_black = { frame = global.chess_frames^57 }
+			piece_58_black = { frame = global.chess_frames^58 }
+			piece_59_black = { frame = global.chess_frames^59 }
+			piece_60_black = { frame = global.chess_frames^60 }
+			piece_61_black = { frame = global.chess_frames^61 }
+			piece_62_black = { frame = global.chess_frames^62 }
+			piece_63_black = { frame = global.chess_frames^63 }
+		}
+	}
+	chess_launcher_gui = {
+		context_type = player_context
+		window_name = "chess_launcher_window"
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = chess_window_open } NOT = { has_country_flag = gomoku_window_open } NOT = { has_country_flag = xiangqi_window_open } }
+		effects = { open_click = { chess_open_window = yes } }
+	}
+}

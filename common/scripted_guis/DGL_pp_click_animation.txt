@@ -1,0 +1,130 @@
+scripted_gui = {
+	DGL_pp_click_animation = {
+		context_type = player_context
+		window_name = "DGL_pp_click_animation"
+		visible = {
+			is_ai = no
+			has_country_flag = DGL_pp_lottery_open
+		}
+		triggers = {
+			refresh_visible = { NOT = { has_country_flag = DGL_pp_lottery_pending } }
+			refresh_click_enabled = { NOT = { has_country_flag = DGL_pp_lottery_pending } }
+			confirm_visible = { has_country_flag = DGL_pp_lottery_pending }
+			timeout_text_visible = { has_country_flag = DGL_pp_lottery_pending }
+			reward_1_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 1 }
+			}
+			reward_2_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 2 }
+			}
+			reward_3_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 3 }
+			}
+			reward_4_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 4 }
+			}
+			reward_5_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 5 }
+			}
+			reward_6_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 6 }
+			}
+			reward_7_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 7 }
+			}
+			reward_8_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 8 }
+			}
+			reward_9_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 9 }
+			}
+			reward_18_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 18 }
+			}
+			reward_19_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 19 }
+			}
+			reward_20_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 20 }
+			}
+			reward_21_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 21 }
+			}
+			reward_22_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 22 }
+			}
+			reward_23_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 23 }
+			}
+			reward_24_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 24 }
+			}
+			reward_25_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 25 }
+			}
+			reward_26_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 26 }
+			}
+			reward_27_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 27 }
+			}
+			reward_28_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 28 }
+			}
+			reward_29_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 29 }
+			}
+			reward_30_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 30 }
+			}
+			reward_31_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 31 }
+			}
+			reward_32_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 32 }
+			}
+			reward_33_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 33 }
+			}
+			reward_34_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 34 }
+			}
+			reward_35_visible = {
+				has_country_flag = DGL_pp_lottery_pending
+				check_variable = { DGL_pp_reward_id = 35 }
+			}
+			confirm_click_enabled = { has_country_flag = DGL_pp_lottery_pending }
+		}
+		effects = {
+			confirm_click = { DGL_pp_lottery_confirm_effect = yes }
+			refresh_click = { DGL_pp_lottery_refresh_effect = yes }
+		}
+		ai_enabled = { always = no }
+	}
+}

@@ -1,0 +1,179 @@
+# Deterministic one-ply opponent. Uses the same legal-move validator as humans.
+# No daily tick, external engine, random seed, or changes to HOI4 country AI.
+chess_ai_piece_value = {
+    if = {
+        limit = { check_variable = { ca_piece < 0 } }
+        multiply_temp_variable = { ca_piece = -1 }
+    }
+    set_temp_variable = { ca_value = 0 }
+    if = {
+        limit = { check_variable = { ca_piece = 1 } }
+        set_temp_variable = { ca_value = 100 }
+    }
+    else_if = {
+        limit = { check_variable = { ca_piece = 2 } }
+        set_temp_variable = { ca_value = 320 }
+    }
+    else_if = {
+        limit = { check_variable = { ca_piece = 3 } }
+        set_temp_variable = { ca_value = 330 }
+    }
+    else_if = {
+        limit = { check_variable = { ca_piece = 4 } }
+        set_temp_variable = { ca_value = 500 }
+    }
+    else_if = {
+        limit = { check_variable = { ca_piece = 5 } }
+        set_temp_variable = { ca_value = 900 }
+    }
+    else_if = {
+        limit = { check_variable = { ca_piece = 6 } }
+        set_temp_variable = { ca_value = 20000 }
+    }
+}
+
+chess_ai_score = {
+    set_temp_variable = { ca_piece = global.chess_board^ca_to }
+    chess_ai_piece_value = yes
+    set_temp_variable = { ca_score = ca_value }
+    set_temp_variable = { ca_file = ca_to }
+    modulo_temp_variable = { var = ca_file value = 8 }
+    set_temp_variable = { ca_rank = ca_to }
+    subtract_from_temp_variable = { ca_rank = ca_file }
+    divide_temp_variable = { ca_rank = 8 }
+    set_temp_variable = { ca_distance_file = ca_file }
+    subtract_from_temp_variable = { ca_distance_file = 3.5 }
+    if = {
+        limit = { check_variable = { ca_distance_file < 0 } }
+        multiply_temp_variable = { ca_distance_file = -1 }
+    }
+    set_temp_variable = { ca_distance_rank = ca_rank }
+    subtract_from_temp_variable = { ca_distance_rank = 3.5 }
+    if = {
+        limit = { check_variable = { ca_distance_rank < 0 } }
+        multiply_temp_variable = { ca_distance_rank = -1 }
+    }
+    if = {
+        limit = { NOT = { check_variable = { global.chess_board^ca_from = -6 } } }
+        subtract_from_temp_variable = { ca_score = ca_distance_file }
+        subtract_from_temp_variable = { ca_score = ca_distance_rank }
+    }
+    else = {
+        subtract_from_temp_variable = { ca_score = 10 }
+        set_temp_variable = { ca_king_step = ca_from }
+        subtract_from_temp_variable = { ca_king_step = ca_to }
+        if = {
+            limit = {
+                OR = {
+                    check_variable = { ca_king_step = 2 }
+                    check_variable = { ca_king_step = -2 }
+                }
+            }
+            add_to_temp_variable = { ca_score = 35 }
+        }
+    }
+    if = {
+        limit = { check_variable = { global.chess_board^ca_from = -1 } }
+        subtract_from_temp_variable = { ca_score = ca_rank }
+        if = {
+            limit = { check_variable = { ca_to = global.chess_ep } }
+            add_to_temp_variable = { ca_score = 100 }
+        }
+        if = {
+            limit = { check_variable = { ca_rank = 0 } }
+            add_to_temp_variable = { ca_score = 800 }
+        }
+    }
+    # Penalize hanging pieces in the resulting position, restoring the board
+    # before evaluating the next candidate. Legality was already checked.
+    set_temp_variable = { ca_saved_from = global.chess_board^ca_from }
+    set_temp_variable = { ca_saved_to = global.chess_board^ca_to }
+    set_variable = { global.chess_board^ca_from = 0 }
+    set_variable = { global.chess_board^ca_to = ca_saved_from }
+    set_temp_variable = { ca_ep_capture = -1 }
+    if = {
+        limit = {
+            check_variable = { ca_saved_from = -1 }
+            check_variable = { ca_to = global.chess_ep }
+        }
+        set_temp_variable = { ca_ep_capture = ca_to }
+        add_to_temp_variable = { ca_ep_capture = 8 }
+        set_temp_variable = { ca_saved_ep = global.chess_board^ca_ep_capture }
+        set_variable = { global.chess_board^ca_ep_capture = 0 }
+    }
+    if = {
+        limit = {
+            check_variable = { ca_saved_from = -1 }
+            check_variable = { ca_rank = 0 }
+        }
+        set_variable = { global.chess_board^ca_to = -5 }
+    }
+    set_temp_variable = { cr_a_square = ca_to }
+    set_temp_variable = { cr_a_side = 1 }
+    chess_square_attacked = yes
+    if = {
+        limit = {
+            check_variable = { cr_a_attacked = 1 }
+            NOT = { check_variable = { ca_saved_from = -6 } }
+        }
+        set_temp_variable = { ca_piece = global.chess_board^ca_to }
+        chess_ai_piece_value = yes
+        subtract_from_temp_variable = { ca_score = ca_value }
+    }
+    set_variable = { global.chess_board^ca_from = ca_saved_from }
+    set_variable = { global.chess_board^ca_to = ca_saved_to }
+    if = {
+        limit = { check_variable = { var = ca_ep_capture value = 0 compare = greater_than_or_equals } }
+        set_variable = { global.chess_board^ca_ep_capture = ca_saved_ep }
+    }
+}
+
+chess_ai_move = {
+    if = {
+        limit = {
+            check_variable = { global.chess_mode = 2 }
+            check_variable = { global.chess_status = 2 }
+            check_variable = { global.chess_turn = -1 }
+        }
+        set_temp_variable = { ca_best_score = -100000 }
+        set_temp_variable = { ca_best_from = -1 }
+        set_temp_variable = { ca_best_to = -1 }
+        set_temp_variable = { chess_promotion = 5 }
+        for_loop_effect = {
+            start = 0 end = 64 value = ca_from break = ca_stop_from
+            if = {
+                limit = { check_variable = { global.chess_board^ca_from < 0 } }
+                for_loop_effect = {
+                    start = 0 end = 64 value = ca_to break = ca_stop_to
+                    set_temp_variable = { chess_from = ca_from }
+                    set_temp_variable = { chess_to = ca_to }
+                    chess_test_move = yes
+                    if = {
+                        limit = { check_variable = { chess_legal_move = 1 } }
+                        chess_ai_score = yes
+                        if = {
+                            limit = { check_variable = { ca_score > ca_best_score } }
+                            set_temp_variable = { ca_best_score = ca_score }
+                            set_temp_variable = { ca_best_from = ca_from }
+                            set_temp_variable = { ca_best_to = ca_to }
+                        }
+                    }
+                }
+            }
+        }
+        if = {
+            limit = { check_variable = { var = ca_best_from value = 0 compare = greater_than_or_equals } }
+            set_temp_variable = { chess_from = ca_best_from }
+            set_temp_variable = { chess_to = ca_best_to }
+            set_temp_variable = { chess_promotion = 5 }
+            chess_snapshot_capture = yes
+            chess_try_move = yes
+            if = {
+                limit = { check_variable = { chess_move_ok = 1 } }
+                chess_note_move_sound = yes
+            }
+            chess_clear_selection = yes
+        }
+        else = { chess_refresh_status = yes }
+    }
+}
