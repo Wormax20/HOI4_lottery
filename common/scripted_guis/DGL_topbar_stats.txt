@@ -1,0 +1,10 @@
+scripted_gui = {
+	DGL_topbar_stats = {
+		context_type = player_context
+		window_name = "DGL_topbar_stats"
+		parent_window_token = top_bar
+
+		visible = { is_ai = no }
+		ai_enabled = { always = no }
+	}
+}

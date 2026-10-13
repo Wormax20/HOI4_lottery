@@ -210,10 +210,38 @@ DGL_bread_store_display = {
 	set_variable = { DGL_bread_output = resource_produced@bread }
 
 	set_variable = { DGL_bread_gain_week = DGL_bread_surplus }
+	multiply_variable = { DGL_bread_gain_week = DGL_bread_rate }
 	multiply_variable = { DGL_bread_gain_week = 7 }
 
 	set_variable = { DGL_bread_net = DGL_bread_gain_week }
 	subtract_from_variable = { DGL_bread_net = DGL_bread_eat }
+
+	set_variable = { DGL_bread_days_to_full = 0 }
+	set_variable = { DGL_bread_days_to_empty = 0 }
+	if = {
+		limit = {
+			check_variable = { DGL_bread_net > 0 }
+			check_variable = { DGL_bread_cap > 0 }
+			check_variable = { DGL_bread_store < DGL_bread_cap }
+		}
+		set_variable = { DGL_bread_days_to_full = DGL_bread_cap }
+		subtract_from_variable = { DGL_bread_days_to_full = DGL_bread_store }
+		divide_variable = { DGL_bread_days_to_full = DGL_bread_net }
+		multiply_variable = { DGL_bread_days_to_full = 7 }
+		round_variable = DGL_bread_days_to_full
+		clamp_variable = { var = DGL_bread_days_to_full min = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { DGL_bread_net < 0 }
+			check_variable = { DGL_bread_store > 0 }
+		}
+		set_variable = { DGL_bread_days_to_empty = DGL_bread_store }
+		divide_variable = { DGL_bread_days_to_empty = DGL_bread_net }
+		multiply_variable = { DGL_bread_days_to_empty = -7 }
+		round_variable = DGL_bread_days_to_empty
+		clamp_variable = { var = DGL_bread_days_to_empty min = 1 }
+	}
 
 	set_variable = { DGL_bread_fill = DGL_bread_store }
 	if = {

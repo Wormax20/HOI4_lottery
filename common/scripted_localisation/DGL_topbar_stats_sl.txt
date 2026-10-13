@@ -1,0 +1,69 @@
+defined_text = {
+	name = GetDGLTopbarNavy
+	text = {
+		trigger = { check_variable = { YJ_navy_score > YJ_port_score } }
+		localization_key = DGL_topbar_navy_warning
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DGL_topbar_navy_normal
+	}
+}
+
+defined_text = {
+	name = GetDGLTopbarArmy
+	text = {
+		trigger = { check_variable = { DGL_army_cap_count > DGL_army_cap_limit } }
+		localization_key = DGL_topbar_army_warning
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DGL_topbar_army_normal
+	}
+}
+
+defined_text = {
+	name = GetDGLTopbarBread
+	text = {
+		trigger = { check_variable = { DGL_bread_tier < 2 } }
+		localization_key = DGL_topbar_bread_warning
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DGL_topbar_bread_normal
+	}
+}
+
+defined_text = {
+	name = GetDGLTopbarBreadTime
+	text = {
+		trigger = { NOT = { has_variable = DGL_bread_days_to_full } }
+		localization_key = DGL_topbar_bread_time_pending
+	}
+	text = {
+		trigger = {
+			check_variable = { DGL_bread_net > 0 }
+			check_variable = { DGL_bread_store < DGL_bread_cap }
+		}
+		localization_key = DGL_topbar_bread_time_fill
+	}
+	text = {
+		trigger = {
+			check_variable = { DGL_bread_net < 0 }
+			check_variable = { DGL_bread_store > 0 }
+		}
+		localization_key = DGL_topbar_bread_time_empty
+	}
+	text = {
+		trigger = { NOT = { check_variable = { DGL_bread_store > 0 } } }
+		localization_key = DGL_topbar_bread_time_depleted
+	}
+	text = {
+		trigger = { NOT = { check_variable = { DGL_bread_store < DGL_bread_cap } } }
+		localization_key = DGL_topbar_bread_time_full
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = DGL_topbar_bread_time_balanced
+	}
+}

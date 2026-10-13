@@ -1,0 +1,103 @@
+guiTypes = {
+	containerWindowType = {
+		name = "DGL_topbar_stats"
+		position = { x = 1030 y = 2 }
+		size = { width = 424 height = 32 }
+		orientation = UPPER_LEFT
+
+		containerWindowType = {
+			name = "navy_display"
+			position = { x = 0 y = 0 }
+			size = { width = 128 height = 32 }
+			background = {
+				name = "navy_background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+			iconType = {
+				name = "navy_icon"
+				position = { x = 5 y = 4 }
+				spriteType = "GFX_navy_anchor"
+				pdx_tooltip = "YJ_AIR_ideas_navy_cap_tt"
+			}
+			instantTextBoxType = {
+				name = "navy_value"
+				position = { x = 25 y = 7 }
+				font = "hoi_16mbs"
+				text = "DGL_topbar_navy"
+				format = left
+				maxWidth = 97
+				maxHeight = 22
+				fixedsize = yes
+				pdx_tooltip = "YJ_AIR_ideas_navy_cap_tt"
+			}
+		}
+
+		containerWindowType = {
+			name = "army_display"
+			position = { x = 132 y = 0 }
+			size = { width = 102 height = 32 }
+			background = {
+				name = "army_background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+			iconType = {
+				name = "army_icon"
+				position = { x = -4 y = 5 }
+				spriteType = "GFX_unit_infantry_icon_medium"
+				frame = 1
+				scale = 0.5
+				pdx_tooltip = "YJ_AIR_ideas_army_cap_tt"
+			}
+			instantTextBoxType = {
+				name = "army_value"
+				position = { x = 28 y = 7 }
+				font = "hoi_16mbs"
+				text = "DGL_topbar_army"
+				format = left
+				maxWidth = 68
+				maxHeight = 22
+				fixedsize = yes
+				pdx_tooltip = "YJ_AIR_ideas_army_cap_tt"
+			}
+		}
+
+		containerWindowType = {
+			name = "bread_display"
+			position = { x = 238 y = 0 }
+			size = { width = 186 height = 32 }
+			background = {
+				name = "bread_background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+			iconType = {
+				name = "bread_icon"
+				position = { x = 2 y = 2 }
+				spriteType = "GFX_resources_strip"
+				frame = 8
+				pdx_tooltip = "DGL_topbar_bread_tt"
+			}
+			instantTextBoxType = {
+				name = "bread_value"
+				position = { x = 30 y = 0 }
+				font = "hoi_16mbs"
+				text = "DGL_topbar_bread"
+				format = left
+				maxWidth = 150
+				maxHeight = 16
+				fixedsize = yes
+				pdx_tooltip = "DGL_topbar_bread_tt"
+			}
+			instantTextBoxType = {
+				name = "bread_time"
+				position = { x = 30 y = 16 }
+				font = "hoi_16mbs"
+				text = "DGL_topbar_bread_time"
+				format = left
+				maxWidth = 150
+				maxHeight = 16
+				fixedsize = yes
+				pdx_tooltip = "DGL_topbar_bread_tt"
+			}
+		}
+	}
+}

@@ -1,0 +1,48 @@
+on_actions = {
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							ROOT = { tag = GER }
+							FROM = { tag = SOV }
+						}
+						AND = {
+							ROOT = { tag = SOV }
+							FROM = { tag = GER }
+						}
+					}
+				}
+				GER = {
+					every_other_country = {
+						limit = {
+							is_ai = no
+							is_in_faction_with = GER
+							NOT = { has_war_with = SOV }
+						}
+						add_to_war = {
+							targeted_alliance = GER
+							enemy = SOV
+							hostility_reason = asked_to_join
+						}
+					}
+				}
+				SOV = {
+					every_other_country = {
+						limit = {
+							is_ai = no
+							is_in_faction_with = SOV
+							NOT = { has_war_with = GER }
+						}
+						add_to_war = {
+							targeted_alliance = SOV
+							enemy = GER
+							hostility_reason = asked_to_join
+						}
+					}
+				}
+			}
+		}
+	}
+}
