@@ -13,7 +13,7 @@ gomoku_update_display = {
         else = { add_to_temp_variable = { bs_gomoku_piece = 1 } }
         set_variable = { global.gomoku_frames^bs_gomoku_i = bs_gomoku_piece }
     }
-    add_to_variable = { global.gomoku_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 gomoku_clear_selection = {
@@ -34,12 +34,12 @@ gomoku_open_window = {
         resize_array = { array = global.gomoku_legal size = 225 value = 0 }
         gomoku_update_display = yes
     }
-    add_to_variable = { global.gomoku_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 gomoku_close_window = {
     clr_country_flag = gomoku_window_open
-    add_to_variable = { global.gomoku_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 gomoku_clear_seats = {
@@ -125,7 +125,7 @@ gomoku_offer_draw = {
             set_variable = { global.gomoku_draw_offer = 1 }
         }
         else = { set_variable = { global.gomoku_draw_offer = -1 } }
-        add_to_variable = { global.gomoku_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -151,7 +151,7 @@ gomoku_accept_draw = {
         gomoku_play_action_sound = yes
         set_variable = { global.gomoku_draw_offer = 0 }
         gomoku_clear_selection = yes
-        add_to_variable = { global.gomoku_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -222,7 +222,7 @@ gomoku_confirm_resign = {
         gomoku_play_action_sound = yes
         set_variable = { global.gomoku_draw_offer = 0 }
         gomoku_clear_selection = yes
-        add_to_variable = { global.gomoku_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
     clear_variable = gomoku_confirmation_id
     clr_country_flag = gomoku_confirmation_pending

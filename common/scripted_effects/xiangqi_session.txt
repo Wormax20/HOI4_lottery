@@ -13,7 +13,7 @@ xiangqi_update_display = {
         else = { add_to_temp_variable = { bs_xiangqi_piece = 1 } }
         set_variable = { global.xiangqi_frames^bs_xiangqi_i = bs_xiangqi_piece }
     }
-    add_to_variable = { global.xiangqi_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 xiangqi_clear_selection = {
@@ -36,12 +36,12 @@ xiangqi_open_window = {
         resize_array = { array = global.xiangqi_legal size = 90 value = 0 }
         xiangqi_update_display = yes
     }
-    add_to_variable = { global.xiangqi_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 xiangqi_close_window = {
     clr_country_flag = xiangqi_window_open
-    add_to_variable = { global.xiangqi_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 xiangqi_clear_seats = {
@@ -141,7 +141,7 @@ xiangqi_offer_draw = {
             set_variable = { global.xiangqi_draw_offer = 1 }
         }
         else = { set_variable = { global.xiangqi_draw_offer = -1 } }
-        add_to_variable = { global.xiangqi_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -167,7 +167,7 @@ xiangqi_accept_draw = {
         xiangqi_play_action_sound = yes
         set_variable = { global.xiangqi_draw_offer = 0 }
         xiangqi_clear_selection = yes
-        add_to_variable = { global.xiangqi_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -238,7 +238,7 @@ xiangqi_confirm_resign = {
         xiangqi_play_action_sound = yes
         set_variable = { global.xiangqi_draw_offer = 0 }
         xiangqi_clear_selection = yes
-        add_to_variable = { global.xiangqi_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
     clear_variable = xiangqi_confirmation_id
     clr_country_flag = xiangqi_confirmation_pending

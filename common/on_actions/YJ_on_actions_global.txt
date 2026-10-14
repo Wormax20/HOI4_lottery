@@ -128,8 +128,9 @@ on_actions = {
 
 	on_daily = {
 		effect = {
+			# on_daily already runs once per country; calculate its cap only once.
+			DGL_update_army_cap = yes
 			every_country = {
-				DGL_update_army_cap = yes
 				if = {
 					limit = {
 						has_country_flag = YJ_controller

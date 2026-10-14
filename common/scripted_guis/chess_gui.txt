@@ -3,6 +3,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "chess_window"
 		ai_enabled = { always = no }
+		dirty = global.board_games_revision
 		visible = { has_country_flag = chess_window_open }
 		effects = {
 			close_click = { chess_close_window = yes }
@@ -20,28 +21,28 @@ scripted_gui = {
 				if = {
 					limit = { chess_can_play_trigger = yes }
 					set_variable = { global.chess_promotion = 5 }
-					add_to_variable = { global.chess_revision = 1 }
+					add_to_variable = { global.board_games_revision = 1 }
 				}
 			}
 			promote_rook_click = {
 				if = {
 					limit = { chess_can_play_trigger = yes }
 					set_variable = { global.chess_promotion = 4 }
-					add_to_variable = { global.chess_revision = 1 }
+					add_to_variable = { global.board_games_revision = 1 }
 				}
 			}
 			promote_bishop_click = {
 				if = {
 					limit = { chess_can_play_trigger = yes }
 					set_variable = { global.chess_promotion = 3 }
-					add_to_variable = { global.chess_revision = 1 }
+					add_to_variable = { global.board_games_revision = 1 }
 				}
 			}
 			promote_knight_click = {
 				if = {
 					limit = { chess_can_play_trigger = yes }
 					set_variable = { global.chess_promotion = 2 }
-					add_to_variable = { global.chess_revision = 1 }
+					add_to_variable = { global.board_games_revision = 1 }
 				}
 			}
 			square_0_click = {
@@ -1645,6 +1646,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "chess_launcher_window"
 		ai_enabled = { always = no }
+		dirty = global.board_games_revision
 		visible = { is_ai = no NOT = { has_country_flag = chess_window_open } NOT = { has_country_flag = gomoku_window_open } NOT = { has_country_flag = xiangqi_window_open } }
 		effects = { open_click = { chess_open_window = yes } }
 	}

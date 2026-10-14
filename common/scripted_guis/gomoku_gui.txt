@@ -3,6 +3,7 @@ scripted_gui = {
 		context_type = player_context
 		window_name = "gomoku_window"
 		ai_enabled = { always = no }
+		dirty = global.board_games_revision
 		visible = { has_country_flag = gomoku_window_open }
 		effects = {
 			gomoku_nav_chess_click = { chess_open_window = yes }
