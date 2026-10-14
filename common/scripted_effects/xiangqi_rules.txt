@@ -234,18 +234,24 @@ xiangqi_geometry = {
 # Input xr_a_square, xr_a_side; output xr_a_attacked. No persistent changes.
 xiangqi_square_attacked = {
     set_temp_variable = { xr_a_attacked = 0 }
-    for_loop_effect = {
-        start = 0 end = 90 value = xr_a_from break = xr_a_attacked
-        set_temp_variable = { xr_a_piece = global.xiangqi_board^xr_a_from }
-        multiply_temp_variable = { xr_a_piece = xr_a_side }
-        if = {
-            limit = { check_variable = { xr_a_piece > 0 } }
-            set_temp_variable = { xr_g_from = xr_a_from }
-            set_temp_variable = { xr_g_to = xr_a_square }
-            set_temp_variable = { xr_g_side = xr_a_side }
-            set_temp_variable = { xr_g_attack = 1 }
-            xiangqi_geometry = yes
-            if = { limit = { check_variable = { xr_g_allowed = 1 } } set_temp_variable = { xr_a_attacked = 1 } }
+    if = {
+        limit = { check_variable = { xa_fast_attacks = 1 } }
+        xiangqi_ai_square_attacked = yes
+    }
+    else = {
+        for_loop_effect = {
+            start = 0 end = 90 value = xr_a_from break = xr_a_attacked
+            set_temp_variable = { xr_a_piece = global.xiangqi_board^xr_a_from }
+            multiply_temp_variable = { xr_a_piece = xr_a_side }
+            if = {
+                limit = { check_variable = { xr_a_piece > 0 } }
+                set_temp_variable = { xr_g_from = xr_a_from }
+                set_temp_variable = { xr_g_to = xr_a_square }
+                set_temp_variable = { xr_g_side = xr_a_side }
+                set_temp_variable = { xr_g_attack = 1 }
+                xiangqi_geometry = yes
+                if = { limit = { check_variable = { xr_g_allowed = 1 } } set_temp_variable = { xr_a_attacked = 1 } }
+            }
         }
     }
 }
