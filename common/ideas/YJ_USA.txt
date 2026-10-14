@@ -15,15 +15,14 @@ ideas = {
 			picture = ARG_construction_guilds
 
 			modifier = {
-				political_power_factor = 0.25
 				war_support_factor = 0.25
-				global_building_slots_factor = 0.10
 				consumer_goods_factor = -0.10
 				consumer_goods_expected_value = -0.10
 				production_factory_max_efficiency_factor = 0.1
 				production_factory_efficiency_gain_factor = 0.1
 				industrial_capacity_factory = 0.10
 				industrial_capacity_dockyard = 0.10
+				global_building_slots_factor = 0.20
 				production_speed_buildings_factor = 0.20
 				production_speed_arms_factory_factor = 0.20
 				mic_to_target_factor = 0.10
@@ -120,7 +119,6 @@ ideas = {
 			picture = ARG_civilian_economy_boost
 
 			modifier = {
-				political_power_factor = 0.25
 				global_building_slots = 5
 				local_resources_factor = 0.20
 				production_speed_infrastructure_factor = 0.20
@@ -152,7 +150,6 @@ ideas = {
 
 			modifier = {
 				custom_modifier_tooltip = YJ_USA_5_ideas_tt
-				political_power_factor = 0.15
 				stability_weekly = 0.002
 				war_support_weekly = 0.002
 				production_speed_dockyard_factor = 0.10
