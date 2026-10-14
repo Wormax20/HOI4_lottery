@@ -3454,3 +3454,21 @@ YJ_FACTORY_BALANCE_RULE = {
 		desc = YJ_FACTORY_BALANCE_OFF_DESC
 	}
 }
+
+YJ_AI_INDUSTRIA_RULE = {
+	name = "YJ_AI_INDUSTRIA_RULE"
+	group = "YJ_GAME_RULE_GROUP"
+	icon = "GFX_wargoals"
+
+	default = {
+		name = YJ_AI_INDUSTRIAL_OFF
+		text = YJ_AI_INDUSTRIAL_OFF
+		desc = YJ_AI_INDUSTRIAL_OFF_DESC
+	}
+
+	option = {
+		name = YJ_AI_INDUSTRIAL_ON
+		text = YJ_AI_INDUSTRIAL_ON
+		desc = YJ_AI_INDUSTRIAL_ON_DESC
+	}
+}
