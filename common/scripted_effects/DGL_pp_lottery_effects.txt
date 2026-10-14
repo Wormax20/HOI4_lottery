@@ -20,6 +20,7 @@ DGL_pp_lottery_start_effect = {
 		}
 		set_country_flag = DGL_pp_lottery_pending
 		set_country_flag = DGL_pp_lottery_open
+		scoped_sound_effect = DGL_pp_case_roll
 		set_country_flag = { flag = DGL_pp_lottery_waiting days = 5 }
 		country_event = { id = DGL_pp_lottery.1 days = 5 }
 	}

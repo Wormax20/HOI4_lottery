@@ -1,0 +1,16 @@
+category = {
+	name = UI
+	soundeffects = { DGL_pp_case_roll }
+}
+sound = {
+	name = DGL_pp_case_roll
+	file = "DGL_pp_lottery/case_roll.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = DGL_pp_case_roll
+	sounds = { sound = DGL_pp_case_roll }
+	loop = no
+	is3d = no
+	volume = 0.55
+}
