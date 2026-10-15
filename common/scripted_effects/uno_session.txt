@@ -1,0 +1,277 @@
+# Status 0 empty, 1 lobby, 2 round active, 3 round over, 4 match over (500).
+# Phase 0 play/draw, 1 drawn-card only, 2 wild colour, 3 +4 response, 4 opening wild.
+uno_init = {
+    clear_array = global.uno_players
+    clear_array = global.uno_bots
+    resize_array = { array = global.uno_bots size = 10 value = 0 }
+    clear_array = global.uno_hands
+    resize_array = { array = global.uno_hands size = 1080 value = -1 }
+    clear_array = global.uno_counts
+    resize_array = { array = global.uno_counts size = 10 value = 0 }
+    clear_array = global.uno_scores
+    resize_array = { array = global.uno_scores size = 10 value = 0 }
+    clear_array = global.uno_deck
+    clear_array = global.uno_discard
+    clear_array = global.uno_recent_frames
+    resize_array = { array = global.uno_recent_frames size = 4 value = 1 }
+    set_variable = { global.uno_status = 0 }
+    set_variable = { global.uno_phase = 0 }
+    set_variable = { global.uno_top = -1 }
+    set_variable = { global.uno_top_frame = 1 }
+    set_variable = { global.uno_winner = -1 }
+    set_variable = { global.uno_catch = -1 }
+    set_variable = { global.uno_announced = -1 }
+    set_variable = { global.uno_turn = 0 }
+    set_variable = { global.uno_direction = 1 }
+    set_variable = { global.uno_turn_is_ai = 0 }
+    set_variable = { global.uno_winner_is_ai = 0 }
+    clear_variable = global.uno_turn_country
+    clear_variable = global.uno_winner_country
+}
+uno_open_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = chess_window_open
+    clr_country_flag = gomoku_window_open
+    clr_country_flag = xiangqi_window_open
+    clr_country_flag = go_window_open
+    set_country_flag = uno_window_open
+    if = { limit = { NOT = { has_variable = global.uno_status } } uno_init = yes }
+    # A saved human-only table from 1.4.x gets an empty AI-seat mask.
+    resize_array = { array = global.uno_bots size = 10 value = 0 }
+    if = { limit = { NOT = { has_variable = uno_page } } set_variable = { uno_page = 0 } }
+    # Build the added discard cache once when opening a pre-1.6.1 save.
+    if = { limit = { NOT = { check_variable = { global.uno_recent_frames^num = 4 } } }
+        uno_update_display = yes
+    }
+    else = { uno_refresh_hand = yes }
+    # Resume an older saved AI turn by queuing work, never by searching on open.
+    uno_ai_schedule = yes
+    add_to_variable = { global.board_games_revision = 1 }
+}
+uno_close_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = uno_window_open
+    add_to_variable = { global.board_games_revision = 1 }
+}
+uno_create = {
+    if = { limit = { is_ai = no check_variable = { global.uno_status = 0 } }
+        every_country = { clr_country_flag = uno_player clear_variable = uno_seat }
+        uno_init = yes
+        add_to_variable = { global.uno_match_id = 1 }
+        set_variable = { global.uno_status = 1 }
+        uno_join = yes
+    }
+}
+uno_join = {
+    if = { limit = { is_ai = no check_variable = { global.uno_status = 1 }
+        check_variable = { global.uno_players^num < 10 } NOT = { has_country_flag = uno_player } }
+        set_variable = { uno_seat = global.uno_players^num }
+        set_variable = { uno_page = 0 }
+        set_country_flag = uno_player
+        add_to_array = { global.uno_players = THIS }
+        uno_update_display = yes
+    }
+}
+uno_start_round = {
+    if = { limit = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 }
+        check_variable = { global.uno_players^num > 1 }
+        OR = { check_variable = { global.uno_status = 1 } check_variable = { global.uno_status = 3 } } }
+        add_to_variable = { global.uno_round_id = 1 }
+        if = { limit = { check_variable = { global.uno_status = 1 } }
+            set_temp_variable_to_random = { var = uno_dealer min = 0 max = global.uno_players^num integer = yes }
+            set_variable = { global.uno_dealer = uno_dealer }
+        }
+        else = {
+            add_to_variable = { global.uno_dealer = 1 }
+            modulo_variable = { global.uno_dealer = global.uno_players^num }
+        }
+        clear_array = global.uno_hands
+        resize_array = { array = global.uno_hands size = 1080 value = -1 }
+        clear_array = global.uno_counts
+        resize_array = { array = global.uno_counts size = 10 value = 0 }
+        clear_array = global.uno_discard
+        set_variable = { global.uno_top = -1 }
+        uno_build_deck = yes
+        for_loop_effect = { start = 0 end = 7 value = uno_deal_round
+            for_loop_effect = { start = 0 end = global.uno_players^num value = uno_deal_seat
+                set_temp_variable = { uno_recipient = uno_deal_seat }
+                set_temp_variable = { uno_quantity = 1 }
+                uno_draw_to = yes
+            }
+        }
+        # Exclude +4 only while selecting the first discard, then return it.
+        set_temp_variable = { uno_open_fours = 0 }
+        uno_take_card = yes
+        while_loop_effect = { limit = { check_variable = { uno_card = 53 } }
+            add_to_temp_variable = { uno_open_fours = 1 }
+            uno_take_card = yes
+        }
+        set_variable = { global.uno_top = uno_card }
+        add_to_array = { global.uno_discard = uno_card }
+        uno_decode = yes
+        set_variable = { global.uno_top_rank = uno_rank }
+        set_variable = { global.uno_colour = uno_card_colour }
+        for_loop_effect = { start = 0 end = uno_open_fours value = uno_return_i
+            add_to_array = { global.uno_deck = 53 }
+        }
+        set_variable = { global.uno_status = 2 }
+        set_variable = { global.uno_direction = 1 }
+        set_variable = { global.uno_turn = global.uno_dealer }
+        set_variable = { global.uno_winner = -1 }
+        set_variable = { global.uno_catch = -1 }
+        set_variable = { global.uno_challenge_result = 0 }
+        uno_advance = yes
+        if = { limit = { check_variable = { global.uno_top = 52 } }
+            set_variable = { global.uno_phase = 4 }
+            set_variable = { global.uno_colour = -1 }
+        }
+        else_if = { limit = { check_variable = { global.uno_top_rank = 11 } }
+            set_variable = { global.uno_turn = global.uno_dealer }
+            set_variable = { global.uno_direction = -1 }
+        }
+        else_if = { limit = { check_variable = { global.uno_top_rank = 10 } } uno_advance = yes }
+        else_if = { limit = { check_variable = { global.uno_top_rank = 12 } }
+            set_temp_variable = { uno_recipient = global.uno_turn }
+            set_temp_variable = { uno_quantity = 2 }
+            uno_draw_to = yes
+            uno_advance = yes
+        }
+        for_each_loop = { array = global.uno_players value = uno_reset_country index = uno_reset_i
+            if = { limit = { check_variable = { global.uno_bots^uno_reset_i = 0 } }
+                var:uno_reset_country = { set_variable = { uno_page = 0 } set_variable = { uno_error = 0 } }
+            }
+        }
+        uno_ai_run = yes
+        uno_sound = yes
+        uno_update_display = yes
+    }
+}
+# Build only this country's visible hand; the GUI never binds opponent cards.
+uno_refresh_hand = {
+    clear_array = uno_frames
+    resize_array = { array = uno_frames size = 14 value = 1 }
+    clear_array = uno_indices
+    resize_array = { array = uno_indices size = 14 value = -1 }
+    clear_array = uno_playable
+    resize_array = { array = uno_playable size = 14 value = 0 }
+    # Display refresh must not clobber the caller's action/AI decode scratch.
+    set_temp_variable = { uno_display_card = uno_card }
+    set_temp_variable = { uno_display_rank = uno_rank }
+    set_temp_variable = { uno_display_colour = uno_card_colour }
+    set_temp_variable = { uno_display_matches = uno_matches }
+    set_variable = { uno_hand_count = 0 }
+    if = { limit = { has_country_flag = uno_player }
+        set_variable = { uno_hand_count = global.uno_counts^uno_seat }
+        set_temp_variable = { uno_max_page = uno_hand_count }
+        subtract_from_temp_variable = { uno_max_page = 1 }
+        if = { limit = { check_variable = { uno_max_page < 0 } } set_temp_variable = { uno_max_page = 0 } }
+        set_temp_variable = { uno_page_remainder = uno_max_page }
+        modulo_temp_variable = { uno_page_remainder = 14 }
+        subtract_from_temp_variable = { uno_max_page = uno_page_remainder }
+        divide_temp_variable = { uno_max_page = 14 }
+        if = { limit = { check_variable = { uno_page > uno_max_page } } set_variable = { uno_page = uno_max_page } }
+        set_temp_variable = { uno_visible_i = uno_page }
+        multiply_temp_variable = { uno_visible_i = 14 }
+        for_loop_effect = { start = 0 end = 14 value = uno_frame_i
+            if = { limit = { check_variable = { uno_visible_i < uno_hand_count } }
+                set_temp_variable = { uno_visible_slot = uno_seat }
+                multiply_temp_variable = { uno_visible_slot = 108 }
+                add_to_temp_variable = { uno_visible_slot = uno_visible_i }
+                set_variable = { uno_frames^uno_frame_i = global.uno_hands^uno_visible_slot }
+                add_to_variable = { uno_frames^uno_frame_i = 2 }
+                set_variable = { uno_indices^uno_frame_i = uno_visible_i }
+                if = { limit = { uno_can_play_trigger = yes
+                    OR = { check_variable = { global.uno_phase = 0 }
+                        check_variable = { uno_visible_i = global.uno_drawn_index } } }
+                    set_temp_variable = { uno_card = global.uno_hands^uno_visible_slot }
+                    uno_check_match = yes
+                    set_variable = { uno_playable^uno_frame_i = uno_matches }
+                }
+            }
+            add_to_temp_variable = { uno_visible_i = 1 }
+        }
+    }
+    set_variable = { uno_page_display = uno_page }
+    add_to_variable = { uno_page_display = 1 }
+    set_temp_variable = { uno_card = uno_display_card }
+    set_temp_variable = { uno_rank = uno_display_rank }
+    set_temp_variable = { uno_card_colour = uno_display_colour }
+    set_temp_variable = { uno_matches = uno_display_matches }
+}
+uno_update_display = {
+    set_variable = { global.uno_top_frame = global.uno_top }
+    add_to_variable = { global.uno_top_frame = 2 }
+    # Read at most four older cards; recycled cards are no longer on the table.
+    clear_array = global.uno_recent_frames
+    resize_array = { array = global.uno_recent_frames size = 4 value = 1 }
+    set_temp_variable = { uno_recent_index = global.uno_discard^num }
+    subtract_from_temp_variable = { uno_recent_index = 2 }
+    for_loop_effect = { start = 0 end = 4 value = uno_recent_i
+        if = { limit = { check_variable = { uno_recent_index > -1 } }
+            set_variable = { global.uno_recent_frames^uno_recent_i = global.uno_discard^uno_recent_index }
+            add_to_variable = { global.uno_recent_frames^uno_recent_i = 2 }
+        }
+        subtract_from_temp_variable = { uno_recent_index = 1 }
+    }
+    if = { limit = { check_variable = { global.uno_players^num > 0 } }
+        set_temp_variable = { uno_turn_index = global.uno_turn }
+        set_variable = { global.uno_turn_country = global.uno_players^uno_turn_index }
+        set_variable = { global.uno_turn_is_ai = global.uno_bots^uno_turn_index }
+        set_variable = { global.uno_turn_number = global.uno_turn }
+        add_to_variable = { global.uno_turn_number = 1 }
+    }
+    if = { limit = { check_variable = { global.uno_winner > -1 } }
+        set_temp_variable = { uno_winner_index = global.uno_winner }
+        set_variable = { global.uno_winner_country = global.uno_players^uno_winner_index }
+        set_variable = { global.uno_winner_is_ai = global.uno_bots^uno_winner_index }
+        set_variable = { global.uno_winner_number = global.uno_winner }
+        add_to_variable = { global.uno_winner_number = 1 }
+    }
+    for_each_loop = { array = global.uno_players value = uno_refresh_country index = uno_refresh_i
+        if = { limit = { check_variable = { global.uno_bots^uno_refresh_i = 0 } }
+            var:uno_refresh_country = { uno_refresh_hand = yes }
+        }
+    }
+    add_to_variable = { global.board_games_revision = 1 }
+}
+uno_page_next = {
+    if = { limit = { uno_is_player_trigger = yes }
+        add_to_variable = { uno_page = 1 }
+        uno_refresh_hand = yes
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+uno_page_prev = {
+    if = { limit = { uno_is_player_trigger = yes check_variable = { uno_page > 0 } }
+        subtract_from_variable = { uno_page = 1 }
+        uno_refresh_hand = yes
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+uno_sound = {
+    for_each_loop = { array = global.uno_players value = uno_sound_country index = uno_sound_i
+        if = { limit = { check_variable = { global.uno_bots^uno_sound_i = 0 } }
+            var:uno_sound_country = { scoped_sound_effect = chess_move }
+        }
+    }
+}
+uno_confirm_end_match = {
+    if = { limit = { uno_is_player_trigger = yes check_variable = { uno_confirmation_id = global.uno_match_id } }
+        every_country = {
+            clr_country_flag = uno_player
+            clear_variable = uno_seat
+            set_variable = { uno_page = 0 }
+            clear_array = uno_frames
+            resize_array = { array = uno_frames size = 14 value = 1 }
+            clear_array = uno_indices
+            resize_array = { array = uno_indices size = 14 value = -1 }
+            clear_array = uno_playable
+            resize_array = { array = uno_playable size = 14 value = 0 }
+            set_variable = { uno_hand_count = 0 }
+        }
+        uno_init = yes
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+    clear_variable = uno_confirmation_id
+    clr_country_flag = uno_confirmation_pending
+}

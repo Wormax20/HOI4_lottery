@@ -1,0 +1,336 @@
+# Classic 108-card UNO. Codes: colour*13 + rank (0..9, skip, reverse, +2), 52 wild, 53 +4.
+# Uniform draws without replacement implement a shuffled bag using native synchronized RNG.
+uno_decode = {
+    set_temp_variable = { uno_rank = uno_card }
+    modulo_temp_variable = { uno_rank = 13 }
+    set_temp_variable = { uno_card_colour = uno_card }
+    subtract_from_temp_variable = { uno_card_colour = uno_rank }
+    divide_temp_variable = { uno_card_colour = 13 }
+}
+uno_build_deck = {
+    clear_array = global.uno_deck
+    for_loop_effect = { start = 0 end = 52 value = uno_build_card
+        add_to_array = { global.uno_deck = uno_build_card }
+        set_temp_variable = { uno_build_rank = uno_build_card }
+        modulo_temp_variable = { uno_build_rank = 13 }
+        if = { limit = { check_variable = { uno_build_rank > 0 } }
+            add_to_array = { global.uno_deck = uno_build_card }
+        }
+    }
+    for_loop_effect = { start = 0 end = 4 value = uno_build_i
+        add_to_array = { global.uno_deck = 52 }
+        add_to_array = { global.uno_deck = 53 }
+    }
+}
+uno_take_card = {
+    set_temp_variable = { uno_card = -1 }
+    if = { limit = { check_variable = { global.uno_deck^num = 0 } check_variable = { global.uno_discard^num > 1 } }
+        set_temp_variable = { uno_refill_end = global.uno_discard^num }
+        subtract_from_temp_variable = { uno_refill_end = 1 }
+        for_loop_effect = { start = 0 end = uno_refill_end value = uno_refill_i
+            add_to_array = { global.uno_deck = global.uno_discard^uno_refill_i }
+        }
+        clear_array = global.uno_discard
+        add_to_array = { global.uno_discard = global.uno_top }
+    }
+    if = { limit = { check_variable = { global.uno_deck^num > 0 } }
+        set_temp_variable_to_random = { var = uno_draw_index min = 0 max = global.uno_deck^num integer = yes }
+        set_temp_variable = { uno_card = global.uno_deck^uno_draw_index }
+        set_temp_variable = { uno_last_index = global.uno_deck^num }
+        subtract_from_temp_variable = { uno_last_index = 1 }
+        set_variable = { global.uno_deck^uno_draw_index = global.uno_deck^uno_last_index }
+        resize_array = { array = global.uno_deck size = uno_last_index }
+    }
+}
+# Input recipient seat and quantity. A full hand cannot exceed the entire deck.
+uno_draw_to = {
+    for_loop_effect = { start = 0 end = uno_quantity value = uno_draw_i
+        uno_take_card = yes
+        if = { limit = { check_variable = { uno_card > -1 } }
+            set_temp_variable = { uno_hand_slot = uno_recipient }
+            multiply_temp_variable = { uno_hand_slot = 108 }
+            add_to_temp_variable = { uno_hand_slot = global.uno_counts^uno_recipient }
+            set_variable = { global.uno_hands^uno_hand_slot = uno_card }
+            add_to_variable = { global.uno_counts^uno_recipient = 1 }
+        }
+    }
+}
+uno_advance = {
+    add_to_variable = { global.uno_turn = global.uno_direction }
+    add_to_variable = { global.uno_turn = global.uno_players^num }
+    modulo_variable = { global.uno_turn = global.uno_players^num }
+    set_variable = { global.uno_phase = 0 }
+    set_variable = { global.uno_announced = -1 }
+}
+uno_check_match = {
+    uno_decode = yes
+    set_temp_variable = { uno_matches = 0 }
+    if = { limit = { OR = {
+        check_variable = { uno_card > 51 }
+        check_variable = { uno_card_colour = global.uno_colour }
+        AND = { check_variable = { global.uno_top < 52 } check_variable = { uno_rank = global.uno_top_rank } }
+    } } set_temp_variable = { uno_matches = 1 } }
+}
+uno_score_round = {
+    if = { limit = { check_variable = { global.uno_winner > -1 } check_variable = { global.uno_status = 2 } }
+        set_variable = { global.uno_round_points = 0 }
+        for_loop_effect = { start = 0 end = global.uno_players^num value = uno_score_seat
+            set_temp_variable = { uno_score_base = uno_score_seat }
+            multiply_temp_variable = { uno_score_base = 108 }
+            for_loop_effect = { start = 0 end = global.uno_counts^uno_score_seat value = uno_score_i
+                set_temp_variable = { uno_card = global.uno_hands^uno_score_base }
+                uno_decode = yes
+                if = { limit = { check_variable = { uno_card > 51 } } add_to_variable = { global.uno_round_points = 50 } }
+                else_if = { limit = { check_variable = { uno_rank > 9 } } add_to_variable = { global.uno_round_points = 20 } }
+                else = { add_to_variable = { global.uno_round_points = uno_rank } }
+                add_to_temp_variable = { uno_score_base = 1 }
+            }
+        }
+        set_temp_variable = { uno_score_winner = global.uno_winner }
+        add_to_variable = { global.uno_scores^uno_score_winner = global.uno_round_points }
+        set_variable = { global.uno_status = 3 }
+        if = { limit = { check_variable = { global.uno_scores^uno_score_winner > 499 } }
+            set_variable = { global.uno_status = 4 }
+        }
+        set_variable = { global.uno_catch = -1 }
+    }
+}
+uno_apply_card = {
+    # Colour has already been chosen when processing a wild.
+    set_temp_variable = { uno_card = global.uno_top }
+    uno_decode = yes
+    if = { limit = { check_variable = { uno_card = 53 } }
+        uno_advance = yes
+        set_variable = { global.uno_phase = 3 }
+    }
+    else = {
+        if = { limit = { check_variable = { uno_card < 52 } check_variable = { uno_rank = 11 } }
+            multiply_variable = { global.uno_direction = -1 }
+            if = { limit = { check_variable = { global.uno_players^num = 2 } } uno_advance = yes }
+        }
+        uno_advance = yes
+        if = { limit = { check_variable = { global.uno_top < 52 } check_variable = { global.uno_top_rank = 12 } }
+            set_temp_variable = { uno_recipient = global.uno_turn }
+            set_temp_variable = { uno_quantity = 2 }
+            uno_draw_to = yes
+            uno_advance = yes
+        }
+        else_if = { limit = { check_variable = { global.uno_top < 52 } check_variable = { global.uno_top_rank = 10 } }
+            uno_advance = yes
+        }
+        uno_score_round = yes
+    }
+}
+uno_play_action = {
+    set_variable = { uno_error = 0 }
+    if = { limit = { uno_actor_can_play_trigger = yes check_variable = { uno_index > -1 }
+        check_variable = { uno_index < global.uno_counts^uno_actor_seat }
+        OR = { check_variable = { global.uno_phase = 0 } check_variable = { uno_index = global.uno_drawn_index } } }
+        set_temp_variable = { uno_play_slot = uno_actor_seat }
+        multiply_temp_variable = { uno_play_slot = 108 }
+        add_to_temp_variable = { uno_play_slot = uno_index }
+        set_temp_variable = { uno_card = global.uno_hands^uno_play_slot }
+        uno_check_match = yes
+        if = { limit = { check_variable = { uno_matches = 1 } }
+            set_temp_variable = { uno_action_done = 1 }
+            set_variable = { global.uno_catch = -1 }
+            set_variable = { global.uno_challenge_result = 0 }
+            set_variable = { global.uno_offender = uno_actor_seat }
+            set_variable = { global.uno_illegal_four = 0 }
+            if = { limit = { check_variable = { uno_card = 53 } }
+                # Record the old colour before the wild is committed.
+                set_temp_variable = { uno_scan_slot = uno_actor_seat }
+                multiply_temp_variable = { uno_scan_slot = 108 }
+                for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_scan_i
+                    set_temp_variable = { uno_scan_card = global.uno_hands^uno_scan_slot }
+                    set_temp_variable = { uno_scan_colour = uno_scan_card }
+                    set_temp_variable = { uno_scan_rank = uno_scan_card }
+                    modulo_temp_variable = { uno_scan_rank = 13 }
+                    subtract_from_temp_variable = { uno_scan_colour = uno_scan_rank }
+                    divide_temp_variable = { uno_scan_colour = 13 }
+                    if = { limit = { check_variable = { uno_scan_colour = global.uno_colour } }
+                        set_variable = { global.uno_illegal_four = 1 }
+                    }
+                    add_to_temp_variable = { uno_scan_slot = 1 }
+                }
+            }
+            set_variable = { global.uno_top = uno_card }
+            set_variable = { global.uno_top_rank = uno_rank }
+            add_to_array = { global.uno_discard = uno_card }
+            subtract_from_variable = { global.uno_counts^uno_actor_seat = 1 }
+            set_temp_variable = { uno_remove_slot = uno_actor_seat }
+            multiply_temp_variable = { uno_remove_slot = 108 }
+            add_to_temp_variable = { uno_remove_slot = global.uno_counts^uno_actor_seat }
+            set_variable = { global.uno_hands^uno_play_slot = global.uno_hands^uno_remove_slot }
+            set_variable = { global.uno_hands^uno_remove_slot = -1 }
+            if = { limit = { check_variable = { global.uno_counts^uno_actor_seat = 1 }
+                NOT = { check_variable = { global.uno_announced = uno_actor_seat } } }
+                set_variable = { global.uno_catch = uno_actor_seat }
+            }
+            if = { limit = { check_variable = { global.uno_counts^uno_actor_seat = 0 } }
+                set_variable = { global.uno_winner = uno_actor_seat }
+            }
+            if = { limit = { check_variable = { uno_card > 51 } }
+                set_variable = { global.uno_phase = 2 }
+            }
+            else = {
+                set_variable = { global.uno_colour = uno_card_colour }
+                uno_apply_card = yes
+            }
+        }
+        else = { set_variable = { uno_error = 1 } }
+    }
+}
+uno_choose_colour_action = {
+    if = { limit = { uno_actor_can_colour_trigger = yes check_variable = { uno_choice > -1 } check_variable = { uno_choice < 4 } }
+        set_temp_variable = { uno_action_done = 1 }
+        set_variable = { global.uno_colour = uno_choice }
+        if = { limit = { check_variable = { global.uno_phase = 4 } } set_variable = { global.uno_phase = 0 } }
+        else = { uno_apply_card = yes }
+    }
+}
+uno_draw_action = {
+    if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
+        set_temp_variable = { uno_action_done = 1 }
+        set_variable = { global.uno_catch = -1 }
+        set_variable = { global.uno_announced = -1 }
+        set_variable = { global.uno_drawn_index = global.uno_counts^uno_actor_seat }
+        set_temp_variable = { uno_recipient = uno_actor_seat }
+        set_temp_variable = { uno_quantity = 1 }
+        uno_draw_to = yes
+        set_variable = { global.uno_phase = 1 }
+        if = { limit = { check_variable = { uno_card > -1 } }
+            uno_check_match = yes
+            if = { limit = { check_variable = { uno_matches = 0 } } uno_advance = yes }
+        }
+        else = { uno_advance = yes }
+    }
+}
+uno_keep_action = {
+    if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }
+        set_temp_variable = { uno_action_done = 1 }
+        uno_advance = yes
+    }
+}
+uno_resolve_four_action = {
+    if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 3 } }
+        set_temp_variable = { uno_action_done = 1 }
+        set_variable = { global.uno_catch = -1 }
+        set_temp_variable = { uno_recipient = uno_actor_seat }
+        set_temp_variable = { uno_quantity = 4 }
+        if = { limit = { check_variable = { uno_challenge = 1 } }
+            if = { limit = { check_variable = { global.uno_illegal_four = 1 } }
+                set_temp_variable = { uno_recipient = global.uno_offender }
+                set_variable = { global.uno_challenge_result = 1 }
+                set_variable = { global.uno_winner = -1 }
+            }
+            else = {
+                set_temp_variable = { uno_quantity = 6 }
+                set_variable = { global.uno_challenge_result = 2 }
+            }
+        }
+        uno_draw_to = yes
+        set_variable = { global.uno_phase = 0 }
+        if = { limit = { check_variable = { uno_recipient = uno_actor_seat } } uno_advance = yes }
+        uno_score_round = yes
+    }
+}
+uno_say_action = {
+    if = { limit = { uno_actor_is_player_trigger = yes check_variable = { global.uno_status = 2 } }
+        set_temp_variable = { uno_action_done = 1 }
+        if = { limit = { check_variable = { global.uno_catch = uno_actor_seat } }
+            set_variable = { global.uno_catch = -1 }
+        }
+        else_if = { limit = { uno_actor_can_play_trigger = yes check_variable = { global.uno_counts^uno_actor_seat = 2 } }
+            set_variable = { global.uno_announced = uno_actor_seat }
+        }
+    }
+}
+uno_catch_action = {
+    if = { limit = { uno_actor_is_player_trigger = yes check_variable = { global.uno_status = 2 }
+        check_variable = { global.uno_catch > -1 } NOT = { check_variable = { global.uno_catch = uno_actor_seat } } }
+        set_temp_variable = { uno_action_done = 1 }
+        set_temp_variable = { uno_recipient = global.uno_catch }
+        set_temp_variable = { uno_quantity = 2 }
+        uno_draw_to = yes
+        set_variable = { global.uno_catch = -1 }
+    }
+}
+
+# Human entry points retain seat permission checks. Internal actions use an explicit seat.
+uno_play = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_play_action = yes
+        if = { limit = { check_variable = { uno_action_done = 1 } }
+            uno_ai_run = yes
+            uno_sound = yes
+        }
+        uno_update_display = yes
+    }
+}
+uno_choose_colour = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_choose_colour_action = yes
+        if = { limit = { check_variable = { uno_action_done = 1 } }
+            uno_ai_run = yes
+            if = { limit = { check_variable = { uno_ai_steps > 0 } } uno_sound = yes }
+        }
+        uno_update_display = yes
+    }
+}
+uno_draw = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_draw_action = yes
+        if = { limit = { check_variable = { uno_action_done = 1 } }
+            uno_ai_run = yes
+            uno_sound = yes
+        }
+        uno_update_display = yes
+    }
+}
+uno_keep = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_keep_action = yes
+        if = { limit = { check_variable = { uno_action_done = 1 } }
+            uno_ai_run = yes
+            if = { limit = { check_variable = { uno_ai_steps > 0 } } uno_sound = yes }
+        }
+        uno_update_display = yes
+    }
+}
+uno_resolve_four = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_resolve_four_action = yes
+        if = { limit = { check_variable = { uno_action_done = 1 } }
+            uno_ai_run = yes
+            if = { limit = { check_variable = { uno_ai_steps > 0 } } uno_sound = yes }
+        }
+        uno_update_display = yes
+    }
+}
+uno_say = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_say_action = yes
+        uno_update_display = yes
+    }
+}
+uno_catch = {
+    if = { limit = { uno_is_player_trigger = yes }
+        set_temp_variable = { uno_actor_seat = uno_seat }
+        set_temp_variable = { uno_action_done = 0 }
+        uno_catch_action = yes
+        uno_update_display = yes
+    }
+}

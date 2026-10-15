@@ -12,7 +12,7 @@ guiTypes = {
 			position = { x = 28 y = 17 }
 			font = "hoi_24header"
 			text = "XIANGQI_TITLE"
-			maxWidth = 362
+			maxWidth = 220
 			maxHeight = 32
 			format = left
 			fixedsize = yes
@@ -23,15 +23,24 @@ guiTypes = {
 			position = { x = 29 y = 49 }
 			font = "hoi_16mbs"
 			text = "BG_SUBTITLE"
-			maxWidth = 780
+			maxWidth = 650
 			maxHeight = 23
 			format = left
 			fixedsize = yes
 			alwaystransparent = yes
 		}
 		buttonType = {
+			name = "xiangqi_rules_button"
+			position = { x = 700 y = 48 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_RULES_OPEN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_RULES_OPEN_TT"
+		}
+		buttonType = {
 			name = "xiangqi_nav_chess"
-			position = { x = 401 y = 17 }
+			position = { x = 260 y = 17 }
 			quadTextureSprite = "GFX_bg_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_CHESS"
@@ -39,7 +48,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "xiangqi_nav_gomoku"
-			position = { x = 513 y = 17 }
+			position = { x = 370 y = 17 }
 			quadTextureSprite = "GFX_bg_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_GOMOKU"
@@ -47,10 +56,26 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "xiangqi_nav_xiangqi"
-			position = { x = 625 y = 17 }
+			position = { x = 480 y = 17 }
 			quadTextureSprite = "GFX_bg_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_XIANGQI"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "xiangqi_nav_go"
+			position = { x = 590 y = 17 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_GO"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "xiangqi_nav_uno"
+			position = { x = 700 y = 17 }
+			quadTextureSprite = "GFX_bg_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_UNO"
 			buttonFont = "hoi_16mbs"
 		}
 		buttonType = {
@@ -68,12 +93,26 @@ guiTypes = {
 			frame = 1
 			alwaystransparent = yes
 		}
+		iconType = {
+			name = "xiangqi_first_flag"
+			position = { x = 38 y = 568 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "xiangqi_second_flag"
+			position = { x = 38 y = 91 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "xiangqi_first_name"
-			position = { x = 38 y = 565 }
+			position = { x = 94 y = 565 }
 			font = "hoi_18mbs"
 			text = "XIANGQI_FIRST_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -81,10 +120,10 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "xiangqi_second_name"
-			position = { x = 38 y = 88 }
+			position = { x = 94 y = 88 }
 			font = "hoi_18mbs"
 			text = "XIANGQI_SECOND_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -4079,12 +4118,26 @@ guiTypes = {
 			frame = 1
 			alwaystransparent = yes
 		}
+		iconType = {
+			name = "xiangqi_first_flag_black"
+			position = { x = 38 y = 91 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "xiangqi_second_flag_black"
+			position = { x = 38 y = 568 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "xiangqi_first_name_black"
-			position = { x = 38 y = 88 }
+			position = { x = 94 y = 88 }
 			font = "hoi_18mbs"
 			text = "XIANGQI_FIRST_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -4092,10 +4145,10 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "xiangqi_second_name_black"
-			position = { x = 38 y = 565 }
+			position = { x = 94 y = 565 }
 			font = "hoi_18mbs"
 			text = "XIANGQI_SECOND_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes

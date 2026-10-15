@@ -1,0 +1,50 @@
+uno_is_player_trigger = { is_ai = no has_country_flag = uno_player }
+uno_is_turn_trigger = {
+    uno_is_player_trigger = yes
+    check_variable = { global.uno_status = 2 }
+    check_variable = { uno_seat = global.uno_turn }
+}
+uno_can_play_trigger = {
+    uno_is_turn_trigger = yes
+    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 } }
+}
+uno_can_colour_trigger = {
+    uno_is_turn_trigger = yes
+    OR = { check_variable = { global.uno_phase = 2 } check_variable = { global.uno_phase = 4 } }
+}
+# Internal action context is set by a checked human entry point or the AI runner.
+uno_actor_is_player_trigger = {
+    check_variable = { uno_actor_seat > -1 }
+    check_variable = { uno_actor_seat < global.uno_players^num }
+}
+uno_actor_is_turn_trigger = {
+    uno_actor_is_player_trigger = yes
+    check_variable = { global.uno_status = 2 }
+    check_variable = { uno_actor_seat = global.uno_turn }
+}
+uno_actor_can_play_trigger = {
+    uno_actor_is_turn_trigger = yes
+    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 } }
+}
+uno_actor_can_colour_trigger = {
+    uno_actor_is_turn_trigger = yes
+    OR = { check_variable = { global.uno_phase = 2 } check_variable = { global.uno_phase = 4 } }
+}
+uno_has_ai_turn_trigger = {
+    check_variable = { global.uno_status = 2 }
+    check_variable = { global.uno_turn > -1 }
+    check_variable = { global.uno_turn < global.uno_players^num }
+    check_variable = { global.uno_bots^num = 10 }
+    OR = {
+        AND = { check_variable = { global.uno_turn = 0 } check_variable = { global.uno_bots^0 = 1 } }
+        AND = { check_variable = { global.uno_turn = 1 } check_variable = { global.uno_bots^1 = 1 } }
+        AND = { check_variable = { global.uno_turn = 2 } check_variable = { global.uno_bots^2 = 1 } }
+        AND = { check_variable = { global.uno_turn = 3 } check_variable = { global.uno_bots^3 = 1 } }
+        AND = { check_variable = { global.uno_turn = 4 } check_variable = { global.uno_bots^4 = 1 } }
+        AND = { check_variable = { global.uno_turn = 5 } check_variable = { global.uno_bots^5 = 1 } }
+        AND = { check_variable = { global.uno_turn = 6 } check_variable = { global.uno_bots^6 = 1 } }
+        AND = { check_variable = { global.uno_turn = 7 } check_variable = { global.uno_bots^7 = 1 } }
+        AND = { check_variable = { global.uno_turn = 8 } check_variable = { global.uno_bots^8 = 1 } }
+        AND = { check_variable = { global.uno_turn = 9 } check_variable = { global.uno_bots^9 = 1 } }
+    }
+}

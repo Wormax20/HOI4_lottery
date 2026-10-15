@@ -1,0 +1,9 @@
+add_namespace = chess_uno_ai
+
+# Resume a saved computer turn or a queued pre-1.6.2 response. No polling.
+country_event = {
+    id = chess_uno_ai.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = { uno_ai_dispatch = yes }
+}

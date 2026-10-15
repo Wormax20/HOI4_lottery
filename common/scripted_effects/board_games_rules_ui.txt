@@ -1,0 +1,116 @@
+board_games_rules_close = {
+    if = { limit = { is_ai = no has_country_flag = board_games_rules_open }
+        clr_country_flag = board_games_rules_open
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+chess_open_rules = {
+    if = { limit = { is_ai = no has_country_flag = chess_window_open }
+        set_country_flag = board_games_rules_open
+        set_variable = { board_games_rules_page = 0 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+chess_rules_prev = {
+    if = { limit = { is_ai = no has_country_flag = chess_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page > 0 } }
+        subtract_from_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+chess_rules_next = {
+    if = { limit = { is_ai = no has_country_flag = chess_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page < 2 } }
+        add_to_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+gomoku_open_rules = {
+    if = { limit = { is_ai = no has_country_flag = gomoku_window_open }
+        set_country_flag = board_games_rules_open
+        set_variable = { board_games_rules_page = 0 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+gomoku_rules_prev = {
+    if = { limit = { is_ai = no has_country_flag = gomoku_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page > 0 } }
+        subtract_from_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+gomoku_rules_next = {
+    if = { limit = { is_ai = no has_country_flag = gomoku_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page < 1 } }
+        add_to_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+xiangqi_open_rules = {
+    if = { limit = { is_ai = no has_country_flag = xiangqi_window_open }
+        set_country_flag = board_games_rules_open
+        set_variable = { board_games_rules_page = 0 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+xiangqi_rules_prev = {
+    if = { limit = { is_ai = no has_country_flag = xiangqi_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page > 0 } }
+        subtract_from_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+xiangqi_rules_next = {
+    if = { limit = { is_ai = no has_country_flag = xiangqi_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page < 2 } }
+        add_to_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+go_open_rules = {
+    if = { limit = { is_ai = no has_country_flag = go_window_open }
+        set_country_flag = board_games_rules_open
+        set_variable = { board_games_rules_page = 0 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+go_rules_prev = {
+    if = { limit = { is_ai = no has_country_flag = go_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page > 0 } }
+        subtract_from_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+go_rules_next = {
+    if = { limit = { is_ai = no has_country_flag = go_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page < 2 } }
+        add_to_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+uno_open_rules = {
+    if = { limit = { is_ai = no has_country_flag = uno_window_open }
+        set_country_flag = board_games_rules_open
+        set_variable = { board_games_rules_page = 0 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+uno_rules_prev = {
+    if = { limit = { is_ai = no has_country_flag = uno_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page > 0 } }
+        subtract_from_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+
+uno_rules_next = {
+    if = { limit = { is_ai = no has_country_flag = uno_window_open has_country_flag = board_games_rules_open check_variable = { board_games_rules_page < 3 } }
+        add_to_variable = { board_games_rules_page = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}

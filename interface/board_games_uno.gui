@@ -1,0 +1,133 @@
+guiTypes = {
+ containerWindowType = { name = "chess_uno_window" size = { width = 860 height = 640 } orientation = center origo = center moveable = yes click_to_front = yes
+ background = { name = "uno_background" quadTextureSprite = "GFX_bg_uno_panel" }
+    instantTextBoxType = { name = "uno_title" position = { x = 28 y = 17 } font = "hoi_24header" text = "UNO_TITLE" maxWidth = 220 maxHeight = 32 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_subtitle" position = { x = 29 y = 51 } font = "hoi_16mbs" text = "UNO_SUBTITLE" maxWidth = 550 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "uno_rules_button" position = { x = 700 y = 48 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_RULES_OPEN" buttonFont = "hoi_16mbs" pdx_tooltip = "BG_RULES_OPEN_TT" }
+    buttonType = { name = "uno_nav_chess" position = { x = 260 y = 17 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_NAV_CHESS" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_nav_gomoku" position = { x = 370 y = 17 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_NAV_GOMOKU" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_nav_xiangqi" position = { x = 480 y = 17 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_NAV_XIANGQI" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_nav_go" position = { x = 590 y = 17 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_NAV_GO" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_nav_uno" position = { x = 700 y = 17 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "BG_NAV_UNO" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_close" position = { x = 817 y = 17 } quadTextureSprite = "GFX_closebutton" clicksound = click_close shortcut = "ESCAPE" pdx_tooltip = "CHESS_CLOSE_TT" }
+    iconType = { name = "uno_turn_flag" position = { x = 36 y = 99 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    iconType = { name = "uno_winner_flag" position = { x = 36 y = 99 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_status" position = { x = 94 y = 94 } font = "hoi_24header" text = "UNO_STATUS" maxWidth = 434 maxHeight = 56 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_deck" position = { x = 180 y = 177 } spriteType = "GFX_bg_uno_deck" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_recent_3" position = { x = 281 y = 186 } spriteType = "GFX_bg_uno_top_cards" frame = 1 alwaystransparent = yes rotation = -0.19 }
+    iconType = { name = "uno_recent_2" position = { x = 310 y = 174 } spriteType = "GFX_bg_uno_top_cards" frame = 1 alwaystransparent = yes rotation = 0.14 }
+    iconType = { name = "uno_recent_1" position = { x = 339 y = 189 } spriteType = "GFX_bg_uno_top_cards" frame = 1 alwaystransparent = yes rotation = -0.12 }
+    iconType = { name = "uno_recent_0" position = { x = 368 y = 176 } spriteType = "GFX_bg_uno_top_cards" frame = 1 alwaystransparent = yes rotation = 0.19 }
+    iconType = { name = "uno_top" position = { x = 397 y = 188 } spriteType = "GFX_bg_uno_top_cards" frame = 1 alwaystransparent = yes rotation = -0.06 }
+    instantTextBoxType = { name = "uno_deck_label" position = { x = 175 y = 332 } font = "hoi_16mbs" text = "UNO_DECK" maxWidth = 112 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_discard_label" position = { x = 370 y = 332 } font = "hoi_16mbs" text = "UNO_DISCARD" maxWidth = 112 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_colour" position = { x = 36 y = 154 } font = "hoi_16mbs" text = "UNO_COLOUR" maxWidth = 484 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_help" position = { x = 36 y = 363 } font = "hoi_16mbs" text = "UNO_HELP" maxWidth = 492 maxHeight = 40 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_hand" position = { x = 32 y = 452 } font = "hoi_16mbs" text = "UNO_HAND" maxWidth = 780 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "uno_card_0" position = { x = 30 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_0" position = { x = 30 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_0" position = { x = 30 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_1" position = { x = 87 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_1" position = { x = 87 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_1" position = { x = 87 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_2" position = { x = 144 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_2" position = { x = 144 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_2" position = { x = 144 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_3" position = { x = 201 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_3" position = { x = 201 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_3" position = { x = 201 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_4" position = { x = 258 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_4" position = { x = 258 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_4" position = { x = 258 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_5" position = { x = 315 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_5" position = { x = 315 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_5" position = { x = 315 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_6" position = { x = 372 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_6" position = { x = 372 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_6" position = { x = 372 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_7" position = { x = 429 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_7" position = { x = 429 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_7" position = { x = 429 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_8" position = { x = 486 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_8" position = { x = 486 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_8" position = { x = 486 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_9" position = { x = 543 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_9" position = { x = 543 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_9" position = { x = 543 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_10" position = { x = 600 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_10" position = { x = 600 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_10" position = { x = 600 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_11" position = { x = 657 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_11" position = { x = 657 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_11" position = { x = 657 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_12" position = { x = 714 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_12" position = { x = 714 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_12" position = { x = 714 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_card_13" position = { x = 771 y = 478 } quadTextureSprite = "GFX_bg_uno_hit" clicksound = chess_select pdx_tooltip = "UNO_CARD_TT" }
+    iconType = { name = "uno_face_13" position = { x = 771 y = 478 } spriteType = "GFX_bg_uno_cards" frame = 1 alwaystransparent = yes }
+    iconType = { name = "uno_playable_13" position = { x = 771 y = 478 } spriteType = "GFX_bg_uno_playable" frame = 1 alwaystransparent = yes }
+    buttonType = { name = "uno_prev" position = { x = 30 y = 569 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_next" position = { x = 210 y = 569 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "uno_seats" position = { x = 559 y = 94 } font = "hoi_16mbs" text = "UNO_SEATS" maxWidth = 166 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_counts" position = { x = 735 y = 94 } font = "hoi_16mbs" text = "UNO_CARDS" maxWidth = 44 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_scores" position = { x = 786 y = 94 } font = "hoi_16mbs" text = "UNO_POINTS" maxWidth = 42 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_0" position = { x = 559 y = 127 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_0" position = { x = 615 y = 125 } font = "hoi_16mbs" text = "UNO_SEAT_0" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_0" position = { x = 735 y = 125 } font = "hoi_16mbs" text = "UNO_COUNT_0" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_0" position = { x = 786 y = 125 } font = "hoi_16mbs" text = "UNO_SCORE_0" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_1" position = { x = 559 y = 149 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_1" position = { x = 615 y = 147 } font = "hoi_16mbs" text = "UNO_SEAT_1" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_1" position = { x = 735 y = 147 } font = "hoi_16mbs" text = "UNO_COUNT_1" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_1" position = { x = 786 y = 147 } font = "hoi_16mbs" text = "UNO_SCORE_1" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_2" position = { x = 559 y = 171 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_2" position = { x = 615 y = 169 } font = "hoi_16mbs" text = "UNO_SEAT_2" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_2" position = { x = 735 y = 169 } font = "hoi_16mbs" text = "UNO_COUNT_2" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_2" position = { x = 786 y = 169 } font = "hoi_16mbs" text = "UNO_SCORE_2" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_3" position = { x = 559 y = 193 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_3" position = { x = 615 y = 191 } font = "hoi_16mbs" text = "UNO_SEAT_3" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_3" position = { x = 735 y = 191 } font = "hoi_16mbs" text = "UNO_COUNT_3" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_3" position = { x = 786 y = 191 } font = "hoi_16mbs" text = "UNO_SCORE_3" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_4" position = { x = 559 y = 215 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_4" position = { x = 615 y = 213 } font = "hoi_16mbs" text = "UNO_SEAT_4" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_4" position = { x = 735 y = 213 } font = "hoi_16mbs" text = "UNO_COUNT_4" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_4" position = { x = 786 y = 213 } font = "hoi_16mbs" text = "UNO_SCORE_4" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_5" position = { x = 559 y = 237 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_5" position = { x = 615 y = 235 } font = "hoi_16mbs" text = "UNO_SEAT_5" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_5" position = { x = 735 y = 235 } font = "hoi_16mbs" text = "UNO_COUNT_5" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_5" position = { x = 786 y = 235 } font = "hoi_16mbs" text = "UNO_SCORE_5" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_6" position = { x = 559 y = 259 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_6" position = { x = 615 y = 257 } font = "hoi_16mbs" text = "UNO_SEAT_6" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_6" position = { x = 735 y = 257 } font = "hoi_16mbs" text = "UNO_COUNT_6" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_6" position = { x = 786 y = 257 } font = "hoi_16mbs" text = "UNO_SCORE_6" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_7" position = { x = 559 y = 281 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_7" position = { x = 615 y = 279 } font = "hoi_16mbs" text = "UNO_SEAT_7" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_7" position = { x = 735 y = 279 } font = "hoi_16mbs" text = "UNO_COUNT_7" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_7" position = { x = 786 y = 279 } font = "hoi_16mbs" text = "UNO_SCORE_7" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_8" position = { x = 559 y = 303 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_8" position = { x = 615 y = 301 } font = "hoi_16mbs" text = "UNO_SEAT_8" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_8" position = { x = 735 y = 301 } font = "hoi_16mbs" text = "UNO_COUNT_8" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_8" position = { x = 786 y = 301 } font = "hoi_16mbs" text = "UNO_SCORE_8" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    iconType = { name = "uno_seat_flag_9" position = { x = 559 y = 325 } quadTextureSprite = "GFX_flag_small2" scale = 0.6 alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_seat_9" position = { x = 615 y = 323 } font = "hoi_16mbs" text = "UNO_SEAT_9" maxWidth = 110 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_count_9" position = { x = 735 y = 323 } font = "hoi_16mbs" text = "UNO_COUNT_9" maxWidth = 44 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_score_9" position = { x = 786 y = 323 } font = "hoi_16mbs" text = "UNO_SCORE_9" maxWidth = 42 maxHeight = 22 fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_info" position = { x = 559 y = 363 } font = "hoi_16mbs" text = "UNO_INFO" maxWidth = 266 maxHeight = 40 fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "uno_create" position = { x = 30 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_CREATE" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_join" position = { x = 210 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_JOIN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_start" position = { x = 450 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_START" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_end" position = { x = 588 y = 48 } quadTextureSprite = "GFX_bg_tab" clicksound = chess_select buttonText = "UNO_END" buttonFont = "hoi_16mbs" pdx_tooltip = "UNO_END_TT" }
+    buttonType = { name = "uno_add_ai" position = { x = 30 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_ADD_AI" buttonFont = "hoi_16mbs" pdx_tooltip = "UNO_ADD_AI_TT" }
+    buttonType = { name = "uno_remove_ai" position = { x = 630 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_REMOVE_AI" buttonFont = "hoi_16mbs" pdx_tooltip = "UNO_REMOVE_AI_TT" }
+    buttonType = { name = "uno_draw" position = { x = 30 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_DRAW" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_keep" position = { x = 210 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_KEEP" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_say" position = { x = 450 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_SAY" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_catch" position = { x = 630 y = 410 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_CATCH" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_challenge" position = { x = 450 y = 569 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_CHALLENGE" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_accept" position = { x = 630 y = 569 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "UNO_ACCEPT_FOUR" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_colour_0" position = { x = 36 y = 365 } quadTextureSprite = "GFX_bg_uno_colour_0" clicksound = chess_select buttonText = "UNO_RED" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_colour_1" position = { x = 125 y = 365 } quadTextureSprite = "GFX_bg_uno_colour_1" clicksound = chess_select buttonText = "UNO_YELLOW" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_colour_2" position = { x = 214 y = 365 } quadTextureSprite = "GFX_bg_uno_colour_2" clicksound = chess_select buttonText = "UNO_GREEN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_colour_3" position = { x = 303 y = 365 } quadTextureSprite = "GFX_bg_uno_colour_3" clicksound = chess_select buttonText = "UNO_BLUE" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "uno_footer" position = { x = 28 y = 608 } font = "hoi_16mbs" text = "UNO_FOOTER" maxWidth = 804 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+ }
+}

@@ -1,0 +1,156 @@
+DGL_resource_lottery_start_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = DGL_resource_lottery_pending }
+			NOT = { has_country_flag = DGL_resource_lottery_claim_pending }
+			NOT = { has_country_flag = YJ_resource_get_flag }
+		}
+		DGL_resource_lottery_enqueue_effect = yes
+	}
+}
+
+DGL_resource_lottery_enqueue_effect = {
+	clear_variable = DGL_resource_draw_id
+	if = { limit = { check_variable = { YJ_rng1 < 13 } } set_variable = { DGL_resource_draw_id = 10 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 25 } } set_variable = { DGL_resource_draw_id = 11 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 37 } } set_variable = { DGL_resource_draw_id = 12 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 49 } } set_variable = { DGL_resource_draw_id = 13 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 61 } } set_variable = { DGL_resource_draw_id = 14 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 73 } } set_variable = { DGL_resource_draw_id = 15 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 86 } } set_variable = { DGL_resource_draw_id = 16 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 99 } } set_variable = { DGL_resource_draw_id = 18 } }
+	else_if = { limit = { check_variable = { YJ_rng1 < 101 } } set_variable = { DGL_resource_draw_id = 17 } }
+	if = {
+		limit = { check_variable = { DGL_resource_draw_id > 9 } }
+		set_variable_to_random = { var = DGL_resource_draw_amount min = 10 max = 50 }
+		round_variable = DGL_resource_draw_amount
+		add_to_array = { DGL_resource_queue_ids = DGL_resource_draw_id }
+		add_to_array = { DGL_resource_queue_amounts = DGL_resource_draw_amount }
+		clear_variable = DGL_resource_draw_amount
+	}
+	clear_variable = DGL_resource_draw_id
+	DGL_resource_lottery_next_effect = yes
+}
+
+DGL_resource_lottery_next_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = DGL_resource_lottery_pending }
+			NOT = { has_country_flag = DGL_resource_lottery_claim_pending }
+			NOT = { has_country_flag = YJ_resource_get_flag }
+			check_variable = { DGL_resource_queue_ids^num > 0 }
+		}
+		set_variable = { DGL_resource_reward_id = DGL_resource_queue_ids^0 }
+		set_variable = { DGL_resource_reward_amount = DGL_resource_queue_amounts^0 }
+		remove_from_array = { array = DGL_resource_queue_ids index = 0 }
+		remove_from_array = { array = DGL_resource_queue_amounts index = 0 }
+		if = {
+			limit = { check_variable = { DGL_resource_queue_ids^num = 0 } }
+			clear_array = DGL_resource_queue_ids
+			clear_array = DGL_resource_queue_amounts
+		}
+		set_country_flag = YJ_resource_get_flag
+		set_country_flag = DGL_resource_lottery_pending
+		set_country_flag = DGL_resource_lottery_open
+		scoped_sound_effect = DGL_pp_case_roll
+		set_country_flag = { flag = DGL_resource_lottery_waiting days = 5 }
+		country_event = { id = DGL_resource_lottery.1 days = 5 }
+	}
+}
+
+DGL_resource_lottery_confirm_effect = {
+	if = {
+		limit = { has_country_flag = DGL_resource_lottery_pending }
+		if = {
+			limit = { NOT = { has_variable = DGL_resource_reward_amount } }
+			set_variable_to_random = { var = DGL_resource_reward_amount min = 10 max = 50 }
+			round_variable = DGL_resource_reward_amount
+		}
+		clr_country_flag = DGL_resource_lottery_pending
+		clr_country_flag = DGL_resource_lottery_open
+		clr_country_flag = DGL_resource_lottery_waiting
+		set_country_flag = DGL_resource_lottery_claim_pending
+		country_event = { id = DGL_resource_lottery.2 }
+	}
+}
+
+DGL_resource_lottery_claim_effect = {
+	if = {
+		limit = { has_country_flag = DGL_resource_lottery_claim_pending }
+		every_state = {
+			limit = { has_state_flag = DGL_resource_lottery_target@ROOT }
+			if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 10 } } }
+				add_resource = { type = steel amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 11 } } }
+				add_resource = { type = oil amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 12 } } }
+				add_resource = { type = tungsten amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 13 } } }
+				add_resource = { type = chromium amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 14 } } }
+				add_resource = { type = rubber amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 15 } } }
+				add_resource = { type = aluminium amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 16 } } }
+				add_resource = { type = coal amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 18 } } }
+				add_resource = { type = bread amount = ROOT.DGL_resource_reward_amount }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { DGL_resource_reward_id = 17 } } }
+				add_resource = { type = steel amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = oil amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = tungsten amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = chromium amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = rubber amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = aluminium amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = coal amount = ROOT.DGL_resource_reward_amount }
+				add_resource = { type = bread amount = ROOT.DGL_resource_reward_amount }
+			}
+			hidden_effect = { clr_state_flag = DGL_resource_lottery_target@ROOT }
+		}
+		hidden_effect = {
+			clr_country_flag = YJ_resource_get_flag
+			clr_country_flag = DGL_resource_lottery_claim_pending
+			clear_variable = DGL_resource_reward_id
+			clear_variable = DGL_resource_reward_amount
+			DGL_resource_lottery_next_effect = yes
+		}
+	}
+}
+
+DGL_resource_lottery_toggle_effect = {
+	if = {
+		limit = { has_country_flag = DGL_resource_lottery_open }
+		clr_country_flag = DGL_resource_lottery_open
+	}
+	else = {
+		set_country_flag = DGL_resource_lottery_open
+	}
+}
+
+DGL_resource_lottery_refresh_effect = {
+	if = {
+		limit = {
+			has_country_flag = DGL_resource_lottery_open
+			NOT = { has_country_flag = DGL_resource_lottery_pending }
+		}
+		set_variable_to_random = { var = YJ_rng1 min = 1 max = 100 }
+		round_variable = YJ_rng1
+	}
+}

@@ -1,0 +1,7 @@
+add_namespace = chess_uno
+
+country_event = {
+    id = chess_uno.1 title = UNO_END_TITLE desc = UNO_END_DESC is_triggered_only = yes
+    option = { name = CHESS_END_CANCEL clear_variable = uno_confirmation_id clr_country_flag = uno_confirmation_pending ai_chance = { factor = 100 } }
+    option = { name = CHESS_END_CONFIRM hidden_effect = { uno_confirm_end_match = yes } ai_chance = { factor = 0 } }
+}

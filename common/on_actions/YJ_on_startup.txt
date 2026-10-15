@@ -883,13 +883,17 @@ on_actions = {
 
 	on_daily = {
 		effect = {
-			set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
-			round_variable = YJ_rng
-			log = "value1 : [?YJ_rng]"
 			set_variable_to_random = { var = YJ_rng1 min = 1 max = 100 }
 			round_variable = YJ_rng1
 			log = "value2 : [?YJ_rng1]"
+		}
+	}
 
+	on_weekly = {
+		effect = {
+			set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
+			round_variable = YJ_rng
+			log = "value1 : [?YJ_rng]"
 			if = {
 				limit = {
 					has_country_flag = LGS_on

@@ -1,0 +1,13 @@
+go_is_player_trigger = {
+    is_ai = no
+    OR = { has_country_flag = go_black_player has_country_flag = go_white_player }
+}
+go_can_play_trigger = {
+    go_is_player_trigger = yes
+    check_variable = { global.go_status = 2 }
+    OR = {
+        AND = { has_country_flag = go_black_player check_variable = { global.go_turn = 1 } }
+        AND = { has_country_flag = go_white_player check_variable = { global.go_turn = -1 } }
+    }
+}
+go_can_mark_trigger = { go_is_player_trigger = yes check_variable = { global.go_status = 3 } }

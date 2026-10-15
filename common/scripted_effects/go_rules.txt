@@ -1,0 +1,217 @@
+# 19x19 Chinese area rules. No tick hooks or AI search.
+# Work arrays are temporary. Positions pack 11 ternary cells per integer;
+# a cheap signature filters history, then all 33 words are compared exactly.
+go_copy_board = {
+    clear_temp_array = go_work
+    clear_temp_array = go_seen
+    resize_temp_array = { array = go_seen size = 361 value = 0 }
+    set_temp_variable = { go_epoch = 0 }
+    for_loop_effect = {
+        start = 0 end = 361 value = go_copy_i
+        add_to_temp_array = { go_work = global.go_board^go_copy_i }
+    }
+}
+
+# Input go_node. Output four orthogonal neighbours, never wrapping edges.
+go_neighbours = {
+    clear_temp_array = go_near
+    set_temp_variable = { go_col = go_node }
+    modulo_temp_variable = { go_col = 19 }
+    if = { limit = { check_variable = { go_col > 0 } }
+        set_temp_variable = { go_n = go_node } subtract_from_temp_variable = { go_n = 1 }
+        add_to_temp_array = { go_near = go_n }
+    }
+    if = { limit = { check_variable = { go_col < 18 } }
+        set_temp_variable = { go_n = go_node } add_to_temp_variable = { go_n = 1 }
+        add_to_temp_array = { go_near = go_n }
+    }
+    if = { limit = { check_variable = { go_node > 18 } }
+        set_temp_variable = { go_n = go_node } subtract_from_temp_variable = { go_n = 19 }
+        add_to_temp_array = { go_near = go_n }
+    }
+    if = { limit = { check_variable = { go_node < 342 } }
+        set_temp_variable = { go_n = go_node } add_to_temp_variable = { go_n = 19 }
+        add_to_temp_array = { go_near = go_n }
+    }
+}
+
+# Flood just one connected group; each cell is queued at most once.
+# Input go_seed; output go_group, go_liberty and boundary colours.
+go_group = {
+    add_to_temp_variable = { go_epoch = 1 }
+    clear_temp_array = go_group_cells
+    add_to_temp_array = { go_group_cells = go_seed }
+    set_temp_variable = { go_seen^go_seed = go_epoch }
+    set_temp_variable = { go_group_colour = go_work^go_seed }
+    set_temp_variable = { go_head = 0 }
+    set_temp_variable = { go_liberty = 0 }
+    set_temp_variable = { go_border_black = 0 }
+    set_temp_variable = { go_border_white = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { go_head < go_group_cells^num } }
+        set_temp_variable = { go_node = go_group_cells^go_head }
+        go_neighbours = yes
+        for_each_loop = {
+            array = go_near value = go_adj index = go_adj_i
+            if = { limit = { check_variable = { go_work^go_adj = go_group_colour } }
+                if = { limit = { NOT = { check_variable = { go_seen^go_adj = go_epoch } } }
+                    set_temp_variable = { go_seen^go_adj = go_epoch }
+                    add_to_temp_array = { go_group_cells = go_adj }
+                }
+            }
+            else_if = { limit = { check_variable = { go_work^go_adj = 0 } }
+                set_temp_variable = { go_liberty = 1 }
+            }
+            else_if = { limit = { check_variable = { go_work^go_adj = 1 } }
+                set_temp_variable = { go_border_black = 1 }
+            }
+            else = { set_temp_variable = { go_border_white = 1 } }
+        }
+        add_to_temp_variable = { go_head = 1 }
+    }
+}
+
+go_pack_position = {
+    clear_temp_array = go_words
+    set_temp_variable = { go_signature = 0 }
+    set_temp_variable = { go_word = 0 }
+    set_temp_variable = { go_trits = 0 }
+    for_loop_effect = {
+        start = 0 end = 361 value = go_pack_i
+        multiply_temp_variable = { go_word = 3 }
+        add_to_temp_variable = { go_word = go_work^go_pack_i }
+        add_to_temp_variable = { go_word = 1 }
+        add_to_temp_variable = { go_trits = 1 }
+        if = { limit = { OR = { check_variable = { go_trits = 11 } check_variable = { go_pack_i = 360 } } }
+            add_to_temp_array = { go_words = go_word }
+            add_to_temp_variable = { go_signature = go_word }
+            modulo_temp_variable = { go_signature = 99991 }
+            set_temp_variable = { go_word = 0 }
+            set_temp_variable = { go_trits = 0 }
+        }
+    }
+}
+
+go_remember_position = {
+    add_to_array = { global.go_signatures = go_signature }
+    for_each_loop = { array = go_words value = go_saved_word index = go_saved_i
+        add_to_array = { global.go_history = go_saved_word }
+    }
+}
+
+go_try_move = {
+    set_temp_variable = { go_move_ok = 0 }
+    set_variable = { go_error = 0 }
+    if = {
+        limit = { check_variable = { go_square > -1 } check_variable = { go_square < 361 }
+            check_variable = { global.go_board^go_square = 0 } }
+        go_copy_board = yes
+        set_temp_variable = { go_work^go_square = global.go_turn }
+        set_temp_variable = { go_enemy = global.go_turn }
+        multiply_temp_variable = { go_enemy = -1 }
+        set_temp_variable = { go_node = go_square }
+        go_neighbours = yes
+        clear_temp_array = go_targets
+        for_each_loop = { array = go_near value = go_target index = go_target_i
+            add_to_temp_array = { go_targets = go_target }
+        }
+        set_temp_variable = { go_captured = 0 }
+        for_each_loop = { array = go_targets value = go_target index = go_target_i
+            if = { limit = { check_variable = { go_work^go_target = go_enemy } }
+                set_temp_variable = { go_seed = go_target }
+                go_group = yes
+                if = { limit = { check_variable = { go_liberty = 0 } }
+                    for_each_loop = { array = go_group_cells value = go_remove index = go_remove_i
+                        set_temp_variable = { go_work^go_remove = 0 }
+                        add_to_temp_variable = { go_captured = 1 }
+                    }
+                }
+            }
+        }
+        set_temp_variable = { go_seed = go_square }
+        go_group = yes
+        if = { limit = { check_variable = { go_liberty = 0 } }
+            set_variable = { go_error = 1 }
+        }
+        else = {
+            go_pack_position = yes
+            set_temp_variable = { go_repeat = 0 }
+            for_each_loop = {
+                array = global.go_signatures value = go_old_sig index = go_old_i break = go_repeat
+                if = { limit = { check_variable = { go_old_sig = go_signature } }
+                    set_temp_variable = { go_offset = go_old_i }
+                    multiply_temp_variable = { go_offset = 33 }
+                    set_temp_variable = { go_different = 0 }
+                    for_each_loop = { array = go_words value = go_compare_word index = go_compare_i break = go_different
+                        if = { limit = { NOT = { check_variable = { global.go_history^go_offset = go_compare_word } } }
+                            set_temp_variable = { go_different = 1 }
+                        }
+                        add_to_temp_variable = { go_offset = 1 }
+                    }
+                    if = { limit = { check_variable = { go_different = 0 } }
+                        set_temp_variable = { go_repeat = 1 }
+                    }
+                }
+            }
+            if = { limit = { check_variable = { go_repeat = 1 } }
+                set_variable = { go_error = 2 }
+            }
+            else = {
+                for_loop_effect = { start = 0 end = 361 value = go_commit_i
+                    set_variable = { global.go_board^go_commit_i = go_work^go_commit_i }
+                }
+                go_remember_position = yes
+                multiply_variable = { global.go_turn = -1 }
+                set_variable = { global.go_passes = 0 }
+                set_variable = { global.go_last = go_square }
+                add_to_variable = { global.go_ply = 1 }
+                set_temp_variable = { go_move_ok = 1 }
+            }
+        }
+    }
+    else = { set_variable = { go_error = 3 } }
+}
+
+# Dead groups are proposals only: board/history remain intact until agreed.
+go_score = {
+    go_copy_board = yes
+    clear_temp_array = go_scored
+    resize_temp_array = { array = go_scored size = 361 value = 0 }
+    set_variable = { global.go_black_area = 0 }
+    set_variable = { global.go_white_area = 0 }
+    for_loop_effect = { start = 0 end = 361 value = go_score_i
+        if = { limit = { check_variable = { global.go_dead^go_score_i = 1 } }
+            set_temp_variable = { go_work^go_score_i = 0 }
+        }
+    }
+    for_loop_effect = { start = 0 end = 361 value = go_score_i
+        if = { limit = { check_variable = { go_work^go_score_i = 1 } }
+            add_to_variable = { global.go_black_area = 1 }
+        }
+        else_if = { limit = { check_variable = { go_work^go_score_i = -1 } }
+            add_to_variable = { global.go_white_area = 1 }
+        }
+        else_if = { limit = { check_variable = { go_scored^go_score_i = 0 } }
+            set_temp_variable = { go_seed = go_score_i }
+            go_group = yes
+            for_each_loop = { array = go_group_cells value = go_empty index = go_empty_i
+                set_temp_variable = { go_scored^go_empty = 1 }
+            }
+            if = { limit = { check_variable = { go_border_black = 1 } check_variable = { go_border_white = 0 } }
+                add_to_variable = { global.go_black_area = go_group_cells^num }
+            }
+            else_if = { limit = { check_variable = { go_border_white = 1 } check_variable = { go_border_black = 0 } }
+                add_to_variable = { global.go_white_area = go_group_cells^num }
+            }
+            else = {
+                set_temp_variable = { go_half = go_group_cells^num }
+                divide_temp_variable = { go_half = 2 }
+                add_to_variable = { global.go_black_area = go_half }
+                add_to_variable = { global.go_white_area = go_half }
+            }
+        }
+    }
+    set_variable = { global.go_margin = global.go_black_area }
+    subtract_from_variable = { global.go_margin = global.go_white_area }
+    subtract_from_variable = { global.go_margin = 7.5 }
+}

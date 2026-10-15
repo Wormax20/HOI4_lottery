@@ -1,0 +1,172 @@
+guiTypes = {
+ containerWindowType = {
+    name = "chess_rules_window"
+    size = { width = 760 height = 610 } orientation = center origo = center
+    moveable = yes click_to_front = yes
+    background = { name = "chess_rules_background" quadTextureSprite = "GFX_bg_rules_panel" }
+    instantTextBoxType = { name = "chess_rules_title" position = { x = 28 y = 18 } font = "hoi_24header" text = "BG_RULES_CHESS_TITLE" maxWidth = 704 maxHeight = 34 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_subtitle" position = { x = 28 y = 53 } font = "hoi_16mbs" text = "BG_RULES_SUBTITLE" maxWidth = 704 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "chess_rules_close" position = { x = 719 y = 18 } quadTextureSprite = "GFX_closebutton" clicksound = chess_select shortcut = "ESCAPE" pdx_tooltip = "BG_RULES_CLOSE_TT" }
+    instantTextBoxType = { name = "chess_rules_number_0" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_CHESS_PAGE_0" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_0_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_CHESS_0_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_0_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_CHESS_0_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_0_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_CHESS_0_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_0_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_CHESS_0_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_0_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_CHESS_0_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_0_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_CHESS_0_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_number_1" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_CHESS_PAGE_1" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_1_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_CHESS_1_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_1_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_CHESS_1_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_1_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_CHESS_1_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_1_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_CHESS_1_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_1_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_CHESS_1_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_1_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_CHESS_1_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_number_2" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_CHESS_PAGE_2" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_2_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_CHESS_2_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_2_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_CHESS_2_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_2_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_CHESS_2_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_2_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_CHESS_2_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_heading_2_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_CHESS_2_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "chess_rules_body_2_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_CHESS_2_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "chess_rules_prev" position = { x = 28 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "chess_rules_return" position = { x = 297 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_RETURN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "chess_rules_next" position = { x = 566 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "chess_rules_footer" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "BG_RULES_FOOTER" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+ }
+ containerWindowType = {
+    name = "gomoku_rules_window"
+    size = { width = 760 height = 610 } orientation = center origo = center
+    moveable = yes click_to_front = yes
+    background = { name = "gomoku_rules_background" quadTextureSprite = "GFX_bg_rules_panel" }
+    instantTextBoxType = { name = "gomoku_rules_title" position = { x = 28 y = 18 } font = "hoi_24header" text = "BG_RULES_GOMOKU_TITLE" maxWidth = 704 maxHeight = 34 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_subtitle" position = { x = 28 y = 53 } font = "hoi_16mbs" text = "BG_RULES_SUBTITLE" maxWidth = 704 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "gomoku_rules_close" position = { x = 719 y = 18 } quadTextureSprite = "GFX_closebutton" clicksound = chess_select shortcut = "ESCAPE" pdx_tooltip = "BG_RULES_CLOSE_TT" }
+    instantTextBoxType = { name = "gomoku_rules_number_0" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_GOMOKU_PAGE_0" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_0_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_GOMOKU_0_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_0_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_0_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_0_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_GOMOKU_0_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_0_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_0_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_0_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_GOMOKU_0_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_0_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_0_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_number_1" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_GOMOKU_PAGE_1" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_1_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_GOMOKU_1_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_1_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_1_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_1_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_GOMOKU_1_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_1_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_1_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_heading_1_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_GOMOKU_1_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "gomoku_rules_body_1_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_GOMOKU_1_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "gomoku_rules_prev" position = { x = 28 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "gomoku_rules_return" position = { x = 297 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_RETURN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "gomoku_rules_next" position = { x = 566 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "gomoku_rules_footer" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "BG_RULES_FOOTER" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+ }
+ containerWindowType = {
+    name = "xiangqi_rules_window"
+    size = { width = 760 height = 610 } orientation = center origo = center
+    moveable = yes click_to_front = yes
+    background = { name = "xiangqi_rules_background" quadTextureSprite = "GFX_bg_rules_panel" }
+    instantTextBoxType = { name = "xiangqi_rules_title" position = { x = 28 y = 18 } font = "hoi_24header" text = "BG_RULES_XIANGQI_TITLE" maxWidth = 704 maxHeight = 34 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_subtitle" position = { x = 28 y = 53 } font = "hoi_16mbs" text = "BG_RULES_SUBTITLE" maxWidth = 704 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "xiangqi_rules_close" position = { x = 719 y = 18 } quadTextureSprite = "GFX_closebutton" clicksound = chess_select shortcut = "ESCAPE" pdx_tooltip = "BG_RULES_CLOSE_TT" }
+    instantTextBoxType = { name = "xiangqi_rules_number_0" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_XIANGQI_PAGE_0" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_0_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_XIANGQI_0_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_0_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_0_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_0_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_XIANGQI_0_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_0_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_0_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_0_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_XIANGQI_0_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_0_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_0_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_number_1" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_XIANGQI_PAGE_1" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_1_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_XIANGQI_1_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_1_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_1_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_1_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_XIANGQI_1_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_1_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_1_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_1_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_XIANGQI_1_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_1_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_1_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_number_2" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_XIANGQI_PAGE_2" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_2_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_XIANGQI_2_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_2_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_2_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_2_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_XIANGQI_2_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_2_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_2_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_heading_2_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_XIANGQI_2_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "xiangqi_rules_body_2_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_XIANGQI_2_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "xiangqi_rules_prev" position = { x = 28 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "xiangqi_rules_return" position = { x = 297 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_RETURN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "xiangqi_rules_next" position = { x = 566 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "xiangqi_rules_footer" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "BG_RULES_FOOTER" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+ }
+ containerWindowType = {
+    name = "go_rules_window"
+    size = { width = 760 height = 610 } orientation = center origo = center
+    moveable = yes click_to_front = yes
+    background = { name = "go_rules_background" quadTextureSprite = "GFX_bg_rules_panel" }
+    instantTextBoxType = { name = "go_rules_title" position = { x = 28 y = 18 } font = "hoi_24header" text = "BG_RULES_GO_TITLE" maxWidth = 704 maxHeight = 34 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_subtitle" position = { x = 28 y = 53 } font = "hoi_16mbs" text = "BG_RULES_SUBTITLE" maxWidth = 704 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "go_rules_close" position = { x = 719 y = 18 } quadTextureSprite = "GFX_closebutton" clicksound = chess_select shortcut = "ESCAPE" pdx_tooltip = "BG_RULES_CLOSE_TT" }
+    instantTextBoxType = { name = "go_rules_number_0" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_GO_PAGE_0" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_0_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_GO_0_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_0_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_GO_0_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_0_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_GO_0_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_0_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_GO_0_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_0_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_GO_0_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_0_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_GO_0_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_number_1" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_GO_PAGE_1" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_1_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_GO_1_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_1_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_GO_1_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_1_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_GO_1_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_1_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_GO_1_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_1_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_GO_1_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_1_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_GO_1_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_number_2" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_GO_PAGE_2" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_2_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_GO_2_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_2_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_GO_2_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_2_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_GO_2_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_2_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_GO_2_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_heading_2_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_GO_2_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "go_rules_body_2_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_GO_2_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "go_rules_prev" position = { x = 28 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "go_rules_return" position = { x = 297 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_RETURN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "go_rules_next" position = { x = 566 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "go_rules_footer" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "BG_RULES_FOOTER" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+ }
+ containerWindowType = {
+    name = "uno_rules_window"
+    size = { width = 760 height = 610 } orientation = center origo = center
+    moveable = yes click_to_front = yes
+    background = { name = "uno_rules_background" quadTextureSprite = "GFX_bg_rules_panel" }
+    instantTextBoxType = { name = "uno_rules_title" position = { x = 28 y = 18 } font = "hoi_24header" text = "BG_RULES_UNO_TITLE" maxWidth = 704 maxHeight = 34 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_subtitle" position = { x = 28 y = 53 } font = "hoi_16mbs" text = "BG_RULES_SUBTITLE" maxWidth = 704 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "uno_rules_close" position = { x = 719 y = 18 } quadTextureSprite = "GFX_closebutton" clicksound = chess_select shortcut = "ESCAPE" pdx_tooltip = "BG_RULES_CLOSE_TT" }
+    instantTextBoxType = { name = "uno_rules_number_0" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_UNO_PAGE_0" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_0_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_UNO_0_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_0_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_UNO_0_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_0_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_UNO_0_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_0_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_UNO_0_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_0_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_UNO_0_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_0_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_UNO_0_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_number_1" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_UNO_PAGE_1" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_1_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_UNO_1_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_1_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_UNO_1_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_1_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_UNO_1_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_1_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_UNO_1_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_1_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_UNO_1_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_1_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_UNO_1_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_number_2" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_UNO_PAGE_2" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_2_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_UNO_2_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_2_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_UNO_2_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_2_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_UNO_2_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_2_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_UNO_2_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_2_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_UNO_2_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_2_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_UNO_2_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_number_3" position = { x = 28 y = 473 } font = "hoi_16mbs" text = "BG_RULES_UNO_PAGE_3" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_3_0" position = { x = 28 y = 98 } font = "hoi_24header" text = "BG_RULES_UNO_3_0_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_3_0" position = { x = 28 y = 130 } font = "hoi_18mbs" text = "BG_RULES_UNO_3_0_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_3_1" position = { x = 28 y = 220 } font = "hoi_24header" text = "BG_RULES_UNO_3_1_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_3_1" position = { x = 28 y = 252 } font = "hoi_18mbs" text = "BG_RULES_UNO_3_1_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_heading_3_2" position = { x = 28 y = 342 } font = "hoi_24header" text = "BG_RULES_UNO_3_2_HEAD" maxWidth = 704 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+    instantTextBoxType = { name = "uno_rules_body_3_2" position = { x = 28 y = 374 } font = "hoi_18mbs" text = "BG_RULES_UNO_3_2_BODY" maxWidth = 704 maxHeight = 88 format = left fixedsize = yes alwaystransparent = yes }
+    buttonType = { name = "uno_rules_prev" position = { x = 28 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_PREV" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_rules_return" position = { x = 297 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_RETURN" buttonFont = "hoi_16mbs" }
+    buttonType = { name = "uno_rules_next" position = { x = 566 y = 526 } quadTextureSprite = "GFX_bg_button" clicksound = chess_select buttonText = "BG_RULES_NEXT" buttonFont = "hoi_16mbs" }
+    instantTextBoxType = { name = "uno_rules_footer" position = { x = 28 y = 579 } font = "hoi_16mbs" text = "BG_RULES_FOOTER" maxWidth = 704 maxHeight = 24 format = center fixedsize = yes alwaystransparent = yes }
+ }
+}

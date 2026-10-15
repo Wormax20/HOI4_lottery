@@ -1,195 +1,519 @@
 guiTypes = {
 	containerWindowType = {
 		name = "DGL_pp_click_animation"
-		position = { x = -384 y = 110 }
-		size = { width = 360 height = 310 }
+		position = { x = -664 y = 110 }
+		size = { width = 640 height = 344 }
 		orientation = UPPER_RIGHT
 		moveable = yes
 		background = {
 			name = "background"
-			quadTextureSprite = "GFX_tiled_window2_1b_border"
+			quadTextureSprite = "GFX_DGL_pp_case_panel"
 		}
 		instantTextBoxType = {
 			name = "title"
 			position = { x = 20 y = 16 }
 			font = "hoi_24header"
 			text = "DGL_pp_lottery_title"
-			maxWidth = 320
+			maxWidth = 600
 			maxHeight = 30
 			format = center
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "refresh"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 88 }
 			quadTextureSprite = "GFX_DGL_pp_lottery_idle"
 			clicksound = click_default
 		}
 		iconType = {
+			name = "reward_1_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_1_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_1"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_1"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_1_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_1_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_2_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_2_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_2"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_2"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_2_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_2_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_3_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_3_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_3"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_3"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_3_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_3_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_4_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_4_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_4"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_4"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_4_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_4_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_5_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_5_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_5"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_5"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_5_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_5_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_6_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_6_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_6"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_6"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_6_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_6_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_7_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_7_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_7"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_7"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_7_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_7_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_8_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_8_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_8"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_8"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_8_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_8_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_9_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_9_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_9"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_9"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_9_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_9_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_18_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_18_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_18"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_18"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_18_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_18_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_19_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_19_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_19"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_19"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_19_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_19_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_20_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_20_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_20"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_20"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_20_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_20_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_21_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_21_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_21"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_21"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_21_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_21_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_22_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_22_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_22"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_22"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_22_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_22_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_23_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_23_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_23"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_23"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_23_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_23_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_24_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_24_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_24"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_24"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_24_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_24_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_25_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_25_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_25"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_25"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_25_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_25_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_26_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_26_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_26"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_26"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_26_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_26_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_27_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_27_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_27"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_27"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_27_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_27_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_28_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_28_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_28"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_28"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_28_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_28_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_29_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_29_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_29"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_29"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_29_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_29_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_30_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_30_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_30"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_30"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_30_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_30_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_31_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_31_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_31"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_31"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_31_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_31_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_32_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_32_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_32"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_32"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_32_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_32_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_33_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_33_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_33"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_33"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_33_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_33_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_34_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_34_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_34"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_34"
 			alwaystransparent = yes
 		}
 		iconType = {
+			name = "reward_34_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_34_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_35_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_35_left"
+			alwaystransparent = yes
+		}
+		iconType = {
 			name = "reward_35"
-			position = { x = 84 y = 84 }
+			position = { x = 224 y = 72 }
 			spriteType = "GFX_DGL_pp_reward_35"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_35_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_pp_reward_35_right"
 			alwaystransparent = yes
 		}
 		buttonType = {
 			name = "confirm"
-			position = { x = 106 y = 242 }
+			position = { x = 246 y = 262 }
 			quadTextureSprite = "GFX_button_148x34"
 			buttonText = "DGL_pp_lottery_confirm"
 			buttonFont = "hoi_16mbs"
@@ -197,10 +521,10 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "timeout_text"
-			position = { x = 20 y = 282 }
+			position = { x = 20 y = 308 }
 			font = "hoi_16mbs"
 			text = "DGL_pp_lottery_timeout"
-			maxWidth = 320
+			maxWidth = 600
 			maxHeight = 24
 			format = center
 			alwaystransparent = yes

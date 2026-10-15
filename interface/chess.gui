@@ -12,7 +12,7 @@ guiTypes = {
 			position = { x = 28 y = 17 }
 			font = "hoi_24header"
 			text = "CHESS_TITLE"
-			maxWidth = 362
+			maxWidth = 160
 			maxHeight = 32
 			format = left
 			fixedsize = yes
@@ -23,15 +23,24 @@ guiTypes = {
 			position = { x = 29 y = 49 }
 			font = "hoi_16mbs"
 			text = "CHESS_SUBTITLE"
-			maxWidth = 700
+			maxWidth = 590
 			maxHeight = 23
 			format = left
 			fixedsize = yes
 			alwaystransparent = yes
 		}
 		buttonType = {
+			name = "chess_rules_button"
+			position = { x = 634 y = 48 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_RULES_OPEN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BG_RULES_OPEN_TT"
+		}
+		buttonType = {
 			name = "chess_nav_chess"
-			position = { x = 401 y = 17 }
+			position = { x = 194 y = 17 }
 			quadTextureSprite = "GFX_chess_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_CHESS"
@@ -39,7 +48,7 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "chess_nav_gomoku"
-			position = { x = 513 y = 17 }
+			position = { x = 304 y = 17 }
 			quadTextureSprite = "GFX_chess_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_GOMOKU"
@@ -47,10 +56,26 @@ guiTypes = {
 		}
 		buttonType = {
 			name = "chess_nav_xiangqi"
-			position = { x = 625 y = 17 }
+			position = { x = 414 y = 17 }
 			quadTextureSprite = "GFX_chess_tab"
 			clicksound = chess_select
 			buttonText = "BG_NAV_XIANGQI"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "chess_nav_go"
+			position = { x = 524 y = 17 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_GO"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "chess_nav_uno"
+			position = { x = 634 y = 17 }
+			quadTextureSprite = "GFX_chess_tab"
+			clicksound = chess_select
+			buttonText = "BG_NAV_UNO"
 			buttonFont = "hoi_16mbs"
 		}
 		buttonType = {
@@ -61,12 +86,26 @@ guiTypes = {
 			clicksound = click_close
 			pdx_tooltip = "CHESS_CLOSE_TT"
 		}
+		iconType = {
+			name = "black_flag"
+			position = { x = 38 y = 91 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "white_flag"
+			position = { x = 38 y = 549 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "black_name"
-			position = { x = 38 y = 88 }
+			position = { x = 94 y = 88 }
 			font = "hoi_18mbs"
 			text = "CHESS_BLACK_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -74,10 +113,10 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "white_name"
-			position = { x = 38 y = 546 }
+			position = { x = 94 y = 546 }
 			font = "hoi_18mbs"
 			text = "CHESS_WHITE_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -2947,12 +2986,26 @@ guiTypes = {
 			frame = 1
 			alwaystransparent = yes
 		}
+		iconType = {
+			name = "black_flag_black"
+			position = { x = 38 y = 549 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "white_flag_black"
+			position = { x = 38 y = 91 }
+			quadTextureSprite = "GFX_flag_small2"
+			scale = 0.6
+			alwaystransparent = yes
+		}
 		instantTextBoxType = {
 			name = "black_name_black"
-			position = { x = 38 y = 546 }
+			position = { x = 94 y = 546 }
 			font = "hoi_18mbs"
 			text = "CHESS_BLACK_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes
@@ -2960,10 +3013,10 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "white_name_black"
-			position = { x = 38 y = 88 }
+			position = { x = 94 y = 88 }
 			font = "hoi_18mbs"
 			text = "CHESS_WHITE_NAME"
-			maxWidth = 410
+			maxWidth = 354
 			maxHeight = 24
 			format = left
 			fixedsize = yes

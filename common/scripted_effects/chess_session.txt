@@ -12,7 +12,7 @@ chess_update_display = {
         else = { add_to_temp_variable = { cs_piece = 1 } }
         set_variable = { global.chess_frames^cs_i = cs_piece }
     }
-    add_to_variable = { global.chess_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 chess_clear_selection = {
@@ -22,6 +22,9 @@ chess_clear_selection = {
 }
 
 chess_open_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = go_window_open
+    clr_country_flag = uno_window_open
     clr_country_flag = gomoku_window_open
     clr_country_flag = xiangqi_window_open
     set_country_flag = chess_window_open
@@ -35,12 +38,13 @@ chess_open_window = {
         resize_array = { array = global.chess_legal size = 64 value = 0 }
         chess_update_display = yes
     }
-    add_to_variable = { global.chess_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 chess_close_window = {
+    clr_country_flag = board_games_rules_open
     clr_country_flag = chess_window_open
-    add_to_variable = { global.chess_revision = 1 }
+    add_to_variable = { global.board_games_revision = 1 }
 }
 
 chess_clear_seats = {
@@ -156,7 +160,7 @@ chess_offer_draw = {
             set_variable = { global.chess_draw_offer = 1 }
         }
         else = { set_variable = { global.chess_draw_offer = -1 } }
-        add_to_variable = { global.chess_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -182,7 +186,7 @@ chess_accept_draw = {
         chess_play_action_sound = yes
         set_variable = { global.chess_draw_offer = 0 }
         chess_clear_selection = yes
-        add_to_variable = { global.chess_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
 }
 
@@ -253,7 +257,7 @@ chess_confirm_resign = {
         chess_play_action_sound = yes
         set_variable = { global.chess_draw_offer = 0 }
         chess_clear_selection = yes
-        add_to_variable = { global.chess_revision = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
     }
     clear_variable = chess_confirmation_id
     clr_country_flag = chess_confirmation_pending

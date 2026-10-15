@@ -1,0 +1,294 @@
+scripted_gui = {
+	DGL_resource_click_animation = {
+		context_type = player_context
+		window_name = "DGL_resource_click_animation"
+		visible = {
+			is_ai = no
+			has_country_flag = DGL_resource_lottery_open
+		}
+		triggers = {
+			refresh_visible = { NOT = { has_country_flag = DGL_resource_lottery_pending } }
+			refresh_click_enabled = { NOT = { has_country_flag = DGL_resource_lottery_pending } }
+			confirm_visible = { has_country_flag = DGL_resource_lottery_pending }
+			timeout_text_visible = { has_country_flag = DGL_resource_lottery_pending }
+			reward_10_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 10 }
+			}
+			reward_10_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 10 }
+			}
+			reward_10_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 10 }
+			}
+			reward_11_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 11 }
+			}
+			reward_11_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 11 }
+			}
+			reward_11_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 11 }
+			}
+			reward_12_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 12 }
+			}
+			reward_12_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 12 }
+			}
+			reward_12_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 12 }
+			}
+			reward_13_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 13 }
+			}
+			reward_13_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 13 }
+			}
+			reward_13_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 13 }
+			}
+			reward_14_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 14 }
+			}
+			reward_14_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 14 }
+			}
+			reward_14_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 14 }
+			}
+			reward_15_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 15 }
+			}
+			reward_15_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 15 }
+			}
+			reward_15_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 15 }
+			}
+			reward_16_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 16 }
+			}
+			reward_16_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 16 }
+			}
+			reward_16_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 16 }
+			}
+			reward_17_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 17 }
+			}
+			reward_17_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 17 }
+			}
+			reward_17_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 17 }
+			}
+			reward_18_left_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 18 }
+			}
+			reward_18_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 18 }
+			}
+			reward_18_right_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_id = 18 }
+			}
+			amount_10_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 10 }
+			}
+			amount_11_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 11 }
+			}
+			amount_12_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 12 }
+			}
+			amount_13_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 13 }
+			}
+			amount_14_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 14 }
+			}
+			amount_15_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 15 }
+			}
+			amount_16_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 16 }
+			}
+			amount_17_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 17 }
+			}
+			amount_18_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 18 }
+			}
+			amount_19_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 19 }
+			}
+			amount_20_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 20 }
+			}
+			amount_21_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 21 }
+			}
+			amount_22_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 22 }
+			}
+			amount_23_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 23 }
+			}
+			amount_24_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 24 }
+			}
+			amount_25_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 25 }
+			}
+			amount_26_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 26 }
+			}
+			amount_27_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 27 }
+			}
+			amount_28_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 28 }
+			}
+			amount_29_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 29 }
+			}
+			amount_30_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 30 }
+			}
+			amount_31_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 31 }
+			}
+			amount_32_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 32 }
+			}
+			amount_33_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 33 }
+			}
+			amount_34_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 34 }
+			}
+			amount_35_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 35 }
+			}
+			amount_36_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 36 }
+			}
+			amount_37_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 37 }
+			}
+			amount_38_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 38 }
+			}
+			amount_39_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 39 }
+			}
+			amount_40_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 40 }
+			}
+			amount_41_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 41 }
+			}
+			amount_42_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 42 }
+			}
+			amount_43_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 43 }
+			}
+			amount_44_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 44 }
+			}
+			amount_45_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 45 }
+			}
+			amount_46_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 46 }
+			}
+			amount_47_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 47 }
+			}
+			amount_48_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 48 }
+			}
+			amount_49_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 49 }
+			}
+			amount_50_visible = {
+				has_country_flag = DGL_resource_lottery_pending
+				check_variable = { DGL_resource_reward_amount = 50 }
+			}
+			confirm_click_enabled = { has_country_flag = DGL_resource_lottery_pending }
+		}
+		effects = {
+			confirm_click = { DGL_resource_lottery_confirm_effect = yes }
+			refresh_click = { DGL_resource_lottery_refresh_effect = yes }
+		}
+		ai_enabled = { always = no }
+	}
+}

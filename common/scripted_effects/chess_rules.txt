@@ -59,107 +59,113 @@ chess_setup_board = {
 # Is cr_a_square attacked by cr_a_side (+1/-1)? Output cr_a_attacked.
 # Attacks are geometric: a pinned piece still attacks for king/castling rules.
 chess_square_attacked = {
-    set_temp_variable = { cr_a_attacked = 0 }
-    set_temp_variable = { cr_a_tx = cr_a_square }
-    modulo_temp_variable = { var = cr_a_tx value = 8 }
-    set_temp_variable = { cr_a_ty = cr_a_square }
-    subtract_from_temp_variable = { cr_a_ty = cr_a_tx }
-    divide_temp_variable = { cr_a_ty = 8 }
-    for_loop_effect = {
-        start = 0
-        end = 64
-        value = cr_a_from
-        break = cr_a_attacked
-        set_temp_variable = { cr_a_piece = global.chess_board^cr_a_from }
-        multiply_temp_variable = { cr_a_piece = cr_a_side }
-        if = {
-            limit = { check_variable = { cr_a_piece > 0 } }
-            set_temp_variable = { cr_a_fx = cr_a_from }
-            modulo_temp_variable = { var = cr_a_fx value = 8 }
-            set_temp_variable = { cr_a_fy = cr_a_from }
-            subtract_from_temp_variable = { cr_a_fy = cr_a_fx }
-            divide_temp_variable = { cr_a_fy = 8 }
-            set_temp_variable = { cr_a_dx = cr_a_tx }
-            subtract_from_temp_variable = { cr_a_dx = cr_a_fx }
-            set_temp_variable = { cr_a_dy = cr_a_ty }
-            subtract_from_temp_variable = { cr_a_dy = cr_a_fy }
-            set_temp_variable = { cr_a_ax = cr_a_dx }
+    if = {
+        limit = { check_variable = { ca_fast_attacks = 1 } }
+        chess_ai_square_attacked = yes
+    }
+    else = {
+        set_temp_variable = { cr_a_attacked = 0 }
+        set_temp_variable = { cr_a_tx = cr_a_square }
+        modulo_temp_variable = { var = cr_a_tx value = 8 }
+        set_temp_variable = { cr_a_ty = cr_a_square }
+        subtract_from_temp_variable = { cr_a_ty = cr_a_tx }
+        divide_temp_variable = { cr_a_ty = 8 }
+        for_loop_effect = {
+            start = 0
+            end = 64
+            value = cr_a_from
+            break = cr_a_attacked
+            set_temp_variable = { cr_a_piece = global.chess_board^cr_a_from }
+            multiply_temp_variable = { cr_a_piece = cr_a_side }
             if = {
-                limit = { check_variable = { cr_a_ax < 0 } }
-                multiply_temp_variable = { cr_a_ax = -1 }
-            }
-            set_temp_variable = { cr_a_ay = cr_a_dy }
-            if = {
-                limit = { check_variable = { cr_a_ay < 0 } }
-                multiply_temp_variable = { cr_a_ay = -1 }
-            }
-            set_temp_variable = { cr_a_forward = cr_a_dy }
-            multiply_temp_variable = { cr_a_forward = cr_a_side }
-            if = {
-                limit = {
-                    check_variable = { cr_a_piece = 1 }
-                    check_variable = { cr_a_ax = 1 }
-                    check_variable = { cr_a_forward = 1 }
+                limit = { check_variable = { cr_a_piece > 0 } }
+                set_temp_variable = { cr_a_fx = cr_a_from }
+                modulo_temp_variable = { var = cr_a_fx value = 8 }
+                set_temp_variable = { cr_a_fy = cr_a_from }
+                subtract_from_temp_variable = { cr_a_fy = cr_a_fx }
+                divide_temp_variable = { cr_a_fy = 8 }
+                set_temp_variable = { cr_a_dx = cr_a_tx }
+                subtract_from_temp_variable = { cr_a_dx = cr_a_fx }
+                set_temp_variable = { cr_a_dy = cr_a_ty }
+                subtract_from_temp_variable = { cr_a_dy = cr_a_fy }
+                set_temp_variable = { cr_a_ax = cr_a_dx }
+                if = {
+                    limit = { check_variable = { cr_a_ax < 0 } }
+                    multiply_temp_variable = { cr_a_ax = -1 }
                 }
-                set_temp_variable = { cr_a_attacked = 1 }
-            }
-            if = {
-                limit = {
-                    check_variable = { cr_a_piece = 2 }
-                    OR = {
-                        AND = { check_variable = { cr_a_ax = 1 } check_variable = { cr_a_ay = 2 } }
-                        AND = { check_variable = { cr_a_ax = 2 } check_variable = { cr_a_ay = 1 } }
-                    }
+                set_temp_variable = { cr_a_ay = cr_a_dy }
+                if = {
+                    limit = { check_variable = { cr_a_ay < 0 } }
+                    multiply_temp_variable = { cr_a_ay = -1 }
                 }
-                set_temp_variable = { cr_a_attacked = 1 }
-            }
-            if = {
-                limit = {
-                    check_variable = { cr_a_piece = 6 }
-                    check_variable = { cr_a_ax < 2 }
-                    check_variable = { cr_a_ay < 2 }
-                    NOT = { check_variable = { cr_a_from = cr_a_square } }
-                }
-                set_temp_variable = { cr_a_attacked = 1 }
-            }
-            if = {
-                limit = {
-                    NOT = { check_variable = { cr_a_from = cr_a_square } }
-                    OR = {
-                        AND = {
-                            OR = { check_variable = { cr_a_piece = 3 } check_variable = { cr_a_piece = 5 } }
-                            check_variable = { cr_a_ax = cr_a_ay }
-                        }
-                        AND = {
-                            OR = { check_variable = { cr_a_piece = 4 } check_variable = { cr_a_piece = 5 } }
-                            OR = { check_variable = { cr_a_dx = 0 } check_variable = { cr_a_dy = 0 } }
-                        }
-                    }
-                }
-                set_temp_variable = { cr_a_step = 0 }
-                if = { limit = { check_variable = { cr_a_dx > 0 } } add_to_temp_variable = { cr_a_step = 1 } }
-                if = { limit = { check_variable = { cr_a_dx < 0 } } subtract_from_temp_variable = { cr_a_step = 1 } }
-                if = { limit = { check_variable = { cr_a_dy > 0 } } add_to_temp_variable = { cr_a_step = 8 } }
-                if = { limit = { check_variable = { cr_a_dy < 0 } } subtract_from_temp_variable = { cr_a_step = 8 } }
-                set_temp_variable = { cr_a_cursor = cr_a_from }
-                add_to_temp_variable = { cr_a_cursor = cr_a_step }
-                set_temp_variable = { cr_a_blocked = 0 }
-                set_temp_variable = { cr_a_path_break = 0 }
-                while_loop_effect = {
-                    break = cr_a_path_break
+                set_temp_variable = { cr_a_forward = cr_a_dy }
+                multiply_temp_variable = { cr_a_forward = cr_a_side }
+                if = {
                     limit = {
-                        NOT = { check_variable = { cr_a_cursor = cr_a_square } }
-                        check_variable = { cr_a_blocked = 0 }
+                        check_variable = { cr_a_piece = 1 }
+                        check_variable = { cr_a_ax = 1 }
+                        check_variable = { cr_a_forward = 1 }
                     }
-                    if = {
-                        limit = { NOT = { check_variable = { global.chess_board^cr_a_cursor = 0 } } }
-                        set_temp_variable = { cr_a_blocked = 1 }
-                    }
-                    add_to_temp_variable = { cr_a_cursor = cr_a_step }
+                    set_temp_variable = { cr_a_attacked = 1 }
                 }
                 if = {
-                    limit = { check_variable = { cr_a_blocked = 0 } }
+                    limit = {
+                        check_variable = { cr_a_piece = 2 }
+                        OR = {
+                            AND = { check_variable = { cr_a_ax = 1 } check_variable = { cr_a_ay = 2 } }
+                            AND = { check_variable = { cr_a_ax = 2 } check_variable = { cr_a_ay = 1 } }
+                        }
+                    }
                     set_temp_variable = { cr_a_attacked = 1 }
+                }
+                if = {
+                    limit = {
+                        check_variable = { cr_a_piece = 6 }
+                        check_variable = { cr_a_ax < 2 }
+                        check_variable = { cr_a_ay < 2 }
+                        NOT = { check_variable = { cr_a_from = cr_a_square } }
+                    }
+                    set_temp_variable = { cr_a_attacked = 1 }
+                }
+                if = {
+                    limit = {
+                        NOT = { check_variable = { cr_a_from = cr_a_square } }
+                        OR = {
+                            AND = {
+                                OR = { check_variable = { cr_a_piece = 3 } check_variable = { cr_a_piece = 5 } }
+                                check_variable = { cr_a_ax = cr_a_ay }
+                            }
+                            AND = {
+                                OR = { check_variable = { cr_a_piece = 4 } check_variable = { cr_a_piece = 5 } }
+                                OR = { check_variable = { cr_a_dx = 0 } check_variable = { cr_a_dy = 0 } }
+                            }
+                        }
+                    }
+                    set_temp_variable = { cr_a_step = 0 }
+                    if = { limit = { check_variable = { cr_a_dx > 0 } } add_to_temp_variable = { cr_a_step = 1 } }
+                    if = { limit = { check_variable = { cr_a_dx < 0 } } subtract_from_temp_variable = { cr_a_step = 1 } }
+                    if = { limit = { check_variable = { cr_a_dy > 0 } } add_to_temp_variable = { cr_a_step = 8 } }
+                    if = { limit = { check_variable = { cr_a_dy < 0 } } subtract_from_temp_variable = { cr_a_step = 8 } }
+                    set_temp_variable = { cr_a_cursor = cr_a_from }
+                    add_to_temp_variable = { cr_a_cursor = cr_a_step }
+                    set_temp_variable = { cr_a_blocked = 0 }
+                    set_temp_variable = { cr_a_path_break = 0 }
+                    while_loop_effect = {
+                        break = cr_a_path_break
+                        limit = {
+                            NOT = { check_variable = { cr_a_cursor = cr_a_square } }
+                            check_variable = { cr_a_blocked = 0 }
+                        }
+                        if = {
+                            limit = { NOT = { check_variable = { global.chess_board^cr_a_cursor = 0 } } }
+                            set_temp_variable = { cr_a_blocked = 1 }
+                        }
+                        add_to_temp_variable = { cr_a_cursor = cr_a_step }
+                    }
+                    if = {
+                        limit = { check_variable = { cr_a_blocked = 0 } }
+                        set_temp_variable = { cr_a_attacked = 1 }
+                    }
                 }
             }
         }
