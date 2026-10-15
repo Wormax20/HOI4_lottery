@@ -1086,8 +1086,8 @@ CHI_jinling_arsenal_organization = {
 
 CHT_henschel_ChinaTaiwan_organization = {
 	include = generic_infantry_tank_organization
-	icon = GFX_idea_henschel
-	name = 209厂
+	icon = GFX_idea_generic_armor
+	name = 陆军兵工整备发展中心
 
 	allowed = {	
 		original_tag = CHI
@@ -1102,7 +1102,7 @@ CHT_henschel_ChinaTaiwan_organization = {
 	}
 	add_trait = {
 		token = GER_mio_trait_hoesch_facilities
-		name = GER_mio_trait_hoesch_facilities
+		name = 炮身自紧工艺
 		icon = GFX_generic_mio_trait_icon_production_capacity
 		special_trait_background = yes
 
@@ -1131,7 +1131,7 @@ CHT_henschel_ChinaTaiwan_organization = {
 
 	add_trait = {
 		token = GER_mio_trait_involve_henschel_in_special_projects
-		name = GER_mio_trait_involve_henschel_in_special_projects
+		name = 国造坦克专案
 		icon = GFX_generic_mio_department_icon_facilities
 		special_trait_background = yes
 
@@ -1159,7 +1159,7 @@ CHT_henschel_ChinaTaiwan_organization = {
 
 	add_trait = {
 		token = GER_mio_trait_telescopic_sight
-		name = GER_mio_trait_telescopic_sight
+		name = 快速坦克设计
 		icon = GFX_generic_mio_trait_icon_hard_attack
 		special_trait_background = yes
 
@@ -1179,13 +1179,14 @@ CHT_henschel_ChinaTaiwan_organization = {
 
 		equipment_bonus = {
 			breakthrough = 0.03
+			maximum_speed = 0.03
 		}
 	}
 }
 CHT_crewe_works_ChinaTaiwan_organization = {
 	include = generic_train_organization
 	icon = GFX_idea_ENG_crewe
-	name = 中央制造厂
+	name = 联勤第201兵工厂
 	
  	allowed = {	
 		original_tag = CHI
@@ -1250,8 +1251,8 @@ CHT_camco_fighter_ChinaTaiwan_organization = {
 }
 CHT_rheinmetall_ChinaTaiwan_organization = {
 	include = generic_artillery_organization
-	icon = GFX_idea_rheinmetall
-	name = 202厂
+	icon = GFX_idea_generic_artillery_manufacturer_1
+	name = 联勤第61兵工厂
 	allowed = {	
 		original_tag = CHI
 	}
@@ -1315,8 +1316,8 @@ CHT_rheinmetall_ChinaTaiwan_organization = {
 }
 CHT_mauser_ChinaTaiwan_organization = {
 	include = generic_infantry_equipment_organization
-	icon = GFX_idea_mauser
-	name = 205厂
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+	name = 联勤第60兵工厂
 	
 	allowed = {	
 		original_tag = CHI
@@ -1332,8 +1333,8 @@ CHT_mauser_ChinaTaiwan_organization = {
 }
 CHT_carl_walther_ChinaTaiwan_organization = {
 	include = generic_support_equipment_organization
-	icon = GFX_idea_GER_carl_walther
-	name = 203厂
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	name = 联勤第26兵工厂
 	
 	allowed = {	
 		original_tag = CHI

@@ -1676,7 +1676,11 @@ CHI_YJ_1_scripted_effects = {
 		limit = {
 			NOT = { has_country_flag = CHI_YJ_event_105_done }
 		}
-		country_event = KoKi_YJ_CHI_event.105
+		country_event = { id = KoKi_YJ_CHI_event.105 }
+		set_country_flag = CHI_YJ_event_105_done
+	}
+	else = {
+		YJ_TY_scripted_effects = yes
 	}
 }
 

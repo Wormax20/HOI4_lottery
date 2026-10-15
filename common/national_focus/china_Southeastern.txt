@@ -61,6 +61,22 @@
 						modifier = CHT_Irreconcilable_Differences_opinion
 					}
 				}
+				country_event = {
+					id = ChinaTaiwan_event.102
+					days = 1
+				}
+				country_event = {
+					id = ChinaTaiwan_event.100 
+					days = 5
+				}
+				country_event = {
+					id = ChinaTaiwan_event.101
+					days = 10
+				}
+				country_event = {
+					id = ChinaTaiwan_event.106
+					days = 100
+				}
 			}
 		}
 	}
@@ -110,6 +126,13 @@
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				activate_mission = ChinaTaiwan_Economic_Collapse
+			}
+			every_controlled_state = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
 	}
@@ -411,6 +434,10 @@
 				tooltip = production_speed_industrial_complex_factor_tt
 			}
 			add_to_variable = {
+				ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0.10
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
 				ChinaTaiwan_Factory_production_factory_max_efficiency_factor = 0.05
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
@@ -511,6 +538,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Mobilization_to_Suppress_the_Rebellion
+			add_ideas = totaler_krieg_economy
 		}
 	}
 	focus = {
@@ -621,10 +649,7 @@
 			focus = CHT_focus_Focus_on_Taiwans_Development
 		}
 		completion_reward = { 
-			add_timed_idea = {
-				idea = CHT_Bide_Our_Time
-				years = 2
-			}
+			add_ideas = CHT_Bide_Our_Time
 		}
 	}
 	focus = {
@@ -668,7 +693,6 @@
 		}
 		completion_reward = { 
 			remove_ideas = CHT_The_Mainlands_Failure
-			add_country_leader_trait = Cht_Headmaster
 		}
 	}
 	focus = {
@@ -851,14 +875,14 @@
 		id = CHT_focus_Land_Reform
 		icon = GFX_focus_generic_land_reclamation
 		cost = 10
-		x = -10
-		y = 5
+		x = -12
+		y = 10
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Import_Foreign_Machine_Tools
+			focus = CHT_focus_Taiwan_Coal_Industry
 		}
 		completion_reward = { 
 			every_controlled_state = {
@@ -930,28 +954,28 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Land_Reform
+			focus = CHT_focus_Establish_Farmers_Associations
 		}
 		completion_reward = { 
 			1089 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 18
 				}
 			}
 			1088 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 18
 				}
 			}
 			1090 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 18
 				}
 			}
 		}
@@ -967,7 +991,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Land_Reform
+			focus = CHT_focus_Establish_Farmers_Associations
 		}
 		completion_reward = { 
 			524 = {
@@ -977,11 +1001,34 @@
 					level = 2
 					instant_build = yes
 				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
 			}
 			1087 = {
 				add_extra_state_shared_building_slots = 5
 				add_building_construction = {
 					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			1086 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
 					level = 2
 					instant_build = yes
 				}
@@ -999,28 +1046,28 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Land_Reform
+			focus = CHT_focus_Establish_Farmers_Associations
 		}
 		completion_reward = { 
 			1086 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 12
 				}
 			}
 			1091 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 12
 				}
 			}
 			1092 = {
 				add_extra_state_shared_building_slots = 5
 				add_resource = {
 					type = bread
-					amount = 6
+					amount = 12
 				}
 			}
 		}
@@ -1157,6 +1204,16 @@
 				amount = 24
 				state = 1092
 			}
+			add_resource = {
+				type = steel
+				amount = 36
+				state = 1087
+			}
+			add_resource = {
+				type = steel
+				amount = 24
+				state = 1086
+			}
 		}
 	}
 	focus = {
@@ -1183,6 +1240,11 @@
 				amount = 12
 				state = 1088
 			}
+			add_resource = {
+				type = rubber
+				amount = 12
+				state = 1087
+			}
 		}
 	}
 	focus = {
@@ -1208,6 +1270,11 @@
 				type = oil
 				amount = 8
 				state = 1087
+			}
+			add_resource = {
+				type = oil
+				amount = 8
+				state = 1092
 			}
 		}
 	}
@@ -1293,6 +1360,11 @@
 				amount = 16
 				state = 1092
 			}
+			add_resource = {
+				type = tungsten
+				amount = 20
+				state = 1091
+			}
 		}
 	}
 	focus = {
@@ -1322,6 +1394,11 @@
 				amount = 28
 				state = 1091
 			}
+			add_resource = {
+				type = aluminium
+				amount = 16
+				state = 1092
+			}
 		}
 	}
 	focus = {
@@ -1346,6 +1423,17 @@
 					province = {
 						id = 7214
 					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
 				}
 			}
 		}
@@ -1373,6 +1461,17 @@
 						id = 12027
 					}
 				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
 	}
@@ -1399,6 +1498,17 @@
 						id = 1091
 					}
 				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
 	}
@@ -1421,17 +1531,17 @@
 		completion_reward = { 
 			add_resource = {
 				type = coal
-				amount = 24
+				amount = 48
 				state = 524
 			}
 			add_resource = {
 				type = coal
-				amount = 16
+				amount = 24
 				state = 1089
 			}
 			add_resource = {
 				type = coal
-				amount = 16
+				amount = 24
 				state = 1091
 			}
 		}
@@ -1457,19 +1567,19 @@
 		}
 		completion_reward = { 
 			524 = {
-				set_state_category = city
+				set_state_category = large_city
 			}
 			1091 = {
-				set_state_category = large_town
+				set_state_category = city
 			}
 			1086 = {
-				set_state_category = large_town
+				set_state_category = city
 			}
 			1092 = {
-				set_state_category = large_town
+				set_state_category = city
 			}
 			1087 = {
-				set_state_category = city
+				set_state_category = large_city
 			}
 		}
 	}
@@ -1494,13 +1604,13 @@
 		}
 		completion_reward = { 
 			1090 = {
-				set_state_category = town
+				set_state_category = large_town
 			}
 			1089 = {
-				set_state_category = town
+				set_state_category = large_town
 			}
 			1088 = {
-				set_state_category = town
+				set_state_category = large_town
 			}
 		}
 	}
@@ -1540,6 +1650,18 @@
 				ChinaTaiwan_Factory_industrial_capacity_dockyard = 0.10
 				tooltip = industrial_capacity_dockyard_tt
 			}
+			add_to_variable = {
+				ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0.10
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Factory_production_speed_arms_factory_factor = 0.10
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Factory_production_speed_dockyard_factor = 0.10
+				tooltip = production_speed_dockyard_factor_tt
+			}
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				set_country_flag = ChinaTaiwan_Economic_Collapse_Over
@@ -1551,13 +1673,13 @@
 		icon = GFX_focus_SIA_thai_rice_company
 		cost = 10
 		x = -12
-		y = 10
+		y = 5
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Taiwan_Coal_Industry
+			focus = CHT_focus_Import_Foreign_Machine_Tools
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_rice_company_on_tt
@@ -1575,7 +1697,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Establish_Farmers_Associations
+			focus = CHT_focus_Land_Reform
 			focus = CHT_focus_Abolish_the_Gold_Yuan
 		}
 		completion_reward = { 
@@ -1862,6 +1984,7 @@
 		completion_reward = { 
 			add_research_slot = 1
 			add_ideas = CHT_Naval_Research_Institute
+			complete_special_project = sp:sp_naval_super_heavy_battleship
 		}
 	}
 	focus = {
@@ -1919,6 +2042,16 @@
 			add_to_variable = {
 				ChinaTaiwan_Army_supply_consumption_factor = -0.05
 				tooltip = supply_consumption_factor_tt
+			}
+			1087 = {
+				add_building_construction = {
+					type = landmark_Whampoa_Military_Academy
+					level = 1
+					instant_build = yes
+					province = {
+						id = 12068
+					}
+				}
 			}
 		}
 	}
@@ -2109,11 +2242,11 @@
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
 			add_to_variable = {
-				ChinaTaiwan_AirForce_air_attack_factor = 0.05
+				ChinaTaiwan_AirForce_air_attack_factor = 0.10
 				tooltip = air_attack_factor_tt
 			}
 			add_to_variable = {
-				ChinaTaiwan_AirForce_air_defence_factor = 0.05
+				ChinaTaiwan_AirForce_air_defence_factor = 0.10
 				tooltip = air_defence_factor_tt
 			}
 			add_to_variable = {
@@ -2191,6 +2324,27 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Air_Land_Integration
+			custom_effect_tooltip = ChinaTaiwan_Army_tt
+			add_to_variable = {
+				ChinaTaiwan_Army_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
 		}
 	}
 	focus = {
@@ -2253,6 +2407,241 @@
 		}
 	}
 	focus = {
+		id = CHT_focus_Invest_in_Northern_Ports
+		icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
+		cost = 5
+		x = 22
+		y = 10
+		available = {
+			is_ai = no
+		}
+		
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Carrier_Fighter_Mass_Production_Program
+			focus = CHT_focus_Carrier_Torpedo_Bomber_Mass_Production_Program
+		}
+		completion_reward = { 
+			if = {
+				limit = {
+					has_full_control_of_state = 524
+				}
+				524 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = 7186
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 7186
+					}
+					set_state_flag = CHI_naval_bases_reinforced_flag
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Invest_in_Southern_Ports
+		icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
+		cost = 5
+		x = 24
+		y = 10
+		available = {
+			is_ai = no
+		}
+		
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Carrier_Fighter_Mass_Production_Program
+			focus = CHT_focus_Carrier_Torpedo_Bomber_Mass_Production_Program
+		}
+		completion_reward = { 
+			if = {
+				limit = {
+					has_full_control_of_state = 1087
+				}
+				1087 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = 12068
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 12068
+					}
+					set_state_flag = CHI_naval_bases_reinforced_flag
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Invest_in_Western_Ports
+		icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
+		cost = 5
+		x = 26
+		y = 10
+		available = {
+			is_ai = no
+		}
+		
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Carrier_Fighter_Mass_Production_Program
+			focus = CHT_focus_Carrier_Torpedo_Bomber_Mass_Production_Program
+		}
+		completion_reward = { 
+			if = {
+				limit = {
+					has_full_control_of_state = 1091
+				}
+				1091 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = 7214
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 7214
+					}
+					set_state_flag = CHI_naval_bases_reinforced_flag
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Invest_in_Eastern_Ports
+		icon = GFX_SOV_expand_the_red_fleet_ccp_2d_sov_compatibility
+		cost = 5
+		x = 28
+		y = 10
+		available = {
+			is_ai = no
+		}
+		
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Carrier_Fighter_Mass_Production_Program
+			focus = CHT_focus_Carrier_Torpedo_Bomber_Mass_Production_Program
+		}
+		completion_reward = { 
+			if = {
+				limit = {
+					has_full_control_of_state = 1089
+				}
+				1089 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						instant_build = yes
+						province = 9955
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 9955
+					}
+					set_state_flag = CHI_naval_bases_reinforced_flag
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Build_Dockyards
+		icon = GFX_SOV_expand_shipbuilding_plants_ccp_2d_sov_compatibility
+		cost = 10
+		x = 25
+		y = 11
+		available = {
+			is_ai = no
+		}
+		
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Invest_in_Northern_Ports
+			focus = CHT_focus_Invest_in_Southern_Ports
+			focus = CHT_focus_Invest_in_Western_Ports
+			focus = CHT_focus_Invest_in_Eastern_Ports
+		}
+		completion_reward = { 
+			custom_effect_tooltip = CHI_expand_shipbuilding_plants_tt
+			every_owned_state = {
+				limit = {
+					has_state_flag = CHI_naval_bases_reinforced_flag
+					is_fully_controlled_by = ROOT
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = ChinaTaiwan_Navy_tt
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_damage_factor = 0.05
+				tooltip = naval_damage_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_defense_factor = 0.05
+				tooltip = naval_defense_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_hit_chance = 0.05
+				tooltip = naval_hit_chance_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_speed_factor = 0.05
+				tooltip = naval_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_anti_air_attack_factor = 0.05
+				tooltip = navy_anti_air_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_max_range_factor = 0.05
+				tooltip = navy_max_range_factor_tt
+			}
+		}
+	}
+	focus = {
 		id = CHT_focus_Aspire_to_the_Skies
 		icon = GFX_goal_generic_air_fighter2
 		cost = 10
@@ -2307,12 +2696,56 @@
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
-				ChinaTaiwan_Army_army_org_factor = 0.10
+				ChinaTaiwan_Army_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_org_factor = 0.15
 				tooltip = army_org_factor_tt
 			}
 			add_to_variable = {
 				ChinaTaiwan_Army_army_speed_factor = 0.10
 				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Bayonet_Training
+		icon = GFX_goal_generic_axis_build_infantry
+		cost = 10
+		x = 5
+		y = 9
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Ideology_Is_Faith
+		}
+		completion_reward = { 
+			custom_effect_tooltip = ChinaTaiwan_Army_tt
+			add_to_variable = {
+				ChinaTaiwan_Army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			add_tech_bonus = {
+				name = infantry_weapons
+				ahead_reduction = 2
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
 			}
 		}
 	}
@@ -2478,6 +2911,31 @@
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
 			}
+			custom_effect_tooltip = ChinaTaiwan_Navy_tt
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_damage_factor = 0.05
+				tooltip = naval_damage_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_defense_factor = 0.05
+				tooltip = naval_defense_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_hit_chance = 0.05
+				tooltip = naval_hit_chance_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_speed_factor = 0.05
+				tooltip = naval_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_anti_air_attack_factor = 0.05
+				tooltip = navy_anti_air_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_max_range_factor = 0.05
+				tooltip = navy_max_range_factor_tt
+			}
 		}
 	}
 	focus = {
@@ -2499,6 +2957,31 @@
 				add_mio_size = 2
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
+			}
+			custom_effect_tooltip = ChinaTaiwan_Navy_tt
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_damage_factor = 0.05
+				tooltip = naval_damage_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_defense_factor = 0.05
+				tooltip = naval_defense_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_hit_chance = 0.05
+				tooltip = naval_hit_chance_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_naval_speed_factor = 0.05
+				tooltip = naval_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_anti_air_attack_factor = 0.05
+				tooltip = navy_anti_air_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Navy_navy_max_range_factor = 0.05
+				tooltip = navy_max_range_factor_tt
 			}
 		}
 	}
@@ -2599,8 +3082,95 @@
 		}
 	}
 	focus = {
+		id = CHT_focus_Assistance_from_Italian_Instructors
+		icon = GFX_focus_ITA_italian_irredentism
+		cost = 10
+		x = 16
+		y = 10
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Deploy_Air_Defense_Systems
+		}
+		completion_reward = { 
+			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_attack_factor = 0.05
+				tooltip = air_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_defence_factor = 0.05
+				tooltip = air_defence_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_ace_bonuses_factor = 0.05
+				tooltip = air_ace_bonuses_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_range_factor = 0.05
+				tooltip = air_range_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Long_Range_Projection
+		icon = GFX_goal_generic_air_bomber
+		cost = 10
+		x = 16
+		y = 11
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Assistance_from_Italian_Instructors
+		}
+		completion_reward = { 
+			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
+			add_to_variable = {
+				ChinaTaiwan_air_power_projection_factor = 0.10
+				tooltip = air_power_projection_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Rebirth_of_the_Republic_of_China_Air_Force
+		icon = GFX_focus_generic_swooping_falcon
+		cost = 10
+		x = 16
+		y = 12
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Long_Range_Projection
+		}
+		completion_reward = { 
+			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_attack_factor = 0.10
+				tooltip = air_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_defence_factor = 0.10
+				tooltip = air_defence_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_ace_bonuses_factor = 0.20
+				tooltip = air_ace_bonuses_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_AirForce_air_range_factor = 0.15
+				tooltip = air_range_factor_tt
+			}
+		}
+	}
+	focus = {
 		id = CHT_focus_Army_High_Command
-		icon = GFX_focus_CHI_change_in_leadership
+		icon = GFX_focus_CHI_denounce_feudalism
 		cost = 10
 		x = 7
 		y = 9
@@ -2638,8 +3208,8 @@
 	focus = {
 		id = CHT_focus_Special_Projects_Research
 		icon = GFX_goal_continuous_research
-		cost = 10
-		x = 7
+		cost = 5
+		x = 8
 		y = 10
 		available = {
 			is_ai = no
@@ -2652,6 +3222,95 @@
 			add_breakthrough_progress = {
 				specialization = specialization_land
 				value = 3
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Expand_Military_Factories
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 10
+		x = 6
+		y = 10
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Army_High_Command
+		}
+		completion_reward = { 
+			every_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			mio:CHT_henschel_ChinaTaiwan_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
+			}
+			mio:CHT_crewe_works_ChinaTaiwan_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
+			}
+			mio:CHT_rheinmetall_ChinaTaiwan_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
+			}
+			mio:CHT_mauser_ChinaTaiwan_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
+			}
+			mio:CHT_carl_walther_ChinaTaiwan_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Counterattack_the_Mainland_After_Standing_at_Ease
+		icon = GFX_focus_chi_one_china_policy
+		cost = 10
+		x = 7
+		y = 11
+		available = {
+			is_ai = no
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		prerequisite = { 
+			focus = CHT_focus_Expand_Military_Factories
+		}
+		prerequisite = { 
+			focus = CHT_focus_Special_Projects_Research
+		}
+		completion_reward = { 
+			custom_effect_tooltip = ChinaTaiwan_Army_tt
+			add_to_variable = {
+				ChinaTaiwan_Army_army_attack_factor = 0.05
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_defence_factor = 0.05
+				tooltip = army_defence_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_army_speed_factor = 0.05
+				tooltip = army_speed_factor_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Army_supply_consumption_factor = -0.05
+				tooltip = supply_consumption_factor_tt
 			}
 		}
 	}

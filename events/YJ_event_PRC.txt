@@ -459,6 +459,11 @@ country_event = {
 			add_core_of = ROOT
 		}
 		hidden_effect = {
+			CHI = {
+				set_politics = {
+					ruling_party = democratic
+				}
+			}
 			set_rule = { can_join_factions = yes }
 			every_core_state = {
 				add_extra_state_shared_building_slots = 3
