@@ -1,0 +1,192 @@
+# Status 0 empty, 1 waiting, 2 playing, 3 scoring, 4 black wins, 5 white wins.
+go_update_display = {
+    resize_array = { array = global.go_frames size = 361 value = 1 }
+    for_loop_effect = { start = 0 end = 361 value = go_display_i
+        set_variable = { global.go_frames^go_display_i = 1 }
+        if = { limit = { check_variable = { global.go_board^go_display_i = 1 } }
+            set_variable = { global.go_frames^go_display_i = 2 }
+        }
+        else_if = { limit = { check_variable = { global.go_board^go_display_i = -1 } }
+            set_variable = { global.go_frames^go_display_i = 3 }
+        }
+    }
+    add_to_variable = { global.board_games_revision = 1 }
+}
+go_open_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = chess_window_open
+    clr_country_flag = gomoku_window_open
+    clr_country_flag = xiangqi_window_open
+    clr_country_flag = uno_window_open
+    set_country_flag = go_window_open
+    if = { limit = { NOT = { has_variable = global.go_status } }
+        go_reset_board = yes
+    }
+    add_to_variable = { global.board_games_revision = 1 }
+}
+go_close_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = go_window_open
+    add_to_variable = { global.board_games_revision = 1 }
+}
+go_reset_board = {
+    clear_array = global.go_board
+    resize_array = { array = global.go_board size = 361 value = 0 }
+    clear_array = global.go_dead
+    resize_array = { array = global.go_dead size = 361 value = 0 }
+    clear_array = global.go_history
+    clear_array = global.go_signatures
+    set_variable = { global.go_status = 0 }
+    set_variable = { global.go_mode = 0 }
+    set_variable = { global.go_turn = 1 }
+    set_variable = { global.go_last = -1 }
+    set_variable = { global.go_passes = 0 }
+    set_variable = { global.go_ply = 0 }
+    set_variable = { global.go_black_agrees = 0 }
+    set_variable = { global.go_white_agrees = 0 }
+    set_variable = { global.go_black_area = 0 }
+    set_variable = { global.go_white_area = 0 }
+    set_variable = { global.go_margin = 0 }
+    set_variable = { global.go_scored_result = 0 }
+    go_copy_board = yes
+    go_pack_position = yes
+    go_remember_position = yes
+    go_update_display = yes
+}
+go_create_pvp = {
+    if = { limit = { is_ai = no check_variable = { global.go_status = 0 } }
+        every_country = { clr_country_flag = go_black_player clr_country_flag = go_white_player }
+        go_reset_board = yes
+        set_country_flag = go_black_player
+        set_variable = { global.go_black_country = THIS }
+        clear_variable = global.go_white_country
+        set_variable = { global.go_status = 1 }
+        add_to_variable = { global.go_match_id = 1 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+go_join_pvp = {
+    if = { limit = { is_ai = no check_variable = { global.go_status = 1 } NOT = { go_is_player_trigger = yes } }
+        set_country_flag = go_white_player
+        set_variable = { global.go_white_country = THIS }
+        set_variable = { global.go_status = 2 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+go_create_ai = {
+    if = { limit = { is_ai = no check_variable = { global.go_status = 0 } }
+        go_create_pvp = yes
+        set_variable = { global.go_mode = 1 }
+        set_variable = { global.go_status = 2 }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+go_sound = {
+    every_country = {
+        limit = { is_ai = no OR = { go_is_player_trigger = yes has_country_flag = go_window_open } }
+        scoped_sound_effect = chess_move
+    }
+}
+go_square_click = {
+    if = { limit = { go_can_play_trigger = yes }
+        go_try_move = yes
+        if = { limit = { check_variable = { go_move_ok = 1 } }
+            go_ai_respond = yes
+            go_sound = yes
+        }
+        go_update_display = yes
+    }
+    else_if = { limit = { go_can_mark_trigger = yes check_variable = { go_square > -1 } check_variable = { go_square < 361 }
+        NOT = { check_variable = { global.go_board^go_square = 0 } } }
+        go_copy_board = yes
+        set_temp_variable = { go_seed = go_square }
+        go_group = yes
+        set_temp_variable = { go_mark = 1 }
+        subtract_from_temp_variable = { go_mark = global.go_dead^go_square }
+        for_each_loop = { array = go_group_cells value = go_dead_cell index = go_dead_i
+            set_variable = { global.go_dead^go_dead_cell = go_mark }
+        }
+        # The last proposer regards this group as dead; they start any dispute.
+        if = { limit = { check_variable = { go_mark = 1 } }
+            set_variable = { global.go_dispute_first = 1 }
+            if = { limit = { has_country_flag = go_white_player } set_variable = { global.go_dispute_first = -1 } }
+        }
+        set_variable = { global.go_black_agrees = 0 }
+        set_variable = { global.go_white_agrees = 0 }
+        go_score = yes
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+go_apply_pass = {
+    add_to_variable = { global.go_passes = 1 }
+    add_to_variable = { global.go_ply = 1 }
+    multiply_variable = { global.go_turn = -1 }
+    if = { limit = { check_variable = { global.go_passes = 2 } }
+        set_variable = { global.go_status = 3 }
+        set_variable = { global.go_dispute_first = global.go_turn }
+        set_variable = { global.go_black_agrees = 0 }
+        set_variable = { global.go_white_agrees = 0 }
+        go_score = yes
+    }
+}
+go_pass = {
+    if = { limit = { go_can_play_trigger = yes }
+        go_apply_pass = yes
+        go_ai_respond = yes
+        go_sound = yes
+        go_update_display = yes
+    }
+}
+go_resume = {
+    if = { limit = { go_can_mark_trigger = yes }
+        set_variable = { global.go_status = 2 }
+        set_variable = { global.go_turn = global.go_dispute_first }
+        set_variable = { global.go_passes = 0 }
+        set_variable = { global.go_black_agrees = 0 }
+        set_variable = { global.go_white_agrees = 0 }
+        clear_array = global.go_dead
+        resize_array = { array = global.go_dead size = 361 value = 0 }
+        set_temp_variable = { go_resume_ply = global.go_ply }
+        go_ai_respond = yes
+        if = { limit = { check_variable = { global.go_ply > go_resume_ply } } go_sound = yes }
+        go_update_display = yes
+    }
+}
+go_accept_score = {
+    if = { limit = { go_can_mark_trigger = yes }
+        if = { limit = { has_country_flag = go_black_player } set_variable = { global.go_black_agrees = 1 } }
+        else = { set_variable = { global.go_white_agrees = 1 } }
+        # In a computer game the human adjudicates dead stones before accepting.
+        if = { limit = { check_variable = { global.go_mode = 1 } }
+            set_variable = { global.go_white_agrees = 1 }
+        }
+        if = { limit = { check_variable = { global.go_black_agrees = 1 } check_variable = { global.go_white_agrees = 1 } }
+            go_score = yes
+            set_variable = { global.go_scored_result = 1 }
+            set_variable = { global.go_status = 5 }
+            if = { limit = { check_variable = { global.go_margin > 0 } } set_variable = { global.go_status = 4 } }
+            go_sound = yes
+        }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+}
+go_confirm_resign = {
+    if = { limit = { go_is_player_trigger = yes check_variable = { go_confirmation_id = global.go_match_id }
+        OR = { check_variable = { global.go_status = 2 } check_variable = { global.go_status = 3 } } }
+        set_variable = { global.go_status = 4 }
+        if = { limit = { has_country_flag = go_black_player } set_variable = { global.go_status = 5 } }
+        add_to_variable = { global.board_games_revision = 1 }
+    }
+    clear_variable = go_confirmation_id
+    clr_country_flag = go_confirmation_pending
+}
+go_confirm_end_match = {
+    if = { limit = { go_is_player_trigger = yes check_variable = { go_confirmation_id = global.go_match_id } }
+        every_country = { clr_country_flag = go_black_player clr_country_flag = go_white_player }
+        clear_variable = global.go_black_country
+        clear_variable = global.go_white_country
+        go_reset_board = yes
+    }
+    clear_variable = go_confirmation_id
+    clr_country_flag = go_confirmation_pending
+}

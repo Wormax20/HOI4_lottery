@@ -22,6 +22,9 @@ chess_clear_selection = {
 }
 
 chess_open_window = {
+    clr_country_flag = board_games_rules_open
+    clr_country_flag = go_window_open
+    clr_country_flag = uno_window_open
     clr_country_flag = gomoku_window_open
     clr_country_flag = xiangqi_window_open
     set_country_flag = chess_window_open
@@ -39,6 +42,7 @@ chess_open_window = {
 }
 
 chess_close_window = {
+    clr_country_flag = board_games_rules_open
     clr_country_flag = chess_window_open
     add_to_variable = { global.board_games_revision = 1 }
 }

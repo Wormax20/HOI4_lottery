@@ -1,0 +1,222 @@
+scripted_gui = {
+ uno_gui = { context_type = player_context window_name = "chess_uno_window"
+ ai_enabled = { always = no } dirty = global.board_games_revision
+ visible = { has_country_flag = uno_window_open NOT = { has_country_flag = board_games_rules_open } }
+ effects = {
+uno_rules_button_click = { uno_open_rules = yes }
+uno_nav_chess_click = { chess_open_window = yes }
+uno_nav_gomoku_click = { gomoku_open_window = yes }
+uno_nav_xiangqi_click = { xiangqi_open_window = yes }
+uno_nav_go_click = { go_open_window = yes }
+uno_nav_uno_click = { uno_open_window = yes }
+uno_close_click = { uno_close_window = yes }
+uno_card_0_click = { set_temp_variable = { uno_index = uno_indices^0 } uno_play = yes }
+uno_card_1_click = { set_temp_variable = { uno_index = uno_indices^1 } uno_play = yes }
+uno_card_2_click = { set_temp_variable = { uno_index = uno_indices^2 } uno_play = yes }
+uno_card_3_click = { set_temp_variable = { uno_index = uno_indices^3 } uno_play = yes }
+uno_card_4_click = { set_temp_variable = { uno_index = uno_indices^4 } uno_play = yes }
+uno_card_5_click = { set_temp_variable = { uno_index = uno_indices^5 } uno_play = yes }
+uno_card_6_click = { set_temp_variable = { uno_index = uno_indices^6 } uno_play = yes }
+uno_card_7_click = { set_temp_variable = { uno_index = uno_indices^7 } uno_play = yes }
+uno_card_8_click = { set_temp_variable = { uno_index = uno_indices^8 } uno_play = yes }
+uno_card_9_click = { set_temp_variable = { uno_index = uno_indices^9 } uno_play = yes }
+uno_card_10_click = { set_temp_variable = { uno_index = uno_indices^10 } uno_play = yes }
+uno_card_11_click = { set_temp_variable = { uno_index = uno_indices^11 } uno_play = yes }
+uno_card_12_click = { set_temp_variable = { uno_index = uno_indices^12 } uno_play = yes }
+uno_card_13_click = { set_temp_variable = { uno_index = uno_indices^13 } uno_play = yes }
+uno_prev_click = { uno_page_prev = yes }
+uno_next_click = { uno_page_next = yes }
+uno_create_click = { uno_create = yes }
+uno_join_click = { uno_join = yes }
+uno_start_click = { uno_start_round = yes }
+uno_end_click = { uno_end_match = yes }
+uno_add_ai_click = { uno_add_ai = yes }
+uno_remove_ai_click = { uno_remove_ai = yes }
+uno_draw_click = { uno_draw = yes }
+uno_keep_click = { uno_keep = yes }
+uno_say_click = { uno_say = yes }
+uno_catch_click = { uno_catch = yes }
+uno_challenge_click = { set_temp_variable = { uno_challenge = 1 } uno_resolve_four = yes }
+uno_accept_click = { set_temp_variable = { uno_challenge = 0 } uno_resolve_four = yes }
+uno_colour_0_click = { set_temp_variable = { uno_choice = 0 } uno_choose_colour = yes }
+uno_colour_1_click = { set_temp_variable = { uno_choice = 1 } uno_choose_colour = yes }
+uno_colour_2_click = { set_temp_variable = { uno_choice = 2 } uno_choose_colour = yes }
+uno_colour_3_click = { set_temp_variable = { uno_choice = 3 } uno_choose_colour = yes }
+ }
+ triggers = {
+uno_rules_button_click_enabled = { always = yes }
+uno_nav_chess_click_enabled = { always = yes }
+uno_nav_gomoku_click_enabled = { always = yes }
+uno_nav_xiangqi_click_enabled = { always = yes }
+uno_nav_go_click_enabled = { always = yes }
+uno_nav_uno_click_enabled = { always = no }
+uno_close_click_enabled = { always = yes }
+uno_turn_flag_visible = { check_variable = { global.uno_status = 2 } check_variable = { global.uno_turn_is_ai = 0 } }
+uno_winner_flag_visible = { check_variable = { var = global.uno_status value = 2 compare = greater_than } check_variable = { global.uno_winner_is_ai = 0 } }
+uno_colour_visible = { check_variable = { global.uno_status > 1 } }
+uno_help_visible = { NOT = { uno_can_colour_trigger = yes } }
+uno_card_0_visible = { has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } }
+uno_card_0_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } check_variable = { uno_playable^0 = 1 } }
+uno_face_0_visible = { has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } }
+uno_playable_0_visible = { has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^0 = 1 } }
+uno_card_1_visible = { has_country_flag = uno_player check_variable = { uno_indices^1 > -1 } }
+uno_card_1_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^1 > -1 } check_variable = { uno_playable^1 = 1 } }
+uno_face_1_visible = { has_country_flag = uno_player check_variable = { uno_indices^1 > -1 } }
+uno_playable_1_visible = { has_country_flag = uno_player check_variable = { uno_indices^1 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^1 = 1 } }
+uno_card_2_visible = { has_country_flag = uno_player check_variable = { uno_indices^2 > -1 } }
+uno_card_2_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^2 > -1 } check_variable = { uno_playable^2 = 1 } }
+uno_face_2_visible = { has_country_flag = uno_player check_variable = { uno_indices^2 > -1 } }
+uno_playable_2_visible = { has_country_flag = uno_player check_variable = { uno_indices^2 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^2 = 1 } }
+uno_card_3_visible = { has_country_flag = uno_player check_variable = { uno_indices^3 > -1 } }
+uno_card_3_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^3 > -1 } check_variable = { uno_playable^3 = 1 } }
+uno_face_3_visible = { has_country_flag = uno_player check_variable = { uno_indices^3 > -1 } }
+uno_playable_3_visible = { has_country_flag = uno_player check_variable = { uno_indices^3 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^3 = 1 } }
+uno_card_4_visible = { has_country_flag = uno_player check_variable = { uno_indices^4 > -1 } }
+uno_card_4_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^4 > -1 } check_variable = { uno_playable^4 = 1 } }
+uno_face_4_visible = { has_country_flag = uno_player check_variable = { uno_indices^4 > -1 } }
+uno_playable_4_visible = { has_country_flag = uno_player check_variable = { uno_indices^4 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^4 = 1 } }
+uno_card_5_visible = { has_country_flag = uno_player check_variable = { uno_indices^5 > -1 } }
+uno_card_5_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^5 > -1 } check_variable = { uno_playable^5 = 1 } }
+uno_face_5_visible = { has_country_flag = uno_player check_variable = { uno_indices^5 > -1 } }
+uno_playable_5_visible = { has_country_flag = uno_player check_variable = { uno_indices^5 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^5 = 1 } }
+uno_card_6_visible = { has_country_flag = uno_player check_variable = { uno_indices^6 > -1 } }
+uno_card_6_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^6 > -1 } check_variable = { uno_playable^6 = 1 } }
+uno_face_6_visible = { has_country_flag = uno_player check_variable = { uno_indices^6 > -1 } }
+uno_playable_6_visible = { has_country_flag = uno_player check_variable = { uno_indices^6 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^6 = 1 } }
+uno_card_7_visible = { has_country_flag = uno_player check_variable = { uno_indices^7 > -1 } }
+uno_card_7_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^7 > -1 } check_variable = { uno_playable^7 = 1 } }
+uno_face_7_visible = { has_country_flag = uno_player check_variable = { uno_indices^7 > -1 } }
+uno_playable_7_visible = { has_country_flag = uno_player check_variable = { uno_indices^7 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^7 = 1 } }
+uno_card_8_visible = { has_country_flag = uno_player check_variable = { uno_indices^8 > -1 } }
+uno_card_8_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^8 > -1 } check_variable = { uno_playable^8 = 1 } }
+uno_face_8_visible = { has_country_flag = uno_player check_variable = { uno_indices^8 > -1 } }
+uno_playable_8_visible = { has_country_flag = uno_player check_variable = { uno_indices^8 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^8 = 1 } }
+uno_card_9_visible = { has_country_flag = uno_player check_variable = { uno_indices^9 > -1 } }
+uno_card_9_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^9 > -1 } check_variable = { uno_playable^9 = 1 } }
+uno_face_9_visible = { has_country_flag = uno_player check_variable = { uno_indices^9 > -1 } }
+uno_playable_9_visible = { has_country_flag = uno_player check_variable = { uno_indices^9 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^9 = 1 } }
+uno_card_10_visible = { has_country_flag = uno_player check_variable = { uno_indices^10 > -1 } }
+uno_card_10_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^10 > -1 } check_variable = { uno_playable^10 = 1 } }
+uno_face_10_visible = { has_country_flag = uno_player check_variable = { uno_indices^10 > -1 } }
+uno_playable_10_visible = { has_country_flag = uno_player check_variable = { uno_indices^10 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^10 = 1 } }
+uno_card_11_visible = { has_country_flag = uno_player check_variable = { uno_indices^11 > -1 } }
+uno_card_11_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^11 > -1 } check_variable = { uno_playable^11 = 1 } }
+uno_face_11_visible = { has_country_flag = uno_player check_variable = { uno_indices^11 > -1 } }
+uno_playable_11_visible = { has_country_flag = uno_player check_variable = { uno_indices^11 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^11 = 1 } }
+uno_card_12_visible = { has_country_flag = uno_player check_variable = { uno_indices^12 > -1 } }
+uno_card_12_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^12 > -1 } check_variable = { uno_playable^12 = 1 } }
+uno_face_12_visible = { has_country_flag = uno_player check_variable = { uno_indices^12 > -1 } }
+uno_playable_12_visible = { has_country_flag = uno_player check_variable = { uno_indices^12 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^12 = 1 } }
+uno_card_13_visible = { has_country_flag = uno_player check_variable = { uno_indices^13 > -1 } }
+uno_card_13_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^13 > -1 } check_variable = { uno_playable^13 = 1 } }
+uno_face_13_visible = { has_country_flag = uno_player check_variable = { uno_indices^13 > -1 } }
+uno_playable_13_visible = { has_country_flag = uno_player check_variable = { uno_indices^13 > -1 } uno_can_play_trigger = yes check_variable = { uno_playable^13 = 1 } }
+uno_prev_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_page > 0 } }
+uno_next_click_enabled = { uno_is_player_trigger = yes }
+uno_seat_flag_0_visible = { check_variable = { global.uno_players^num > 0 } check_variable = { global.uno_bots^0 = 0 } }
+uno_seat_0_visible = { check_variable = { global.uno_players^num > 0 } }
+uno_count_0_visible = { check_variable = { global.uno_players^num > 0 } }
+uno_score_0_visible = { check_variable = { global.uno_players^num > 0 } }
+uno_seat_flag_1_visible = { check_variable = { global.uno_players^num > 1 } check_variable = { global.uno_bots^1 = 0 } }
+uno_seat_1_visible = { check_variable = { global.uno_players^num > 1 } }
+uno_count_1_visible = { check_variable = { global.uno_players^num > 1 } }
+uno_score_1_visible = { check_variable = { global.uno_players^num > 1 } }
+uno_seat_flag_2_visible = { check_variable = { global.uno_players^num > 2 } check_variable = { global.uno_bots^2 = 0 } }
+uno_seat_2_visible = { check_variable = { global.uno_players^num > 2 } }
+uno_count_2_visible = { check_variable = { global.uno_players^num > 2 } }
+uno_score_2_visible = { check_variable = { global.uno_players^num > 2 } }
+uno_seat_flag_3_visible = { check_variable = { global.uno_players^num > 3 } check_variable = { global.uno_bots^3 = 0 } }
+uno_seat_3_visible = { check_variable = { global.uno_players^num > 3 } }
+uno_count_3_visible = { check_variable = { global.uno_players^num > 3 } }
+uno_score_3_visible = { check_variable = { global.uno_players^num > 3 } }
+uno_seat_flag_4_visible = { check_variable = { global.uno_players^num > 4 } check_variable = { global.uno_bots^4 = 0 } }
+uno_seat_4_visible = { check_variable = { global.uno_players^num > 4 } }
+uno_count_4_visible = { check_variable = { global.uno_players^num > 4 } }
+uno_score_4_visible = { check_variable = { global.uno_players^num > 4 } }
+uno_seat_flag_5_visible = { check_variable = { global.uno_players^num > 5 } check_variable = { global.uno_bots^5 = 0 } }
+uno_seat_5_visible = { check_variable = { global.uno_players^num > 5 } }
+uno_count_5_visible = { check_variable = { global.uno_players^num > 5 } }
+uno_score_5_visible = { check_variable = { global.uno_players^num > 5 } }
+uno_seat_flag_6_visible = { check_variable = { global.uno_players^num > 6 } check_variable = { global.uno_bots^6 = 0 } }
+uno_seat_6_visible = { check_variable = { global.uno_players^num > 6 } }
+uno_count_6_visible = { check_variable = { global.uno_players^num > 6 } }
+uno_score_6_visible = { check_variable = { global.uno_players^num > 6 } }
+uno_seat_flag_7_visible = { check_variable = { global.uno_players^num > 7 } check_variable = { global.uno_bots^7 = 0 } }
+uno_seat_7_visible = { check_variable = { global.uno_players^num > 7 } }
+uno_count_7_visible = { check_variable = { global.uno_players^num > 7 } }
+uno_score_7_visible = { check_variable = { global.uno_players^num > 7 } }
+uno_seat_flag_8_visible = { check_variable = { global.uno_players^num > 8 } check_variable = { global.uno_bots^8 = 0 } }
+uno_seat_8_visible = { check_variable = { global.uno_players^num > 8 } }
+uno_count_8_visible = { check_variable = { global.uno_players^num > 8 } }
+uno_score_8_visible = { check_variable = { global.uno_players^num > 8 } }
+uno_seat_flag_9_visible = { check_variable = { global.uno_players^num > 9 } check_variable = { global.uno_bots^9 = 0 } }
+uno_seat_9_visible = { check_variable = { global.uno_players^num > 9 } }
+uno_count_9_visible = { check_variable = { global.uno_players^num > 9 } }
+uno_score_9_visible = { check_variable = { global.uno_players^num > 9 } }
+uno_create_visible = { check_variable = { global.uno_status = 0 } }
+uno_create_click_enabled = { is_ai = no check_variable = { global.uno_status = 0 } }
+uno_join_visible = { check_variable = { global.uno_status < 2 } }
+uno_join_click_enabled = { is_ai = no check_variable = { global.uno_status = 1 } check_variable = { global.uno_players^num < 10 } NOT = { has_country_flag = uno_player } }
+uno_start_visible = { NOT = { check_variable = { global.uno_status = 2 } } }
+uno_start_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 } check_variable = { global.uno_players^num > 1 } OR = { check_variable = { global.uno_status = 1 } check_variable = { global.uno_status = 3 } } }
+uno_end_click_enabled = { uno_is_player_trigger = yes }
+uno_add_ai_visible = { check_variable = { global.uno_status = 1 } }
+uno_add_ai_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 } check_variable = { global.uno_status = 1 } check_variable = { global.uno_players^num < 10 } }
+uno_remove_ai_visible = { check_variable = { global.uno_status = 1 } }
+uno_remove_ai_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 } check_variable = { global.uno_status = 1 } OR = { AND = { check_variable = { global.uno_players^num = 2 } check_variable = { global.uno_bots^1 = 1 } } AND = { check_variable = { global.uno_players^num = 3 } check_variable = { global.uno_bots^2 = 1 } } AND = { check_variable = { global.uno_players^num = 4 } check_variable = { global.uno_bots^3 = 1 } } AND = { check_variable = { global.uno_players^num = 5 } check_variable = { global.uno_bots^4 = 1 } } AND = { check_variable = { global.uno_players^num = 6 } check_variable = { global.uno_bots^5 = 1 } } AND = { check_variable = { global.uno_players^num = 7 } check_variable = { global.uno_bots^6 = 1 } } AND = { check_variable = { global.uno_players^num = 8 } check_variable = { global.uno_bots^7 = 1 } } AND = { check_variable = { global.uno_players^num = 9 } check_variable = { global.uno_bots^8 = 1 } } AND = { check_variable = { global.uno_players^num = 10 } check_variable = { global.uno_bots^9 = 1 } } } }
+uno_draw_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_ai_turn_trigger = yes } }
+uno_draw_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
+uno_keep_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_ai_turn_trigger = yes } }
+uno_keep_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }
+uno_say_visible = { check_variable = { global.uno_status = 2 } }
+uno_say_click_enabled = { uno_is_player_trigger = yes check_variable = { global.uno_status = 2 } OR = { check_variable = { global.uno_catch = uno_seat } AND = { uno_can_play_trigger = yes check_variable = { global.uno_counts^uno_seat = 2 } } } }
+uno_catch_visible = { check_variable = { global.uno_status = 2 } }
+uno_catch_click_enabled = { uno_is_player_trigger = yes check_variable = { global.uno_status = 2 } check_variable = { global.uno_catch > -1 } NOT = { check_variable = { global.uno_catch = uno_seat } } }
+uno_challenge_visible = { check_variable = { global.uno_status = 2 } check_variable = { global.uno_phase = 3 } }
+uno_challenge_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_status = 2 } check_variable = { global.uno_phase = 3 } }
+uno_accept_visible = { check_variable = { global.uno_status = 2 } check_variable = { global.uno_phase = 3 } }
+uno_accept_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_status = 2 } check_variable = { global.uno_phase = 3 } }
+uno_colour_0_visible = { uno_can_colour_trigger = yes }
+uno_colour_0_click_enabled = { uno_can_colour_trigger = yes }
+uno_colour_1_visible = { uno_can_colour_trigger = yes }
+uno_colour_1_click_enabled = { uno_can_colour_trigger = yes }
+uno_colour_2_visible = { uno_can_colour_trigger = yes }
+uno_colour_2_click_enabled = { uno_can_colour_trigger = yes }
+uno_colour_3_visible = { uno_can_colour_trigger = yes }
+uno_colour_3_click_enabled = { uno_can_colour_trigger = yes }
+ }
+ properties = {
+uno_turn_flag = { image = "[?global.uno_turn_country.GetFlag]" }
+uno_winner_flag = { image = "[?global.uno_winner_country.GetFlag]" }
+uno_recent_3 = { frame = global.uno_recent_frames^3 }
+uno_recent_2 = { frame = global.uno_recent_frames^2 }
+uno_recent_1 = { frame = global.uno_recent_frames^1 }
+uno_recent_0 = { frame = global.uno_recent_frames^0 }
+uno_top = { frame = global.uno_top_frame }
+uno_face_0 = { frame = uno_frames^0 }
+uno_face_1 = { frame = uno_frames^1 }
+uno_face_2 = { frame = uno_frames^2 }
+uno_face_3 = { frame = uno_frames^3 }
+uno_face_4 = { frame = uno_frames^4 }
+uno_face_5 = { frame = uno_frames^5 }
+uno_face_6 = { frame = uno_frames^6 }
+uno_face_7 = { frame = uno_frames^7 }
+uno_face_8 = { frame = uno_frames^8 }
+uno_face_9 = { frame = uno_frames^9 }
+uno_face_10 = { frame = uno_frames^10 }
+uno_face_11 = { frame = uno_frames^11 }
+uno_face_12 = { frame = uno_frames^12 }
+uno_face_13 = { frame = uno_frames^13 }
+uno_seat_flag_0 = { image = "[?global.uno_players^0.GetFlag]" }
+uno_seat_flag_1 = { image = "[?global.uno_players^1.GetFlag]" }
+uno_seat_flag_2 = { image = "[?global.uno_players^2.GetFlag]" }
+uno_seat_flag_3 = { image = "[?global.uno_players^3.GetFlag]" }
+uno_seat_flag_4 = { image = "[?global.uno_players^4.GetFlag]" }
+uno_seat_flag_5 = { image = "[?global.uno_players^5.GetFlag]" }
+uno_seat_flag_6 = { image = "[?global.uno_players^6.GetFlag]" }
+uno_seat_flag_7 = { image = "[?global.uno_players^7.GetFlag]" }
+uno_seat_flag_8 = { image = "[?global.uno_players^8.GetFlag]" }
+uno_seat_flag_9 = { image = "[?global.uno_players^9.GetFlag]" }
+ }
+ }
+}

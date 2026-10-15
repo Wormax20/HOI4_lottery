@@ -4,8 +4,9 @@ scripted_gui = {
 		window_name = "chess_window"
 		ai_enabled = { always = no }
 		dirty = global.board_games_revision
-		visible = { has_country_flag = chess_window_open }
+		visible = { has_country_flag = chess_window_open NOT = { has_country_flag = board_games_rules_open } }
 		effects = {
+			chess_rules_button_click = { chess_open_rules = yes }
 			close_click = { chess_close_window = yes }
 			create_pvp_click = { chess_create_pvp = yes }
 			create_ai_click = { chess_create_ai = yes }
@@ -17,6 +18,8 @@ scripted_gui = {
 			chess_nav_chess_click = { chess_open_window = yes }
 			chess_nav_gomoku_click = { gomoku_open_window = yes }
 			chess_nav_xiangqi_click = { xiangqi_open_window = yes }
+			chess_nav_go_click = { go_open_window = yes }
+			chess_nav_uno_click = { uno_open_window = yes }
 			promote_queen_click = {
 				if = {
 					limit = { chess_can_play_trigger = yes }
@@ -596,6 +599,8 @@ scripted_gui = {
 			file_5_visible = { NOT = { has_country_flag = chess_black_player } }
 			file_6_visible = { NOT = { has_country_flag = chess_black_player } }
 			file_7_visible = { NOT = { has_country_flag = chess_black_player } }
+			white_flag_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { var = global.chess_status value = 0 compare = greater_than } }
+			black_flag_visible = { NOT = { has_country_flag = chess_black_player } check_variable = { global.chess_mode = 1 } check_variable = { var = global.chess_status value = 1 compare = greater_than } }
 			square_0_visible = { NOT = { has_country_flag = chess_black_player } }
 			piece_0_visible = { NOT = { has_country_flag = chess_black_player } }
 			square_0_click_enabled = { NOT = { has_country_flag = chess_black_player } chess_can_play_trigger = yes }
@@ -1062,6 +1067,8 @@ scripted_gui = {
 			file_5_black_visible = { has_country_flag = chess_black_player }
 			file_6_black_visible = { has_country_flag = chess_black_player }
 			file_7_black_visible = { has_country_flag = chess_black_player }
+			white_flag_black_visible = { has_country_flag = chess_black_player check_variable = { var = global.chess_status value = 0 compare = greater_than } }
+			black_flag_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_mode = 1 } check_variable = { var = global.chess_status value = 1 compare = greater_than } }
 			square_0_black_visible = { has_country_flag = chess_black_player }
 			piece_0_black_visible = { has_country_flag = chess_black_player }
 			square_0_black_click_enabled = { has_country_flag = chess_black_player chess_can_play_trigger = yes }
@@ -1512,6 +1519,8 @@ scripted_gui = {
 			capture_63_black_visible = { has_country_flag = chess_black_player check_variable = { global.chess_status = 2 } check_variable = { global.chess_legal^63 = 1 } NOT = { check_variable = { global.chess_board^63 = 0 } } }
 		}
 		properties = {
+			white_flag = { image = "[?global.chess_white_country.GetFlag]" }
+			black_flag = { image = "[?global.chess_black_country.GetFlag]" }
 			piece_0 = { frame = global.chess_frames^0 }
 			piece_1 = { frame = global.chess_frames^1 }
 			piece_2 = { frame = global.chess_frames^2 }
@@ -1576,6 +1585,8 @@ scripted_gui = {
 			piece_61 = { frame = global.chess_frames^61 }
 			piece_62 = { frame = global.chess_frames^62 }
 			piece_63 = { frame = global.chess_frames^63 }
+			white_flag_black = { image = "[?global.chess_white_country.GetFlag]" }
+			black_flag_black = { image = "[?global.chess_black_country.GetFlag]" }
 			piece_0_black = { frame = global.chess_frames^0 }
 			piece_1_black = { frame = global.chess_frames^1 }
 			piece_2_black = { frame = global.chess_frames^2 }
@@ -1647,7 +1658,7 @@ scripted_gui = {
 		window_name = "chess_launcher_window"
 		ai_enabled = { always = no }
 		dirty = global.board_games_revision
-		visible = { is_ai = no NOT = { has_country_flag = chess_window_open } NOT = { has_country_flag = gomoku_window_open } NOT = { has_country_flag = xiangqi_window_open } }
+		visible = { is_ai = no NOT = { has_country_flag = chess_window_open } NOT = { has_country_flag = gomoku_window_open } NOT = { has_country_flag = xiangqi_window_open } NOT = { has_country_flag = go_window_open } NOT = { has_country_flag = uno_window_open } }
 		effects = { open_click = { chess_open_window = yes } }
 	}
 }

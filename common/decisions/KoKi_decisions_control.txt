@@ -279,16 +279,6 @@ KoKi_YJ_decisions_categories = {
 		priority = 99999
 	}
 
-	DGL_pp_lottery_toggle = {
-		icon = GFX_decision_generic_form_nation
-		visible = { is_ai = no }
-		cost = 0
-		complete_effect = {
-			hidden_effect = { DGL_pp_lottery_toggle_effect = yes }
-		}
-		ai_will_do = { base = 0 }
-	}
-
 		KoKi_YJ_decisions_pp = {
 		icon = GFX_decision_generic_form_nation
 		allowed = {
@@ -453,6 +443,8 @@ KoKi_YJ_decisions_categories = {
 			NOT = {
 				has_country_flag = YJ_resource_get_flag
 			}
+			NOT = { has_country_flag = DGL_resource_lottery_pending }
+			NOT = { has_country_flag = DGL_resource_lottery_claim_pending }
 		}
 		cost = 75
 		days_remove = 0
@@ -461,8 +453,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		complete_effect = {
 			hidden_effect = {
-				YJ_ZY_scripted_effects_1 = yes
-				set_country_flag = YJ_resource_get_flag
+				DGL_resource_lottery_start_effect = yes
 			}
 		}
 		cancel_trigger = {
@@ -759,7 +750,13 @@ KoKi_YJ_decisions_categories = {
 
 		timeout_effect = {
 			hidden_effect = {
-				YJ_ZY_scripted_effects_1 = yes
+				if = {
+					limit = { is_ai = no }
+					DGL_resource_lottery_enqueue_effect = yes
+				}
+				else = {
+					YJ_ZY_scripted_effects_1 = yes
+				}
 				activate_mission = YJ_60d_resource
 			}
 			custom_effect_tooltip = YJ_60d_resource_tt
@@ -1400,6 +1397,27 @@ KoKi_YJ_decisions_categories = {
 				add_core_of = JAP
 			}
 		}
+	}
+	DGL_pp_lottery_toggle = {
+		icon = GFX_decision_generic_form_nation
+		visible = { is_ai = no }
+		cost = 0
+		priority = -100
+		complete_effect = {
+			hidden_effect = { DGL_pp_lottery_toggle_effect = yes }
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	DGL_resource_lottery_toggle = {
+		icon = GFX_decision_generic_form_nation
+		visible = { is_ai = no }
+		cost = 0
+		priority = -101
+		complete_effect = {
+			hidden_effect = { DGL_resource_lottery_toggle_effect = yes }
+		}
+		ai_will_do = { base = 0 }
 	}
 }
 

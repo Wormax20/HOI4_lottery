@@ -1,0 +1,455 @@
+guiTypes = {
+	containerWindowType = {
+		name = "DGL_resource_click_animation"
+		position = { x = -664 y = 110 }
+		size = { width = 640 height = 344 }
+		orientation = UPPER_RIGHT
+		moveable = yes
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_DGL_pp_case_panel"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 20 y = 16 }
+			font = "hoi_24header"
+			text = "DGL_resource_lottery_title"
+			maxWidth = 600
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "refresh"
+			position = { x = 224 y = 88 }
+			quadTextureSprite = "GFX_DGL_pp_lottery_idle"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reward_10_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_10_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_10"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_10"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_10_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_10_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_11_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_11_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_11"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_11"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_11_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_11_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_12_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_12_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_12"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_12"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_12_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_12_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_13_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_13_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_13"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_13"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_13_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_13_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_14_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_14_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_14"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_14"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_14_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_14_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_15_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_15_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_15"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_15"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_15_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_15_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_16_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_16_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_16"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_16"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_16_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_16_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_17_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_17_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_17"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_17"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_17_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_17_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_18_left"
+			position = { x = 32 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_18_left"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_18"
+			position = { x = 224 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_18"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_18_right"
+			position = { x = 416 y = 72 }
+			spriteType = "GFX_DGL_resource_reward_18_right"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_10"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_10"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_11"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_11"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_12"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_12"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_13"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_13"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_14"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_14"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_15"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_15"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_16"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_16"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_17"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_17"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_18"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_18"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_19"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_19"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_20"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_20"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_21"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_21"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_22"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_22"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_23"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_23"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_24"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_24"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_25"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_25"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_26"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_26"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_27"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_27"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_28"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_28"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_29"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_29"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_30"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_30"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_31"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_31"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_32"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_32"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_33"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_33"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_34"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_34"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_35"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_35"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_36"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_36"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_37"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_37"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_38"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_38"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_39"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_39"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_40"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_40"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_41"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_41"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_42"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_42"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_43"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_43"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_44"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_44"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_45"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_45"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_46"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_46"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_47"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_47"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_48"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_48"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_49"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_49"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "amount_50"
+			position = { x = 496 y = 208 }
+			spriteType = "GFX_DGL_resource_amount_50"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "confirm"
+			position = { x = 246 y = 262 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "DGL_pp_lottery_confirm"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "timeout_text"
+			position = { x = 20 y = 308 }
+			font = "hoi_16mbs"
+			text = "DGL_pp_lottery_timeout"
+			maxWidth = 600
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+	}
+}

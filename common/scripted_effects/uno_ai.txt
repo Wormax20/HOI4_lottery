@@ -1,0 +1,220 @@
+# Virtual seats have a zero country entry and a separate AI mask. Never scope to them.
+uno_add_ai = {
+    if = { limit = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 }
+        check_variable = { global.uno_status = 1 } check_variable = { global.uno_players^num < 10 } }
+        set_temp_variable = { uno_new_bot = global.uno_players^num }
+        set_variable = { global.uno_bots^uno_new_bot = 1 }
+        add_to_array = { global.uno_players = 0 }
+        uno_update_display = yes
+    }
+}
+uno_remove_ai = {
+    if = { limit = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 }
+        check_variable = { global.uno_status = 1 } check_variable = { global.uno_players^num > 1 } }
+        set_temp_variable = { uno_last_bot = global.uno_players^num }
+        subtract_from_temp_variable = { uno_last_bot = 1 }
+        if = { limit = { check_variable = { global.uno_bots^uno_last_bot = 1 } }
+            set_variable = { global.uno_bots^uno_last_bot = 0 }
+            resize_array = { array = global.uno_players size = uno_last_bot }
+            uno_update_display = yes
+        }
+    }
+}
+# Count only the acting computer's colours. No opponent hand or deck inspection.
+uno_ai_colours = {
+    clear_temp_array = uno_ai_colours
+    resize_temp_array = { array = uno_ai_colours size = 4 value = 0 }
+    clear_temp_array = uno_ai_ranks
+    resize_temp_array = { array = uno_ai_ranks size = 13 value = 0 }
+    set_temp_variable = { uno_ai_wilds = 0 }
+    set_temp_variable = { uno_ai_slot = uno_actor_seat }
+    multiply_temp_variable = { uno_ai_slot = 108 }
+    for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_ai_i
+        set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
+        if = { limit = { check_variable = { uno_card < 52 } }
+            uno_decode = yes
+            add_to_temp_variable = { uno_ai_colours^uno_card_colour = 1 }
+            add_to_temp_variable = { uno_ai_ranks^uno_rank = 1 }
+        }
+        else = { add_to_temp_variable = { uno_ai_wilds = 1 } }
+        add_to_temp_variable = { uno_ai_slot = 1 }
+    }
+    set_temp_variable = { uno_ai_colour = 0 }
+    set_temp_variable = { uno_ai_colour_count = -1 }
+    for_loop_effect = { start = 0 end = 4 value = uno_ai_c
+        if = { limit = { check_variable = { uno_ai_colours^uno_ai_c > uno_ai_colour_count } }
+            set_temp_variable = { uno_ai_colour = uno_ai_c }
+            set_temp_variable = { uno_ai_colour_count = uno_ai_colours^uno_ai_c }
+        }
+    }
+}
+uno_ai_pick_card = {
+    uno_ai_colours = yes
+    set_temp_variable = { uno_ai_best = -1 }
+    set_temp_variable = { uno_ai_best_score = -10000 }
+    set_temp_variable = { uno_ai_next = uno_actor_seat }
+    add_to_temp_variable = { uno_ai_next = global.uno_direction }
+    add_to_temp_variable = { uno_ai_next = global.uno_players^num }
+    modulo_temp_variable = { uno_ai_next = global.uno_players^num }
+    set_temp_variable = { uno_ai_previous = uno_actor_seat }
+    subtract_from_temp_variable = { uno_ai_previous = global.uno_direction }
+    add_to_temp_variable = { uno_ai_previous = global.uno_players^num }
+    modulo_temp_variable = { uno_ai_previous = global.uno_players^num }
+    set_temp_variable = { uno_ai_slot = uno_actor_seat }
+    multiply_temp_variable = { uno_ai_slot = 108 }
+    for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_ai_i
+        if = { limit = { OR = { check_variable = { global.uno_phase = 0 }
+            check_variable = { uno_ai_i = global.uno_drawn_index } } }
+            set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
+            uno_check_match = yes
+            if = { limit = { check_variable = { uno_matches = 1 } }
+                set_temp_variable = { uno_ai_score = uno_rank }
+                if = { limit = { check_variable = { uno_card < 52 } }
+                    set_temp_variable = { uno_ai_bonus = uno_ai_colours^uno_card_colour }
+                    multiply_temp_variable = { uno_ai_bonus = 4 }
+                    add_to_temp_variable = { uno_ai_score = uno_ai_bonus }
+                    # Keep useful colour/rank connections without searching a tree.
+                    set_temp_variable = { uno_ai_bonus = uno_ai_ranks^uno_rank }
+                    multiply_temp_variable = { uno_ai_bonus = 6 }
+                    add_to_temp_variable = { uno_ai_score = uno_ai_bonus }
+                    if = { limit = { check_variable = { uno_rank > 9 } }
+                        add_to_temp_variable = { uno_ai_score = 15 }
+                        if = { limit = { check_variable = { global.uno_players^num = 2 } }
+                            add_to_temp_variable = { uno_ai_score = 55 }
+                        }
+                        else_if = { limit = { check_variable = { uno_rank = 11 } }
+                            # Reverse sends play to the previous seat, not the next.
+                            if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
+                                add_to_temp_variable = { uno_ai_score = 40 }
+                            }
+                            if = { limit = { check_variable = { global.uno_counts^uno_ai_previous < 3 } }
+                                subtract_from_temp_variable = { uno_ai_score = 65 }
+                            }
+                        }
+                        else_if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
+                            add_to_temp_variable = { uno_ai_score = 80 }
+                        }
+                    }
+                }
+                else = {
+                    # Preserve flexible wilds while ordinary matches remain.
+                    set_temp_variable = { uno_ai_score = -5 }
+                    # Reduce a 50-point liability when the next seat can go out.
+                    if = { limit = { check_variable = { global.uno_counts^uno_ai_next = 1 } }
+                        add_to_temp_variable = { uno_ai_score = 45 }
+                    }
+                    if = { limit = { check_variable = { uno_card = 53 } }
+                        set_temp_variable = { uno_ai_old_colour = global.uno_colour }
+                        if = { limit = { check_variable = { uno_ai_colours^uno_ai_old_colour > 0 } }
+                            set_temp_variable = { uno_ai_score = -10000 }
+                        }
+                        else_if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
+                            add_to_temp_variable = { uno_ai_score = 50 }
+                        }
+                    }
+                }
+                # In multiplayer, keep drawn skip/reverse cards to prevent
+                # recycling them between computers forever. With two seats,
+                # play one only when another held card can follow it.
+                if = { limit = { check_variable = { global.uno_phase = 1 }
+                    check_variable = { uno_card < 52 }
+                    OR = { check_variable = { uno_rank = 10 } check_variable = { uno_rank = 11 } }
+                    OR = { check_variable = { global.uno_players^num > 2 }
+                        AND = { check_variable = { uno_ai_colours^uno_card_colour = 1 }
+                            check_variable = { uno_ai_ranks^uno_rank = 1 }
+                            check_variable = { uno_ai_wilds = 0 } } } }
+                    set_temp_variable = { uno_ai_score = -10000 }
+                }
+                if = { limit = { check_variable = { uno_ai_score > uno_ai_best_score } }
+                    set_temp_variable = { uno_ai_best = uno_ai_i }
+                    set_temp_variable = { uno_ai_best_score = uno_ai_score }
+                }
+            }
+        }
+        add_to_temp_variable = { uno_ai_slot = 1 }
+    }
+}
+uno_ai_play_or_keep = {
+    uno_ai_pick_card = yes
+    if = { limit = { check_variable = { uno_ai_best > -1 } }
+        uno_say_action = yes
+        set_temp_variable = { uno_index = uno_ai_best }
+        uno_play_action = yes
+    }
+    else_if = { limit = { check_variable = { global.uno_phase = 1 } } uno_keep_action = yes }
+}
+# One complete response: play/draw, select wild colour, or answer a +4.
+uno_ai_turn = {
+    set_temp_variable = { uno_actor_seat = global.uno_turn }
+    uno_catch_action = yes
+    if = { limit = { check_variable = { global.uno_phase = 3 } }
+        # Risk a challenge using public hand counts only, never the stored verdict.
+        set_temp_variable = { uno_challenge = 0 }
+        set_temp_variable = { uno_ai_offender = global.uno_offender }
+        if = { limit = { check_variable = { global.uno_counts^uno_ai_offender > 3 }
+            check_variable = { global.uno_counts^uno_actor_seat < 4 } }
+            set_temp_variable = { uno_challenge = 1 }
+        }
+        uno_resolve_four_action = yes
+    }
+    else = {
+        if = { limit = { OR = { check_variable = { global.uno_phase = 2 } check_variable = { global.uno_phase = 4 } } }
+            uno_ai_colours = yes
+            set_temp_variable = { uno_choice = uno_ai_colour }
+            uno_choose_colour_action = yes
+        }
+        if = { limit = { uno_actor_can_play_trigger = yes }
+            uno_ai_play_or_keep = yes
+            if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 0 }
+                check_variable = { uno_ai_best = -1 } }
+                uno_draw_action = yes
+                if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }
+                    uno_ai_play_or_keep = yes
+                }
+            }
+            if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 2 } }
+                uno_ai_colours = yes
+                set_temp_variable = { uno_choice = uno_ai_colour }
+                uno_choose_colour_action = yes
+            }
+        }
+    }
+}
+# Continue until a human must act or the round ends.
+# All refresh/sound work is done once by the caller, outside the response chain.
+uno_ai_run = {
+    set_temp_variable = { uno_ai_steps = 0 }
+    if = { limit = { uno_has_ai_turn_trigger = yes }
+        set_temp_variable = { uno_ai_saved_error = uno_error }
+        while_loop_effect = { limit = { uno_has_ai_turn_trigger = yes }
+            uno_ai_turn = yes
+            add_to_temp_variable = { uno_ai_steps = 1 }
+        }
+        set_variable = { uno_error = uno_ai_saved_error }
+    }
+}
+# Keep a single queued event, including across a cleared/replaced table. Do not
+# overwrite its match/round stamp: an old event must not play in a new round.
+uno_ai_schedule = {
+    if = { limit = { uno_has_ai_turn_trigger = yes
+        NOT = { check_variable = { global.uno_ai_pending = 1 } } }
+        set_variable = { global.uno_ai_pending = 1 }
+        set_variable = { global.uno_ai_pending_match = global.uno_match_id }
+        set_variable = { global.uno_ai_pending_round = global.uno_round_id }
+        set_temp_variable = { uno_ai_host = global.uno_players^0 }
+        var:uno_ai_host = { country_event = { id = chess_uno_ai.1 hours = 1 } }
+    }
+}
+uno_ai_dispatch = {
+    if = { limit = { check_variable = { global.uno_ai_pending = 1 } }
+        set_variable = { global.uno_ai_pending = 0 }
+        if = { limit = { check_variable = { global.uno_ai_pending_match = global.uno_match_id }
+            check_variable = { global.uno_ai_pending_round = global.uno_round_id }
+            uno_has_ai_turn_trigger = yes }
+            uno_ai_run = yes
+            uno_sound = yes
+            uno_update_display = yes
+        }
+        else = { uno_ai_schedule = yes }
+    }
+}

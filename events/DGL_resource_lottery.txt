@@ -1,0 +1,59 @@
+add_namespace = DGL_resource_lottery
+
+country_event = {
+	id = DGL_resource_lottery.1
+	is_triggered_only = yes
+	hidden = yes
+	trigger = {
+		has_country_flag = DGL_resource_lottery_pending
+		NOT = { has_country_flag = DGL_resource_lottery_waiting }
+	}
+	immediate = {
+		DGL_resource_lottery_confirm_effect = yes
+	}
+}
+
+country_event = {
+	id = DGL_resource_lottery.2
+	title = DGL_resource_lottery_result_title
+	desc = {
+		trigger = { check_variable = { DGL_resource_reward_id = 17 } }
+		text = DGL_resource_lottery_result_all_desc
+	}
+	desc = {
+		trigger = { NOT = { check_variable = { DGL_resource_reward_id = 17 } } }
+		text = DGL_resource_lottery_result_desc
+	}
+	picture = GFX_report_event_china_ledo_road
+	is_triggered_only = yes
+	trigger = { has_country_flag = DGL_resource_lottery_claim_pending }
+	immediate = {
+		hidden_effect = {
+			random_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					is_owned_by = ROOT
+					ROOT = {
+						has_railway_connection = {
+							start_state = ROOT.capital
+							target_state = PREV
+							build_only_on_allied = yes
+						}
+					}
+				}
+				set_state_flag = DGL_resource_lottery_target@ROOT
+			}
+			if = {
+				limit = {
+					NOT = { any_state = { has_state_flag = DGL_resource_lottery_target@ROOT } }
+				}
+				capital_scope = { set_state_flag = DGL_resource_lottery_target@ROOT }
+			}
+		}
+	}
+	option = {
+		name = DGL_resource_lottery_claim
+		DGL_resource_lottery_claim_effect = yes
+		ai_chance = { factor = 100 }
+	}
+}

@@ -4,11 +4,14 @@ scripted_gui = {
 		window_name = "xiangqi_window"
 		ai_enabled = { always = no }
 		dirty = global.board_games_revision
-		visible = { has_country_flag = xiangqi_window_open }
+		visible = { has_country_flag = xiangqi_window_open NOT = { has_country_flag = board_games_rules_open } }
 		effects = {
+			xiangqi_rules_button_click = { xiangqi_open_rules = yes }
 			xiangqi_nav_chess_click = { chess_open_window = yes }
 			xiangqi_nav_gomoku_click = { gomoku_open_window = yes }
 			xiangqi_nav_xiangqi_click = { xiangqi_open_window = yes }
+			xiangqi_nav_go_click = { go_open_window = yes }
+			xiangqi_nav_uno_click = { uno_open_window = yes }
 			xiangqi_close_click = { xiangqi_close_window = yes }
 			xiangqi_square_0_click = { set_temp_variable = { xiangqi_square = 0 } xiangqi_square_click = yes }
 			xiangqi_square_1_click = { set_temp_variable = { xiangqi_square = 1 } xiangqi_square_click = yes }
@@ -202,6 +205,10 @@ scripted_gui = {
 			xiangqi_nav_chess_click_enabled = { always = yes }
 			xiangqi_nav_gomoku_click_enabled = { always = yes }
 			xiangqi_nav_xiangqi_click_enabled = { always = no }
+			xiangqi_nav_go_click_enabled = { always = yes }
+			xiangqi_nav_uno_click_enabled = { always = yes }
+			xiangqi_first_flag_visible = { NOT = { has_country_flag = xiangqi_second_player } check_variable = { var = global.xiangqi_status value = 0 compare = greater_than } }
+			xiangqi_second_flag_visible = { NOT = { has_country_flag = xiangqi_second_player } check_variable = { global.xiangqi_mode = 1 } check_variable = { var = global.xiangqi_status value = 1 compare = greater_than } }
 			xiangqi_first_name_visible = { NOT = { has_country_flag = xiangqi_second_player } }
 			xiangqi_second_name_visible = { NOT = { has_country_flag = xiangqi_second_player } }
 			xiangqi_file_0_visible = { NOT = { has_country_flag = xiangqi_second_player } }
@@ -853,6 +860,8 @@ scripted_gui = {
 			xiangqi_piece_89_visible = { NOT = { has_country_flag = xiangqi_second_player } }
 			xiangqi_legal_89_visible = { NOT = { has_country_flag = xiangqi_second_player } check_variable = { global.xiangqi_status = 2 } check_variable = { global.xiangqi_legal^89 = 1 } check_variable = { global.xiangqi_board^89 = 0 } }
 			xiangqi_capture_89_visible = { NOT = { has_country_flag = xiangqi_second_player } check_variable = { global.xiangqi_status = 2 } check_variable = { global.xiangqi_legal^89 = 1 } NOT = { check_variable = { global.xiangqi_board^89 = 0 } } }
+			xiangqi_first_flag_black_visible = { has_country_flag = xiangqi_second_player check_variable = { var = global.xiangqi_status value = 0 compare = greater_than } }
+			xiangqi_second_flag_black_visible = { has_country_flag = xiangqi_second_player check_variable = { global.xiangqi_mode = 1 } check_variable = { var = global.xiangqi_status value = 1 compare = greater_than } }
 			xiangqi_first_name_black_visible = { has_country_flag = xiangqi_second_player }
 			xiangqi_second_name_black_visible = { has_country_flag = xiangqi_second_player }
 			xiangqi_file_0_black_visible = { has_country_flag = xiangqi_second_player }
@@ -1516,6 +1525,8 @@ scripted_gui = {
 			xiangqi_end_click_enabled = { xiangqi_is_player_trigger = yes check_variable = { var = global.xiangqi_status value = 0 compare = greater_than } }
 		}
 		properties = {
+			xiangqi_first_flag = { image = "[?global.xiangqi_first_country.GetFlag]" }
+			xiangqi_second_flag = { image = "[?global.xiangqi_second_country.GetFlag]" }
 			xiangqi_piece_0 = { frame = global.xiangqi_frames^0 }
 			xiangqi_piece_1 = { frame = global.xiangqi_frames^1 }
 			xiangqi_piece_2 = { frame = global.xiangqi_frames^2 }
@@ -1606,6 +1617,8 @@ scripted_gui = {
 			xiangqi_piece_87 = { frame = global.xiangqi_frames^87 }
 			xiangqi_piece_88 = { frame = global.xiangqi_frames^88 }
 			xiangqi_piece_89 = { frame = global.xiangqi_frames^89 }
+			xiangqi_first_flag_black = { image = "[?global.xiangqi_first_country.GetFlag]" }
+			xiangqi_second_flag_black = { image = "[?global.xiangqi_second_country.GetFlag]" }
 			xiangqi_piece_0_black = { frame = global.xiangqi_frames^0 }
 			xiangqi_piece_1_black = { frame = global.xiangqi_frames^1 }
 			xiangqi_piece_2_black = { frame = global.xiangqi_frames^2 }

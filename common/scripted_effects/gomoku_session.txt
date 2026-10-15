@@ -23,6 +23,9 @@ gomoku_clear_selection = {
 gomoku_open_window = {
     clr_country_flag = chess_window_open
     clr_country_flag = xiangqi_window_open
+    clr_country_flag = go_window_open
+    clr_country_flag = uno_window_open
+    clr_country_flag = board_games_rules_open
     set_country_flag = gomoku_window_open
     if = {
         limit = { NOT = { has_variable = global.gomoku_status } }
@@ -38,6 +41,7 @@ gomoku_open_window = {
 }
 
 gomoku_close_window = {
+    clr_country_flag = board_games_rules_open
     clr_country_flag = gomoku_window_open
     add_to_variable = { global.board_games_revision = 1 }
 }

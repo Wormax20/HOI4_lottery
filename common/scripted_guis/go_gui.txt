@@ -1,0 +1,1864 @@
+scripted_gui = {
+ go_gui = { context_type = player_context window_name = "go_window"
+ ai_enabled = { always = no } dirty = global.board_games_revision
+ visible = { has_country_flag = go_window_open NOT = { has_country_flag = board_games_rules_open } }
+ effects = {
+go_rules_button_click = { go_open_rules = yes }
+go_nav_chess_click = { chess_open_window = yes }
+go_nav_gomoku_click = { gomoku_open_window = yes }
+go_nav_xiangqi_click = { xiangqi_open_window = yes }
+go_nav_go_click = { go_open_window = yes }
+go_nav_uno_click = { uno_open_window = yes }
+go_close_click = { go_close_window = yes }
+go_square_0_click = { set_temp_variable = { go_square = 0 } go_square_click = yes }
+go_square_1_click = { set_temp_variable = { go_square = 1 } go_square_click = yes }
+go_square_2_click = { set_temp_variable = { go_square = 2 } go_square_click = yes }
+go_square_3_click = { set_temp_variable = { go_square = 3 } go_square_click = yes }
+go_square_4_click = { set_temp_variable = { go_square = 4 } go_square_click = yes }
+go_square_5_click = { set_temp_variable = { go_square = 5 } go_square_click = yes }
+go_square_6_click = { set_temp_variable = { go_square = 6 } go_square_click = yes }
+go_square_7_click = { set_temp_variable = { go_square = 7 } go_square_click = yes }
+go_square_8_click = { set_temp_variable = { go_square = 8 } go_square_click = yes }
+go_square_9_click = { set_temp_variable = { go_square = 9 } go_square_click = yes }
+go_square_10_click = { set_temp_variable = { go_square = 10 } go_square_click = yes }
+go_square_11_click = { set_temp_variable = { go_square = 11 } go_square_click = yes }
+go_square_12_click = { set_temp_variable = { go_square = 12 } go_square_click = yes }
+go_square_13_click = { set_temp_variable = { go_square = 13 } go_square_click = yes }
+go_square_14_click = { set_temp_variable = { go_square = 14 } go_square_click = yes }
+go_square_15_click = { set_temp_variable = { go_square = 15 } go_square_click = yes }
+go_square_16_click = { set_temp_variable = { go_square = 16 } go_square_click = yes }
+go_square_17_click = { set_temp_variable = { go_square = 17 } go_square_click = yes }
+go_square_18_click = { set_temp_variable = { go_square = 18 } go_square_click = yes }
+go_square_19_click = { set_temp_variable = { go_square = 19 } go_square_click = yes }
+go_square_20_click = { set_temp_variable = { go_square = 20 } go_square_click = yes }
+go_square_21_click = { set_temp_variable = { go_square = 21 } go_square_click = yes }
+go_square_22_click = { set_temp_variable = { go_square = 22 } go_square_click = yes }
+go_square_23_click = { set_temp_variable = { go_square = 23 } go_square_click = yes }
+go_square_24_click = { set_temp_variable = { go_square = 24 } go_square_click = yes }
+go_square_25_click = { set_temp_variable = { go_square = 25 } go_square_click = yes }
+go_square_26_click = { set_temp_variable = { go_square = 26 } go_square_click = yes }
+go_square_27_click = { set_temp_variable = { go_square = 27 } go_square_click = yes }
+go_square_28_click = { set_temp_variable = { go_square = 28 } go_square_click = yes }
+go_square_29_click = { set_temp_variable = { go_square = 29 } go_square_click = yes }
+go_square_30_click = { set_temp_variable = { go_square = 30 } go_square_click = yes }
+go_square_31_click = { set_temp_variable = { go_square = 31 } go_square_click = yes }
+go_square_32_click = { set_temp_variable = { go_square = 32 } go_square_click = yes }
+go_square_33_click = { set_temp_variable = { go_square = 33 } go_square_click = yes }
+go_square_34_click = { set_temp_variable = { go_square = 34 } go_square_click = yes }
+go_square_35_click = { set_temp_variable = { go_square = 35 } go_square_click = yes }
+go_square_36_click = { set_temp_variable = { go_square = 36 } go_square_click = yes }
+go_square_37_click = { set_temp_variable = { go_square = 37 } go_square_click = yes }
+go_square_38_click = { set_temp_variable = { go_square = 38 } go_square_click = yes }
+go_square_39_click = { set_temp_variable = { go_square = 39 } go_square_click = yes }
+go_square_40_click = { set_temp_variable = { go_square = 40 } go_square_click = yes }
+go_square_41_click = { set_temp_variable = { go_square = 41 } go_square_click = yes }
+go_square_42_click = { set_temp_variable = { go_square = 42 } go_square_click = yes }
+go_square_43_click = { set_temp_variable = { go_square = 43 } go_square_click = yes }
+go_square_44_click = { set_temp_variable = { go_square = 44 } go_square_click = yes }
+go_square_45_click = { set_temp_variable = { go_square = 45 } go_square_click = yes }
+go_square_46_click = { set_temp_variable = { go_square = 46 } go_square_click = yes }
+go_square_47_click = { set_temp_variable = { go_square = 47 } go_square_click = yes }
+go_square_48_click = { set_temp_variable = { go_square = 48 } go_square_click = yes }
+go_square_49_click = { set_temp_variable = { go_square = 49 } go_square_click = yes }
+go_square_50_click = { set_temp_variable = { go_square = 50 } go_square_click = yes }
+go_square_51_click = { set_temp_variable = { go_square = 51 } go_square_click = yes }
+go_square_52_click = { set_temp_variable = { go_square = 52 } go_square_click = yes }
+go_square_53_click = { set_temp_variable = { go_square = 53 } go_square_click = yes }
+go_square_54_click = { set_temp_variable = { go_square = 54 } go_square_click = yes }
+go_square_55_click = { set_temp_variable = { go_square = 55 } go_square_click = yes }
+go_square_56_click = { set_temp_variable = { go_square = 56 } go_square_click = yes }
+go_square_57_click = { set_temp_variable = { go_square = 57 } go_square_click = yes }
+go_square_58_click = { set_temp_variable = { go_square = 58 } go_square_click = yes }
+go_square_59_click = { set_temp_variable = { go_square = 59 } go_square_click = yes }
+go_square_60_click = { set_temp_variable = { go_square = 60 } go_square_click = yes }
+go_square_61_click = { set_temp_variable = { go_square = 61 } go_square_click = yes }
+go_square_62_click = { set_temp_variable = { go_square = 62 } go_square_click = yes }
+go_square_63_click = { set_temp_variable = { go_square = 63 } go_square_click = yes }
+go_square_64_click = { set_temp_variable = { go_square = 64 } go_square_click = yes }
+go_square_65_click = { set_temp_variable = { go_square = 65 } go_square_click = yes }
+go_square_66_click = { set_temp_variable = { go_square = 66 } go_square_click = yes }
+go_square_67_click = { set_temp_variable = { go_square = 67 } go_square_click = yes }
+go_square_68_click = { set_temp_variable = { go_square = 68 } go_square_click = yes }
+go_square_69_click = { set_temp_variable = { go_square = 69 } go_square_click = yes }
+go_square_70_click = { set_temp_variable = { go_square = 70 } go_square_click = yes }
+go_square_71_click = { set_temp_variable = { go_square = 71 } go_square_click = yes }
+go_square_72_click = { set_temp_variable = { go_square = 72 } go_square_click = yes }
+go_square_73_click = { set_temp_variable = { go_square = 73 } go_square_click = yes }
+go_square_74_click = { set_temp_variable = { go_square = 74 } go_square_click = yes }
+go_square_75_click = { set_temp_variable = { go_square = 75 } go_square_click = yes }
+go_square_76_click = { set_temp_variable = { go_square = 76 } go_square_click = yes }
+go_square_77_click = { set_temp_variable = { go_square = 77 } go_square_click = yes }
+go_square_78_click = { set_temp_variable = { go_square = 78 } go_square_click = yes }
+go_square_79_click = { set_temp_variable = { go_square = 79 } go_square_click = yes }
+go_square_80_click = { set_temp_variable = { go_square = 80 } go_square_click = yes }
+go_square_81_click = { set_temp_variable = { go_square = 81 } go_square_click = yes }
+go_square_82_click = { set_temp_variable = { go_square = 82 } go_square_click = yes }
+go_square_83_click = { set_temp_variable = { go_square = 83 } go_square_click = yes }
+go_square_84_click = { set_temp_variable = { go_square = 84 } go_square_click = yes }
+go_square_85_click = { set_temp_variable = { go_square = 85 } go_square_click = yes }
+go_square_86_click = { set_temp_variable = { go_square = 86 } go_square_click = yes }
+go_square_87_click = { set_temp_variable = { go_square = 87 } go_square_click = yes }
+go_square_88_click = { set_temp_variable = { go_square = 88 } go_square_click = yes }
+go_square_89_click = { set_temp_variable = { go_square = 89 } go_square_click = yes }
+go_square_90_click = { set_temp_variable = { go_square = 90 } go_square_click = yes }
+go_square_91_click = { set_temp_variable = { go_square = 91 } go_square_click = yes }
+go_square_92_click = { set_temp_variable = { go_square = 92 } go_square_click = yes }
+go_square_93_click = { set_temp_variable = { go_square = 93 } go_square_click = yes }
+go_square_94_click = { set_temp_variable = { go_square = 94 } go_square_click = yes }
+go_square_95_click = { set_temp_variable = { go_square = 95 } go_square_click = yes }
+go_square_96_click = { set_temp_variable = { go_square = 96 } go_square_click = yes }
+go_square_97_click = { set_temp_variable = { go_square = 97 } go_square_click = yes }
+go_square_98_click = { set_temp_variable = { go_square = 98 } go_square_click = yes }
+go_square_99_click = { set_temp_variable = { go_square = 99 } go_square_click = yes }
+go_square_100_click = { set_temp_variable = { go_square = 100 } go_square_click = yes }
+go_square_101_click = { set_temp_variable = { go_square = 101 } go_square_click = yes }
+go_square_102_click = { set_temp_variable = { go_square = 102 } go_square_click = yes }
+go_square_103_click = { set_temp_variable = { go_square = 103 } go_square_click = yes }
+go_square_104_click = { set_temp_variable = { go_square = 104 } go_square_click = yes }
+go_square_105_click = { set_temp_variable = { go_square = 105 } go_square_click = yes }
+go_square_106_click = { set_temp_variable = { go_square = 106 } go_square_click = yes }
+go_square_107_click = { set_temp_variable = { go_square = 107 } go_square_click = yes }
+go_square_108_click = { set_temp_variable = { go_square = 108 } go_square_click = yes }
+go_square_109_click = { set_temp_variable = { go_square = 109 } go_square_click = yes }
+go_square_110_click = { set_temp_variable = { go_square = 110 } go_square_click = yes }
+go_square_111_click = { set_temp_variable = { go_square = 111 } go_square_click = yes }
+go_square_112_click = { set_temp_variable = { go_square = 112 } go_square_click = yes }
+go_square_113_click = { set_temp_variable = { go_square = 113 } go_square_click = yes }
+go_square_114_click = { set_temp_variable = { go_square = 114 } go_square_click = yes }
+go_square_115_click = { set_temp_variable = { go_square = 115 } go_square_click = yes }
+go_square_116_click = { set_temp_variable = { go_square = 116 } go_square_click = yes }
+go_square_117_click = { set_temp_variable = { go_square = 117 } go_square_click = yes }
+go_square_118_click = { set_temp_variable = { go_square = 118 } go_square_click = yes }
+go_square_119_click = { set_temp_variable = { go_square = 119 } go_square_click = yes }
+go_square_120_click = { set_temp_variable = { go_square = 120 } go_square_click = yes }
+go_square_121_click = { set_temp_variable = { go_square = 121 } go_square_click = yes }
+go_square_122_click = { set_temp_variable = { go_square = 122 } go_square_click = yes }
+go_square_123_click = { set_temp_variable = { go_square = 123 } go_square_click = yes }
+go_square_124_click = { set_temp_variable = { go_square = 124 } go_square_click = yes }
+go_square_125_click = { set_temp_variable = { go_square = 125 } go_square_click = yes }
+go_square_126_click = { set_temp_variable = { go_square = 126 } go_square_click = yes }
+go_square_127_click = { set_temp_variable = { go_square = 127 } go_square_click = yes }
+go_square_128_click = { set_temp_variable = { go_square = 128 } go_square_click = yes }
+go_square_129_click = { set_temp_variable = { go_square = 129 } go_square_click = yes }
+go_square_130_click = { set_temp_variable = { go_square = 130 } go_square_click = yes }
+go_square_131_click = { set_temp_variable = { go_square = 131 } go_square_click = yes }
+go_square_132_click = { set_temp_variable = { go_square = 132 } go_square_click = yes }
+go_square_133_click = { set_temp_variable = { go_square = 133 } go_square_click = yes }
+go_square_134_click = { set_temp_variable = { go_square = 134 } go_square_click = yes }
+go_square_135_click = { set_temp_variable = { go_square = 135 } go_square_click = yes }
+go_square_136_click = { set_temp_variable = { go_square = 136 } go_square_click = yes }
+go_square_137_click = { set_temp_variable = { go_square = 137 } go_square_click = yes }
+go_square_138_click = { set_temp_variable = { go_square = 138 } go_square_click = yes }
+go_square_139_click = { set_temp_variable = { go_square = 139 } go_square_click = yes }
+go_square_140_click = { set_temp_variable = { go_square = 140 } go_square_click = yes }
+go_square_141_click = { set_temp_variable = { go_square = 141 } go_square_click = yes }
+go_square_142_click = { set_temp_variable = { go_square = 142 } go_square_click = yes }
+go_square_143_click = { set_temp_variable = { go_square = 143 } go_square_click = yes }
+go_square_144_click = { set_temp_variable = { go_square = 144 } go_square_click = yes }
+go_square_145_click = { set_temp_variable = { go_square = 145 } go_square_click = yes }
+go_square_146_click = { set_temp_variable = { go_square = 146 } go_square_click = yes }
+go_square_147_click = { set_temp_variable = { go_square = 147 } go_square_click = yes }
+go_square_148_click = { set_temp_variable = { go_square = 148 } go_square_click = yes }
+go_square_149_click = { set_temp_variable = { go_square = 149 } go_square_click = yes }
+go_square_150_click = { set_temp_variable = { go_square = 150 } go_square_click = yes }
+go_square_151_click = { set_temp_variable = { go_square = 151 } go_square_click = yes }
+go_square_152_click = { set_temp_variable = { go_square = 152 } go_square_click = yes }
+go_square_153_click = { set_temp_variable = { go_square = 153 } go_square_click = yes }
+go_square_154_click = { set_temp_variable = { go_square = 154 } go_square_click = yes }
+go_square_155_click = { set_temp_variable = { go_square = 155 } go_square_click = yes }
+go_square_156_click = { set_temp_variable = { go_square = 156 } go_square_click = yes }
+go_square_157_click = { set_temp_variable = { go_square = 157 } go_square_click = yes }
+go_square_158_click = { set_temp_variable = { go_square = 158 } go_square_click = yes }
+go_square_159_click = { set_temp_variable = { go_square = 159 } go_square_click = yes }
+go_square_160_click = { set_temp_variable = { go_square = 160 } go_square_click = yes }
+go_square_161_click = { set_temp_variable = { go_square = 161 } go_square_click = yes }
+go_square_162_click = { set_temp_variable = { go_square = 162 } go_square_click = yes }
+go_square_163_click = { set_temp_variable = { go_square = 163 } go_square_click = yes }
+go_square_164_click = { set_temp_variable = { go_square = 164 } go_square_click = yes }
+go_square_165_click = { set_temp_variable = { go_square = 165 } go_square_click = yes }
+go_square_166_click = { set_temp_variable = { go_square = 166 } go_square_click = yes }
+go_square_167_click = { set_temp_variable = { go_square = 167 } go_square_click = yes }
+go_square_168_click = { set_temp_variable = { go_square = 168 } go_square_click = yes }
+go_square_169_click = { set_temp_variable = { go_square = 169 } go_square_click = yes }
+go_square_170_click = { set_temp_variable = { go_square = 170 } go_square_click = yes }
+go_square_171_click = { set_temp_variable = { go_square = 171 } go_square_click = yes }
+go_square_172_click = { set_temp_variable = { go_square = 172 } go_square_click = yes }
+go_square_173_click = { set_temp_variable = { go_square = 173 } go_square_click = yes }
+go_square_174_click = { set_temp_variable = { go_square = 174 } go_square_click = yes }
+go_square_175_click = { set_temp_variable = { go_square = 175 } go_square_click = yes }
+go_square_176_click = { set_temp_variable = { go_square = 176 } go_square_click = yes }
+go_square_177_click = { set_temp_variable = { go_square = 177 } go_square_click = yes }
+go_square_178_click = { set_temp_variable = { go_square = 178 } go_square_click = yes }
+go_square_179_click = { set_temp_variable = { go_square = 179 } go_square_click = yes }
+go_square_180_click = { set_temp_variable = { go_square = 180 } go_square_click = yes }
+go_square_181_click = { set_temp_variable = { go_square = 181 } go_square_click = yes }
+go_square_182_click = { set_temp_variable = { go_square = 182 } go_square_click = yes }
+go_square_183_click = { set_temp_variable = { go_square = 183 } go_square_click = yes }
+go_square_184_click = { set_temp_variable = { go_square = 184 } go_square_click = yes }
+go_square_185_click = { set_temp_variable = { go_square = 185 } go_square_click = yes }
+go_square_186_click = { set_temp_variable = { go_square = 186 } go_square_click = yes }
+go_square_187_click = { set_temp_variable = { go_square = 187 } go_square_click = yes }
+go_square_188_click = { set_temp_variable = { go_square = 188 } go_square_click = yes }
+go_square_189_click = { set_temp_variable = { go_square = 189 } go_square_click = yes }
+go_square_190_click = { set_temp_variable = { go_square = 190 } go_square_click = yes }
+go_square_191_click = { set_temp_variable = { go_square = 191 } go_square_click = yes }
+go_square_192_click = { set_temp_variable = { go_square = 192 } go_square_click = yes }
+go_square_193_click = { set_temp_variable = { go_square = 193 } go_square_click = yes }
+go_square_194_click = { set_temp_variable = { go_square = 194 } go_square_click = yes }
+go_square_195_click = { set_temp_variable = { go_square = 195 } go_square_click = yes }
+go_square_196_click = { set_temp_variable = { go_square = 196 } go_square_click = yes }
+go_square_197_click = { set_temp_variable = { go_square = 197 } go_square_click = yes }
+go_square_198_click = { set_temp_variable = { go_square = 198 } go_square_click = yes }
+go_square_199_click = { set_temp_variable = { go_square = 199 } go_square_click = yes }
+go_square_200_click = { set_temp_variable = { go_square = 200 } go_square_click = yes }
+go_square_201_click = { set_temp_variable = { go_square = 201 } go_square_click = yes }
+go_square_202_click = { set_temp_variable = { go_square = 202 } go_square_click = yes }
+go_square_203_click = { set_temp_variable = { go_square = 203 } go_square_click = yes }
+go_square_204_click = { set_temp_variable = { go_square = 204 } go_square_click = yes }
+go_square_205_click = { set_temp_variable = { go_square = 205 } go_square_click = yes }
+go_square_206_click = { set_temp_variable = { go_square = 206 } go_square_click = yes }
+go_square_207_click = { set_temp_variable = { go_square = 207 } go_square_click = yes }
+go_square_208_click = { set_temp_variable = { go_square = 208 } go_square_click = yes }
+go_square_209_click = { set_temp_variable = { go_square = 209 } go_square_click = yes }
+go_square_210_click = { set_temp_variable = { go_square = 210 } go_square_click = yes }
+go_square_211_click = { set_temp_variable = { go_square = 211 } go_square_click = yes }
+go_square_212_click = { set_temp_variable = { go_square = 212 } go_square_click = yes }
+go_square_213_click = { set_temp_variable = { go_square = 213 } go_square_click = yes }
+go_square_214_click = { set_temp_variable = { go_square = 214 } go_square_click = yes }
+go_square_215_click = { set_temp_variable = { go_square = 215 } go_square_click = yes }
+go_square_216_click = { set_temp_variable = { go_square = 216 } go_square_click = yes }
+go_square_217_click = { set_temp_variable = { go_square = 217 } go_square_click = yes }
+go_square_218_click = { set_temp_variable = { go_square = 218 } go_square_click = yes }
+go_square_219_click = { set_temp_variable = { go_square = 219 } go_square_click = yes }
+go_square_220_click = { set_temp_variable = { go_square = 220 } go_square_click = yes }
+go_square_221_click = { set_temp_variable = { go_square = 221 } go_square_click = yes }
+go_square_222_click = { set_temp_variable = { go_square = 222 } go_square_click = yes }
+go_square_223_click = { set_temp_variable = { go_square = 223 } go_square_click = yes }
+go_square_224_click = { set_temp_variable = { go_square = 224 } go_square_click = yes }
+go_square_225_click = { set_temp_variable = { go_square = 225 } go_square_click = yes }
+go_square_226_click = { set_temp_variable = { go_square = 226 } go_square_click = yes }
+go_square_227_click = { set_temp_variable = { go_square = 227 } go_square_click = yes }
+go_square_228_click = { set_temp_variable = { go_square = 228 } go_square_click = yes }
+go_square_229_click = { set_temp_variable = { go_square = 229 } go_square_click = yes }
+go_square_230_click = { set_temp_variable = { go_square = 230 } go_square_click = yes }
+go_square_231_click = { set_temp_variable = { go_square = 231 } go_square_click = yes }
+go_square_232_click = { set_temp_variable = { go_square = 232 } go_square_click = yes }
+go_square_233_click = { set_temp_variable = { go_square = 233 } go_square_click = yes }
+go_square_234_click = { set_temp_variable = { go_square = 234 } go_square_click = yes }
+go_square_235_click = { set_temp_variable = { go_square = 235 } go_square_click = yes }
+go_square_236_click = { set_temp_variable = { go_square = 236 } go_square_click = yes }
+go_square_237_click = { set_temp_variable = { go_square = 237 } go_square_click = yes }
+go_square_238_click = { set_temp_variable = { go_square = 238 } go_square_click = yes }
+go_square_239_click = { set_temp_variable = { go_square = 239 } go_square_click = yes }
+go_square_240_click = { set_temp_variable = { go_square = 240 } go_square_click = yes }
+go_square_241_click = { set_temp_variable = { go_square = 241 } go_square_click = yes }
+go_square_242_click = { set_temp_variable = { go_square = 242 } go_square_click = yes }
+go_square_243_click = { set_temp_variable = { go_square = 243 } go_square_click = yes }
+go_square_244_click = { set_temp_variable = { go_square = 244 } go_square_click = yes }
+go_square_245_click = { set_temp_variable = { go_square = 245 } go_square_click = yes }
+go_square_246_click = { set_temp_variable = { go_square = 246 } go_square_click = yes }
+go_square_247_click = { set_temp_variable = { go_square = 247 } go_square_click = yes }
+go_square_248_click = { set_temp_variable = { go_square = 248 } go_square_click = yes }
+go_square_249_click = { set_temp_variable = { go_square = 249 } go_square_click = yes }
+go_square_250_click = { set_temp_variable = { go_square = 250 } go_square_click = yes }
+go_square_251_click = { set_temp_variable = { go_square = 251 } go_square_click = yes }
+go_square_252_click = { set_temp_variable = { go_square = 252 } go_square_click = yes }
+go_square_253_click = { set_temp_variable = { go_square = 253 } go_square_click = yes }
+go_square_254_click = { set_temp_variable = { go_square = 254 } go_square_click = yes }
+go_square_255_click = { set_temp_variable = { go_square = 255 } go_square_click = yes }
+go_square_256_click = { set_temp_variable = { go_square = 256 } go_square_click = yes }
+go_square_257_click = { set_temp_variable = { go_square = 257 } go_square_click = yes }
+go_square_258_click = { set_temp_variable = { go_square = 258 } go_square_click = yes }
+go_square_259_click = { set_temp_variable = { go_square = 259 } go_square_click = yes }
+go_square_260_click = { set_temp_variable = { go_square = 260 } go_square_click = yes }
+go_square_261_click = { set_temp_variable = { go_square = 261 } go_square_click = yes }
+go_square_262_click = { set_temp_variable = { go_square = 262 } go_square_click = yes }
+go_square_263_click = { set_temp_variable = { go_square = 263 } go_square_click = yes }
+go_square_264_click = { set_temp_variable = { go_square = 264 } go_square_click = yes }
+go_square_265_click = { set_temp_variable = { go_square = 265 } go_square_click = yes }
+go_square_266_click = { set_temp_variable = { go_square = 266 } go_square_click = yes }
+go_square_267_click = { set_temp_variable = { go_square = 267 } go_square_click = yes }
+go_square_268_click = { set_temp_variable = { go_square = 268 } go_square_click = yes }
+go_square_269_click = { set_temp_variable = { go_square = 269 } go_square_click = yes }
+go_square_270_click = { set_temp_variable = { go_square = 270 } go_square_click = yes }
+go_square_271_click = { set_temp_variable = { go_square = 271 } go_square_click = yes }
+go_square_272_click = { set_temp_variable = { go_square = 272 } go_square_click = yes }
+go_square_273_click = { set_temp_variable = { go_square = 273 } go_square_click = yes }
+go_square_274_click = { set_temp_variable = { go_square = 274 } go_square_click = yes }
+go_square_275_click = { set_temp_variable = { go_square = 275 } go_square_click = yes }
+go_square_276_click = { set_temp_variable = { go_square = 276 } go_square_click = yes }
+go_square_277_click = { set_temp_variable = { go_square = 277 } go_square_click = yes }
+go_square_278_click = { set_temp_variable = { go_square = 278 } go_square_click = yes }
+go_square_279_click = { set_temp_variable = { go_square = 279 } go_square_click = yes }
+go_square_280_click = { set_temp_variable = { go_square = 280 } go_square_click = yes }
+go_square_281_click = { set_temp_variable = { go_square = 281 } go_square_click = yes }
+go_square_282_click = { set_temp_variable = { go_square = 282 } go_square_click = yes }
+go_square_283_click = { set_temp_variable = { go_square = 283 } go_square_click = yes }
+go_square_284_click = { set_temp_variable = { go_square = 284 } go_square_click = yes }
+go_square_285_click = { set_temp_variable = { go_square = 285 } go_square_click = yes }
+go_square_286_click = { set_temp_variable = { go_square = 286 } go_square_click = yes }
+go_square_287_click = { set_temp_variable = { go_square = 287 } go_square_click = yes }
+go_square_288_click = { set_temp_variable = { go_square = 288 } go_square_click = yes }
+go_square_289_click = { set_temp_variable = { go_square = 289 } go_square_click = yes }
+go_square_290_click = { set_temp_variable = { go_square = 290 } go_square_click = yes }
+go_square_291_click = { set_temp_variable = { go_square = 291 } go_square_click = yes }
+go_square_292_click = { set_temp_variable = { go_square = 292 } go_square_click = yes }
+go_square_293_click = { set_temp_variable = { go_square = 293 } go_square_click = yes }
+go_square_294_click = { set_temp_variable = { go_square = 294 } go_square_click = yes }
+go_square_295_click = { set_temp_variable = { go_square = 295 } go_square_click = yes }
+go_square_296_click = { set_temp_variable = { go_square = 296 } go_square_click = yes }
+go_square_297_click = { set_temp_variable = { go_square = 297 } go_square_click = yes }
+go_square_298_click = { set_temp_variable = { go_square = 298 } go_square_click = yes }
+go_square_299_click = { set_temp_variable = { go_square = 299 } go_square_click = yes }
+go_square_300_click = { set_temp_variable = { go_square = 300 } go_square_click = yes }
+go_square_301_click = { set_temp_variable = { go_square = 301 } go_square_click = yes }
+go_square_302_click = { set_temp_variable = { go_square = 302 } go_square_click = yes }
+go_square_303_click = { set_temp_variable = { go_square = 303 } go_square_click = yes }
+go_square_304_click = { set_temp_variable = { go_square = 304 } go_square_click = yes }
+go_square_305_click = { set_temp_variable = { go_square = 305 } go_square_click = yes }
+go_square_306_click = { set_temp_variable = { go_square = 306 } go_square_click = yes }
+go_square_307_click = { set_temp_variable = { go_square = 307 } go_square_click = yes }
+go_square_308_click = { set_temp_variable = { go_square = 308 } go_square_click = yes }
+go_square_309_click = { set_temp_variable = { go_square = 309 } go_square_click = yes }
+go_square_310_click = { set_temp_variable = { go_square = 310 } go_square_click = yes }
+go_square_311_click = { set_temp_variable = { go_square = 311 } go_square_click = yes }
+go_square_312_click = { set_temp_variable = { go_square = 312 } go_square_click = yes }
+go_square_313_click = { set_temp_variable = { go_square = 313 } go_square_click = yes }
+go_square_314_click = { set_temp_variable = { go_square = 314 } go_square_click = yes }
+go_square_315_click = { set_temp_variable = { go_square = 315 } go_square_click = yes }
+go_square_316_click = { set_temp_variable = { go_square = 316 } go_square_click = yes }
+go_square_317_click = { set_temp_variable = { go_square = 317 } go_square_click = yes }
+go_square_318_click = { set_temp_variable = { go_square = 318 } go_square_click = yes }
+go_square_319_click = { set_temp_variable = { go_square = 319 } go_square_click = yes }
+go_square_320_click = { set_temp_variable = { go_square = 320 } go_square_click = yes }
+go_square_321_click = { set_temp_variable = { go_square = 321 } go_square_click = yes }
+go_square_322_click = { set_temp_variable = { go_square = 322 } go_square_click = yes }
+go_square_323_click = { set_temp_variable = { go_square = 323 } go_square_click = yes }
+go_square_324_click = { set_temp_variable = { go_square = 324 } go_square_click = yes }
+go_square_325_click = { set_temp_variable = { go_square = 325 } go_square_click = yes }
+go_square_326_click = { set_temp_variable = { go_square = 326 } go_square_click = yes }
+go_square_327_click = { set_temp_variable = { go_square = 327 } go_square_click = yes }
+go_square_328_click = { set_temp_variable = { go_square = 328 } go_square_click = yes }
+go_square_329_click = { set_temp_variable = { go_square = 329 } go_square_click = yes }
+go_square_330_click = { set_temp_variable = { go_square = 330 } go_square_click = yes }
+go_square_331_click = { set_temp_variable = { go_square = 331 } go_square_click = yes }
+go_square_332_click = { set_temp_variable = { go_square = 332 } go_square_click = yes }
+go_square_333_click = { set_temp_variable = { go_square = 333 } go_square_click = yes }
+go_square_334_click = { set_temp_variable = { go_square = 334 } go_square_click = yes }
+go_square_335_click = { set_temp_variable = { go_square = 335 } go_square_click = yes }
+go_square_336_click = { set_temp_variable = { go_square = 336 } go_square_click = yes }
+go_square_337_click = { set_temp_variable = { go_square = 337 } go_square_click = yes }
+go_square_338_click = { set_temp_variable = { go_square = 338 } go_square_click = yes }
+go_square_339_click = { set_temp_variable = { go_square = 339 } go_square_click = yes }
+go_square_340_click = { set_temp_variable = { go_square = 340 } go_square_click = yes }
+go_square_341_click = { set_temp_variable = { go_square = 341 } go_square_click = yes }
+go_square_342_click = { set_temp_variable = { go_square = 342 } go_square_click = yes }
+go_square_343_click = { set_temp_variable = { go_square = 343 } go_square_click = yes }
+go_square_344_click = { set_temp_variable = { go_square = 344 } go_square_click = yes }
+go_square_345_click = { set_temp_variable = { go_square = 345 } go_square_click = yes }
+go_square_346_click = { set_temp_variable = { go_square = 346 } go_square_click = yes }
+go_square_347_click = { set_temp_variable = { go_square = 347 } go_square_click = yes }
+go_square_348_click = { set_temp_variable = { go_square = 348 } go_square_click = yes }
+go_square_349_click = { set_temp_variable = { go_square = 349 } go_square_click = yes }
+go_square_350_click = { set_temp_variable = { go_square = 350 } go_square_click = yes }
+go_square_351_click = { set_temp_variable = { go_square = 351 } go_square_click = yes }
+go_square_352_click = { set_temp_variable = { go_square = 352 } go_square_click = yes }
+go_square_353_click = { set_temp_variable = { go_square = 353 } go_square_click = yes }
+go_square_354_click = { set_temp_variable = { go_square = 354 } go_square_click = yes }
+go_square_355_click = { set_temp_variable = { go_square = 355 } go_square_click = yes }
+go_square_356_click = { set_temp_variable = { go_square = 356 } go_square_click = yes }
+go_square_357_click = { set_temp_variable = { go_square = 357 } go_square_click = yes }
+go_square_358_click = { set_temp_variable = { go_square = 358 } go_square_click = yes }
+go_square_359_click = { set_temp_variable = { go_square = 359 } go_square_click = yes }
+go_square_360_click = { set_temp_variable = { go_square = 360 } go_square_click = yes }
+go_ai_click = { go_create_ai = yes }
+go_create_click = { go_create_pvp = yes }
+go_join_click = { go_join_pvp = yes }
+go_pass_click = { go_pass = yes }
+go_resign_click = { go_resign = yes }
+go_accept_click = { go_accept_score = yes }
+go_resume_click = { go_resume = yes }
+go_end_click = { go_end_match = yes }
+ }
+ triggers = {
+go_rules_button_click_enabled = { always = yes }
+go_nav_chess_click_enabled = { always = yes }
+go_nav_gomoku_click_enabled = { always = yes }
+go_nav_xiangqi_click_enabled = { always = yes }
+go_nav_go_click_enabled = { always = no }
+go_nav_uno_click_enabled = { always = yes }
+go_close_click_enabled = { always = yes }
+go_black_flag_visible = { NOT = { has_country_flag = go_white_player } check_variable = { var = global.go_status value = 0 compare = greater_than } }
+go_white_flag_visible = { NOT = { has_country_flag = go_white_player } check_variable = { global.go_mode = 0 } check_variable = { var = global.go_status value = 1 compare = greater_than } }
+go_black_name_visible = { NOT = { has_country_flag = go_white_player } check_variable = { global.go_status > 0 } }
+go_white_name_visible = { NOT = { has_country_flag = go_white_player } check_variable = { global.go_status > 1 } }
+go_black_flag_white_visible = { has_country_flag = go_white_player check_variable = { var = global.go_status value = 0 compare = greater_than } }
+go_white_flag_white_visible = { has_country_flag = go_white_player check_variable = { global.go_mode = 0 } check_variable = { var = global.go_status value = 1 compare = greater_than } }
+go_black_name_white_visible = { has_country_flag = go_white_player check_variable = { global.go_status > 0 } }
+go_white_name_white_visible = { has_country_flag = go_white_player check_variable = { global.go_status > 1 } }
+go_square_0_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_0_visible = { check_variable = { global.go_dead^0 = 1 } }
+go_last_0_visible = { check_variable = { global.go_last = 0 } }
+go_square_1_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_1_visible = { check_variable = { global.go_dead^1 = 1 } }
+go_last_1_visible = { check_variable = { global.go_last = 1 } }
+go_square_2_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_2_visible = { check_variable = { global.go_dead^2 = 1 } }
+go_last_2_visible = { check_variable = { global.go_last = 2 } }
+go_square_3_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_3_visible = { check_variable = { global.go_dead^3 = 1 } }
+go_last_3_visible = { check_variable = { global.go_last = 3 } }
+go_square_4_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_4_visible = { check_variable = { global.go_dead^4 = 1 } }
+go_last_4_visible = { check_variable = { global.go_last = 4 } }
+go_square_5_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_5_visible = { check_variable = { global.go_dead^5 = 1 } }
+go_last_5_visible = { check_variable = { global.go_last = 5 } }
+go_square_6_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_6_visible = { check_variable = { global.go_dead^6 = 1 } }
+go_last_6_visible = { check_variable = { global.go_last = 6 } }
+go_square_7_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_7_visible = { check_variable = { global.go_dead^7 = 1 } }
+go_last_7_visible = { check_variable = { global.go_last = 7 } }
+go_square_8_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_8_visible = { check_variable = { global.go_dead^8 = 1 } }
+go_last_8_visible = { check_variable = { global.go_last = 8 } }
+go_square_9_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_9_visible = { check_variable = { global.go_dead^9 = 1 } }
+go_last_9_visible = { check_variable = { global.go_last = 9 } }
+go_square_10_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_10_visible = { check_variable = { global.go_dead^10 = 1 } }
+go_last_10_visible = { check_variable = { global.go_last = 10 } }
+go_square_11_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_11_visible = { check_variable = { global.go_dead^11 = 1 } }
+go_last_11_visible = { check_variable = { global.go_last = 11 } }
+go_square_12_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_12_visible = { check_variable = { global.go_dead^12 = 1 } }
+go_last_12_visible = { check_variable = { global.go_last = 12 } }
+go_square_13_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_13_visible = { check_variable = { global.go_dead^13 = 1 } }
+go_last_13_visible = { check_variable = { global.go_last = 13 } }
+go_square_14_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_14_visible = { check_variable = { global.go_dead^14 = 1 } }
+go_last_14_visible = { check_variable = { global.go_last = 14 } }
+go_square_15_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_15_visible = { check_variable = { global.go_dead^15 = 1 } }
+go_last_15_visible = { check_variable = { global.go_last = 15 } }
+go_square_16_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_16_visible = { check_variable = { global.go_dead^16 = 1 } }
+go_last_16_visible = { check_variable = { global.go_last = 16 } }
+go_square_17_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_17_visible = { check_variable = { global.go_dead^17 = 1 } }
+go_last_17_visible = { check_variable = { global.go_last = 17 } }
+go_square_18_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_18_visible = { check_variable = { global.go_dead^18 = 1 } }
+go_last_18_visible = { check_variable = { global.go_last = 18 } }
+go_square_19_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_19_visible = { check_variable = { global.go_dead^19 = 1 } }
+go_last_19_visible = { check_variable = { global.go_last = 19 } }
+go_square_20_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_20_visible = { check_variable = { global.go_dead^20 = 1 } }
+go_last_20_visible = { check_variable = { global.go_last = 20 } }
+go_square_21_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_21_visible = { check_variable = { global.go_dead^21 = 1 } }
+go_last_21_visible = { check_variable = { global.go_last = 21 } }
+go_square_22_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_22_visible = { check_variable = { global.go_dead^22 = 1 } }
+go_last_22_visible = { check_variable = { global.go_last = 22 } }
+go_square_23_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_23_visible = { check_variable = { global.go_dead^23 = 1 } }
+go_last_23_visible = { check_variable = { global.go_last = 23 } }
+go_square_24_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_24_visible = { check_variable = { global.go_dead^24 = 1 } }
+go_last_24_visible = { check_variable = { global.go_last = 24 } }
+go_square_25_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_25_visible = { check_variable = { global.go_dead^25 = 1 } }
+go_last_25_visible = { check_variable = { global.go_last = 25 } }
+go_square_26_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_26_visible = { check_variable = { global.go_dead^26 = 1 } }
+go_last_26_visible = { check_variable = { global.go_last = 26 } }
+go_square_27_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_27_visible = { check_variable = { global.go_dead^27 = 1 } }
+go_last_27_visible = { check_variable = { global.go_last = 27 } }
+go_square_28_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_28_visible = { check_variable = { global.go_dead^28 = 1 } }
+go_last_28_visible = { check_variable = { global.go_last = 28 } }
+go_square_29_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_29_visible = { check_variable = { global.go_dead^29 = 1 } }
+go_last_29_visible = { check_variable = { global.go_last = 29 } }
+go_square_30_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_30_visible = { check_variable = { global.go_dead^30 = 1 } }
+go_last_30_visible = { check_variable = { global.go_last = 30 } }
+go_square_31_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_31_visible = { check_variable = { global.go_dead^31 = 1 } }
+go_last_31_visible = { check_variable = { global.go_last = 31 } }
+go_square_32_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_32_visible = { check_variable = { global.go_dead^32 = 1 } }
+go_last_32_visible = { check_variable = { global.go_last = 32 } }
+go_square_33_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_33_visible = { check_variable = { global.go_dead^33 = 1 } }
+go_last_33_visible = { check_variable = { global.go_last = 33 } }
+go_square_34_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_34_visible = { check_variable = { global.go_dead^34 = 1 } }
+go_last_34_visible = { check_variable = { global.go_last = 34 } }
+go_square_35_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_35_visible = { check_variable = { global.go_dead^35 = 1 } }
+go_last_35_visible = { check_variable = { global.go_last = 35 } }
+go_square_36_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_36_visible = { check_variable = { global.go_dead^36 = 1 } }
+go_last_36_visible = { check_variable = { global.go_last = 36 } }
+go_square_37_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_37_visible = { check_variable = { global.go_dead^37 = 1 } }
+go_last_37_visible = { check_variable = { global.go_last = 37 } }
+go_square_38_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_38_visible = { check_variable = { global.go_dead^38 = 1 } }
+go_last_38_visible = { check_variable = { global.go_last = 38 } }
+go_square_39_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_39_visible = { check_variable = { global.go_dead^39 = 1 } }
+go_last_39_visible = { check_variable = { global.go_last = 39 } }
+go_square_40_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_40_visible = { check_variable = { global.go_dead^40 = 1 } }
+go_last_40_visible = { check_variable = { global.go_last = 40 } }
+go_square_41_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_41_visible = { check_variable = { global.go_dead^41 = 1 } }
+go_last_41_visible = { check_variable = { global.go_last = 41 } }
+go_square_42_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_42_visible = { check_variable = { global.go_dead^42 = 1 } }
+go_last_42_visible = { check_variable = { global.go_last = 42 } }
+go_square_43_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_43_visible = { check_variable = { global.go_dead^43 = 1 } }
+go_last_43_visible = { check_variable = { global.go_last = 43 } }
+go_square_44_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_44_visible = { check_variable = { global.go_dead^44 = 1 } }
+go_last_44_visible = { check_variable = { global.go_last = 44 } }
+go_square_45_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_45_visible = { check_variable = { global.go_dead^45 = 1 } }
+go_last_45_visible = { check_variable = { global.go_last = 45 } }
+go_square_46_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_46_visible = { check_variable = { global.go_dead^46 = 1 } }
+go_last_46_visible = { check_variable = { global.go_last = 46 } }
+go_square_47_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_47_visible = { check_variable = { global.go_dead^47 = 1 } }
+go_last_47_visible = { check_variable = { global.go_last = 47 } }
+go_square_48_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_48_visible = { check_variable = { global.go_dead^48 = 1 } }
+go_last_48_visible = { check_variable = { global.go_last = 48 } }
+go_square_49_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_49_visible = { check_variable = { global.go_dead^49 = 1 } }
+go_last_49_visible = { check_variable = { global.go_last = 49 } }
+go_square_50_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_50_visible = { check_variable = { global.go_dead^50 = 1 } }
+go_last_50_visible = { check_variable = { global.go_last = 50 } }
+go_square_51_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_51_visible = { check_variable = { global.go_dead^51 = 1 } }
+go_last_51_visible = { check_variable = { global.go_last = 51 } }
+go_square_52_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_52_visible = { check_variable = { global.go_dead^52 = 1 } }
+go_last_52_visible = { check_variable = { global.go_last = 52 } }
+go_square_53_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_53_visible = { check_variable = { global.go_dead^53 = 1 } }
+go_last_53_visible = { check_variable = { global.go_last = 53 } }
+go_square_54_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_54_visible = { check_variable = { global.go_dead^54 = 1 } }
+go_last_54_visible = { check_variable = { global.go_last = 54 } }
+go_square_55_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_55_visible = { check_variable = { global.go_dead^55 = 1 } }
+go_last_55_visible = { check_variable = { global.go_last = 55 } }
+go_square_56_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_56_visible = { check_variable = { global.go_dead^56 = 1 } }
+go_last_56_visible = { check_variable = { global.go_last = 56 } }
+go_square_57_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_57_visible = { check_variable = { global.go_dead^57 = 1 } }
+go_last_57_visible = { check_variable = { global.go_last = 57 } }
+go_square_58_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_58_visible = { check_variable = { global.go_dead^58 = 1 } }
+go_last_58_visible = { check_variable = { global.go_last = 58 } }
+go_square_59_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_59_visible = { check_variable = { global.go_dead^59 = 1 } }
+go_last_59_visible = { check_variable = { global.go_last = 59 } }
+go_square_60_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_60_visible = { check_variable = { global.go_dead^60 = 1 } }
+go_last_60_visible = { check_variable = { global.go_last = 60 } }
+go_square_61_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_61_visible = { check_variable = { global.go_dead^61 = 1 } }
+go_last_61_visible = { check_variable = { global.go_last = 61 } }
+go_square_62_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_62_visible = { check_variable = { global.go_dead^62 = 1 } }
+go_last_62_visible = { check_variable = { global.go_last = 62 } }
+go_square_63_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_63_visible = { check_variable = { global.go_dead^63 = 1 } }
+go_last_63_visible = { check_variable = { global.go_last = 63 } }
+go_square_64_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_64_visible = { check_variable = { global.go_dead^64 = 1 } }
+go_last_64_visible = { check_variable = { global.go_last = 64 } }
+go_square_65_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_65_visible = { check_variable = { global.go_dead^65 = 1 } }
+go_last_65_visible = { check_variable = { global.go_last = 65 } }
+go_square_66_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_66_visible = { check_variable = { global.go_dead^66 = 1 } }
+go_last_66_visible = { check_variable = { global.go_last = 66 } }
+go_square_67_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_67_visible = { check_variable = { global.go_dead^67 = 1 } }
+go_last_67_visible = { check_variable = { global.go_last = 67 } }
+go_square_68_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_68_visible = { check_variable = { global.go_dead^68 = 1 } }
+go_last_68_visible = { check_variable = { global.go_last = 68 } }
+go_square_69_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_69_visible = { check_variable = { global.go_dead^69 = 1 } }
+go_last_69_visible = { check_variable = { global.go_last = 69 } }
+go_square_70_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_70_visible = { check_variable = { global.go_dead^70 = 1 } }
+go_last_70_visible = { check_variable = { global.go_last = 70 } }
+go_square_71_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_71_visible = { check_variable = { global.go_dead^71 = 1 } }
+go_last_71_visible = { check_variable = { global.go_last = 71 } }
+go_square_72_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_72_visible = { check_variable = { global.go_dead^72 = 1 } }
+go_last_72_visible = { check_variable = { global.go_last = 72 } }
+go_square_73_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_73_visible = { check_variable = { global.go_dead^73 = 1 } }
+go_last_73_visible = { check_variable = { global.go_last = 73 } }
+go_square_74_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_74_visible = { check_variable = { global.go_dead^74 = 1 } }
+go_last_74_visible = { check_variable = { global.go_last = 74 } }
+go_square_75_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_75_visible = { check_variable = { global.go_dead^75 = 1 } }
+go_last_75_visible = { check_variable = { global.go_last = 75 } }
+go_square_76_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_76_visible = { check_variable = { global.go_dead^76 = 1 } }
+go_last_76_visible = { check_variable = { global.go_last = 76 } }
+go_square_77_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_77_visible = { check_variable = { global.go_dead^77 = 1 } }
+go_last_77_visible = { check_variable = { global.go_last = 77 } }
+go_square_78_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_78_visible = { check_variable = { global.go_dead^78 = 1 } }
+go_last_78_visible = { check_variable = { global.go_last = 78 } }
+go_square_79_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_79_visible = { check_variable = { global.go_dead^79 = 1 } }
+go_last_79_visible = { check_variable = { global.go_last = 79 } }
+go_square_80_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_80_visible = { check_variable = { global.go_dead^80 = 1 } }
+go_last_80_visible = { check_variable = { global.go_last = 80 } }
+go_square_81_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_81_visible = { check_variable = { global.go_dead^81 = 1 } }
+go_last_81_visible = { check_variable = { global.go_last = 81 } }
+go_square_82_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_82_visible = { check_variable = { global.go_dead^82 = 1 } }
+go_last_82_visible = { check_variable = { global.go_last = 82 } }
+go_square_83_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_83_visible = { check_variable = { global.go_dead^83 = 1 } }
+go_last_83_visible = { check_variable = { global.go_last = 83 } }
+go_square_84_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_84_visible = { check_variable = { global.go_dead^84 = 1 } }
+go_last_84_visible = { check_variable = { global.go_last = 84 } }
+go_square_85_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_85_visible = { check_variable = { global.go_dead^85 = 1 } }
+go_last_85_visible = { check_variable = { global.go_last = 85 } }
+go_square_86_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_86_visible = { check_variable = { global.go_dead^86 = 1 } }
+go_last_86_visible = { check_variable = { global.go_last = 86 } }
+go_square_87_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_87_visible = { check_variable = { global.go_dead^87 = 1 } }
+go_last_87_visible = { check_variable = { global.go_last = 87 } }
+go_square_88_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_88_visible = { check_variable = { global.go_dead^88 = 1 } }
+go_last_88_visible = { check_variable = { global.go_last = 88 } }
+go_square_89_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_89_visible = { check_variable = { global.go_dead^89 = 1 } }
+go_last_89_visible = { check_variable = { global.go_last = 89 } }
+go_square_90_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_90_visible = { check_variable = { global.go_dead^90 = 1 } }
+go_last_90_visible = { check_variable = { global.go_last = 90 } }
+go_square_91_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_91_visible = { check_variable = { global.go_dead^91 = 1 } }
+go_last_91_visible = { check_variable = { global.go_last = 91 } }
+go_square_92_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_92_visible = { check_variable = { global.go_dead^92 = 1 } }
+go_last_92_visible = { check_variable = { global.go_last = 92 } }
+go_square_93_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_93_visible = { check_variable = { global.go_dead^93 = 1 } }
+go_last_93_visible = { check_variable = { global.go_last = 93 } }
+go_square_94_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_94_visible = { check_variable = { global.go_dead^94 = 1 } }
+go_last_94_visible = { check_variable = { global.go_last = 94 } }
+go_square_95_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_95_visible = { check_variable = { global.go_dead^95 = 1 } }
+go_last_95_visible = { check_variable = { global.go_last = 95 } }
+go_square_96_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_96_visible = { check_variable = { global.go_dead^96 = 1 } }
+go_last_96_visible = { check_variable = { global.go_last = 96 } }
+go_square_97_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_97_visible = { check_variable = { global.go_dead^97 = 1 } }
+go_last_97_visible = { check_variable = { global.go_last = 97 } }
+go_square_98_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_98_visible = { check_variable = { global.go_dead^98 = 1 } }
+go_last_98_visible = { check_variable = { global.go_last = 98 } }
+go_square_99_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_99_visible = { check_variable = { global.go_dead^99 = 1 } }
+go_last_99_visible = { check_variable = { global.go_last = 99 } }
+go_square_100_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_100_visible = { check_variable = { global.go_dead^100 = 1 } }
+go_last_100_visible = { check_variable = { global.go_last = 100 } }
+go_square_101_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_101_visible = { check_variable = { global.go_dead^101 = 1 } }
+go_last_101_visible = { check_variable = { global.go_last = 101 } }
+go_square_102_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_102_visible = { check_variable = { global.go_dead^102 = 1 } }
+go_last_102_visible = { check_variable = { global.go_last = 102 } }
+go_square_103_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_103_visible = { check_variable = { global.go_dead^103 = 1 } }
+go_last_103_visible = { check_variable = { global.go_last = 103 } }
+go_square_104_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_104_visible = { check_variable = { global.go_dead^104 = 1 } }
+go_last_104_visible = { check_variable = { global.go_last = 104 } }
+go_square_105_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_105_visible = { check_variable = { global.go_dead^105 = 1 } }
+go_last_105_visible = { check_variable = { global.go_last = 105 } }
+go_square_106_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_106_visible = { check_variable = { global.go_dead^106 = 1 } }
+go_last_106_visible = { check_variable = { global.go_last = 106 } }
+go_square_107_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_107_visible = { check_variable = { global.go_dead^107 = 1 } }
+go_last_107_visible = { check_variable = { global.go_last = 107 } }
+go_square_108_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_108_visible = { check_variable = { global.go_dead^108 = 1 } }
+go_last_108_visible = { check_variable = { global.go_last = 108 } }
+go_square_109_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_109_visible = { check_variable = { global.go_dead^109 = 1 } }
+go_last_109_visible = { check_variable = { global.go_last = 109 } }
+go_square_110_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_110_visible = { check_variable = { global.go_dead^110 = 1 } }
+go_last_110_visible = { check_variable = { global.go_last = 110 } }
+go_square_111_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_111_visible = { check_variable = { global.go_dead^111 = 1 } }
+go_last_111_visible = { check_variable = { global.go_last = 111 } }
+go_square_112_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_112_visible = { check_variable = { global.go_dead^112 = 1 } }
+go_last_112_visible = { check_variable = { global.go_last = 112 } }
+go_square_113_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_113_visible = { check_variable = { global.go_dead^113 = 1 } }
+go_last_113_visible = { check_variable = { global.go_last = 113 } }
+go_square_114_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_114_visible = { check_variable = { global.go_dead^114 = 1 } }
+go_last_114_visible = { check_variable = { global.go_last = 114 } }
+go_square_115_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_115_visible = { check_variable = { global.go_dead^115 = 1 } }
+go_last_115_visible = { check_variable = { global.go_last = 115 } }
+go_square_116_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_116_visible = { check_variable = { global.go_dead^116 = 1 } }
+go_last_116_visible = { check_variable = { global.go_last = 116 } }
+go_square_117_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_117_visible = { check_variable = { global.go_dead^117 = 1 } }
+go_last_117_visible = { check_variable = { global.go_last = 117 } }
+go_square_118_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_118_visible = { check_variable = { global.go_dead^118 = 1 } }
+go_last_118_visible = { check_variable = { global.go_last = 118 } }
+go_square_119_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_119_visible = { check_variable = { global.go_dead^119 = 1 } }
+go_last_119_visible = { check_variable = { global.go_last = 119 } }
+go_square_120_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_120_visible = { check_variable = { global.go_dead^120 = 1 } }
+go_last_120_visible = { check_variable = { global.go_last = 120 } }
+go_square_121_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_121_visible = { check_variable = { global.go_dead^121 = 1 } }
+go_last_121_visible = { check_variable = { global.go_last = 121 } }
+go_square_122_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_122_visible = { check_variable = { global.go_dead^122 = 1 } }
+go_last_122_visible = { check_variable = { global.go_last = 122 } }
+go_square_123_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_123_visible = { check_variable = { global.go_dead^123 = 1 } }
+go_last_123_visible = { check_variable = { global.go_last = 123 } }
+go_square_124_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_124_visible = { check_variable = { global.go_dead^124 = 1 } }
+go_last_124_visible = { check_variable = { global.go_last = 124 } }
+go_square_125_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_125_visible = { check_variable = { global.go_dead^125 = 1 } }
+go_last_125_visible = { check_variable = { global.go_last = 125 } }
+go_square_126_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_126_visible = { check_variable = { global.go_dead^126 = 1 } }
+go_last_126_visible = { check_variable = { global.go_last = 126 } }
+go_square_127_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_127_visible = { check_variable = { global.go_dead^127 = 1 } }
+go_last_127_visible = { check_variable = { global.go_last = 127 } }
+go_square_128_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_128_visible = { check_variable = { global.go_dead^128 = 1 } }
+go_last_128_visible = { check_variable = { global.go_last = 128 } }
+go_square_129_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_129_visible = { check_variable = { global.go_dead^129 = 1 } }
+go_last_129_visible = { check_variable = { global.go_last = 129 } }
+go_square_130_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_130_visible = { check_variable = { global.go_dead^130 = 1 } }
+go_last_130_visible = { check_variable = { global.go_last = 130 } }
+go_square_131_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_131_visible = { check_variable = { global.go_dead^131 = 1 } }
+go_last_131_visible = { check_variable = { global.go_last = 131 } }
+go_square_132_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_132_visible = { check_variable = { global.go_dead^132 = 1 } }
+go_last_132_visible = { check_variable = { global.go_last = 132 } }
+go_square_133_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_133_visible = { check_variable = { global.go_dead^133 = 1 } }
+go_last_133_visible = { check_variable = { global.go_last = 133 } }
+go_square_134_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_134_visible = { check_variable = { global.go_dead^134 = 1 } }
+go_last_134_visible = { check_variable = { global.go_last = 134 } }
+go_square_135_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_135_visible = { check_variable = { global.go_dead^135 = 1 } }
+go_last_135_visible = { check_variable = { global.go_last = 135 } }
+go_square_136_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_136_visible = { check_variable = { global.go_dead^136 = 1 } }
+go_last_136_visible = { check_variable = { global.go_last = 136 } }
+go_square_137_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_137_visible = { check_variable = { global.go_dead^137 = 1 } }
+go_last_137_visible = { check_variable = { global.go_last = 137 } }
+go_square_138_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_138_visible = { check_variable = { global.go_dead^138 = 1 } }
+go_last_138_visible = { check_variable = { global.go_last = 138 } }
+go_square_139_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_139_visible = { check_variable = { global.go_dead^139 = 1 } }
+go_last_139_visible = { check_variable = { global.go_last = 139 } }
+go_square_140_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_140_visible = { check_variable = { global.go_dead^140 = 1 } }
+go_last_140_visible = { check_variable = { global.go_last = 140 } }
+go_square_141_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_141_visible = { check_variable = { global.go_dead^141 = 1 } }
+go_last_141_visible = { check_variable = { global.go_last = 141 } }
+go_square_142_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_142_visible = { check_variable = { global.go_dead^142 = 1 } }
+go_last_142_visible = { check_variable = { global.go_last = 142 } }
+go_square_143_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_143_visible = { check_variable = { global.go_dead^143 = 1 } }
+go_last_143_visible = { check_variable = { global.go_last = 143 } }
+go_square_144_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_144_visible = { check_variable = { global.go_dead^144 = 1 } }
+go_last_144_visible = { check_variable = { global.go_last = 144 } }
+go_square_145_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_145_visible = { check_variable = { global.go_dead^145 = 1 } }
+go_last_145_visible = { check_variable = { global.go_last = 145 } }
+go_square_146_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_146_visible = { check_variable = { global.go_dead^146 = 1 } }
+go_last_146_visible = { check_variable = { global.go_last = 146 } }
+go_square_147_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_147_visible = { check_variable = { global.go_dead^147 = 1 } }
+go_last_147_visible = { check_variable = { global.go_last = 147 } }
+go_square_148_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_148_visible = { check_variable = { global.go_dead^148 = 1 } }
+go_last_148_visible = { check_variable = { global.go_last = 148 } }
+go_square_149_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_149_visible = { check_variable = { global.go_dead^149 = 1 } }
+go_last_149_visible = { check_variable = { global.go_last = 149 } }
+go_square_150_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_150_visible = { check_variable = { global.go_dead^150 = 1 } }
+go_last_150_visible = { check_variable = { global.go_last = 150 } }
+go_square_151_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_151_visible = { check_variable = { global.go_dead^151 = 1 } }
+go_last_151_visible = { check_variable = { global.go_last = 151 } }
+go_square_152_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_152_visible = { check_variable = { global.go_dead^152 = 1 } }
+go_last_152_visible = { check_variable = { global.go_last = 152 } }
+go_square_153_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_153_visible = { check_variable = { global.go_dead^153 = 1 } }
+go_last_153_visible = { check_variable = { global.go_last = 153 } }
+go_square_154_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_154_visible = { check_variable = { global.go_dead^154 = 1 } }
+go_last_154_visible = { check_variable = { global.go_last = 154 } }
+go_square_155_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_155_visible = { check_variable = { global.go_dead^155 = 1 } }
+go_last_155_visible = { check_variable = { global.go_last = 155 } }
+go_square_156_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_156_visible = { check_variable = { global.go_dead^156 = 1 } }
+go_last_156_visible = { check_variable = { global.go_last = 156 } }
+go_square_157_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_157_visible = { check_variable = { global.go_dead^157 = 1 } }
+go_last_157_visible = { check_variable = { global.go_last = 157 } }
+go_square_158_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_158_visible = { check_variable = { global.go_dead^158 = 1 } }
+go_last_158_visible = { check_variable = { global.go_last = 158 } }
+go_square_159_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_159_visible = { check_variable = { global.go_dead^159 = 1 } }
+go_last_159_visible = { check_variable = { global.go_last = 159 } }
+go_square_160_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_160_visible = { check_variable = { global.go_dead^160 = 1 } }
+go_last_160_visible = { check_variable = { global.go_last = 160 } }
+go_square_161_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_161_visible = { check_variable = { global.go_dead^161 = 1 } }
+go_last_161_visible = { check_variable = { global.go_last = 161 } }
+go_square_162_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_162_visible = { check_variable = { global.go_dead^162 = 1 } }
+go_last_162_visible = { check_variable = { global.go_last = 162 } }
+go_square_163_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_163_visible = { check_variable = { global.go_dead^163 = 1 } }
+go_last_163_visible = { check_variable = { global.go_last = 163 } }
+go_square_164_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_164_visible = { check_variable = { global.go_dead^164 = 1 } }
+go_last_164_visible = { check_variable = { global.go_last = 164 } }
+go_square_165_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_165_visible = { check_variable = { global.go_dead^165 = 1 } }
+go_last_165_visible = { check_variable = { global.go_last = 165 } }
+go_square_166_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_166_visible = { check_variable = { global.go_dead^166 = 1 } }
+go_last_166_visible = { check_variable = { global.go_last = 166 } }
+go_square_167_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_167_visible = { check_variable = { global.go_dead^167 = 1 } }
+go_last_167_visible = { check_variable = { global.go_last = 167 } }
+go_square_168_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_168_visible = { check_variable = { global.go_dead^168 = 1 } }
+go_last_168_visible = { check_variable = { global.go_last = 168 } }
+go_square_169_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_169_visible = { check_variable = { global.go_dead^169 = 1 } }
+go_last_169_visible = { check_variable = { global.go_last = 169 } }
+go_square_170_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_170_visible = { check_variable = { global.go_dead^170 = 1 } }
+go_last_170_visible = { check_variable = { global.go_last = 170 } }
+go_square_171_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_171_visible = { check_variable = { global.go_dead^171 = 1 } }
+go_last_171_visible = { check_variable = { global.go_last = 171 } }
+go_square_172_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_172_visible = { check_variable = { global.go_dead^172 = 1 } }
+go_last_172_visible = { check_variable = { global.go_last = 172 } }
+go_square_173_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_173_visible = { check_variable = { global.go_dead^173 = 1 } }
+go_last_173_visible = { check_variable = { global.go_last = 173 } }
+go_square_174_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_174_visible = { check_variable = { global.go_dead^174 = 1 } }
+go_last_174_visible = { check_variable = { global.go_last = 174 } }
+go_square_175_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_175_visible = { check_variable = { global.go_dead^175 = 1 } }
+go_last_175_visible = { check_variable = { global.go_last = 175 } }
+go_square_176_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_176_visible = { check_variable = { global.go_dead^176 = 1 } }
+go_last_176_visible = { check_variable = { global.go_last = 176 } }
+go_square_177_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_177_visible = { check_variable = { global.go_dead^177 = 1 } }
+go_last_177_visible = { check_variable = { global.go_last = 177 } }
+go_square_178_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_178_visible = { check_variable = { global.go_dead^178 = 1 } }
+go_last_178_visible = { check_variable = { global.go_last = 178 } }
+go_square_179_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_179_visible = { check_variable = { global.go_dead^179 = 1 } }
+go_last_179_visible = { check_variable = { global.go_last = 179 } }
+go_square_180_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_180_visible = { check_variable = { global.go_dead^180 = 1 } }
+go_last_180_visible = { check_variable = { global.go_last = 180 } }
+go_square_181_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_181_visible = { check_variable = { global.go_dead^181 = 1 } }
+go_last_181_visible = { check_variable = { global.go_last = 181 } }
+go_square_182_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_182_visible = { check_variable = { global.go_dead^182 = 1 } }
+go_last_182_visible = { check_variable = { global.go_last = 182 } }
+go_square_183_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_183_visible = { check_variable = { global.go_dead^183 = 1 } }
+go_last_183_visible = { check_variable = { global.go_last = 183 } }
+go_square_184_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_184_visible = { check_variable = { global.go_dead^184 = 1 } }
+go_last_184_visible = { check_variable = { global.go_last = 184 } }
+go_square_185_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_185_visible = { check_variable = { global.go_dead^185 = 1 } }
+go_last_185_visible = { check_variable = { global.go_last = 185 } }
+go_square_186_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_186_visible = { check_variable = { global.go_dead^186 = 1 } }
+go_last_186_visible = { check_variable = { global.go_last = 186 } }
+go_square_187_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_187_visible = { check_variable = { global.go_dead^187 = 1 } }
+go_last_187_visible = { check_variable = { global.go_last = 187 } }
+go_square_188_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_188_visible = { check_variable = { global.go_dead^188 = 1 } }
+go_last_188_visible = { check_variable = { global.go_last = 188 } }
+go_square_189_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_189_visible = { check_variable = { global.go_dead^189 = 1 } }
+go_last_189_visible = { check_variable = { global.go_last = 189 } }
+go_square_190_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_190_visible = { check_variable = { global.go_dead^190 = 1 } }
+go_last_190_visible = { check_variable = { global.go_last = 190 } }
+go_square_191_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_191_visible = { check_variable = { global.go_dead^191 = 1 } }
+go_last_191_visible = { check_variable = { global.go_last = 191 } }
+go_square_192_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_192_visible = { check_variable = { global.go_dead^192 = 1 } }
+go_last_192_visible = { check_variable = { global.go_last = 192 } }
+go_square_193_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_193_visible = { check_variable = { global.go_dead^193 = 1 } }
+go_last_193_visible = { check_variable = { global.go_last = 193 } }
+go_square_194_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_194_visible = { check_variable = { global.go_dead^194 = 1 } }
+go_last_194_visible = { check_variable = { global.go_last = 194 } }
+go_square_195_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_195_visible = { check_variable = { global.go_dead^195 = 1 } }
+go_last_195_visible = { check_variable = { global.go_last = 195 } }
+go_square_196_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_196_visible = { check_variable = { global.go_dead^196 = 1 } }
+go_last_196_visible = { check_variable = { global.go_last = 196 } }
+go_square_197_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_197_visible = { check_variable = { global.go_dead^197 = 1 } }
+go_last_197_visible = { check_variable = { global.go_last = 197 } }
+go_square_198_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_198_visible = { check_variable = { global.go_dead^198 = 1 } }
+go_last_198_visible = { check_variable = { global.go_last = 198 } }
+go_square_199_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_199_visible = { check_variable = { global.go_dead^199 = 1 } }
+go_last_199_visible = { check_variable = { global.go_last = 199 } }
+go_square_200_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_200_visible = { check_variable = { global.go_dead^200 = 1 } }
+go_last_200_visible = { check_variable = { global.go_last = 200 } }
+go_square_201_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_201_visible = { check_variable = { global.go_dead^201 = 1 } }
+go_last_201_visible = { check_variable = { global.go_last = 201 } }
+go_square_202_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_202_visible = { check_variable = { global.go_dead^202 = 1 } }
+go_last_202_visible = { check_variable = { global.go_last = 202 } }
+go_square_203_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_203_visible = { check_variable = { global.go_dead^203 = 1 } }
+go_last_203_visible = { check_variable = { global.go_last = 203 } }
+go_square_204_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_204_visible = { check_variable = { global.go_dead^204 = 1 } }
+go_last_204_visible = { check_variable = { global.go_last = 204 } }
+go_square_205_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_205_visible = { check_variable = { global.go_dead^205 = 1 } }
+go_last_205_visible = { check_variable = { global.go_last = 205 } }
+go_square_206_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_206_visible = { check_variable = { global.go_dead^206 = 1 } }
+go_last_206_visible = { check_variable = { global.go_last = 206 } }
+go_square_207_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_207_visible = { check_variable = { global.go_dead^207 = 1 } }
+go_last_207_visible = { check_variable = { global.go_last = 207 } }
+go_square_208_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_208_visible = { check_variable = { global.go_dead^208 = 1 } }
+go_last_208_visible = { check_variable = { global.go_last = 208 } }
+go_square_209_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_209_visible = { check_variable = { global.go_dead^209 = 1 } }
+go_last_209_visible = { check_variable = { global.go_last = 209 } }
+go_square_210_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_210_visible = { check_variable = { global.go_dead^210 = 1 } }
+go_last_210_visible = { check_variable = { global.go_last = 210 } }
+go_square_211_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_211_visible = { check_variable = { global.go_dead^211 = 1 } }
+go_last_211_visible = { check_variable = { global.go_last = 211 } }
+go_square_212_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_212_visible = { check_variable = { global.go_dead^212 = 1 } }
+go_last_212_visible = { check_variable = { global.go_last = 212 } }
+go_square_213_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_213_visible = { check_variable = { global.go_dead^213 = 1 } }
+go_last_213_visible = { check_variable = { global.go_last = 213 } }
+go_square_214_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_214_visible = { check_variable = { global.go_dead^214 = 1 } }
+go_last_214_visible = { check_variable = { global.go_last = 214 } }
+go_square_215_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_215_visible = { check_variable = { global.go_dead^215 = 1 } }
+go_last_215_visible = { check_variable = { global.go_last = 215 } }
+go_square_216_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_216_visible = { check_variable = { global.go_dead^216 = 1 } }
+go_last_216_visible = { check_variable = { global.go_last = 216 } }
+go_square_217_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_217_visible = { check_variable = { global.go_dead^217 = 1 } }
+go_last_217_visible = { check_variable = { global.go_last = 217 } }
+go_square_218_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_218_visible = { check_variable = { global.go_dead^218 = 1 } }
+go_last_218_visible = { check_variable = { global.go_last = 218 } }
+go_square_219_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_219_visible = { check_variable = { global.go_dead^219 = 1 } }
+go_last_219_visible = { check_variable = { global.go_last = 219 } }
+go_square_220_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_220_visible = { check_variable = { global.go_dead^220 = 1 } }
+go_last_220_visible = { check_variable = { global.go_last = 220 } }
+go_square_221_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_221_visible = { check_variable = { global.go_dead^221 = 1 } }
+go_last_221_visible = { check_variable = { global.go_last = 221 } }
+go_square_222_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_222_visible = { check_variable = { global.go_dead^222 = 1 } }
+go_last_222_visible = { check_variable = { global.go_last = 222 } }
+go_square_223_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_223_visible = { check_variable = { global.go_dead^223 = 1 } }
+go_last_223_visible = { check_variable = { global.go_last = 223 } }
+go_square_224_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_224_visible = { check_variable = { global.go_dead^224 = 1 } }
+go_last_224_visible = { check_variable = { global.go_last = 224 } }
+go_square_225_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_225_visible = { check_variable = { global.go_dead^225 = 1 } }
+go_last_225_visible = { check_variable = { global.go_last = 225 } }
+go_square_226_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_226_visible = { check_variable = { global.go_dead^226 = 1 } }
+go_last_226_visible = { check_variable = { global.go_last = 226 } }
+go_square_227_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_227_visible = { check_variable = { global.go_dead^227 = 1 } }
+go_last_227_visible = { check_variable = { global.go_last = 227 } }
+go_square_228_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_228_visible = { check_variable = { global.go_dead^228 = 1 } }
+go_last_228_visible = { check_variable = { global.go_last = 228 } }
+go_square_229_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_229_visible = { check_variable = { global.go_dead^229 = 1 } }
+go_last_229_visible = { check_variable = { global.go_last = 229 } }
+go_square_230_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_230_visible = { check_variable = { global.go_dead^230 = 1 } }
+go_last_230_visible = { check_variable = { global.go_last = 230 } }
+go_square_231_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_231_visible = { check_variable = { global.go_dead^231 = 1 } }
+go_last_231_visible = { check_variable = { global.go_last = 231 } }
+go_square_232_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_232_visible = { check_variable = { global.go_dead^232 = 1 } }
+go_last_232_visible = { check_variable = { global.go_last = 232 } }
+go_square_233_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_233_visible = { check_variable = { global.go_dead^233 = 1 } }
+go_last_233_visible = { check_variable = { global.go_last = 233 } }
+go_square_234_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_234_visible = { check_variable = { global.go_dead^234 = 1 } }
+go_last_234_visible = { check_variable = { global.go_last = 234 } }
+go_square_235_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_235_visible = { check_variable = { global.go_dead^235 = 1 } }
+go_last_235_visible = { check_variable = { global.go_last = 235 } }
+go_square_236_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_236_visible = { check_variable = { global.go_dead^236 = 1 } }
+go_last_236_visible = { check_variable = { global.go_last = 236 } }
+go_square_237_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_237_visible = { check_variable = { global.go_dead^237 = 1 } }
+go_last_237_visible = { check_variable = { global.go_last = 237 } }
+go_square_238_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_238_visible = { check_variable = { global.go_dead^238 = 1 } }
+go_last_238_visible = { check_variable = { global.go_last = 238 } }
+go_square_239_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_239_visible = { check_variable = { global.go_dead^239 = 1 } }
+go_last_239_visible = { check_variable = { global.go_last = 239 } }
+go_square_240_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_240_visible = { check_variable = { global.go_dead^240 = 1 } }
+go_last_240_visible = { check_variable = { global.go_last = 240 } }
+go_square_241_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_241_visible = { check_variable = { global.go_dead^241 = 1 } }
+go_last_241_visible = { check_variable = { global.go_last = 241 } }
+go_square_242_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_242_visible = { check_variable = { global.go_dead^242 = 1 } }
+go_last_242_visible = { check_variable = { global.go_last = 242 } }
+go_square_243_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_243_visible = { check_variable = { global.go_dead^243 = 1 } }
+go_last_243_visible = { check_variable = { global.go_last = 243 } }
+go_square_244_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_244_visible = { check_variable = { global.go_dead^244 = 1 } }
+go_last_244_visible = { check_variable = { global.go_last = 244 } }
+go_square_245_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_245_visible = { check_variable = { global.go_dead^245 = 1 } }
+go_last_245_visible = { check_variable = { global.go_last = 245 } }
+go_square_246_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_246_visible = { check_variable = { global.go_dead^246 = 1 } }
+go_last_246_visible = { check_variable = { global.go_last = 246 } }
+go_square_247_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_247_visible = { check_variable = { global.go_dead^247 = 1 } }
+go_last_247_visible = { check_variable = { global.go_last = 247 } }
+go_square_248_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_248_visible = { check_variable = { global.go_dead^248 = 1 } }
+go_last_248_visible = { check_variable = { global.go_last = 248 } }
+go_square_249_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_249_visible = { check_variable = { global.go_dead^249 = 1 } }
+go_last_249_visible = { check_variable = { global.go_last = 249 } }
+go_square_250_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_250_visible = { check_variable = { global.go_dead^250 = 1 } }
+go_last_250_visible = { check_variable = { global.go_last = 250 } }
+go_square_251_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_251_visible = { check_variable = { global.go_dead^251 = 1 } }
+go_last_251_visible = { check_variable = { global.go_last = 251 } }
+go_square_252_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_252_visible = { check_variable = { global.go_dead^252 = 1 } }
+go_last_252_visible = { check_variable = { global.go_last = 252 } }
+go_square_253_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_253_visible = { check_variable = { global.go_dead^253 = 1 } }
+go_last_253_visible = { check_variable = { global.go_last = 253 } }
+go_square_254_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_254_visible = { check_variable = { global.go_dead^254 = 1 } }
+go_last_254_visible = { check_variable = { global.go_last = 254 } }
+go_square_255_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_255_visible = { check_variable = { global.go_dead^255 = 1 } }
+go_last_255_visible = { check_variable = { global.go_last = 255 } }
+go_square_256_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_256_visible = { check_variable = { global.go_dead^256 = 1 } }
+go_last_256_visible = { check_variable = { global.go_last = 256 } }
+go_square_257_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_257_visible = { check_variable = { global.go_dead^257 = 1 } }
+go_last_257_visible = { check_variable = { global.go_last = 257 } }
+go_square_258_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_258_visible = { check_variable = { global.go_dead^258 = 1 } }
+go_last_258_visible = { check_variable = { global.go_last = 258 } }
+go_square_259_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_259_visible = { check_variable = { global.go_dead^259 = 1 } }
+go_last_259_visible = { check_variable = { global.go_last = 259 } }
+go_square_260_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_260_visible = { check_variable = { global.go_dead^260 = 1 } }
+go_last_260_visible = { check_variable = { global.go_last = 260 } }
+go_square_261_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_261_visible = { check_variable = { global.go_dead^261 = 1 } }
+go_last_261_visible = { check_variable = { global.go_last = 261 } }
+go_square_262_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_262_visible = { check_variable = { global.go_dead^262 = 1 } }
+go_last_262_visible = { check_variable = { global.go_last = 262 } }
+go_square_263_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_263_visible = { check_variable = { global.go_dead^263 = 1 } }
+go_last_263_visible = { check_variable = { global.go_last = 263 } }
+go_square_264_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_264_visible = { check_variable = { global.go_dead^264 = 1 } }
+go_last_264_visible = { check_variable = { global.go_last = 264 } }
+go_square_265_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_265_visible = { check_variable = { global.go_dead^265 = 1 } }
+go_last_265_visible = { check_variable = { global.go_last = 265 } }
+go_square_266_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_266_visible = { check_variable = { global.go_dead^266 = 1 } }
+go_last_266_visible = { check_variable = { global.go_last = 266 } }
+go_square_267_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_267_visible = { check_variable = { global.go_dead^267 = 1 } }
+go_last_267_visible = { check_variable = { global.go_last = 267 } }
+go_square_268_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_268_visible = { check_variable = { global.go_dead^268 = 1 } }
+go_last_268_visible = { check_variable = { global.go_last = 268 } }
+go_square_269_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_269_visible = { check_variable = { global.go_dead^269 = 1 } }
+go_last_269_visible = { check_variable = { global.go_last = 269 } }
+go_square_270_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_270_visible = { check_variable = { global.go_dead^270 = 1 } }
+go_last_270_visible = { check_variable = { global.go_last = 270 } }
+go_square_271_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_271_visible = { check_variable = { global.go_dead^271 = 1 } }
+go_last_271_visible = { check_variable = { global.go_last = 271 } }
+go_square_272_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_272_visible = { check_variable = { global.go_dead^272 = 1 } }
+go_last_272_visible = { check_variable = { global.go_last = 272 } }
+go_square_273_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_273_visible = { check_variable = { global.go_dead^273 = 1 } }
+go_last_273_visible = { check_variable = { global.go_last = 273 } }
+go_square_274_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_274_visible = { check_variable = { global.go_dead^274 = 1 } }
+go_last_274_visible = { check_variable = { global.go_last = 274 } }
+go_square_275_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_275_visible = { check_variable = { global.go_dead^275 = 1 } }
+go_last_275_visible = { check_variable = { global.go_last = 275 } }
+go_square_276_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_276_visible = { check_variable = { global.go_dead^276 = 1 } }
+go_last_276_visible = { check_variable = { global.go_last = 276 } }
+go_square_277_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_277_visible = { check_variable = { global.go_dead^277 = 1 } }
+go_last_277_visible = { check_variable = { global.go_last = 277 } }
+go_square_278_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_278_visible = { check_variable = { global.go_dead^278 = 1 } }
+go_last_278_visible = { check_variable = { global.go_last = 278 } }
+go_square_279_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_279_visible = { check_variable = { global.go_dead^279 = 1 } }
+go_last_279_visible = { check_variable = { global.go_last = 279 } }
+go_square_280_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_280_visible = { check_variable = { global.go_dead^280 = 1 } }
+go_last_280_visible = { check_variable = { global.go_last = 280 } }
+go_square_281_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_281_visible = { check_variable = { global.go_dead^281 = 1 } }
+go_last_281_visible = { check_variable = { global.go_last = 281 } }
+go_square_282_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_282_visible = { check_variable = { global.go_dead^282 = 1 } }
+go_last_282_visible = { check_variable = { global.go_last = 282 } }
+go_square_283_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_283_visible = { check_variable = { global.go_dead^283 = 1 } }
+go_last_283_visible = { check_variable = { global.go_last = 283 } }
+go_square_284_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_284_visible = { check_variable = { global.go_dead^284 = 1 } }
+go_last_284_visible = { check_variable = { global.go_last = 284 } }
+go_square_285_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_285_visible = { check_variable = { global.go_dead^285 = 1 } }
+go_last_285_visible = { check_variable = { global.go_last = 285 } }
+go_square_286_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_286_visible = { check_variable = { global.go_dead^286 = 1 } }
+go_last_286_visible = { check_variable = { global.go_last = 286 } }
+go_square_287_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_287_visible = { check_variable = { global.go_dead^287 = 1 } }
+go_last_287_visible = { check_variable = { global.go_last = 287 } }
+go_square_288_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_288_visible = { check_variable = { global.go_dead^288 = 1 } }
+go_last_288_visible = { check_variable = { global.go_last = 288 } }
+go_square_289_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_289_visible = { check_variable = { global.go_dead^289 = 1 } }
+go_last_289_visible = { check_variable = { global.go_last = 289 } }
+go_square_290_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_290_visible = { check_variable = { global.go_dead^290 = 1 } }
+go_last_290_visible = { check_variable = { global.go_last = 290 } }
+go_square_291_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_291_visible = { check_variable = { global.go_dead^291 = 1 } }
+go_last_291_visible = { check_variable = { global.go_last = 291 } }
+go_square_292_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_292_visible = { check_variable = { global.go_dead^292 = 1 } }
+go_last_292_visible = { check_variable = { global.go_last = 292 } }
+go_square_293_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_293_visible = { check_variable = { global.go_dead^293 = 1 } }
+go_last_293_visible = { check_variable = { global.go_last = 293 } }
+go_square_294_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_294_visible = { check_variable = { global.go_dead^294 = 1 } }
+go_last_294_visible = { check_variable = { global.go_last = 294 } }
+go_square_295_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_295_visible = { check_variable = { global.go_dead^295 = 1 } }
+go_last_295_visible = { check_variable = { global.go_last = 295 } }
+go_square_296_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_296_visible = { check_variable = { global.go_dead^296 = 1 } }
+go_last_296_visible = { check_variable = { global.go_last = 296 } }
+go_square_297_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_297_visible = { check_variable = { global.go_dead^297 = 1 } }
+go_last_297_visible = { check_variable = { global.go_last = 297 } }
+go_square_298_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_298_visible = { check_variable = { global.go_dead^298 = 1 } }
+go_last_298_visible = { check_variable = { global.go_last = 298 } }
+go_square_299_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_299_visible = { check_variable = { global.go_dead^299 = 1 } }
+go_last_299_visible = { check_variable = { global.go_last = 299 } }
+go_square_300_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_300_visible = { check_variable = { global.go_dead^300 = 1 } }
+go_last_300_visible = { check_variable = { global.go_last = 300 } }
+go_square_301_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_301_visible = { check_variable = { global.go_dead^301 = 1 } }
+go_last_301_visible = { check_variable = { global.go_last = 301 } }
+go_square_302_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_302_visible = { check_variable = { global.go_dead^302 = 1 } }
+go_last_302_visible = { check_variable = { global.go_last = 302 } }
+go_square_303_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_303_visible = { check_variable = { global.go_dead^303 = 1 } }
+go_last_303_visible = { check_variable = { global.go_last = 303 } }
+go_square_304_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_304_visible = { check_variable = { global.go_dead^304 = 1 } }
+go_last_304_visible = { check_variable = { global.go_last = 304 } }
+go_square_305_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_305_visible = { check_variable = { global.go_dead^305 = 1 } }
+go_last_305_visible = { check_variable = { global.go_last = 305 } }
+go_square_306_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_306_visible = { check_variable = { global.go_dead^306 = 1 } }
+go_last_306_visible = { check_variable = { global.go_last = 306 } }
+go_square_307_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_307_visible = { check_variable = { global.go_dead^307 = 1 } }
+go_last_307_visible = { check_variable = { global.go_last = 307 } }
+go_square_308_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_308_visible = { check_variable = { global.go_dead^308 = 1 } }
+go_last_308_visible = { check_variable = { global.go_last = 308 } }
+go_square_309_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_309_visible = { check_variable = { global.go_dead^309 = 1 } }
+go_last_309_visible = { check_variable = { global.go_last = 309 } }
+go_square_310_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_310_visible = { check_variable = { global.go_dead^310 = 1 } }
+go_last_310_visible = { check_variable = { global.go_last = 310 } }
+go_square_311_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_311_visible = { check_variable = { global.go_dead^311 = 1 } }
+go_last_311_visible = { check_variable = { global.go_last = 311 } }
+go_square_312_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_312_visible = { check_variable = { global.go_dead^312 = 1 } }
+go_last_312_visible = { check_variable = { global.go_last = 312 } }
+go_square_313_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_313_visible = { check_variable = { global.go_dead^313 = 1 } }
+go_last_313_visible = { check_variable = { global.go_last = 313 } }
+go_square_314_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_314_visible = { check_variable = { global.go_dead^314 = 1 } }
+go_last_314_visible = { check_variable = { global.go_last = 314 } }
+go_square_315_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_315_visible = { check_variable = { global.go_dead^315 = 1 } }
+go_last_315_visible = { check_variable = { global.go_last = 315 } }
+go_square_316_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_316_visible = { check_variable = { global.go_dead^316 = 1 } }
+go_last_316_visible = { check_variable = { global.go_last = 316 } }
+go_square_317_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_317_visible = { check_variable = { global.go_dead^317 = 1 } }
+go_last_317_visible = { check_variable = { global.go_last = 317 } }
+go_square_318_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_318_visible = { check_variable = { global.go_dead^318 = 1 } }
+go_last_318_visible = { check_variable = { global.go_last = 318 } }
+go_square_319_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_319_visible = { check_variable = { global.go_dead^319 = 1 } }
+go_last_319_visible = { check_variable = { global.go_last = 319 } }
+go_square_320_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_320_visible = { check_variable = { global.go_dead^320 = 1 } }
+go_last_320_visible = { check_variable = { global.go_last = 320 } }
+go_square_321_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_321_visible = { check_variable = { global.go_dead^321 = 1 } }
+go_last_321_visible = { check_variable = { global.go_last = 321 } }
+go_square_322_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_322_visible = { check_variable = { global.go_dead^322 = 1 } }
+go_last_322_visible = { check_variable = { global.go_last = 322 } }
+go_square_323_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_323_visible = { check_variable = { global.go_dead^323 = 1 } }
+go_last_323_visible = { check_variable = { global.go_last = 323 } }
+go_square_324_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_324_visible = { check_variable = { global.go_dead^324 = 1 } }
+go_last_324_visible = { check_variable = { global.go_last = 324 } }
+go_square_325_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_325_visible = { check_variable = { global.go_dead^325 = 1 } }
+go_last_325_visible = { check_variable = { global.go_last = 325 } }
+go_square_326_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_326_visible = { check_variable = { global.go_dead^326 = 1 } }
+go_last_326_visible = { check_variable = { global.go_last = 326 } }
+go_square_327_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_327_visible = { check_variable = { global.go_dead^327 = 1 } }
+go_last_327_visible = { check_variable = { global.go_last = 327 } }
+go_square_328_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_328_visible = { check_variable = { global.go_dead^328 = 1 } }
+go_last_328_visible = { check_variable = { global.go_last = 328 } }
+go_square_329_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_329_visible = { check_variable = { global.go_dead^329 = 1 } }
+go_last_329_visible = { check_variable = { global.go_last = 329 } }
+go_square_330_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_330_visible = { check_variable = { global.go_dead^330 = 1 } }
+go_last_330_visible = { check_variable = { global.go_last = 330 } }
+go_square_331_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_331_visible = { check_variable = { global.go_dead^331 = 1 } }
+go_last_331_visible = { check_variable = { global.go_last = 331 } }
+go_square_332_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_332_visible = { check_variable = { global.go_dead^332 = 1 } }
+go_last_332_visible = { check_variable = { global.go_last = 332 } }
+go_square_333_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_333_visible = { check_variable = { global.go_dead^333 = 1 } }
+go_last_333_visible = { check_variable = { global.go_last = 333 } }
+go_square_334_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_334_visible = { check_variable = { global.go_dead^334 = 1 } }
+go_last_334_visible = { check_variable = { global.go_last = 334 } }
+go_square_335_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_335_visible = { check_variable = { global.go_dead^335 = 1 } }
+go_last_335_visible = { check_variable = { global.go_last = 335 } }
+go_square_336_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_336_visible = { check_variable = { global.go_dead^336 = 1 } }
+go_last_336_visible = { check_variable = { global.go_last = 336 } }
+go_square_337_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_337_visible = { check_variable = { global.go_dead^337 = 1 } }
+go_last_337_visible = { check_variable = { global.go_last = 337 } }
+go_square_338_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_338_visible = { check_variable = { global.go_dead^338 = 1 } }
+go_last_338_visible = { check_variable = { global.go_last = 338 } }
+go_square_339_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_339_visible = { check_variable = { global.go_dead^339 = 1 } }
+go_last_339_visible = { check_variable = { global.go_last = 339 } }
+go_square_340_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_340_visible = { check_variable = { global.go_dead^340 = 1 } }
+go_last_340_visible = { check_variable = { global.go_last = 340 } }
+go_square_341_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_341_visible = { check_variable = { global.go_dead^341 = 1 } }
+go_last_341_visible = { check_variable = { global.go_last = 341 } }
+go_square_342_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_342_visible = { check_variable = { global.go_dead^342 = 1 } }
+go_last_342_visible = { check_variable = { global.go_last = 342 } }
+go_square_343_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_343_visible = { check_variable = { global.go_dead^343 = 1 } }
+go_last_343_visible = { check_variable = { global.go_last = 343 } }
+go_square_344_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_344_visible = { check_variable = { global.go_dead^344 = 1 } }
+go_last_344_visible = { check_variable = { global.go_last = 344 } }
+go_square_345_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_345_visible = { check_variable = { global.go_dead^345 = 1 } }
+go_last_345_visible = { check_variable = { global.go_last = 345 } }
+go_square_346_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_346_visible = { check_variable = { global.go_dead^346 = 1 } }
+go_last_346_visible = { check_variable = { global.go_last = 346 } }
+go_square_347_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_347_visible = { check_variable = { global.go_dead^347 = 1 } }
+go_last_347_visible = { check_variable = { global.go_last = 347 } }
+go_square_348_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_348_visible = { check_variable = { global.go_dead^348 = 1 } }
+go_last_348_visible = { check_variable = { global.go_last = 348 } }
+go_square_349_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_349_visible = { check_variable = { global.go_dead^349 = 1 } }
+go_last_349_visible = { check_variable = { global.go_last = 349 } }
+go_square_350_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_350_visible = { check_variable = { global.go_dead^350 = 1 } }
+go_last_350_visible = { check_variable = { global.go_last = 350 } }
+go_square_351_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_351_visible = { check_variable = { global.go_dead^351 = 1 } }
+go_last_351_visible = { check_variable = { global.go_last = 351 } }
+go_square_352_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_352_visible = { check_variable = { global.go_dead^352 = 1 } }
+go_last_352_visible = { check_variable = { global.go_last = 352 } }
+go_square_353_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_353_visible = { check_variable = { global.go_dead^353 = 1 } }
+go_last_353_visible = { check_variable = { global.go_last = 353 } }
+go_square_354_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_354_visible = { check_variable = { global.go_dead^354 = 1 } }
+go_last_354_visible = { check_variable = { global.go_last = 354 } }
+go_square_355_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_355_visible = { check_variable = { global.go_dead^355 = 1 } }
+go_last_355_visible = { check_variable = { global.go_last = 355 } }
+go_square_356_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_356_visible = { check_variable = { global.go_dead^356 = 1 } }
+go_last_356_visible = { check_variable = { global.go_last = 356 } }
+go_square_357_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_357_visible = { check_variable = { global.go_dead^357 = 1 } }
+go_last_357_visible = { check_variable = { global.go_last = 357 } }
+go_square_358_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_358_visible = { check_variable = { global.go_dead^358 = 1 } }
+go_last_358_visible = { check_variable = { global.go_last = 358 } }
+go_square_359_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_359_visible = { check_variable = { global.go_dead^359 = 1 } }
+go_last_359_visible = { check_variable = { global.go_last = 359 } }
+go_square_360_click_enabled = { OR = { go_can_play_trigger = yes go_can_mark_trigger = yes } }
+go_dead_360_visible = { check_variable = { global.go_dead^360 = 1 } }
+go_last_360_visible = { check_variable = { global.go_last = 360 } }
+go_score_visible = { OR = { check_variable = { global.go_status = 3 } check_variable = { global.go_scored_result = 1 } } }
+go_help_visible = { check_variable = { global.go_status < 3 } }
+go_agrees_visible = { check_variable = { global.go_status = 3 } }
+go_ai_visible = { check_variable = { global.go_status = 0 } }
+go_ai_click_enabled = { is_ai = no check_variable = { global.go_status = 0 } }
+go_ai_score_help_visible = { check_variable = { global.go_mode = 1 } check_variable = { global.go_status = 3 } }
+go_create_click_enabled = { is_ai = no check_variable = { global.go_status = 0 } }
+go_join_click_enabled = { is_ai = no check_variable = { global.go_status = 1 } NOT = { go_is_player_trigger = yes } }
+go_pass_click_enabled = { go_can_play_trigger = yes }
+go_resign_click_enabled = { go_is_player_trigger = yes OR = { check_variable = { global.go_status = 2 } check_variable = { global.go_status = 3 } } }
+go_accept_click_enabled = { go_can_mark_trigger = yes }
+go_resume_click_enabled = { go_can_mark_trigger = yes }
+go_end_click_enabled = { go_is_player_trigger = yes }
+ }
+ properties = {
+go_black_flag = { image = "[?global.go_black_country.GetFlag]" }
+go_white_flag = { image = "[?global.go_white_country.GetFlag]" }
+go_black_flag_white = { image = "[?global.go_black_country.GetFlag]" }
+go_white_flag_white = { image = "[?global.go_white_country.GetFlag]" }
+go_piece_0 = { frame = global.go_frames^0 }
+go_piece_1 = { frame = global.go_frames^1 }
+go_piece_2 = { frame = global.go_frames^2 }
+go_piece_3 = { frame = global.go_frames^3 }
+go_piece_4 = { frame = global.go_frames^4 }
+go_piece_5 = { frame = global.go_frames^5 }
+go_piece_6 = { frame = global.go_frames^6 }
+go_piece_7 = { frame = global.go_frames^7 }
+go_piece_8 = { frame = global.go_frames^8 }
+go_piece_9 = { frame = global.go_frames^9 }
+go_piece_10 = { frame = global.go_frames^10 }
+go_piece_11 = { frame = global.go_frames^11 }
+go_piece_12 = { frame = global.go_frames^12 }
+go_piece_13 = { frame = global.go_frames^13 }
+go_piece_14 = { frame = global.go_frames^14 }
+go_piece_15 = { frame = global.go_frames^15 }
+go_piece_16 = { frame = global.go_frames^16 }
+go_piece_17 = { frame = global.go_frames^17 }
+go_piece_18 = { frame = global.go_frames^18 }
+go_piece_19 = { frame = global.go_frames^19 }
+go_piece_20 = { frame = global.go_frames^20 }
+go_piece_21 = { frame = global.go_frames^21 }
+go_piece_22 = { frame = global.go_frames^22 }
+go_piece_23 = { frame = global.go_frames^23 }
+go_piece_24 = { frame = global.go_frames^24 }
+go_piece_25 = { frame = global.go_frames^25 }
+go_piece_26 = { frame = global.go_frames^26 }
+go_piece_27 = { frame = global.go_frames^27 }
+go_piece_28 = { frame = global.go_frames^28 }
+go_piece_29 = { frame = global.go_frames^29 }
+go_piece_30 = { frame = global.go_frames^30 }
+go_piece_31 = { frame = global.go_frames^31 }
+go_piece_32 = { frame = global.go_frames^32 }
+go_piece_33 = { frame = global.go_frames^33 }
+go_piece_34 = { frame = global.go_frames^34 }
+go_piece_35 = { frame = global.go_frames^35 }
+go_piece_36 = { frame = global.go_frames^36 }
+go_piece_37 = { frame = global.go_frames^37 }
+go_piece_38 = { frame = global.go_frames^38 }
+go_piece_39 = { frame = global.go_frames^39 }
+go_piece_40 = { frame = global.go_frames^40 }
+go_piece_41 = { frame = global.go_frames^41 }
+go_piece_42 = { frame = global.go_frames^42 }
+go_piece_43 = { frame = global.go_frames^43 }
+go_piece_44 = { frame = global.go_frames^44 }
+go_piece_45 = { frame = global.go_frames^45 }
+go_piece_46 = { frame = global.go_frames^46 }
+go_piece_47 = { frame = global.go_frames^47 }
+go_piece_48 = { frame = global.go_frames^48 }
+go_piece_49 = { frame = global.go_frames^49 }
+go_piece_50 = { frame = global.go_frames^50 }
+go_piece_51 = { frame = global.go_frames^51 }
+go_piece_52 = { frame = global.go_frames^52 }
+go_piece_53 = { frame = global.go_frames^53 }
+go_piece_54 = { frame = global.go_frames^54 }
+go_piece_55 = { frame = global.go_frames^55 }
+go_piece_56 = { frame = global.go_frames^56 }
+go_piece_57 = { frame = global.go_frames^57 }
+go_piece_58 = { frame = global.go_frames^58 }
+go_piece_59 = { frame = global.go_frames^59 }
+go_piece_60 = { frame = global.go_frames^60 }
+go_piece_61 = { frame = global.go_frames^61 }
+go_piece_62 = { frame = global.go_frames^62 }
+go_piece_63 = { frame = global.go_frames^63 }
+go_piece_64 = { frame = global.go_frames^64 }
+go_piece_65 = { frame = global.go_frames^65 }
+go_piece_66 = { frame = global.go_frames^66 }
+go_piece_67 = { frame = global.go_frames^67 }
+go_piece_68 = { frame = global.go_frames^68 }
+go_piece_69 = { frame = global.go_frames^69 }
+go_piece_70 = { frame = global.go_frames^70 }
+go_piece_71 = { frame = global.go_frames^71 }
+go_piece_72 = { frame = global.go_frames^72 }
+go_piece_73 = { frame = global.go_frames^73 }
+go_piece_74 = { frame = global.go_frames^74 }
+go_piece_75 = { frame = global.go_frames^75 }
+go_piece_76 = { frame = global.go_frames^76 }
+go_piece_77 = { frame = global.go_frames^77 }
+go_piece_78 = { frame = global.go_frames^78 }
+go_piece_79 = { frame = global.go_frames^79 }
+go_piece_80 = { frame = global.go_frames^80 }
+go_piece_81 = { frame = global.go_frames^81 }
+go_piece_82 = { frame = global.go_frames^82 }
+go_piece_83 = { frame = global.go_frames^83 }
+go_piece_84 = { frame = global.go_frames^84 }
+go_piece_85 = { frame = global.go_frames^85 }
+go_piece_86 = { frame = global.go_frames^86 }
+go_piece_87 = { frame = global.go_frames^87 }
+go_piece_88 = { frame = global.go_frames^88 }
+go_piece_89 = { frame = global.go_frames^89 }
+go_piece_90 = { frame = global.go_frames^90 }
+go_piece_91 = { frame = global.go_frames^91 }
+go_piece_92 = { frame = global.go_frames^92 }
+go_piece_93 = { frame = global.go_frames^93 }
+go_piece_94 = { frame = global.go_frames^94 }
+go_piece_95 = { frame = global.go_frames^95 }
+go_piece_96 = { frame = global.go_frames^96 }
+go_piece_97 = { frame = global.go_frames^97 }
+go_piece_98 = { frame = global.go_frames^98 }
+go_piece_99 = { frame = global.go_frames^99 }
+go_piece_100 = { frame = global.go_frames^100 }
+go_piece_101 = { frame = global.go_frames^101 }
+go_piece_102 = { frame = global.go_frames^102 }
+go_piece_103 = { frame = global.go_frames^103 }
+go_piece_104 = { frame = global.go_frames^104 }
+go_piece_105 = { frame = global.go_frames^105 }
+go_piece_106 = { frame = global.go_frames^106 }
+go_piece_107 = { frame = global.go_frames^107 }
+go_piece_108 = { frame = global.go_frames^108 }
+go_piece_109 = { frame = global.go_frames^109 }
+go_piece_110 = { frame = global.go_frames^110 }
+go_piece_111 = { frame = global.go_frames^111 }
+go_piece_112 = { frame = global.go_frames^112 }
+go_piece_113 = { frame = global.go_frames^113 }
+go_piece_114 = { frame = global.go_frames^114 }
+go_piece_115 = { frame = global.go_frames^115 }
+go_piece_116 = { frame = global.go_frames^116 }
+go_piece_117 = { frame = global.go_frames^117 }
+go_piece_118 = { frame = global.go_frames^118 }
+go_piece_119 = { frame = global.go_frames^119 }
+go_piece_120 = { frame = global.go_frames^120 }
+go_piece_121 = { frame = global.go_frames^121 }
+go_piece_122 = { frame = global.go_frames^122 }
+go_piece_123 = { frame = global.go_frames^123 }
+go_piece_124 = { frame = global.go_frames^124 }
+go_piece_125 = { frame = global.go_frames^125 }
+go_piece_126 = { frame = global.go_frames^126 }
+go_piece_127 = { frame = global.go_frames^127 }
+go_piece_128 = { frame = global.go_frames^128 }
+go_piece_129 = { frame = global.go_frames^129 }
+go_piece_130 = { frame = global.go_frames^130 }
+go_piece_131 = { frame = global.go_frames^131 }
+go_piece_132 = { frame = global.go_frames^132 }
+go_piece_133 = { frame = global.go_frames^133 }
+go_piece_134 = { frame = global.go_frames^134 }
+go_piece_135 = { frame = global.go_frames^135 }
+go_piece_136 = { frame = global.go_frames^136 }
+go_piece_137 = { frame = global.go_frames^137 }
+go_piece_138 = { frame = global.go_frames^138 }
+go_piece_139 = { frame = global.go_frames^139 }
+go_piece_140 = { frame = global.go_frames^140 }
+go_piece_141 = { frame = global.go_frames^141 }
+go_piece_142 = { frame = global.go_frames^142 }
+go_piece_143 = { frame = global.go_frames^143 }
+go_piece_144 = { frame = global.go_frames^144 }
+go_piece_145 = { frame = global.go_frames^145 }
+go_piece_146 = { frame = global.go_frames^146 }
+go_piece_147 = { frame = global.go_frames^147 }
+go_piece_148 = { frame = global.go_frames^148 }
+go_piece_149 = { frame = global.go_frames^149 }
+go_piece_150 = { frame = global.go_frames^150 }
+go_piece_151 = { frame = global.go_frames^151 }
+go_piece_152 = { frame = global.go_frames^152 }
+go_piece_153 = { frame = global.go_frames^153 }
+go_piece_154 = { frame = global.go_frames^154 }
+go_piece_155 = { frame = global.go_frames^155 }
+go_piece_156 = { frame = global.go_frames^156 }
+go_piece_157 = { frame = global.go_frames^157 }
+go_piece_158 = { frame = global.go_frames^158 }
+go_piece_159 = { frame = global.go_frames^159 }
+go_piece_160 = { frame = global.go_frames^160 }
+go_piece_161 = { frame = global.go_frames^161 }
+go_piece_162 = { frame = global.go_frames^162 }
+go_piece_163 = { frame = global.go_frames^163 }
+go_piece_164 = { frame = global.go_frames^164 }
+go_piece_165 = { frame = global.go_frames^165 }
+go_piece_166 = { frame = global.go_frames^166 }
+go_piece_167 = { frame = global.go_frames^167 }
+go_piece_168 = { frame = global.go_frames^168 }
+go_piece_169 = { frame = global.go_frames^169 }
+go_piece_170 = { frame = global.go_frames^170 }
+go_piece_171 = { frame = global.go_frames^171 }
+go_piece_172 = { frame = global.go_frames^172 }
+go_piece_173 = { frame = global.go_frames^173 }
+go_piece_174 = { frame = global.go_frames^174 }
+go_piece_175 = { frame = global.go_frames^175 }
+go_piece_176 = { frame = global.go_frames^176 }
+go_piece_177 = { frame = global.go_frames^177 }
+go_piece_178 = { frame = global.go_frames^178 }
+go_piece_179 = { frame = global.go_frames^179 }
+go_piece_180 = { frame = global.go_frames^180 }
+go_piece_181 = { frame = global.go_frames^181 }
+go_piece_182 = { frame = global.go_frames^182 }
+go_piece_183 = { frame = global.go_frames^183 }
+go_piece_184 = { frame = global.go_frames^184 }
+go_piece_185 = { frame = global.go_frames^185 }
+go_piece_186 = { frame = global.go_frames^186 }
+go_piece_187 = { frame = global.go_frames^187 }
+go_piece_188 = { frame = global.go_frames^188 }
+go_piece_189 = { frame = global.go_frames^189 }
+go_piece_190 = { frame = global.go_frames^190 }
+go_piece_191 = { frame = global.go_frames^191 }
+go_piece_192 = { frame = global.go_frames^192 }
+go_piece_193 = { frame = global.go_frames^193 }
+go_piece_194 = { frame = global.go_frames^194 }
+go_piece_195 = { frame = global.go_frames^195 }
+go_piece_196 = { frame = global.go_frames^196 }
+go_piece_197 = { frame = global.go_frames^197 }
+go_piece_198 = { frame = global.go_frames^198 }
+go_piece_199 = { frame = global.go_frames^199 }
+go_piece_200 = { frame = global.go_frames^200 }
+go_piece_201 = { frame = global.go_frames^201 }
+go_piece_202 = { frame = global.go_frames^202 }
+go_piece_203 = { frame = global.go_frames^203 }
+go_piece_204 = { frame = global.go_frames^204 }
+go_piece_205 = { frame = global.go_frames^205 }
+go_piece_206 = { frame = global.go_frames^206 }
+go_piece_207 = { frame = global.go_frames^207 }
+go_piece_208 = { frame = global.go_frames^208 }
+go_piece_209 = { frame = global.go_frames^209 }
+go_piece_210 = { frame = global.go_frames^210 }
+go_piece_211 = { frame = global.go_frames^211 }
+go_piece_212 = { frame = global.go_frames^212 }
+go_piece_213 = { frame = global.go_frames^213 }
+go_piece_214 = { frame = global.go_frames^214 }
+go_piece_215 = { frame = global.go_frames^215 }
+go_piece_216 = { frame = global.go_frames^216 }
+go_piece_217 = { frame = global.go_frames^217 }
+go_piece_218 = { frame = global.go_frames^218 }
+go_piece_219 = { frame = global.go_frames^219 }
+go_piece_220 = { frame = global.go_frames^220 }
+go_piece_221 = { frame = global.go_frames^221 }
+go_piece_222 = { frame = global.go_frames^222 }
+go_piece_223 = { frame = global.go_frames^223 }
+go_piece_224 = { frame = global.go_frames^224 }
+go_piece_225 = { frame = global.go_frames^225 }
+go_piece_226 = { frame = global.go_frames^226 }
+go_piece_227 = { frame = global.go_frames^227 }
+go_piece_228 = { frame = global.go_frames^228 }
+go_piece_229 = { frame = global.go_frames^229 }
+go_piece_230 = { frame = global.go_frames^230 }
+go_piece_231 = { frame = global.go_frames^231 }
+go_piece_232 = { frame = global.go_frames^232 }
+go_piece_233 = { frame = global.go_frames^233 }
+go_piece_234 = { frame = global.go_frames^234 }
+go_piece_235 = { frame = global.go_frames^235 }
+go_piece_236 = { frame = global.go_frames^236 }
+go_piece_237 = { frame = global.go_frames^237 }
+go_piece_238 = { frame = global.go_frames^238 }
+go_piece_239 = { frame = global.go_frames^239 }
+go_piece_240 = { frame = global.go_frames^240 }
+go_piece_241 = { frame = global.go_frames^241 }
+go_piece_242 = { frame = global.go_frames^242 }
+go_piece_243 = { frame = global.go_frames^243 }
+go_piece_244 = { frame = global.go_frames^244 }
+go_piece_245 = { frame = global.go_frames^245 }
+go_piece_246 = { frame = global.go_frames^246 }
+go_piece_247 = { frame = global.go_frames^247 }
+go_piece_248 = { frame = global.go_frames^248 }
+go_piece_249 = { frame = global.go_frames^249 }
+go_piece_250 = { frame = global.go_frames^250 }
+go_piece_251 = { frame = global.go_frames^251 }
+go_piece_252 = { frame = global.go_frames^252 }
+go_piece_253 = { frame = global.go_frames^253 }
+go_piece_254 = { frame = global.go_frames^254 }
+go_piece_255 = { frame = global.go_frames^255 }
+go_piece_256 = { frame = global.go_frames^256 }
+go_piece_257 = { frame = global.go_frames^257 }
+go_piece_258 = { frame = global.go_frames^258 }
+go_piece_259 = { frame = global.go_frames^259 }
+go_piece_260 = { frame = global.go_frames^260 }
+go_piece_261 = { frame = global.go_frames^261 }
+go_piece_262 = { frame = global.go_frames^262 }
+go_piece_263 = { frame = global.go_frames^263 }
+go_piece_264 = { frame = global.go_frames^264 }
+go_piece_265 = { frame = global.go_frames^265 }
+go_piece_266 = { frame = global.go_frames^266 }
+go_piece_267 = { frame = global.go_frames^267 }
+go_piece_268 = { frame = global.go_frames^268 }
+go_piece_269 = { frame = global.go_frames^269 }
+go_piece_270 = { frame = global.go_frames^270 }
+go_piece_271 = { frame = global.go_frames^271 }
+go_piece_272 = { frame = global.go_frames^272 }
+go_piece_273 = { frame = global.go_frames^273 }
+go_piece_274 = { frame = global.go_frames^274 }
+go_piece_275 = { frame = global.go_frames^275 }
+go_piece_276 = { frame = global.go_frames^276 }
+go_piece_277 = { frame = global.go_frames^277 }
+go_piece_278 = { frame = global.go_frames^278 }
+go_piece_279 = { frame = global.go_frames^279 }
+go_piece_280 = { frame = global.go_frames^280 }
+go_piece_281 = { frame = global.go_frames^281 }
+go_piece_282 = { frame = global.go_frames^282 }
+go_piece_283 = { frame = global.go_frames^283 }
+go_piece_284 = { frame = global.go_frames^284 }
+go_piece_285 = { frame = global.go_frames^285 }
+go_piece_286 = { frame = global.go_frames^286 }
+go_piece_287 = { frame = global.go_frames^287 }
+go_piece_288 = { frame = global.go_frames^288 }
+go_piece_289 = { frame = global.go_frames^289 }
+go_piece_290 = { frame = global.go_frames^290 }
+go_piece_291 = { frame = global.go_frames^291 }
+go_piece_292 = { frame = global.go_frames^292 }
+go_piece_293 = { frame = global.go_frames^293 }
+go_piece_294 = { frame = global.go_frames^294 }
+go_piece_295 = { frame = global.go_frames^295 }
+go_piece_296 = { frame = global.go_frames^296 }
+go_piece_297 = { frame = global.go_frames^297 }
+go_piece_298 = { frame = global.go_frames^298 }
+go_piece_299 = { frame = global.go_frames^299 }
+go_piece_300 = { frame = global.go_frames^300 }
+go_piece_301 = { frame = global.go_frames^301 }
+go_piece_302 = { frame = global.go_frames^302 }
+go_piece_303 = { frame = global.go_frames^303 }
+go_piece_304 = { frame = global.go_frames^304 }
+go_piece_305 = { frame = global.go_frames^305 }
+go_piece_306 = { frame = global.go_frames^306 }
+go_piece_307 = { frame = global.go_frames^307 }
+go_piece_308 = { frame = global.go_frames^308 }
+go_piece_309 = { frame = global.go_frames^309 }
+go_piece_310 = { frame = global.go_frames^310 }
+go_piece_311 = { frame = global.go_frames^311 }
+go_piece_312 = { frame = global.go_frames^312 }
+go_piece_313 = { frame = global.go_frames^313 }
+go_piece_314 = { frame = global.go_frames^314 }
+go_piece_315 = { frame = global.go_frames^315 }
+go_piece_316 = { frame = global.go_frames^316 }
+go_piece_317 = { frame = global.go_frames^317 }
+go_piece_318 = { frame = global.go_frames^318 }
+go_piece_319 = { frame = global.go_frames^319 }
+go_piece_320 = { frame = global.go_frames^320 }
+go_piece_321 = { frame = global.go_frames^321 }
+go_piece_322 = { frame = global.go_frames^322 }
+go_piece_323 = { frame = global.go_frames^323 }
+go_piece_324 = { frame = global.go_frames^324 }
+go_piece_325 = { frame = global.go_frames^325 }
+go_piece_326 = { frame = global.go_frames^326 }
+go_piece_327 = { frame = global.go_frames^327 }
+go_piece_328 = { frame = global.go_frames^328 }
+go_piece_329 = { frame = global.go_frames^329 }
+go_piece_330 = { frame = global.go_frames^330 }
+go_piece_331 = { frame = global.go_frames^331 }
+go_piece_332 = { frame = global.go_frames^332 }
+go_piece_333 = { frame = global.go_frames^333 }
+go_piece_334 = { frame = global.go_frames^334 }
+go_piece_335 = { frame = global.go_frames^335 }
+go_piece_336 = { frame = global.go_frames^336 }
+go_piece_337 = { frame = global.go_frames^337 }
+go_piece_338 = { frame = global.go_frames^338 }
+go_piece_339 = { frame = global.go_frames^339 }
+go_piece_340 = { frame = global.go_frames^340 }
+go_piece_341 = { frame = global.go_frames^341 }
+go_piece_342 = { frame = global.go_frames^342 }
+go_piece_343 = { frame = global.go_frames^343 }
+go_piece_344 = { frame = global.go_frames^344 }
+go_piece_345 = { frame = global.go_frames^345 }
+go_piece_346 = { frame = global.go_frames^346 }
+go_piece_347 = { frame = global.go_frames^347 }
+go_piece_348 = { frame = global.go_frames^348 }
+go_piece_349 = { frame = global.go_frames^349 }
+go_piece_350 = { frame = global.go_frames^350 }
+go_piece_351 = { frame = global.go_frames^351 }
+go_piece_352 = { frame = global.go_frames^352 }
+go_piece_353 = { frame = global.go_frames^353 }
+go_piece_354 = { frame = global.go_frames^354 }
+go_piece_355 = { frame = global.go_frames^355 }
+go_piece_356 = { frame = global.go_frames^356 }
+go_piece_357 = { frame = global.go_frames^357 }
+go_piece_358 = { frame = global.go_frames^358 }
+go_piece_359 = { frame = global.go_frames^359 }
+go_piece_360 = { frame = global.go_frames^360 }
+ }
+ }
+}

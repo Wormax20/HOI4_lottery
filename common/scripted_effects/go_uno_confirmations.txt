@@ -1,0 +1,23 @@
+go_end_match = {
+    if = { limit = { go_is_player_trigger = yes  NOT = { has_country_flag = go_confirmation_pending } }
+        set_variable = { go_confirmation_id = global.go_match_id }
+        set_country_flag = go_confirmation_pending
+        country_event = { id = go.1 }
+    }
+}
+
+go_resign = {
+    if = { limit = { go_is_player_trigger = yes OR = { check_variable = { global.go_status = 2 } check_variable = { global.go_status = 3 } } NOT = { has_country_flag = go_confirmation_pending } }
+        set_variable = { go_confirmation_id = global.go_match_id }
+        set_country_flag = go_confirmation_pending
+        country_event = { id = go.2 }
+    }
+}
+
+uno_end_match = {
+    if = { limit = { uno_is_player_trigger = yes  NOT = { has_country_flag = uno_confirmation_pending } }
+        set_variable = { uno_confirmation_id = global.uno_match_id }
+        set_country_flag = uno_confirmation_pending
+        country_event = { id = chess_uno.1 }
+    }
+}

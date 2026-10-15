@@ -1,0 +1,135 @@
+defined_text = {
+    name = GetGoWhiteName
+    text = { trigger = { check_variable = { global.go_mode = 1 } } localization_key = GO_WHITE_AI_NAME }
+    text = { trigger = { always = yes } localization_key = GO_WHITE_COUNTRY_NAME }
+}
+
+defined_text = {
+    name = GetGoStatus
+    text = { trigger = { check_variable = { global.go_status = 0 } } localization_key = BG_IDLE }
+    text = { trigger = { check_variable = { global.go_status = 1 } } localization_key = GO_WAIT }
+    text = { trigger = { check_variable = { global.go_status = 3 } } localization_key = GO_SCORING }
+    text = { trigger = { check_variable = { global.go_status = 4 } } localization_key = GO_BLACK_WIN }
+    text = { trigger = { check_variable = { global.go_status = 5 } } localization_key = GO_WHITE_WIN }
+    text = { trigger = { check_variable = { global.go_turn = 1 } } localization_key = GO_BLACK_TURN }
+    text = { trigger = { always = yes } localization_key = GO_WHITE_TURN }
+}
+
+defined_text = {
+    name = GetGoRole
+    text = { trigger = { has_country_flag = go_black_player } localization_key = GO_ROLE_BLACK }
+    text = { trigger = { has_country_flag = go_white_player } localization_key = GO_ROLE_WHITE }
+    text = { trigger = { always = yes } localization_key = BG_SPECTATOR }
+}
+
+defined_text = {
+    name = GetGoError
+    text = { trigger = { check_variable = { go_error = 1 } } localization_key = GO_ERROR_SUICIDE }
+    text = { trigger = { check_variable = { go_error = 2 } } localization_key = GO_ERROR_KO }
+    text = { trigger = { check_variable = { go_error = 3 } } localization_key = GO_ERROR_OCCUPIED }
+    text = { trigger = { always = yes } localization_key = GO_ERROR_NONE }
+}
+
+defined_text = {
+    name = GetUnoStatus
+    text = { trigger = { check_variable = { global.uno_status = 3 } check_variable = { global.uno_winner_is_ai = 1 } } localization_key = UNO_AI_ROUND_END }
+    text = { trigger = { check_variable = { global.uno_status = 4 } check_variable = { global.uno_winner_is_ai = 1 } } localization_key = UNO_AI_MATCH_END }
+    text = { trigger = { check_variable = { global.uno_status = 0 } } localization_key = UNO_IDLE }
+    text = { trigger = { check_variable = { global.uno_status = 1 } } localization_key = UNO_LOBBY }
+    text = { trigger = { check_variable = { global.uno_status = 3 } } localization_key = UNO_ROUND_END }
+    text = { trigger = { check_variable = { global.uno_status = 4 } } localization_key = UNO_MATCH_END }
+    text = { trigger = { check_variable = { global.uno_turn_is_ai = 1 } } localization_key = UNO_AI_TURN }
+    text = { trigger = { always = yes } localization_key = UNO_TURN }
+}
+
+defined_text = {
+    name = GetUnoHelp
+    text = { trigger = { check_variable = { global.uno_status = 0 } } localization_key = UNO_IDLE_HELP }
+    text = { trigger = { check_variable = { global.uno_status = 1 } } localization_key = UNO_LOBBY_HELP }
+    text = { trigger = { check_variable = { global.uno_status > 2 } } localization_key = UNO_ROUND_HELP }
+    text = { trigger = { uno_has_ai_turn_trigger = yes } localization_key = UNO_AI_HELP }
+    text = { trigger = { check_variable = { global.uno_phase = 1 } } localization_key = UNO_DRAW_HELP }
+    text = { trigger = { check_variable = { global.uno_phase = 2 } } localization_key = UNO_COLOUR_HELP }
+    text = { trigger = { check_variable = { global.uno_phase = 3 } } localization_key = UNO_FOUR_HELP }
+    text = { trigger = { check_variable = { global.uno_phase = 4 } } localization_key = UNO_COLOUR_HELP }
+    text = { trigger = { always = yes } localization_key = UNO_PLAY_HELP }
+}
+
+defined_text = {
+    name = GetUnoColour
+    text = { trigger = { check_variable = { global.uno_colour = 0 } } localization_key = UNO_RED }
+    text = { trigger = { check_variable = { global.uno_colour = 1 } } localization_key = UNO_YELLOW }
+    text = { trigger = { check_variable = { global.uno_colour = 2 } } localization_key = UNO_GREEN }
+    text = { trigger = { check_variable = { global.uno_colour = 3 } } localization_key = UNO_BLUE }
+    text = { trigger = { always = yes } localization_key = UNO_NO_COLOUR }
+}
+
+defined_text = {
+    name = GetUnoInfo
+    text = { trigger = { check_variable = { uno_error = 1 } } localization_key = UNO_ERROR_MATCH }
+    text = { trigger = { check_variable = { global.uno_challenge_result = 1 } } localization_key = UNO_CHALLENGE_WON }
+    text = { trigger = { check_variable = { global.uno_challenge_result = 2 } } localization_key = UNO_CHALLENGE_LOST }
+    text = { trigger = { check_variable = { global.uno_catch > -1 } } localization_key = UNO_CAUGHT }
+    text = { trigger = { check_variable = { global.uno_direction = -1 } } localization_key = UNO_DIRECTION_REVERSE }
+    text = { trigger = { always = yes } localization_key = UNO_DIRECTION_FORWARD }
+}
+
+defined_text = {
+    name = GetUnoSeat0
+    text = { trigger = { check_variable = { global.uno_bots^0 = 1 } } localization_key = UNO_AI_SEAT_0 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_0 }
+}
+
+defined_text = {
+    name = GetUnoSeat1
+    text = { trigger = { check_variable = { global.uno_bots^1 = 1 } } localization_key = UNO_AI_SEAT_1 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_1 }
+}
+
+defined_text = {
+    name = GetUnoSeat2
+    text = { trigger = { check_variable = { global.uno_bots^2 = 1 } } localization_key = UNO_AI_SEAT_2 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_2 }
+}
+
+defined_text = {
+    name = GetUnoSeat3
+    text = { trigger = { check_variable = { global.uno_bots^3 = 1 } } localization_key = UNO_AI_SEAT_3 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_3 }
+}
+
+defined_text = {
+    name = GetUnoSeat4
+    text = { trigger = { check_variable = { global.uno_bots^4 = 1 } } localization_key = UNO_AI_SEAT_4 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_4 }
+}
+
+defined_text = {
+    name = GetUnoSeat5
+    text = { trigger = { check_variable = { global.uno_bots^5 = 1 } } localization_key = UNO_AI_SEAT_5 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_5 }
+}
+
+defined_text = {
+    name = GetUnoSeat6
+    text = { trigger = { check_variable = { global.uno_bots^6 = 1 } } localization_key = UNO_AI_SEAT_6 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_6 }
+}
+
+defined_text = {
+    name = GetUnoSeat7
+    text = { trigger = { check_variable = { global.uno_bots^7 = 1 } } localization_key = UNO_AI_SEAT_7 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_7 }
+}
+
+defined_text = {
+    name = GetUnoSeat8
+    text = { trigger = { check_variable = { global.uno_bots^8 = 1 } } localization_key = UNO_AI_SEAT_8 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_8 }
+}
+
+defined_text = {
+    name = GetUnoSeat9
+    text = { trigger = { check_variable = { global.uno_bots^9 = 1 } } localization_key = UNO_AI_SEAT_9 }
+    text = { trigger = { always = yes } localization_key = UNO_COUNTRY_SEAT_9 }
+}

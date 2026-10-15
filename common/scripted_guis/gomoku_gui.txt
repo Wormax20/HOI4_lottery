@@ -4,11 +4,14 @@ scripted_gui = {
 		window_name = "gomoku_window"
 		ai_enabled = { always = no }
 		dirty = global.board_games_revision
-		visible = { has_country_flag = gomoku_window_open }
+		visible = { has_country_flag = gomoku_window_open NOT = { has_country_flag = board_games_rules_open } }
 		effects = {
+			gomoku_rules_button_click = { gomoku_open_rules = yes }
 			gomoku_nav_chess_click = { chess_open_window = yes }
 			gomoku_nav_gomoku_click = { gomoku_open_window = yes }
 			gomoku_nav_xiangqi_click = { xiangqi_open_window = yes }
+			gomoku_nav_go_click = { go_open_window = yes }
+			gomoku_nav_uno_click = { uno_open_window = yes }
 			gomoku_close_click = { gomoku_close_window = yes }
 			gomoku_square_0_click = { set_temp_variable = { gomoku_square = 0 } gomoku_square_click = yes }
 			gomoku_square_1_click = { set_temp_variable = { gomoku_square = 1 } gomoku_square_click = yes }
@@ -247,6 +250,10 @@ scripted_gui = {
 			gomoku_nav_chess_click_enabled = { always = yes }
 			gomoku_nav_gomoku_click_enabled = { always = no }
 			gomoku_nav_xiangqi_click_enabled = { always = yes }
+			gomoku_nav_go_click_enabled = { always = yes }
+			gomoku_nav_uno_click_enabled = { always = yes }
+			gomoku_first_flag_visible = { always = yes check_variable = { var = global.gomoku_status value = 0 compare = greater_than } }
+			gomoku_second_flag_visible = { always = yes check_variable = { global.gomoku_mode = 1 } check_variable = { var = global.gomoku_status value = 1 compare = greater_than } }
 			gomoku_first_name_visible = { always = yes }
 			gomoku_second_name_visible = { always = yes }
 			gomoku_file_0_visible = { always = yes }
@@ -1191,6 +1198,8 @@ scripted_gui = {
 			gomoku_end_click_enabled = { gomoku_is_player_trigger = yes check_variable = { var = global.gomoku_status value = 0 compare = greater_than } }
 		}
 		properties = {
+			gomoku_first_flag = { image = "[?global.gomoku_first_country.GetFlag]" }
+			gomoku_second_flag = { image = "[?global.gomoku_second_country.GetFlag]" }
 			gomoku_piece_0 = { frame = global.gomoku_frames^0 }
 			gomoku_piece_1 = { frame = global.gomoku_frames^1 }
 			gomoku_piece_2 = { frame = global.gomoku_frames^2 }

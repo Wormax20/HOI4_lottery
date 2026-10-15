@@ -1,0 +1,13 @@
+add_namespace = go
+
+country_event = {
+    id = go.1 title = CHESS_END_TITLE desc = CHESS_END_DESC is_triggered_only = yes
+    option = { name = CHESS_END_CANCEL clear_variable = go_confirmation_id clr_country_flag = go_confirmation_pending ai_chance = { factor = 100 } }
+    option = { name = CHESS_END_CONFIRM hidden_effect = { go_confirm_end_match = yes } ai_chance = { factor = 0 } }
+}
+
+country_event = {
+    id = go.2 title = CHESS_RESIGN_TITLE desc = CHESS_RESIGN_DESC is_triggered_only = yes
+    option = { name = CHESS_END_CANCEL clear_variable = go_confirmation_id clr_country_flag = go_confirmation_pending ai_chance = { factor = 100 } }
+    option = { name = CHESS_RESIGN_CONFIRM hidden_effect = { go_confirm_resign = yes } ai_chance = { factor = 0 } }
+}
