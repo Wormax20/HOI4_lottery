@@ -20,118 +20,59 @@ uno_remove_ai = {
         }
     }
 }
-# Count only the acting computer's colours. No opponent hand or deck inspection.
+# Pick the first remaining ordinary colour; no hand histogram or opponent inspection.
 uno_ai_colours = {
-    clear_temp_array = uno_ai_colours
-    resize_temp_array = { array = uno_ai_colours size = 4 value = 0 }
-    clear_temp_array = uno_ai_ranks
-    resize_temp_array = { array = uno_ai_ranks size = 13 value = 0 }
-    set_temp_variable = { uno_ai_wilds = 0 }
+    set_temp_variable = { uno_ai_colour = 0 }
+    set_temp_variable = { uno_ai_colour_found = 0 }
     set_temp_variable = { uno_ai_slot = uno_actor_seat }
     multiply_temp_variable = { uno_ai_slot = 108 }
-    for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_ai_i
+    for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_ai_i break = uno_ai_colour_found
         set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
         if = { limit = { check_variable = { uno_card < 52 } }
             uno_decode = yes
-            add_to_temp_variable = { uno_ai_colours^uno_card_colour = 1 }
-            add_to_temp_variable = { uno_ai_ranks^uno_rank = 1 }
+            set_temp_variable = { uno_ai_colour = uno_card_colour }
+            set_temp_variable = { uno_ai_colour_found = 1 }
         }
-        else = { add_to_temp_variable = { uno_ai_wilds = 1 } }
         add_to_temp_variable = { uno_ai_slot = 1 }
-    }
-    set_temp_variable = { uno_ai_colour = 0 }
-    set_temp_variable = { uno_ai_colour_count = -1 }
-    for_loop_effect = { start = 0 end = 4 value = uno_ai_c
-        if = { limit = { check_variable = { uno_ai_colours^uno_ai_c > uno_ai_colour_count } }
-            set_temp_variable = { uno_ai_colour = uno_ai_c }
-            set_temp_variable = { uno_ai_colour_count = uno_ai_colours^uno_ai_c }
-        }
     }
 }
+# First matching ordinary card; hold a wild as fallback. No scored hand scan.
+# A +4 is legal here only after checking every ordinary card for a match.
 uno_ai_pick_card = {
-    uno_ai_colours = yes
     set_temp_variable = { uno_ai_best = -1 }
-    set_temp_variable = { uno_ai_best_score = -10000 }
-    set_temp_variable = { uno_ai_next = uno_actor_seat }
-    add_to_temp_variable = { uno_ai_next = global.uno_direction }
-    add_to_temp_variable = { uno_ai_next = global.uno_players^num }
-    modulo_temp_variable = { uno_ai_next = global.uno_players^num }
-    set_temp_variable = { uno_ai_previous = uno_actor_seat }
-    subtract_from_temp_variable = { uno_ai_previous = global.uno_direction }
-    add_to_temp_variable = { uno_ai_previous = global.uno_players^num }
-    modulo_temp_variable = { uno_ai_previous = global.uno_players^num }
+    set_temp_variable = { uno_ai_wild = -1 }
+    set_temp_variable = { uno_ai_found = 0 }
+    set_temp_variable = { uno_ai_start = 0 }
+    set_temp_variable = { uno_ai_end = global.uno_counts^uno_actor_seat }
+    if = { limit = { check_variable = { global.uno_phase = 1 } }
+        set_temp_variable = { uno_ai_start = global.uno_drawn_index }
+        set_temp_variable = { uno_ai_end = uno_ai_start }
+        add_to_temp_variable = { uno_ai_end = 1 }
+    }
     set_temp_variable = { uno_ai_slot = uno_actor_seat }
     multiply_temp_variable = { uno_ai_slot = 108 }
-    for_loop_effect = { start = 0 end = global.uno_counts^uno_actor_seat value = uno_ai_i
-        if = { limit = { OR = { check_variable = { global.uno_phase = 0 }
-            check_variable = { uno_ai_i = global.uno_drawn_index } } }
-            set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
+    add_to_temp_variable = { uno_ai_slot = uno_ai_start }
+    for_loop_effect = { start = uno_ai_start end = uno_ai_end value = uno_ai_i break = uno_ai_found
+        set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
+        if = { limit = { check_variable = { uno_card < 52 } }
             uno_check_match = yes
-            if = { limit = { check_variable = { uno_matches = 1 } }
-                set_temp_variable = { uno_ai_score = uno_rank }
-                if = { limit = { check_variable = { uno_card < 52 } }
-                    set_temp_variable = { uno_ai_bonus = uno_ai_colours^uno_card_colour }
-                    multiply_temp_variable = { uno_ai_bonus = 4 }
-                    add_to_temp_variable = { uno_ai_score = uno_ai_bonus }
-                    # Keep useful colour/rank connections without searching a tree.
-                    set_temp_variable = { uno_ai_bonus = uno_ai_ranks^uno_rank }
-                    multiply_temp_variable = { uno_ai_bonus = 6 }
-                    add_to_temp_variable = { uno_ai_score = uno_ai_bonus }
-                    if = { limit = { check_variable = { uno_rank > 9 } }
-                        add_to_temp_variable = { uno_ai_score = 15 }
-                        if = { limit = { check_variable = { global.uno_players^num = 2 } }
-                            add_to_temp_variable = { uno_ai_score = 55 }
-                        }
-                        else_if = { limit = { check_variable = { uno_rank = 11 } }
-                            # Reverse sends play to the previous seat, not the next.
-                            if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
-                                add_to_temp_variable = { uno_ai_score = 40 }
-                            }
-                            if = { limit = { check_variable = { global.uno_counts^uno_ai_previous < 3 } }
-                                subtract_from_temp_variable = { uno_ai_score = 65 }
-                            }
-                        }
-                        else_if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
-                            add_to_temp_variable = { uno_ai_score = 80 }
-                        }
-                    }
-                }
-                else = {
-                    # Preserve flexible wilds while ordinary matches remain.
-                    set_temp_variable = { uno_ai_score = -5 }
-                    # Reduce a 50-point liability when the next seat can go out.
-                    if = { limit = { check_variable = { global.uno_counts^uno_ai_next = 1 } }
-                        add_to_temp_variable = { uno_ai_score = 45 }
-                    }
-                    if = { limit = { check_variable = { uno_card = 53 } }
-                        set_temp_variable = { uno_ai_old_colour = global.uno_colour }
-                        if = { limit = { check_variable = { uno_ai_colours^uno_ai_old_colour > 0 } }
-                            set_temp_variable = { uno_ai_score = -10000 }
-                        }
-                        else_if = { limit = { check_variable = { global.uno_counts^uno_ai_next < 3 } }
-                            add_to_temp_variable = { uno_ai_score = 50 }
-                        }
-                    }
-                }
-                # In multiplayer, keep drawn skip/reverse cards to prevent
-                # recycling them between computers forever. With two seats,
-                # play one only when another held card can follow it.
-                if = { limit = { check_variable = { global.uno_phase = 1 }
-                    check_variable = { uno_card < 52 }
-                    OR = { check_variable = { uno_rank = 10 } check_variable = { uno_rank = 11 } }
-                    OR = { check_variable = { global.uno_players^num > 2 }
-                        AND = { check_variable = { uno_ai_colours^uno_card_colour = 1 }
-                            check_variable = { uno_ai_ranks^uno_rank = 1 }
-                            check_variable = { uno_ai_wilds = 0 } } } }
-                    set_temp_variable = { uno_ai_score = -10000 }
-                }
-                if = { limit = { check_variable = { uno_ai_score > uno_ai_best_score } }
-                    set_temp_variable = { uno_ai_best = uno_ai_i }
-                    set_temp_variable = { uno_ai_best_score = uno_ai_score }
-                }
+            # Keep drawn skip/reverse cards to avoid computer-only recycling.
+            if = { limit = { check_variable = { uno_matches = 1 }
+                NOT = { AND = { check_variable = { global.uno_phase = 1 }
+                    OR = { check_variable = { uno_rank = 10 } check_variable = { uno_rank = 11 } } } } }
+                set_temp_variable = { uno_ai_best = uno_ai_i }
+                set_temp_variable = { uno_ai_found = 1 }
             }
         }
+        else_if = { limit = { check_variable = { uno_ai_wild = -1 }
+            OR = { check_variable = { global.uno_phase = 0 } check_variable = { uno_card = 52 } } }
+            # A freshly drawn +4 is kept; older cards may still match its colour.
+            set_temp_variable = { uno_ai_wild = uno_ai_i }
+        }
         add_to_temp_variable = { uno_ai_slot = 1 }
+    }
+    if = { limit = { check_variable = { uno_ai_best = -1 } }
+        set_temp_variable = { uno_ai_best = uno_ai_wild }
     }
 }
 uno_ai_play_or_keep = {
@@ -180,17 +121,18 @@ uno_ai_turn = {
         }
     }
 }
-# Continue until a human must act or the round ends.
+# At most two AI responses per call; unfinished chains resume in one game hour.
 # All refresh/sound work is done once by the caller, outside the response chain.
 uno_ai_run = {
     set_temp_variable = { uno_ai_steps = 0 }
     if = { limit = { uno_has_ai_turn_trigger = yes }
         set_temp_variable = { uno_ai_saved_error = uno_error }
-        while_loop_effect = { limit = { uno_has_ai_turn_trigger = yes }
+        while_loop_effect = { limit = { uno_has_ai_turn_trigger = yes check_variable = { uno_ai_steps < 2 } }
             uno_ai_turn = yes
             add_to_temp_variable = { uno_ai_steps = 1 }
         }
         set_variable = { uno_error = uno_ai_saved_error }
+        uno_ai_schedule = yes
     }
 }
 # Keep a single queued event, including across a cleared/replaced table. Do not
@@ -216,5 +158,14 @@ uno_ai_dispatch = {
             uno_update_display = yes
         }
         else = { uno_ai_schedule = yes }
+    }
+}
+
+# Seated humans can advance a pending batch while the simulation is paused.
+uno_ai_continue = {
+    if = { limit = { uno_is_player_trigger = yes uno_has_ai_turn_trigger = yes }
+        uno_ai_run = yes
+        uno_sound = yes
+        uno_update_display = yes
     }
 }

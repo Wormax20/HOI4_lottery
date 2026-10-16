@@ -34,6 +34,7 @@ uno_add_ai_click = { uno_add_ai = yes }
 uno_remove_ai_click = { uno_remove_ai = yes }
 uno_draw_click = { uno_draw = yes }
 uno_keep_click = { uno_keep = yes }
+uno_continue_ai_click = { uno_ai_continue = yes }
 uno_say_click = { uno_say = yes }
 uno_catch_click = { uno_catch = yes }
 uno_challenge_click = { set_temp_variable = { uno_challenge = 1 } uno_resolve_four = yes }
@@ -168,6 +169,8 @@ uno_draw_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_
 uno_draw_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
 uno_keep_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_ai_turn_trigger = yes } }
 uno_keep_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }
+uno_continue_ai_visible = { uno_has_ai_turn_trigger = yes }
+uno_continue_ai_click_enabled = { uno_is_player_trigger = yes uno_has_ai_turn_trigger = yes }
 uno_say_visible = { check_variable = { global.uno_status = 2 } }
 uno_say_click_enabled = { uno_is_player_trigger = yes check_variable = { global.uno_status = 2 } OR = { check_variable = { global.uno_catch = uno_seat } AND = { uno_can_play_trigger = yes check_variable = { global.uno_counts^uno_seat = 2 } } } }
 uno_catch_visible = { check_variable = { global.uno_status = 2 } }
