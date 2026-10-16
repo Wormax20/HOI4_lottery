@@ -6,7 +6,7 @@
 		
 		modifier = {
 			add = 50
-			tag = CHI
+			tag = TWN
 		}
 	}
 
@@ -24,7 +24,7 @@
 	focus = {
 		id = CHT_focus_china_Southeastern
 		icon = GFX_focus_CHI_southern_naval_logistics
-		cost = 10
+		cost = 5
 		x = 20
 		y = 0
 		
@@ -32,23 +32,8 @@
 			is_ai = no
 		}
 		completion_reward = { 
-			add_political_power = 150
-			add_equipment_to_stockpile = {
-				type = convoy_1
-				amount = 500
-			}
-			add_offsite_building = {
-				type = industrial_complex
-				level = 5
-			}
-			add_offsite_building = {
-				type = arms_factory
-				level = 2
-			}
-			add_offsite_building = {
-                type = dockyard
-                level = 3
-            }
+			add_political_power = 300
+
 			hidden_effect = {
 				set_country_flag = CHT_focus_china_Southeastern_Has
 				add_opinion_modifier = {
@@ -63,7 +48,7 @@
 				}
 				country_event = {
 					id = ChinaTaiwan_event.102
-					days = 1
+					days = 2
 				}
 				country_event = {
 					id = ChinaTaiwan_event.100 

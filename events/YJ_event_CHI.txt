@@ -300,12 +300,14 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_CHI_event.105.a
-		set_country_flag = become_TWN
 
-		create_dynamic_country = {
-			original_tag = CHI
-			save_event_target_as = ChinaTaiwan
-			set_cosmetic_tag = TWN
+		TWN = {
+			set_stability = 0.3
+			set_war_support = 0.3
+
+			set_capital = {
+				state = 524
+			}
 			transfer_state = 524
 			transfer_state = 1086
 			transfer_state = 1087
@@ -314,141 +316,92 @@ country_event = {
 			transfer_state = 1090
 			transfer_state = 1091
 			transfer_state = 1092
-			load_focus_tree = CHT_focus_china_Southeastern_focustree
-			set_capital = {
-				state = 524
-			}
+
 			add_victory_points = {
 				province = 7186
 				value = 15
 			}
-			set_politics = {
-				ruling_party = neutrality
-				last_election = "1936.1.1"
-				election_frequency = 48
-				elections_allowed = no
-			}
-			set_popularities = {
-				democratic = 20
-				fascism = 8
-				communism = 2
-				neutrality = 70
-			}
-			CHI = {
-				set_nationality = {
-					target_country = PREV
-					character = Cht_chiang_kai_shek
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Chiang_Ching_kuo
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Yen_Chia_kan
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Hu_Shih
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Tai_Li
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Yin_Chung_jung
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Chen_Cheng
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Sun_Li_jen
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Chen_Chi_liang
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Kao_Chih_hang
-				}
-				set_nationality = {
-					target_country = PREV
-					character = Cht_Chou_Chih_jou
-				}
-				set_nationality = {
-					target_country = PREV
-					character = CHI_hu_zongnan
-				}
-				set_nationality = {
-					target_country = PREV
-					character = CHI_hsueh_yueh
-				}
-			}
-			add_country_leader_role = {
-				character = Cht_chiang_kai_shek
-				country_leader = {
-					ideology = despotism
-					traits={ Cht_Generalissimo }
-					expire="1965.1.1.1"
-					id=-1
-				}
-				promote_leader = yes 
-			}
-			add_ideas = CHT_The_Mainlands_Failure
-			add_ideas = CHT_Finance
-			add_ideas = CHT_Three_Principles_of_the_People
-			add_dynamic_modifier = {
-				modifier = ChinaTaiwan_Army
-			}
-			set_variable = {ChinaTaiwan_Army_army_attack_factor = -0.25}
-			set_variable = {ChinaTaiwan_Army_army_defence_factor = -0.25}
-			set_variable = {ChinaTaiwan_Army_army_org_factor = -0.25}
-			set_variable = {ChinaTaiwan_Army_army_speed_factor = -0.25}
-			set_variable = {ChinaTaiwan_Army_supply_consumption_factor = 0.25}
-			add_dynamic_modifier = {
-				modifier = ChinaTaiwan_AirForce
-			}
-			set_variable = {ChinaTaiwan_AirForce_air_attack_factor = -0.25}
-			set_variable = {ChinaTaiwan_AirForce_air_defence_factor = -0.25}
-			set_variable = {ChinaTaiwan_AirForce_air_ace_bonuses_factor = -0.25}
-			set_variable = {ChinaTaiwan_AirForce_air_range_factor = -0.25}
-			add_dynamic_modifier = {
-				modifier = ChinaTaiwan_Navy
-			}
-			set_variable = {ChinaTaiwan_Navy_naval_damage_factor = -0.25}
-			set_variable = {ChinaTaiwan_Navy_naval_defense_factor = -0.25}
-			set_variable = {ChinaTaiwan_Navy_naval_hit_chance = -0.25}
-			set_variable = {ChinaTaiwan_Navy_naval_speed_factor = -0.25}
-			set_variable = {ChinaTaiwan_Navy_navy_anti_air_attack_factor = -0.25}
-			set_variable = {ChinaTaiwan_Navy_navy_max_range_factor = -0.25}
-			add_dynamic_modifier = {
-				modifier = ChinaTaiwan_Factory
-			}
-			set_variable = {ChinaTaiwan_Factory_production_factory_max_efficiency_factor = -0.20}
-			set_variable = {ChinaTaiwan_Factory_production_factory_efficiency_gain_factor = -0.20}
-			set_variable = {ChinaTaiwan_Factory_industrial_capacity_factory = -0.20}
-			set_variable = {ChinaTaiwan_Factory_industrial_capacity_dockyard = -0.20}
-			set_variable = {ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0}
-			set_variable = {ChinaTaiwan_Factory_production_speed_arms_factory_factor = 0}
-			set_variable = {ChinaTaiwan_Factory_production_speed_dockyard_factor = 0}
 
-			add_dynamic_modifier = {
-				modifier = ChinaTaiwan_Gold
+			add_offsite_building = {
+				type = industrial_complex
+				level = 20
 			}
-			set_variable = {ChinaTaiwan_Factory_consumer_goods_expected_value = -0.15}
-			set_variable = {ChinaTaiwan_Factory_consumer_goods_factor = -0.30}
-			if = {
-				limit = { 
-					CHI = {
-						has_country_flag = become_TWN
-					}
+			add_offsite_building = {
+				type = arms_factory
+				level = 10
+			}
+			add_offsite_building = {
+				type = dockyard
+				level = 10
+			}
+
+			complete_national_focus = CHT_focus_china_Southeastern
+
+			hidden_effect = {
+				set_variable = {
+					YJ_country_limit = 30
 				}
-				change_tag_from = CHI
+				set_variable = {
+					YJ_country_cost = 50
+				}
+				add_country_leader_role = {
+					character = Cht_chiang_kai_shek
+					country_leader = {
+						ideology = despotism
+						traits={ Cht_Generalissimo }
+						expire="1965.1.1.1"
+						id=-1
+					}
+					promote_leader = yes 
+				}
+				add_ideas = CHT_The_Mainlands_Failure
+				add_ideas = CHT_Finance
+				add_ideas = CHT_Three_Principles_of_the_People
+				add_dynamic_modifier = {
+					modifier = ChinaTaiwan_Army
+				}
+				set_variable = {ChinaTaiwan_Army_army_attack_factor = -0.25}
+				set_variable = {ChinaTaiwan_Army_army_defence_factor = -0.25}
+				set_variable = {ChinaTaiwan_Army_army_org_factor = -0.25}
+				set_variable = {ChinaTaiwan_Army_army_speed_factor = -0.25}
+				set_variable = {ChinaTaiwan_Army_supply_consumption_factor = 0.25}
+				add_dynamic_modifier = {
+					modifier = ChinaTaiwan_AirForce
+				}
+				set_variable = {ChinaTaiwan_AirForce_air_attack_factor = -0.25}
+				set_variable = {ChinaTaiwan_AirForce_air_defence_factor = -0.25}
+				set_variable = {ChinaTaiwan_AirForce_air_ace_bonuses_factor = -0.25}
+				set_variable = {ChinaTaiwan_AirForce_air_range_factor = -0.25}
+				add_dynamic_modifier = {
+					modifier = ChinaTaiwan_Navy
+				}
+				set_variable = {ChinaTaiwan_Navy_naval_damage_factor = -0.25}
+				set_variable = {ChinaTaiwan_Navy_naval_defense_factor = -0.25}
+				set_variable = {ChinaTaiwan_Navy_naval_hit_chance = -0.25}
+				set_variable = {ChinaTaiwan_Navy_naval_speed_factor = -0.25}
+				set_variable = {ChinaTaiwan_Navy_navy_anti_air_attack_factor = -0.25}
+				set_variable = {ChinaTaiwan_Navy_navy_max_range_factor = -0.25}
+				add_dynamic_modifier = {
+					modifier = ChinaTaiwan_Factory
+				}
+				set_variable = {ChinaTaiwan_Factory_production_factory_max_efficiency_factor = -0.20}
+				set_variable = {ChinaTaiwan_Factory_production_factory_efficiency_gain_factor = -0.20}
+				set_variable = {ChinaTaiwan_Factory_industrial_capacity_factory = -0.20}
+				set_variable = {ChinaTaiwan_Factory_industrial_capacity_dockyard = -0.20}
+				set_variable = {ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0}
+				set_variable = {ChinaTaiwan_Factory_production_speed_arms_factory_factor = 0}
+				set_variable = {ChinaTaiwan_Factory_production_speed_dockyard_factor = 0}
+
+				add_dynamic_modifier = {
+					modifier = ChinaTaiwan_Gold
+				}
+				set_variable = {ChinaTaiwan_Factory_consumer_goods_expected_value = -0.15}
+				set_variable = {ChinaTaiwan_Factory_consumer_goods_factor = -0.30}
 			}
+
+			set_country_flag = YJ_axis
+			set_cosmetic_tag = CHI
+			change_tag_from = CHI
 		}
 		ai_chance = {
 			factor = 100

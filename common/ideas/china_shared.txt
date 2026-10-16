@@ -1614,31 +1614,5 @@ ideas = {
 			
 			traits = { refinery_concern }
 		}
-
-		idea_Cht_thai_rice_company = {
-			picture = SIA_thai_rice_company
-			allowed = {
-				original_tag = CHI
-			}
-			visible = {
-				always = yes
-			}
-			available = {
-				owner = { controls_state = 524 }
-				has_country_flag = rice_company_on
-			}
-			cost = 25
-
-			traits = { food_distributor }
-			modifier = {
-				production_speed_buildings_factor = 0.10
-				local_building_slots = 2
-				consumer_goods_factor = 0.10
-			}
-
-			research_bonus = {
-				industry = 0.15
-			}
-		}
 	}
 }

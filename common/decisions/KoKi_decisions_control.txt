@@ -279,7 +279,7 @@ KoKi_YJ_decisions_categories = {
 		priority = 99999
 	}
 
-		KoKi_YJ_decisions_pp = {
+	KoKi_YJ_decisions_pp = {
 		icon = GFX_decision_generic_form_nation
 		allowed = {
 			always = yes
@@ -303,7 +303,6 @@ KoKi_YJ_decisions_categories = {
 					}
 				}
 			}
-
 		}
 		visible = {
 			NOT = { has_country_flag = DGL_pp_lottery_pending }
@@ -316,7 +315,6 @@ KoKi_YJ_decisions_categories = {
 			hidden_effect = {
 				DGL_pp_lottery_start_effect = yes
 		    }
-
 		}
 		cancel_trigger = {
 		}

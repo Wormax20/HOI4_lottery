@@ -484,7 +484,7 @@ ITA_savoia_marchetti_organization = {
 	allowed = {	
 		OR = {
 			tag = ITA 
-			original_tag = CHI
+			tag = TWN
 		}
 	}
 	
@@ -493,11 +493,8 @@ ITA_savoia_marchetti_organization = {
 			FROM = {
 				controls_state = 159 #LOMBARDIA
 			}
-			
-			AND = {
-				FROM = {
-					has_completed_focus = CHT_focus_Assistance_from_Italian_Instructors
-				}
+			FROM = {
+				has_completed_focus = CHT_focus_Assistance_from_Italian_Instructors
 			}
 		}
 	}

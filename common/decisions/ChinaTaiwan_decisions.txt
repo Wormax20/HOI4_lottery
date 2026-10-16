@@ -1,7 +1,7 @@
 ChinaTaiwan_discipline = { 
 	ChinaTaiwan_Economic_Collapse = {
 		activation = {
-			original_tag = CHI
+			tag = TWN
 			has_completed_focus = CHT_focus_china_Southeastern
 			NOT = {
 				has_country_flag = ChinaTaiwan_Economic_Collapse_Over
@@ -26,7 +26,7 @@ ChinaTaiwan_discipline = {
 	}
 	ChinaTaiwan_Navy_Fix = {
 		visible = {
-			original_tag = CHI
+			tag = TWN
 			has_completed_focus = CHT_focus_Army_Dominance
 			check_variable = {
 				ChinaTaiwan_Navy_Fix_count = 5
@@ -34,7 +34,7 @@ ChinaTaiwan_discipline = {
 			}
 		}
 		available = {
-			original_tag = CHI
+			tag = TWN
 			has_completed_focus = CHT_focus_Army_Dominance
 			check_variable = {
 				ChinaTaiwan_Navy_Fix_count = 5
@@ -77,7 +77,7 @@ ChinaTaiwan_discipline = {
 	}
 	ChinaTaiwan_Army_Fix = {
 		visible = {
-			original_tag = CHI
+			tag = TWN
 			has_completed_focus = CHT_focus_Naval_Dominance
 			check_variable = {
 				ChinaTaiwan_Army_Fix_count = 5
@@ -85,7 +85,7 @@ ChinaTaiwan_discipline = {
 			}
 		}
 		available = {
-			original_tag = CHI
+			tag = TWN
 			has_completed_focus = CHT_focus_Naval_Dominance
 			check_variable = {
 				ChinaTaiwan_Army_Fix_count = 5

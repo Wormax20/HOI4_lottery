@@ -10,7 +10,7 @@ ideas = {
 			}
 			modifier = {
 				political_power_gain = -0.10
-				weekly_manpower = -300
+				weekly_manpower = -100
 				stability_factor = -0.10
 				war_support_factor = -0.10
 			}
@@ -43,7 +43,7 @@ ideas = {
 				always = yes
 			}
 			modifier = {
-				conscription = 0.05
+				conscription = 0.10
 				conscription_factor = 0.25
 				production_speed_arms_factory_factor = 0.15
 				production_speed_industrial_complex_factor = -0.10
@@ -185,6 +185,7 @@ ideas = {
 				always = yes
 			}
 			modifier = {
+				weekly_manpower = 3000
 				army_core_attack_factor = 0.10
 				army_core_defence_factor = 0.10
 			}
@@ -199,6 +200,7 @@ ideas = {
 				always = yes
 			}
 			modifier = {
+				monthly_population = 0.50
 				production_speed_buildings_factor = 0.20
 				production_factory_efficiency_gain_factor = 0.20
 			}
@@ -299,6 +301,32 @@ ideas = {
 				air_close_air_support_org_damage_factor = 0.10
 				air_cas_efficiency = 0.10
 				air_night_penalty = -0.10
+			}
+		}
+	}
+	industrial_concern = {
+		idea_Cht_thai_rice_company = {
+			picture = SIA_thai_rice_company
+			allowed = {
+				tag = TWN
+			}
+			visible = {
+				always = yes
+			}
+			available = {
+				has_country_flag = rice_company_on
+			}
+			cost = 25
+
+			traits = { food_distributor }
+			modifier = {
+				local_resources_bread_factor = 0.20
+				production_speed_buildings_factor = 0.10
+				local_building_slots = 2
+				consumer_goods_factor = 0.10
+			}
+			research_bonus = {
+				industry = 0.15
 			}
 		}
 	}
