@@ -1,233 +1,83 @@
-# Lightweight White AI. Analyze each existing group once; rank empty points,
-# then try at most four candidates through the original complete move validator.
-# No tree search, timers, automatic GUI clicks or persistent analysis arrays.
-go_ai_groups = {
-    go_copy_board = yes
-    clear_temp_array = go_ai_group_id
-    resize_temp_array = { array = go_ai_group_id size = 361 value = -1 }
-    clear_temp_array = go_ai_lib_counts
-    resize_temp_array = { array = go_ai_lib_counts size = 361 value = 0 }
-    clear_temp_array = go_ai_lib_first
-    resize_temp_array = { array = go_ai_lib_first size = 361 value = -1 }
-    clear_temp_array = go_ai_lib_second
-    resize_temp_array = { array = go_ai_lib_second size = 361 value = -1 }
-    clear_temp_array = go_ai_lib_seen
-    resize_temp_array = { array = go_ai_lib_seen size = 361 value = 0 }
-    clear_temp_array = go_ai_capture
-    resize_temp_array = { array = go_ai_capture size = 361 value = 0 }
-    clear_temp_array = go_ai_rescue
-    resize_temp_array = { array = go_ai_rescue size = 361 value = 0 }
-    clear_temp_array = go_ai_pressure
-    resize_temp_array = { array = go_ai_pressure size = 361 value = 0 }
-    for_loop_effect = { start = 0 end = 361 value = go_ai_seed
-        if = { limit = { NOT = { check_variable = { go_work^go_ai_seed = 0 } }
-            check_variable = { go_ai_group_id^go_ai_seed = -1 } }
-            set_temp_variable = { go_ai_stamp = go_ai_seed }
-            add_to_temp_variable = { go_ai_stamp = 1 }
-            clear_temp_array = go_ai_liberties
-            clear_temp_array = go_group_cells
-            add_to_temp_array = { go_group_cells = go_ai_seed }
-            set_temp_variable = { go_ai_group_id^go_ai_seed = go_ai_seed }
-            set_temp_variable = { go_ai_head = 0 }
-            # Collect stones and distinct liberties together, visiting each stone once.
-            while_loop_effect = { limit = { check_variable = { go_ai_head < go_group_cells^num } }
-                set_temp_variable = { go_ai_cell = go_group_cells^go_ai_head }
-                set_temp_variable = { go_node = go_ai_cell }
-                go_neighbours = yes
-                for_each_loop = { array = go_near value = go_ai_adj index = go_ai_adj_i
-                    if = { limit = { check_variable = { go_work^go_ai_adj = go_work^go_ai_seed }
-                        check_variable = { go_ai_group_id^go_ai_adj = -1 } }
-                        set_temp_variable = { go_ai_group_id^go_ai_adj = go_ai_seed }
-                        add_to_temp_array = { go_group_cells = go_ai_adj }
-                    }
-                    else_if = { limit = { check_variable = { go_work^go_ai_adj = 0 }
-                        NOT = { check_variable = { go_ai_lib_seen^go_ai_adj = go_ai_stamp } } }
-                        set_temp_variable = { go_ai_lib_seen^go_ai_adj = go_ai_stamp }
-                        add_to_temp_array = { go_ai_liberties = go_ai_adj }
-                    }
-                }
-                add_to_temp_variable = { go_ai_head = 1 }
-            }
-            set_temp_variable = { go_ai_lib_counts^go_ai_seed = go_ai_liberties^num }
-            if = { limit = { check_variable = { go_ai_liberties^num = 1 } }
-                set_temp_variable = { go_ai_lib = go_ai_liberties^0 }
-                if = { limit = { check_variable = { go_work^go_ai_seed = 1 } }
-                    add_to_temp_variable = { go_ai_capture^go_ai_lib = go_group_cells^num }
-                }
-                else = { add_to_temp_variable = { go_ai_rescue^go_ai_lib = go_group_cells^num } }
-            }
-            else_if = { limit = { check_variable = { go_ai_liberties^num = 2 } }
-                set_temp_variable = { go_ai_lib_first^go_ai_seed = go_ai_liberties^0 }
-                set_temp_variable = { go_ai_lib_second^go_ai_seed = go_ai_liberties^1 }
-                # A two-liberty attack or defence should outrank a quiet star point.
-                set_temp_variable = { go_ai_bonus = go_group_cells^num }
-                if = { limit = { check_variable = { go_ai_bonus > 6 } }
-                    set_temp_variable = { go_ai_bonus = 6 }
-                }
-                multiply_temp_variable = { go_ai_bonus = 4 }
-                add_to_temp_variable = { go_ai_bonus = 24 }
-                for_each_loop = { array = go_ai_liberties value = go_ai_lib index = go_ai_lib_i
-                    add_to_temp_variable = { go_ai_pressure^go_ai_lib = go_ai_bonus }
-                }
+# Low-work White AI: at most 24 candidates and two full legality checks.
+# Candidates: last-move neighbours, star points, then rotating empty points.
+# The original validator still enforces captures, suicide and repetition.
+go_ai_add_candidate = {
+    if = { limit = { check_variable = { go_ai_candidates^num < 24 }
+        check_variable = { global.go_board^go_ai_point = 0 }
+        check_variable = { go_ai_seen^go_ai_point = 0 } }
+        add_to_temp_array = { go_ai_candidates = go_ai_point }
+        set_temp_variable = { go_ai_seen^go_ai_point = 1 }
+    }
+}
+go_ai_candidates = {
+    clear_temp_array = go_ai_candidates
+    clear_temp_array = go_ai_seen
+    resize_temp_array = { array = go_ai_seen size = 361 value = 0 }
+    if = { limit = { check_variable = { global.go_last > -1 } }
+        set_temp_variable = { go_node = global.go_last }
+        go_neighbours = yes
+        clear_temp_array = go_ai_anchors
+        for_each_loop = { array = go_near value = go_ai_point index = go_ai_i
+            add_to_temp_array = { go_ai_anchors = go_ai_point }
+            go_ai_add_candidate = yes
+        }
+        for_each_loop = { array = go_ai_anchors value = go_node index = go_ai_anchor_i
+            go_neighbours = yes
+            for_each_loop = { array = go_near value = go_ai_point index = go_ai_i
+                go_ai_add_candidate = yes
             }
         }
     }
-}
-# Input go_ai_air_point. Only two distinct liberties are needed for safety.
-go_ai_add_air = {
-    if = { limit = { check_variable = { go_ai_air < 2 }
-        NOT = { check_variable = { go_ai_air_point = go_ai_air_first } } }
-        add_to_temp_variable = { go_ai_air = 1 }
-        set_temp_variable = { go_ai_air_first = go_ai_air_point }
+    set_temp_variable = { go_ai_point = 60 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 72 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 288 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 300 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 180 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 66 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 174 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 186 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = 294 } go_ai_add_candidate = yes
+    set_temp_variable = { go_ai_point = global.go_ply }
+    multiply_temp_variable = { go_ai_point = 37 }
+    modulo_temp_variable = { go_ai_point = 361 }
+    set_temp_variable = { go_ai_scan = 0 }
+    while_loop_effect = { limit = { check_variable = { go_ai_scan < 361 }
+        check_variable = { go_ai_candidates^num < 24 } }
+        go_ai_add_candidate = yes
+        add_to_temp_variable = { go_ai_point = 1 }
+        modulo_temp_variable = { go_ai_point = 361 }
+        add_to_temp_variable = { go_ai_scan = 1 }
     }
 }
-
 go_ai_rank = {
     clear_temp_array = go_ai_scores
-    resize_temp_array = { array = go_ai_scores size = 361 value = -1000000 }
-    clear_temp_array = go_ai_adj_seen
-    resize_temp_array = { array = go_ai_adj_seen size = 361 value = -1 }
-    for_loop_effect = { start = 0 end = 361 value = go_ai_point
-        if = { limit = { check_variable = { global.go_board^go_ai_point = 0 } }
-            set_temp_variable = { go_node = go_ai_point }
-            go_neighbours = yes
-            set_temp_variable = { go_ai_empty = 0 }
-            set_temp_variable = { go_ai_enemies = 0 }
-            set_temp_variable = { go_ai_friends = 0 }
-            set_temp_variable = { go_ai_friend_groups = 0 }
-            set_temp_variable = { go_ai_enemy_groups = 0 }
-            set_temp_variable = { go_ai_attack_escapes = 0 }
-            set_temp_variable = { go_ai_escape_first = -1 }
-            for_each_loop = { array = go_near value = go_ai_adj index = go_ai_adj_i
-                if = { limit = { check_variable = { global.go_board^go_ai_adj = 0 } }
-                    add_to_temp_variable = { go_ai_empty = 1 }
-                }
-                else_if = { limit = { check_variable = { global.go_board^go_ai_adj = 1 } }
-                    add_to_temp_variable = { go_ai_enemies = 1 }
-                    set_temp_variable = { go_ai_id = go_ai_group_id^go_ai_adj }
-                    if = { limit = { NOT = { check_variable = { go_ai_adj_seen^go_ai_id = go_ai_point } } }
-                        set_temp_variable = { go_ai_adj_seen^go_ai_id = go_ai_point }
-                        add_to_temp_variable = { go_ai_enemy_groups = 1 }
-                        # Two attacks sharing the same escape point are not a fork.
-                        if = { limit = { check_variable = { go_ai_lib_counts^go_ai_id = 2 }
-                            check_variable = { go_ai_attack_escapes < 2 } }
-                            set_temp_variable = { go_ai_other_lib = go_ai_lib_first^go_ai_id }
-                            if = { limit = { check_variable = { go_ai_other_lib = go_ai_point } }
-                                set_temp_variable = { go_ai_other_lib = go_ai_lib_second^go_ai_id }
-                            }
-                            if = { limit = { NOT = { check_variable = { go_ai_other_lib = go_ai_escape_first } } }
-                                add_to_temp_variable = { go_ai_attack_escapes = 1 }
-                                set_temp_variable = { go_ai_escape_first = go_ai_other_lib }
-                            }
-                        }
-                    }
-                }
-                else = {
-                    add_to_temp_variable = { go_ai_friends = 1 }
-                    set_temp_variable = { go_ai_id = go_ai_group_id^go_ai_adj }
-                    if = { limit = { NOT = { check_variable = { go_ai_adj_seen^go_ai_id = go_ai_point } } }
-                        set_temp_variable = { go_ai_adj_seen^go_ai_id = go_ai_point }
-                        add_to_temp_variable = { go_ai_friend_groups = 1 }
-                    }
-                }
+    resize_temp_array = { array = go_ai_scores size = 24 value = -1000 }
+    for_each_loop = { array = go_ai_candidates value = go_ai_point index = go_ai_i
+        set_temp_variable = { go_node = go_ai_point }
+        go_neighbours = yes
+        set_temp_variable = { go_ai_empty = 0 }
+        set_temp_variable = { go_ai_enemy = 0 }
+        set_temp_variable = { go_ai_friendly = 0 }
+        for_each_loop = { array = go_near value = go_ai_adj index = go_ai_adj_i
+            if = { limit = { check_variable = { global.go_board^go_ai_adj = 0 } }
+                add_to_temp_variable = { go_ai_empty = 1 }
             }
-            set_temp_variable = { go_ai_score = go_ai_capture^go_ai_point }
-            multiply_temp_variable = { go_ai_score = 120 }
-            set_temp_variable = { go_ai_bonus = go_ai_rescue^go_ai_point }
-            multiply_temp_variable = { go_ai_bonus = 100 }
-            add_to_temp_variable = { go_ai_score = go_ai_bonus }
-            add_to_temp_variable = { go_ai_score = go_ai_pressure^go_ai_point }
-            if = { limit = { check_variable = { go_ai_attack_escapes > 1 } }
-                add_to_temp_variable = { go_ai_score = 90 }
+            else_if = { limit = { check_variable = { global.go_board^go_ai_adj = 1 } }
+                add_to_temp_variable = { go_ai_enemy = 1 }
             }
-            # Quiet shape: prefer third/fourth-line space over the first two lines.
-            set_temp_variable = { go_ai_x = go_ai_point }
-            modulo_temp_variable = { go_ai_x = 19 }
-            set_temp_variable = { go_ai_y = go_ai_point }
-            subtract_from_temp_variable = { go_ai_y = go_ai_x }
-            divide_temp_variable = { go_ai_y = 19 }
-            add_to_temp_variable = { go_ai_score = 12 }
-            if = { limit = { OR = { check_variable = { go_ai_x < 2 } check_variable = { go_ai_x > 16 }
-                check_variable = { go_ai_y < 2 } check_variable = { go_ai_y > 16 } } }
-                subtract_from_temp_variable = { go_ai_score = 10 }
+            else = { add_to_temp_variable = { go_ai_friendly = 1 } }
+        }
+        # Avoid filling one's own eyes; prefer open liberties and nearby contact.
+        if = { limit = { OR = { check_variable = { go_ai_empty > 0 }
+            check_variable = { go_ai_enemy > 0 } } }
+            set_temp_variable = { go_ai_score = go_ai_empty }
+            multiply_temp_variable = { go_ai_score = 4 }
+            add_to_temp_variable = { go_ai_score = go_ai_enemy }
+            add_to_temp_variable = { go_ai_score = go_ai_friendly }
+            if = { limit = { check_variable = { go_ai_empty < 2 } }
+                subtract_from_temp_variable = { go_ai_score = 12 }
             }
-            if = { limit = { OR = { check_variable = { go_ai_x = 3 } check_variable = { go_ai_x = 15 } }
-                OR = { check_variable = { go_ai_y = 3 } check_variable = { go_ai_y = 15 } } }
-                add_to_temp_variable = { go_ai_score = 18 }
-            }
-            add_to_temp_variable = { go_ai_score = go_ai_empty }
-            add_to_temp_variable = { go_ai_score = go_ai_friends }
-            if = { limit = { check_variable = { go_ai_friend_groups > 1 } }
-                set_temp_variable = { go_ai_bonus = go_ai_friend_groups }
-                subtract_from_temp_variable = { go_ai_bonus = 1 }
-                multiply_temp_variable = { go_ai_bonus = 16 }
-                add_to_temp_variable = { go_ai_score = go_ai_bonus }
-            }
-            if = { limit = { check_variable = { go_ai_enemy_groups > 1 } }
-                add_to_temp_variable = { go_ai_score = 8 }
-                if = { limit = { check_variable = { go_ai_friends > 0 } }
-                    add_to_temp_variable = { go_ai_score = 16 }
-                }
-            }
-            # Open points already have two liberties. Only inspect the at most
-            # four neighbours again when a zero/one-stone capture needs this check.
-            set_temp_variable = { go_ai_air = 2 }
-            if = { limit = { check_variable = { go_ai_empty < 2 }
-                check_variable = { go_ai_capture^go_ai_point < 2 } }
-                set_temp_variable = { go_ai_air = 0 }
-                set_temp_variable = { go_ai_air_first = -1 }
-                for_each_loop = { array = go_near value = go_ai_adj index = go_ai_adj_i
-                    if = { limit = { check_variable = { global.go_board^go_ai_adj = 0 } }
-                        set_temp_variable = { go_ai_air_point = go_ai_adj }
-                        go_ai_add_air = yes
-                    }
-                    else = {
-                        set_temp_variable = { go_ai_id = go_ai_group_id^go_ai_adj }
-                        if = { limit = { check_variable = { global.go_board^go_ai_adj = -1 } }
-                            if = { limit = { check_variable = { go_ai_lib_counts^go_ai_id > 2 } }
-                                set_temp_variable = { go_ai_air = 2 }
-                            }
-                            else_if = { limit = { check_variable = { go_ai_lib_counts^go_ai_id = 2 } }
-                                set_temp_variable = { go_ai_air_point = go_ai_lib_first^go_ai_id }
-                                if = { limit = { check_variable = { go_ai_air_point = go_ai_point } }
-                                    set_temp_variable = { go_ai_air_point = go_ai_lib_second^go_ai_id }
-                                }
-                                go_ai_add_air = yes
-                            }
-                        }
-                        else_if = { limit = { check_variable = { go_ai_lib_counts^go_ai_id = 1 } }
-                            set_temp_variable = { go_ai_air_point = go_ai_adj }
-                            go_ai_add_air = yes
-                        }
-                    }
-                }
-            }
-            # With zero/one capture the capped liberty union is exact. A single
-            # capture must not leave a larger joined string open to immediate recapture.
-            # An isolated one-stone ko capture remains a candidate.
-            if = { limit = { check_variable = { go_ai_capture^go_ai_point = 1 }
-                check_variable = { go_ai_friends > 0 } check_variable = { go_ai_air < 2 } }
-                set_temp_variable = { go_ai_score = -1000000 }
-            }
-            if = { limit = { check_variable = { go_ai_capture^go_ai_point = 0 }
-                OR = {
-                    check_variable = { go_ai_air < 2 }
-                    AND = { check_variable = { go_ai_empty = 0 } check_variable = { go_ai_enemies = 0 }
-                        OR = { check_variable = { go_ai_friend_groups < 2 }
-                            AND = { check_variable = { go_ai_pressure^go_ai_point = 0 }
-                                check_variable = { go_ai_rescue^go_ai_point = 0 } }
-                        }
-                    }
-                } }
-                set_temp_variable = { go_ai_score = -1000000 }
-            }
-            # Settle urgent one/two-liberty tactics before accepting a human pass.
-            if = { limit = { check_variable = { global.go_passes = 1 }
-                check_variable = { go_ai_capture^go_ai_point = 0 } check_variable = { go_ai_rescue^go_ai_point = 0 }
-                check_variable = { go_ai_pressure^go_ai_point = 0 } }
-                set_temp_variable = { go_ai_score = -1000000 }
-            }
-            set_temp_variable = { go_ai_scores^go_ai_point = go_ai_score }
+            set_temp_variable = { go_ai_scores^go_ai_i = go_ai_score }
         }
     }
 }
@@ -236,30 +86,31 @@ go_ai_respond = {
         check_variable = { global.go_status = 2 } check_variable = { global.go_turn = -1 } }
         set_temp_variable = { go_ai_saved_error = go_error }
         set_temp_variable = { go_ai_saved_ok = go_move_ok }
-        go_ai_groups = yes
-        go_ai_rank = yes
         set_temp_variable = { go_ai_attempts = 0 }
         set_temp_variable = { go_ai_done = 0 }
-        while_loop_effect = { limit = { check_variable = { go_ai_attempts < 4 } check_variable = { go_ai_done = 0 } }
-            set_temp_variable = { go_ai_best = -1 }
-            set_temp_variable = { go_ai_best_score = -999999 }
-            for_loop_effect = { start = 0 end = 361 value = go_ai_pick
-                if = { limit = { check_variable = { go_ai_scores^go_ai_pick > go_ai_best_score } }
-                    set_temp_variable = { go_ai_best = go_ai_pick }
-                    set_temp_variable = { go_ai_best_score = go_ai_scores^go_ai_pick }
+        if = { limit = { check_variable = { global.go_passes = 0 } }
+            go_ai_candidates = yes
+            go_ai_rank = yes
+            while_loop_effect = { limit = { check_variable = { go_ai_attempts < 2 }
+                check_variable = { go_ai_done = 0 } }
+                set_temp_variable = { go_ai_best = -1 }
+                set_temp_variable = { go_ai_score = -1000 }
+                for_loop_effect = { start = 0 end = go_ai_candidates^num value = go_ai_i
+                    if = { limit = { check_variable = { go_ai_scores^go_ai_i > go_ai_score } }
+                        set_temp_variable = { go_ai_score = go_ai_scores^go_ai_i }
+                        set_temp_variable = { go_ai_best = go_ai_i }
+                    }
                 }
+                if = { limit = { check_variable = { go_ai_best > -1 } }
+                    set_temp_variable = { go_square = go_ai_candidates^go_ai_best }
+                    go_try_move = yes
+                    if = { limit = { check_variable = { go_move_ok = 1 } }
+                        set_temp_variable = { go_ai_done = 1 }
+                    }
+                    else = { set_temp_variable = { go_ai_scores^go_ai_best = -1000 } }
+                }
+                add_to_temp_variable = { go_ai_attempts = 1 }
             }
-            if = { limit = { check_variable = { go_ai_best > -1 } }
-                set_temp_variable = { go_square = go_ai_best }
-                go_try_move = yes
-                if = { limit = { check_variable = { go_move_ok = 1 } } set_temp_variable = { go_ai_done = 1 } }
-                else = { set_temp_variable = { go_ai_scores^go_ai_best = -1000000 } }
-            }
-            else = {
-                go_apply_pass = yes
-                set_temp_variable = { go_ai_done = 1 }
-            }
-            add_to_temp_variable = { go_ai_attempts = 1 }
         }
         if = { limit = { check_variable = { go_ai_done = 0 } } go_apply_pass = yes }
         set_variable = { go_error = go_ai_saved_error }
