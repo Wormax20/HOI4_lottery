@@ -164,7 +164,7 @@
 	focus = {
 		id = CHT_focus_Suspend_Constitutional_Government
 		icon = GFX_focus_CHI_reject_the_nine_powers
-		cost = 10
+		cost = 5
 		x = 0
 		y = 6
 		available = {
@@ -203,7 +203,7 @@
 	focus = {
 		id = CHT_focus_Chinese_Cultural_Renaissance_Movement
 		icon = GFX_goal_generic_national_unity
-		cost = 10
+		cost = 5
 		x = 2
 		y = 7
 		available = {
@@ -992,13 +992,25 @@
 	focus = {
 		id = CHT_focus_Commit_to_Economic_Recovery
 		icon = GFX_goal_generic_demand_territory
-		cost = 5
+		cost = 10
 		x = -5
 		y = 5
+		cancelable = no
 		available = {
 			is_ai = no
 			NOT = {
 				has_country_flag = ChinaTaiwan_Economic_Collapse_Over
+			}
+		}
+		select_effect = {
+			if = {
+				limit = {
+					has_active_mission = ChinaTaiwan_Economic_Collapse
+				}
+				add_days_mission_timeout  = {
+					mission = ChinaTaiwan_Economic_Collapse
+					days = 35
+				}
 			}
 		}
 		relative_position_id = CHT_focus_china_Southeastern
@@ -1007,6 +1019,7 @@
 		}
 		completion_reward = { 
 			add_political_power = -100
+			custom_effect_tooltip = TWN_delay_35_days_tt
 			custom_effect_tooltip = ChinaTaiwan_Gold_tt
 			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
 			add_to_variable = {
@@ -1436,8 +1449,20 @@
 		cost = 10
 		x = -6
 		y = 7
+		cancelable = no
 		available = {
 			is_ai = no
+		}
+		select_effect = {
+			if = {
+				limit = {
+					has_active_mission = ChinaTaiwan_Economic_Collapse
+				}
+				add_days_mission_timeout  = {
+					mission = ChinaTaiwan_Economic_Collapse
+					days = 35
+				}
+			}
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
@@ -1445,6 +1470,7 @@
 			focus = CHT_focus_Support_the_Arms_Industry
 		}
 		completion_reward = { 
+			custom_effect_tooltip = TWN_delay_35_days_tt
 			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
 			custom_effect_tooltip = ChinaTaiwan_Factory_tt
 			custom_effect_tooltip = ChinaTaiwan_Gold_tt
@@ -1772,6 +1798,7 @@
 		cost = 10
 		x = -6
 		y = 10
+		cancelable = no
 		available = {
 			is_ai = no
 		}

@@ -22,6 +22,8 @@ ideas = {
 				war_support_weekly = 0.005
 				consumer_goods_factor = -0.20
 				consumer_goods_expected_value = -0.10
+				production_speed_buildings_factor = 0.20
+				global_building_slots_factor = 0.20
 				local_resources_factor = 0.20
 				min_export = -0.20
 			}
@@ -43,12 +45,16 @@ ideas = {
 
 			modifier = {
 				custom_modifier_tooltip = YJ_CAN_2_ideas_tt
-				political_power_factor = 0.10
-				production_factory_max_efficiency_factor = 0.05
-				industrial_capacity_factory = 0.05
-				land_night_attack = 0.1
-				max_planning = 0.1
-				special_forces_min = 480
+				military_industrial_organization_funds_gain = 0.50
+				production_factory_max_efficiency_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.10
+				conscription = 0.10
+				land_reinforce_rate = 0.05
+				land_night_attack = 0.10
+				naval_invasion_plan_cap = 6
+				naval_invasion_prep_days = -30
+				naval_invasion_penalty = -0.3
+				naval_invasion_division_cap = 5
 			}
 			equipment_bonus = {
 				armor = {
@@ -91,7 +97,8 @@ ideas = {
 			equipment_bonus = {
 				medium_plane_fighter_airframe = {
 					instant = yes
-					build_cost_ic = -0.25
+					build_cost_ic = -0.20
+					air_defence = 0.10
 				}
 			}
 		}
@@ -115,10 +122,11 @@ ideas = {
 				production_factory_max_efficiency_factor = 0.10
 				production_factory_start_efficiency_factor = 0.10
 				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
 			}
 			equipment_bonus = {
 				armor = {
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				amphibious_mechanized_equipment = {
@@ -131,31 +139,19 @@ ideas = {
 				}
 				small_plane_airframe = {
 					instant = yes
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 				}
 				small_plane_cas_airframe = {
 					instant = yes
-					build_cost_ic = -0.05
-				}
-				cv_small_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 				}
 				medium_plane_airframe = {
 					instant = yes
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 				}
-				medium_plane_scout_plane_airframe = {
+				convoy = {
 					instant = yes
-					build_cost_ic = -0.05
-				}
-				large_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				large_plane_maritime_patrol_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
+					build_cost_ic = -0.25
 				}
 			}
 		}
@@ -205,23 +201,7 @@ ideas = {
 					instant = yes
 					build_cost_ic = -0.03
 				}
-				cv_small_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.03
-				}
 				medium_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.03
-				}
-				medium_plane_scout_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.03
-				}
-				large_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.03
-				}
-				large_plane_maritime_patrol_plane_airframe = {
 					instant = yes
 					build_cost_ic = -0.03
 				}

@@ -10,17 +10,17 @@ country_event = {
 
 	option = {
 		if = {
-                limit = {
-                    is_subject = yes
-                }
-                ENG = {
-                    set_autonomy = {
-                        target=CAN
-                        autonomy_state = autonomy_free
-                        end_civil_wars = yes
-                    }
+            limit = {
+                is_subject = yes
+            }
+            ENG = {
+                set_autonomy = {
+                    target=CAN
+                    autonomy_state = autonomy_free
+                    end_civil_wars = yes
                 }
             }
+        }
 		transfer_state = 332
 		transfer_state = 331
 		add_research_slot = 2
@@ -48,10 +48,17 @@ country_event = {
 			uses = 3
 			category = cat_mechanized_equipment
 		}
+		mio:ENG_vauxhall_organization = {
+			add_mio_size = 6
+		}
+		mio:USA_detroit_arsenal_organization = {
+			add_mio_size = 6
+		}
 		set_technology = {
-				ENG_marines_tech = 1
-				mtg_tank_landing_craft = 1
-				popup = yes
+			marines = 1
+			ENG_marines_tech = 1
+			mtg_tank_landing_craft = 1
+			popup = yes
 		}
 		name = KoKi_YJ_CAN_event.102.a
 		add_ideas = YJ_CAN_2_ideas
