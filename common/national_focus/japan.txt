@@ -8887,17 +8887,6 @@ focus_tree = {
 		}
 
 		available = {
-			
-			OR = {
-				has_war_support > 0.79
-				surrender_progress > 0
-			}
-			any_enemy_country = {
-				ic_ratio = {
-					tag = ROOT
-					ratio > 0.3
-				}
-			}
 		}
 
 		bypass = {

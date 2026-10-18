@@ -420,10 +420,6 @@
 				tooltip = production_speed_industrial_complex_factor_tt
 			}
 			add_to_variable = {
-				ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0.10
-				tooltip = production_speed_industrial_complex_factor_tt
-			}
-			add_to_variable = {
 				ChinaTaiwan_Factory_production_factory_max_efficiency_factor = 0.05
 				tooltip = production_factory_max_efficiency_factor_tt
 			}
@@ -505,7 +501,6 @@
 		}
 		completion_reward = { 
 			add_country_leader_trait = Cht_Chairman
-			add_research_slot = 1
 		}
 	}
 	focus = {
@@ -989,7 +984,8 @@
 		prerequisite = { 
 			focus = CHT_focus_Declare_Martial_Law
 		}
-		completion_reward = { 
+		completion_reward = {
+			create_intelligence_agency = yes 
 			add_ideas = CHT_Security_and_Counterintelligence
 		}
 	}
@@ -3378,6 +3374,8 @@
 			focus = CHT_focus_Expand_Logistics_Convoys
 		}
 		completion_reward = { 
+			add_potential_special_forces_tree = yes
+			
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
 				ChinaTaiwan_Army_army_attack_factor = 0.05

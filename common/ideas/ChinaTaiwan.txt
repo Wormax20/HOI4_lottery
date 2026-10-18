@@ -65,6 +65,18 @@ ideas = {
 				stability_weekly = 0.002
 				war_support_weekly = 0.002
 			}
+			targeted_modifier = {
+				tag = JAP
+				trade_cost_for_target_factor = -0.20
+			}
+			targeted_modifier = {
+				tag = SIA
+				trade_cost_for_target_factor = -0.20
+			}
+			targeted_modifier = {
+				tag = TWN
+				trade_cost_for_target_factor = -0.20
+			}
 		}
 
 		CHT_Economic_Collapse = {
@@ -167,12 +179,13 @@ ideas = {
 			}
 			modifier = {
 				weekly_manpower = 1000
-			}
-			targeted_modifier = {
-				tag = PRC
-				attack_bonus_against = 0.10
-				defense_bonus_against = 0.10
-				breakthrough_bonus_against = 0.10
+				shore_bombardment_bonus = 0.3
+				naval_invasion_plan_cap = 12
+				naval_invasion_prep_days = -30
+				naval_invasion_penalty = -0.5
+				naval_invasion_division_cap = 10
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
 			}
 		}
 
@@ -186,8 +199,8 @@ ideas = {
 			}
 			modifier = {
 				weekly_manpower = 3000
-				army_core_attack_factor = 0.10
-				army_core_defence_factor = 0.10
+				political_power_factor = 0.15
+				political_power_gain = 0.15
 			}
 		}
 
@@ -247,7 +260,7 @@ ideas = {
 				always = yes
 			}
 			modifier = {
-				navy_visibility = -0.05
+				navy_visibility = -0.10
 				naval_torpedo_cooldown_factor = -0.10
 				naval_torpedo_hit_chance_factor = 0.10
 			}
