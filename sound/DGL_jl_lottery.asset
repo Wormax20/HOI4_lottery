@@ -1,0 +1,40 @@
+category = {
+	name = "UI"
+	soundeffects = { DGL_jl_wish_blue DGL_jl_wish_purple DGL_jl_wish_gold }
+}
+sound = {
+	name = "DGL_jl_wish_blue"
+	file = "DGL_jl_lottery/wish_blue.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_jl_wish_blue"
+	sounds = { sound = "DGL_jl_wish_blue" }
+	loop = no
+	is3d = no
+	volume = 0.55
+}
+sound = {
+	name = "DGL_jl_wish_purple"
+	file = "DGL_jl_lottery/wish_purple.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_jl_wish_purple"
+	sounds = { sound = "DGL_jl_wish_purple" }
+	loop = no
+	is3d = no
+	volume = 0.55
+}
+sound = {
+	name = "DGL_jl_wish_gold"
+	file = "DGL_jl_lottery/wish_gold.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_jl_wish_gold"
+	sounds = { sound = "DGL_jl_wish_gold" }
+	loop = no
+	is3d = no
+	volume = 0.55
+}

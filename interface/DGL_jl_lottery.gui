@@ -1,0 +1,1238 @@
+guiTypes = {
+	containerWindowType = {
+		name = "DGL_jl_lottery"
+		position = { x = -704 y = 110 }
+		size = { width = 680 height = 472 }
+		orientation = UPPER_RIGHT
+		moveable = yes
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_DGL_jl_panel"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 20 y = 16 }
+			font = "hoi_24header"
+			text = "DGL_jl_lottery_title"
+			maxWidth = 640
+			maxHeight = 30
+			format = center
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_1"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_1"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_1_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.1.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_2"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_2_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.2.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_3"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_3"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_3_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.3.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_4"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_4"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_4_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.4.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_5"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_5"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_5_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.5.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_6"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_6"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_6_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.6.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_7"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_7"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_7_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.7.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_8"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_8"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_8_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.8.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_9"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_9"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_9_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.9.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_10"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_10"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_10_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.10.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_11"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_11"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_11_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.11.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_12"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_12"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_12_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.12.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_13"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_13"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_13_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.13.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_14"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_14"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_14_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.14.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_15"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_15"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_15_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.15.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_16"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_16"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_16_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.16.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_17"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_17"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_17_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.17.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_18"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_18"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_18_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.18.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_19"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_19"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_19_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.19.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_20"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_20"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_20_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.21.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_21"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_21"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_21_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.22.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_22"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_22"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_22_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.23.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_23"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_23"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_23_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.24.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_24"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_24"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_24_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.25.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_25"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_25"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_25_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.26.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_26"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_26"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_26_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.27.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_27"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_27"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_27_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.28.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_28"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_28"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_28_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.29.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_29"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_29"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_29_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.30.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_30"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_30"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_30_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.31.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_31"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_31"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_31_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.32.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_32"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_32"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_32_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "KoKi_YJ_JL_event.33.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_33"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_33"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_33_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.1.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_34"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_34"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_34_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.2.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_35"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_35"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_35_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.3.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_36"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_36"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_36_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.4.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_37"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_37"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_37_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.5.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_38"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_38"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_38_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.6.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_39"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_39"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_39_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.7.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_40"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_40"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_40_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.8.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_41"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_41"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_41_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.9.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_42"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_42"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_42_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.10.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_43"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_43"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_43_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.11.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_44"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_44"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_44_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.12.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_45"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_45"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_45_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.13.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_46"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_46"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_46_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.14.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_47"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_47"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_47_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.15.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_48"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_48"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_48_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.16.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_49"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_49"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_49_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.17.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_50"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_50"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_50_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.18.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_51"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_51"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_51_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.19.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_52"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_52"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_52_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.20.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_53"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_53"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_53_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.21.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_54"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_54"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_54_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.22.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_55"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_55"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_55_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.23.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_56"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_56"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_56_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.24.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_57"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_57"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_57_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.25.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_58"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_58"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_58_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.26.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_59"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_59"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_59_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.27.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_60"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_60"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_60_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.28.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_61"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_61"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_61_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.29.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_62"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_62"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_62_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.30.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_63"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_63"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_63_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.31.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_64"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_64"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_64_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.32.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_65"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_65"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_65_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.33.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_66"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_66"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_66_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.34.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_67"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_67"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_67_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.35.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_68"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_68"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_68_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.36.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reward_69"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_reward_69"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reward_69_name"
+			position = { x = 340 y = 185 }
+			font = "hoi_24header"
+			text = "DOG_exe_YJ_new_JL_event.37.title"
+			maxWidth = 285
+			maxHeight = 96
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rarity_blue"
+			position = { x = 340 y = 139 }
+			font = "hoi_24header"
+			text = "DGL_jl_rarity_blue"
+			maxWidth = 285
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rarity_purple"
+			position = { x = 340 y = 139 }
+			font = "hoi_24header"
+			text = "DGL_jl_rarity_purple"
+			maxWidth = 285
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "rarity_gold"
+			position = { x = 340 y = 139 }
+			font = "hoi_24header"
+			text = "DGL_jl_rarity_gold"
+			maxWidth = 285
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_0"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_1"
+			position = { x = 100 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_2"
+			position = { x = 180 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_3"
+			position = { x = 260 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_3"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_4"
+			position = { x = 340 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_4"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_5"
+			position = { x = 420 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_5"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_6"
+			position = { x = 500 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_6"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_blue_7"
+			position = { x = 580 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_blue_0_7"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_0"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_1"
+			position = { x = 100 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_2"
+			position = { x = 180 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_3"
+			position = { x = 260 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_3"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_4"
+			position = { x = 340 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_4"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_5"
+			position = { x = 420 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_5"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_6"
+			position = { x = 500 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_6"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_purple_7"
+			position = { x = 580 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_purple_0_7"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_0"
+			position = { x = 20 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_0"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_1"
+			position = { x = 100 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_1"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_2"
+			position = { x = 180 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_2"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_3"
+			position = { x = 260 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_3"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_4"
+			position = { x = 340 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_4"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_5"
+			position = { x = 420 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_5"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_6"
+			position = { x = 500 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_6"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "wish_gold_7"
+			position = { x = 580 y = 56 }
+			spriteType = "GFX_DGL_jl_wish_gold_0_7"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "confirm"
+			position = { x = 266 y = 426 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "DGL_jl_lottery_confirm"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			pdx_tooltip = "DGL_jl_lottery_confirm_desc"
+		}
+	}
+}

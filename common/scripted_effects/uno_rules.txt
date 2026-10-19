@@ -1,4 +1,4 @@
-# Classic 108-card UNO. Codes: colour*13 + rank (0..9, skip, reverse, +2), 52 wild, 53 +4.
+# 108-card UNO with same-type penalty stacking. Codes: colour*13 + rank (0..9, skip, reverse, +2), 52 wild, 53 +4.
 # Uniform draws without replacement implement a shuffled bag using native synchronized RNG.
 uno_decode = {
     set_temp_variable = { uno_rank = uno_card }
@@ -56,6 +56,7 @@ uno_draw_to = {
     }
 }
 uno_advance = {
+    add_to_variable = { global.uno_turn_serial = 1 }
     add_to_variable = { global.uno_turn = global.uno_direction }
     add_to_variable = { global.uno_turn = global.uno_players^num }
     modulo_variable = { global.uno_turn = global.uno_players^num }
@@ -65,7 +66,15 @@ uno_advance = {
 uno_check_match = {
     uno_decode = yes
     set_temp_variable = { uno_matches = 0 }
-    if = { limit = { OR = {
+    if = { limit = { check_variable = { global.uno_phase = 5 } }
+        if = { limit = { check_variable = { uno_card < 52 } check_variable = { uno_rank = 12 } }
+            set_temp_variable = { uno_matches = 1 }
+        }
+    }
+    else_if = { limit = { check_variable = { global.uno_phase = 3 } }
+        if = { limit = { check_variable = { uno_card = 53 } } set_temp_variable = { uno_matches = 1 } }
+    }
+    else_if = { limit = { OR = {
         check_variable = { uno_card > 51 }
         check_variable = { uno_card_colour = global.uno_colour }
         AND = { check_variable = { global.uno_top < 52 } check_variable = { uno_rank = global.uno_top_rank } }
@@ -95,11 +104,21 @@ uno_score_round = {
         set_variable = { global.uno_catch = -1 }
     }
 }
+# The current player accepts the accumulated +2 debt and loses this turn.
+uno_take_penalty = {
+    set_temp_variable = { uno_recipient = global.uno_turn }
+    set_temp_variable = { uno_quantity = global.uno_penalty }
+    uno_draw_to = yes
+    set_variable = { global.uno_penalty = 0 }
+    uno_advance = yes
+    uno_score_round = yes
+}
 uno_apply_card = {
     # Colour has already been chosen when processing a wild.
     set_temp_variable = { uno_card = global.uno_top }
     uno_decode = yes
     if = { limit = { check_variable = { uno_card = 53 } }
+        add_to_variable = { global.uno_penalty = 4 }
         uno_advance = yes
         set_variable = { global.uno_phase = 3 }
     }
@@ -110,10 +129,10 @@ uno_apply_card = {
         }
         uno_advance = yes
         if = { limit = { check_variable = { global.uno_top < 52 } check_variable = { global.uno_top_rank = 12 } }
-            set_temp_variable = { uno_recipient = global.uno_turn }
-            set_temp_variable = { uno_quantity = 2 }
-            uno_draw_to = yes
-            uno_advance = yes
+            add_to_variable = { global.uno_penalty = 2 }
+            set_variable = { global.uno_phase = 5 }
+            # Emptying a hand ends stacking; settle its final penalty before scoring.
+            if = { limit = { check_variable = { global.uno_winner > -1 } } uno_take_penalty = yes }
         }
         else_if = { limit = { check_variable = { global.uno_top < 52 } check_variable = { global.uno_top_rank = 10 } }
             uno_advance = yes
@@ -125,13 +144,17 @@ uno_play_action = {
     set_variable = { uno_error = 0 }
     if = { limit = { uno_actor_can_play_trigger = yes check_variable = { uno_index > -1 }
         check_variable = { uno_index < global.uno_counts^uno_actor_seat }
-        OR = { check_variable = { global.uno_phase = 0 } check_variable = { uno_index = global.uno_drawn_index } } }
+        OR = { NOT = { check_variable = { global.uno_phase = 1 } } check_variable = { uno_index = global.uno_drawn_index } } }
         set_temp_variable = { uno_play_slot = uno_actor_seat }
         multiply_temp_variable = { uno_play_slot = 108 }
         add_to_temp_variable = { uno_play_slot = uno_index }
         set_temp_variable = { uno_card = global.uno_hands^uno_play_slot }
         uno_check_match = yes
         if = { limit = { check_variable = { uno_matches = 1 } }
+            # A pre-stacking save can have a pending +4 without a debt variable.
+            if = { limit = { check_variable = { global.uno_phase = 3 } check_variable = { global.uno_penalty < 4 } }
+                set_variable = { global.uno_penalty = 4 }
+            }
             set_temp_variable = { uno_action_done = 1 }
             set_variable = { global.uno_catch = -1 }
             set_variable = { global.uno_challenge_result = 0 }
@@ -190,7 +213,12 @@ uno_choose_colour_action = {
     }
 }
 uno_draw_action = {
-    if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
+    if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 5 } }
+        set_temp_variable = { uno_action_done = 1 }
+        set_variable = { global.uno_catch = -1 }
+        uno_take_penalty = yes
+    }
+    else_if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
         set_temp_variable = { uno_action_done = 1 }
         set_variable = { global.uno_catch = -1 }
         set_variable = { global.uno_announced = -1 }
@@ -217,7 +245,8 @@ uno_resolve_four_action = {
         set_temp_variable = { uno_action_done = 1 }
         set_variable = { global.uno_catch = -1 }
         set_temp_variable = { uno_recipient = uno_actor_seat }
-        set_temp_variable = { uno_quantity = 4 }
+        set_temp_variable = { uno_quantity = global.uno_penalty }
+        if = { limit = { check_variable = { uno_quantity < 4 } } set_temp_variable = { uno_quantity = 4 } }
         if = { limit = { check_variable = { uno_challenge = 1 } }
             if = { limit = { check_variable = { global.uno_illegal_four = 1 } }
                 set_temp_variable = { uno_recipient = global.uno_offender }
@@ -225,11 +254,12 @@ uno_resolve_four_action = {
                 set_variable = { global.uno_winner = -1 }
             }
             else = {
-                set_temp_variable = { uno_quantity = 6 }
+                add_to_temp_variable = { uno_quantity = 2 }
                 set_variable = { global.uno_challenge_result = 2 }
             }
         }
         uno_draw_to = yes
+        set_variable = { global.uno_penalty = 0 }
         set_variable = { global.uno_phase = 0 }
         if = { limit = { check_variable = { uno_recipient = uno_actor_seat } } uno_advance = yes }
         uno_score_round = yes

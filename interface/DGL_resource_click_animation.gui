@@ -20,6 +20,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 		buttonType = {
+			name = "close"
+			position = { x = 592 y = 16 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+		}
+		buttonType = {
 			name = "refresh"
 			position = { x = 224 y = 88 }
 			quadTextureSprite = "GFX_DGL_pp_lottery_idle"

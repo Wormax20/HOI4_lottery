@@ -1,0 +1,208 @@
+scripted_gui = {
+	DGL_jl_lottery = {
+		context_type = player_context
+		window_name = "DGL_jl_lottery"
+		visible = {
+			is_ai = no
+			has_country_flag = DGL_jl_lottery_pending
+		}
+		ai_enabled = { always = no }
+		triggers = {
+			confirm_click_enabled = { has_country_flag = DGL_jl_lottery_pending }
+			reward_1_visible = { check_variable = { DGL_jl_reward_id = 1 } }
+			reward_1_name_visible = { check_variable = { DGL_jl_reward_id = 1 } }
+			reward_2_visible = { check_variable = { DGL_jl_reward_id = 2 } }
+			reward_2_name_visible = { check_variable = { DGL_jl_reward_id = 2 } }
+			reward_3_visible = { check_variable = { DGL_jl_reward_id = 3 } }
+			reward_3_name_visible = { check_variable = { DGL_jl_reward_id = 3 } }
+			reward_4_visible = { check_variable = { DGL_jl_reward_id = 4 } }
+			reward_4_name_visible = { check_variable = { DGL_jl_reward_id = 4 } }
+			reward_5_visible = { check_variable = { DGL_jl_reward_id = 5 } }
+			reward_5_name_visible = { check_variable = { DGL_jl_reward_id = 5 } }
+			reward_6_visible = { check_variable = { DGL_jl_reward_id = 6 } }
+			reward_6_name_visible = { check_variable = { DGL_jl_reward_id = 6 } }
+			reward_7_visible = { check_variable = { DGL_jl_reward_id = 7 } }
+			reward_7_name_visible = { check_variable = { DGL_jl_reward_id = 7 } }
+			reward_8_visible = { check_variable = { DGL_jl_reward_id = 8 } }
+			reward_8_name_visible = { check_variable = { DGL_jl_reward_id = 8 } }
+			reward_9_visible = { check_variable = { DGL_jl_reward_id = 9 } }
+			reward_9_name_visible = { check_variable = { DGL_jl_reward_id = 9 } }
+			reward_10_visible = { check_variable = { DGL_jl_reward_id = 10 } }
+			reward_10_name_visible = { check_variable = { DGL_jl_reward_id = 10 } }
+			reward_11_visible = { check_variable = { DGL_jl_reward_id = 11 } }
+			reward_11_name_visible = { check_variable = { DGL_jl_reward_id = 11 } }
+			reward_12_visible = { check_variable = { DGL_jl_reward_id = 12 } }
+			reward_12_name_visible = { check_variable = { DGL_jl_reward_id = 12 } }
+			reward_13_visible = { check_variable = { DGL_jl_reward_id = 13 } }
+			reward_13_name_visible = { check_variable = { DGL_jl_reward_id = 13 } }
+			reward_14_visible = { check_variable = { DGL_jl_reward_id = 14 } }
+			reward_14_name_visible = { check_variable = { DGL_jl_reward_id = 14 } }
+			reward_15_visible = { check_variable = { DGL_jl_reward_id = 15 } }
+			reward_15_name_visible = { check_variable = { DGL_jl_reward_id = 15 } }
+			reward_16_visible = { check_variable = { DGL_jl_reward_id = 16 } }
+			reward_16_name_visible = { check_variable = { DGL_jl_reward_id = 16 } }
+			reward_17_visible = { check_variable = { DGL_jl_reward_id = 17 } }
+			reward_17_name_visible = { check_variable = { DGL_jl_reward_id = 17 } }
+			reward_18_visible = { check_variable = { DGL_jl_reward_id = 18 } }
+			reward_18_name_visible = { check_variable = { DGL_jl_reward_id = 18 } }
+			reward_19_visible = { check_variable = { DGL_jl_reward_id = 19 } }
+			reward_19_name_visible = { check_variable = { DGL_jl_reward_id = 19 } }
+			reward_20_visible = { check_variable = { DGL_jl_reward_id = 20 } }
+			reward_20_name_visible = { check_variable = { DGL_jl_reward_id = 20 } }
+			reward_21_visible = { check_variable = { DGL_jl_reward_id = 21 } }
+			reward_21_name_visible = { check_variable = { DGL_jl_reward_id = 21 } }
+			reward_22_visible = { check_variable = { DGL_jl_reward_id = 22 } }
+			reward_22_name_visible = { check_variable = { DGL_jl_reward_id = 22 } }
+			reward_23_visible = { check_variable = { DGL_jl_reward_id = 23 } }
+			reward_23_name_visible = { check_variable = { DGL_jl_reward_id = 23 } }
+			reward_24_visible = { check_variable = { DGL_jl_reward_id = 24 } }
+			reward_24_name_visible = { check_variable = { DGL_jl_reward_id = 24 } }
+			reward_25_visible = { check_variable = { DGL_jl_reward_id = 25 } }
+			reward_25_name_visible = { check_variable = { DGL_jl_reward_id = 25 } }
+			reward_26_visible = { check_variable = { DGL_jl_reward_id = 26 } }
+			reward_26_name_visible = { check_variable = { DGL_jl_reward_id = 26 } }
+			reward_27_visible = { check_variable = { DGL_jl_reward_id = 27 } }
+			reward_27_name_visible = { check_variable = { DGL_jl_reward_id = 27 } }
+			reward_28_visible = { check_variable = { DGL_jl_reward_id = 28 } }
+			reward_28_name_visible = { check_variable = { DGL_jl_reward_id = 28 } }
+			reward_29_visible = { check_variable = { DGL_jl_reward_id = 29 } }
+			reward_29_name_visible = { check_variable = { DGL_jl_reward_id = 29 } }
+			reward_30_visible = { check_variable = { DGL_jl_reward_id = 30 } }
+			reward_30_name_visible = { check_variable = { DGL_jl_reward_id = 30 } }
+			reward_31_visible = { check_variable = { DGL_jl_reward_id = 31 } }
+			reward_31_name_visible = { check_variable = { DGL_jl_reward_id = 31 } }
+			reward_32_visible = { check_variable = { DGL_jl_reward_id = 32 } }
+			reward_32_name_visible = { check_variable = { DGL_jl_reward_id = 32 } }
+			reward_33_visible = { check_variable = { DGL_jl_reward_id = 33 } }
+			reward_33_name_visible = { check_variable = { DGL_jl_reward_id = 33 } }
+			reward_34_visible = { check_variable = { DGL_jl_reward_id = 34 } }
+			reward_34_name_visible = { check_variable = { DGL_jl_reward_id = 34 } }
+			reward_35_visible = { check_variable = { DGL_jl_reward_id = 35 } }
+			reward_35_name_visible = { check_variable = { DGL_jl_reward_id = 35 } }
+			reward_36_visible = { check_variable = { DGL_jl_reward_id = 36 } }
+			reward_36_name_visible = { check_variable = { DGL_jl_reward_id = 36 } }
+			reward_37_visible = { check_variable = { DGL_jl_reward_id = 37 } }
+			reward_37_name_visible = { check_variable = { DGL_jl_reward_id = 37 } }
+			reward_38_visible = { check_variable = { DGL_jl_reward_id = 38 } }
+			reward_38_name_visible = { check_variable = { DGL_jl_reward_id = 38 } }
+			reward_39_visible = { check_variable = { DGL_jl_reward_id = 39 } }
+			reward_39_name_visible = { check_variable = { DGL_jl_reward_id = 39 } }
+			reward_40_visible = { check_variable = { DGL_jl_reward_id = 40 } }
+			reward_40_name_visible = { check_variable = { DGL_jl_reward_id = 40 } }
+			reward_41_visible = { check_variable = { DGL_jl_reward_id = 41 } }
+			reward_41_name_visible = { check_variable = { DGL_jl_reward_id = 41 } }
+			reward_42_visible = { check_variable = { DGL_jl_reward_id = 42 } }
+			reward_42_name_visible = { check_variable = { DGL_jl_reward_id = 42 } }
+			reward_43_visible = { check_variable = { DGL_jl_reward_id = 43 } }
+			reward_43_name_visible = { check_variable = { DGL_jl_reward_id = 43 } }
+			reward_44_visible = { check_variable = { DGL_jl_reward_id = 44 } }
+			reward_44_name_visible = { check_variable = { DGL_jl_reward_id = 44 } }
+			reward_45_visible = { check_variable = { DGL_jl_reward_id = 45 } }
+			reward_45_name_visible = { check_variable = { DGL_jl_reward_id = 45 } }
+			reward_46_visible = { check_variable = { DGL_jl_reward_id = 46 } }
+			reward_46_name_visible = { check_variable = { DGL_jl_reward_id = 46 } }
+			reward_47_visible = { check_variable = { DGL_jl_reward_id = 47 } }
+			reward_47_name_visible = { check_variable = { DGL_jl_reward_id = 47 } }
+			reward_48_visible = { check_variable = { DGL_jl_reward_id = 48 } }
+			reward_48_name_visible = { check_variable = { DGL_jl_reward_id = 48 } }
+			reward_49_visible = { check_variable = { DGL_jl_reward_id = 49 } }
+			reward_49_name_visible = { check_variable = { DGL_jl_reward_id = 49 } }
+			reward_50_visible = { check_variable = { DGL_jl_reward_id = 50 } }
+			reward_50_name_visible = { check_variable = { DGL_jl_reward_id = 50 } }
+			reward_51_visible = { check_variable = { DGL_jl_reward_id = 51 } }
+			reward_51_name_visible = { check_variable = { DGL_jl_reward_id = 51 } }
+			reward_52_visible = { check_variable = { DGL_jl_reward_id = 52 } }
+			reward_52_name_visible = { check_variable = { DGL_jl_reward_id = 52 } }
+			reward_53_visible = { check_variable = { DGL_jl_reward_id = 53 } }
+			reward_53_name_visible = { check_variable = { DGL_jl_reward_id = 53 } }
+			reward_54_visible = { check_variable = { DGL_jl_reward_id = 54 } }
+			reward_54_name_visible = { check_variable = { DGL_jl_reward_id = 54 } }
+			reward_55_visible = { check_variable = { DGL_jl_reward_id = 55 } }
+			reward_55_name_visible = { check_variable = { DGL_jl_reward_id = 55 } }
+			reward_56_visible = { check_variable = { DGL_jl_reward_id = 56 } }
+			reward_56_name_visible = { check_variable = { DGL_jl_reward_id = 56 } }
+			reward_57_visible = { check_variable = { DGL_jl_reward_id = 57 } }
+			reward_57_name_visible = { check_variable = { DGL_jl_reward_id = 57 } }
+			reward_58_visible = { check_variable = { DGL_jl_reward_id = 58 } }
+			reward_58_name_visible = { check_variable = { DGL_jl_reward_id = 58 } }
+			reward_59_visible = { check_variable = { DGL_jl_reward_id = 59 } }
+			reward_59_name_visible = { check_variable = { DGL_jl_reward_id = 59 } }
+			reward_60_visible = { check_variable = { DGL_jl_reward_id = 60 } }
+			reward_60_name_visible = { check_variable = { DGL_jl_reward_id = 60 } }
+			reward_61_visible = { check_variable = { DGL_jl_reward_id = 61 } }
+			reward_61_name_visible = { check_variable = { DGL_jl_reward_id = 61 } }
+			reward_62_visible = { check_variable = { DGL_jl_reward_id = 62 } }
+			reward_62_name_visible = { check_variable = { DGL_jl_reward_id = 62 } }
+			reward_63_visible = { check_variable = { DGL_jl_reward_id = 63 } }
+			reward_63_name_visible = { check_variable = { DGL_jl_reward_id = 63 } }
+			reward_64_visible = { check_variable = { DGL_jl_reward_id = 64 } }
+			reward_64_name_visible = { check_variable = { DGL_jl_reward_id = 64 } }
+			reward_65_visible = { check_variable = { DGL_jl_reward_id = 65 } }
+			reward_65_name_visible = { check_variable = { DGL_jl_reward_id = 65 } }
+			reward_66_visible = { check_variable = { DGL_jl_reward_id = 66 } }
+			reward_66_name_visible = { check_variable = { DGL_jl_reward_id = 66 } }
+			reward_67_visible = { check_variable = { DGL_jl_reward_id = 67 } }
+			reward_67_name_visible = { check_variable = { DGL_jl_reward_id = 67 } }
+			reward_68_visible = { check_variable = { DGL_jl_reward_id = 68 } }
+			reward_68_name_visible = { check_variable = { DGL_jl_reward_id = 68 } }
+			reward_69_visible = { check_variable = { DGL_jl_reward_id = 69 } }
+			reward_69_name_visible = { check_variable = { DGL_jl_reward_id = 69 } }
+			rarity_blue_visible = { check_variable = { DGL_jl_rarity = 1 } }
+			rarity_purple_visible = { check_variable = { DGL_jl_rarity = 2 } }
+			rarity_gold_visible = { check_variable = { DGL_jl_rarity = 3 } }
+			wish_blue_0_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_1_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_2_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_3_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_4_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_5_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_6_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_blue_7_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 1 } }
+			wish_purple_0_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_1_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_2_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_3_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_4_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_5_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_6_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_purple_7_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 2 } }
+			wish_gold_0_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_1_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_2_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_3_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_4_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_5_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_6_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+			wish_gold_7_visible = { has_country_flag = DGL_jl_lottery_pending check_variable = { DGL_jl_rarity = 3 } }
+		}
+		properties = {
+			wish_blue_0 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_0" }
+			wish_blue_1 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_1" }
+			wish_blue_2 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_2" }
+			wish_blue_3 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_3" }
+			wish_blue_4 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_4" }
+			wish_blue_5 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_5" }
+			wish_blue_6 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_6" }
+			wish_blue_7 = { image = "GFX_DGL_jl_wish_blue_[?DGL_jl_animation_bank|0]_7" }
+			wish_purple_0 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_0" }
+			wish_purple_1 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_1" }
+			wish_purple_2 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_2" }
+			wish_purple_3 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_3" }
+			wish_purple_4 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_4" }
+			wish_purple_5 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_5" }
+			wish_purple_6 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_6" }
+			wish_purple_7 = { image = "GFX_DGL_jl_wish_purple_[?DGL_jl_animation_bank|0]_7" }
+			wish_gold_0 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_0" }
+			wish_gold_1 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_1" }
+			wish_gold_2 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_2" }
+			wish_gold_3 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_3" }
+			wish_gold_4 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_4" }
+			wish_gold_5 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_5" }
+			wish_gold_6 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_6" }
+			wish_gold_7 = { image = "GFX_DGL_jl_wish_gold_[?DGL_jl_animation_bank|0]_7" }
+		}
+		effects = {
+			confirm_click = { DGL_jl_lottery_confirm_effect = yes }
+		}
+	}
+}

@@ -1,5 +1,5 @@
 # Status 0 empty, 1 lobby, 2 round active, 3 round over, 4 match over (500).
-# Phase 0 play/draw, 1 drawn-card only, 2 wild colour, 3 +4 response, 4 opening wild.
+# Phase 0 play/draw, 1 drawn-card only, 2 wild colour, 3 +4 response/stack, 4 opening wild, 5 +2 response/stack.
 uno_init = {
     clear_array = global.uno_players
     clear_array = global.uno_bots
@@ -16,12 +16,15 @@ uno_init = {
     resize_array = { array = global.uno_recent_frames size = 4 value = 1 }
     set_variable = { global.uno_status = 0 }
     set_variable = { global.uno_phase = 0 }
+    set_variable = { global.uno_penalty = 0 }
     set_variable = { global.uno_top = -1 }
     set_variable = { global.uno_top_frame = 1 }
     set_variable = { global.uno_winner = -1 }
     set_variable = { global.uno_catch = -1 }
     set_variable = { global.uno_announced = -1 }
     set_variable = { global.uno_turn = 0 }
+    set_variable = { global.uno_turn_serial = 0 }
+    set_variable = { global.uno_notified_turn = 0 }
     set_variable = { global.uno_direction = 1 }
     set_variable = { global.uno_turn_is_ai = 0 }
     set_variable = { global.uno_winner_is_ai = 0 }
@@ -36,6 +39,9 @@ uno_open_window = {
     clr_country_flag = go_window_open
     set_country_flag = uno_window_open
     if = { limit = { NOT = { has_variable = global.uno_status } } uno_init = yes }
+    if = { limit = { check_variable = { global.uno_phase = 3 } check_variable = { global.uno_penalty < 4 } }
+        set_variable = { global.uno_penalty = 4 }
+    }
     # A saved human-only table from 1.4.x gets an empty AI-seat mask.
     resize_array = { array = global.uno_bots size = 10 value = 0 }
     if = { limit = { NOT = { has_variable = uno_page } } set_variable = { uno_page = 0 } }
@@ -120,6 +126,7 @@ uno_start_round = {
         set_variable = { global.uno_winner = -1 }
         set_variable = { global.uno_catch = -1 }
         set_variable = { global.uno_challenge_result = 0 }
+        set_variable = { global.uno_penalty = 0 }
         uno_advance = yes
         if = { limit = { check_variable = { global.uno_top = 52 } }
             set_variable = { global.uno_phase = 4 }
@@ -131,10 +138,8 @@ uno_start_round = {
         }
         else_if = { limit = { check_variable = { global.uno_top_rank = 10 } } uno_advance = yes }
         else_if = { limit = { check_variable = { global.uno_top_rank = 12 } }
-            set_temp_variable = { uno_recipient = global.uno_turn }
-            set_temp_variable = { uno_quantity = 2 }
-            uno_draw_to = yes
-            uno_advance = yes
+            set_variable = { global.uno_penalty = 2 }
+            set_variable = { global.uno_phase = 5 }
         }
         for_each_loop = { array = global.uno_players value = uno_reset_country index = uno_reset_i
             if = { limit = { check_variable = { global.uno_bots^uno_reset_i = 0 } }
@@ -181,7 +186,7 @@ uno_refresh_hand = {
                 add_to_variable = { uno_frames^uno_frame_i = 2 }
                 set_variable = { uno_indices^uno_frame_i = uno_visible_i }
                 if = { limit = { uno_can_play_trigger = yes
-                    OR = { check_variable = { global.uno_phase = 0 }
+                    OR = { NOT = { check_variable = { global.uno_phase = 1 } }
                         check_variable = { uno_visible_i = global.uno_drawn_index } } }
                     set_temp_variable = { uno_card = global.uno_hands^uno_visible_slot }
                     uno_check_match = yes
@@ -226,6 +231,21 @@ uno_update_display = {
         set_variable = { global.uno_winner_is_ai = global.uno_bots^uno_winner_index }
         set_variable = { global.uno_winner_number = global.uno_winner }
         add_to_variable = { global.uno_winner_number = 1 }
+    }
+    # Notify only the final actionable turn after a move/AI batch. A serial also
+    # catches turns returning to the same seat; UI-only refreshes never replay it.
+    if = { limit = { check_variable = { global.uno_status = 2 }
+        has_variable = global.uno_turn_serial
+        NOT = { check_variable = { global.uno_notified_turn = global.uno_turn_serial } } }
+        set_variable = { global.uno_notified_turn = global.uno_turn_serial }
+        if = { limit = { check_variable = { global.uno_bots^uno_turn_index = 0 } }
+            set_temp_variable = { uno_notify_country = global.uno_turn_country }
+            var:uno_notify_country = {
+                if = { limit = { is_ai = no has_country_flag = uno_player }
+                    scoped_sound_effect = uno_your_turn
+                }
+            }
+        }
     }
     for_each_loop = { array = global.uno_players value = uno_refresh_country index = uno_refresh_i
         if = { limit = { check_variable = { global.uno_bots^uno_refresh_i = 0 } }

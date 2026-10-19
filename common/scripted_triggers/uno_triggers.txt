@@ -6,7 +6,9 @@ uno_is_turn_trigger = {
 }
 uno_can_play_trigger = {
     uno_is_turn_trigger = yes
-    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 } }
+    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 }
+        AND = { check_variable = { global.uno_winner = -1 }
+            OR = { check_variable = { global.uno_phase = 3 } check_variable = { global.uno_phase = 5 } } } }
 }
 uno_can_colour_trigger = {
     uno_is_turn_trigger = yes
@@ -24,7 +26,9 @@ uno_actor_is_turn_trigger = {
 }
 uno_actor_can_play_trigger = {
     uno_actor_is_turn_trigger = yes
-    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 } }
+    OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 1 }
+        AND = { check_variable = { global.uno_winner = -1 }
+            OR = { check_variable = { global.uno_phase = 3 } check_variable = { global.uno_phase = 5 } } } }
 }
 uno_actor_can_colour_trigger = {
     uno_actor_is_turn_trigger = yes

@@ -150,7 +150,10 @@ DGL_resource_lottery_refresh_effect = {
 			has_country_flag = DGL_resource_lottery_open
 			NOT = { has_country_flag = DGL_resource_lottery_pending }
 		}
-		set_variable_to_random = { var = YJ_rng1 min = 1 max = 100 }
-		round_variable = YJ_rng1
+		add_to_variable = { YJ_rng1 = 1 }
+		if = {
+			limit = { check_variable = { YJ_rng1 > 27 } }
+			set_variable = { YJ_rng1 = 1 }
+		}
 	}
 }

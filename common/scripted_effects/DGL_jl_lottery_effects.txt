@@ -1,0 +1,184 @@
+DGL_jl_lottery_start_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = DGL_jl_lottery_pending }
+			command_power > 24
+			check_variable = { KoKi_YJ_decisions_JL < 50 }
+			OR = {
+				NOT = { has_country_flag = YJ_pool_initialized }
+				check_variable = { YJ_event_pool^num > 0 }
+			}
+		}
+		add_command_power = -25
+		add_to_variable = { KoKi_YJ_decisions_JL = 1 }
+		YJ_JL_LJ = yes
+	}
+}
+
+DGL_jl_lottery_prepare_effect = {
+	add_to_variable = { DGL_jl_animation_bank = 1 }
+	modulo_variable = { DGL_jl_animation_bank = 2 }
+	set_variable = { DGL_jl_rarity = 1 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { DGL_jl_reward_id = 4 }
+				check_variable = { DGL_jl_reward_id = 5 }
+				check_variable = { DGL_jl_reward_id = 19 }
+				check_variable = { DGL_jl_reward_id = 34 }
+				check_variable = { DGL_jl_reward_id = 36 }
+				check_variable = { DGL_jl_reward_id = 41 }
+				check_variable = { DGL_jl_reward_id = 42 }
+				check_variable = { DGL_jl_reward_id = 43 }
+				check_variable = { DGL_jl_reward_id = 45 }
+				check_variable = { DGL_jl_reward_id = 47 }
+				check_variable = { DGL_jl_reward_id = 49 }
+				check_variable = { DGL_jl_reward_id = 54 }
+				check_variable = { DGL_jl_reward_id = 56 }
+				check_variable = { DGL_jl_reward_id = 59 }
+				check_variable = { DGL_jl_reward_id = 63 }
+				check_variable = { DGL_jl_reward_id = 64 }
+				check_variable = { DGL_jl_reward_id = 66 }
+				check_variable = { DGL_jl_reward_id = 67 }
+			}
+		}
+		set_variable = { DGL_jl_rarity = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { DGL_jl_reward_id = 1 }
+				check_variable = { DGL_jl_reward_id = 6 }
+				check_variable = { DGL_jl_reward_id = 7 }
+				check_variable = { DGL_jl_reward_id = 8 }
+				check_variable = { DGL_jl_reward_id = 10 }
+				check_variable = { DGL_jl_reward_id = 11 }
+				check_variable = { DGL_jl_reward_id = 12 }
+				check_variable = { DGL_jl_reward_id = 14 }
+				check_variable = { DGL_jl_reward_id = 17 }
+				check_variable = { DGL_jl_reward_id = 18 }
+				check_variable = { DGL_jl_reward_id = 20 }
+				check_variable = { DGL_jl_reward_id = 22 }
+				check_variable = { DGL_jl_reward_id = 23 }
+				check_variable = { DGL_jl_reward_id = 24 }
+				check_variable = { DGL_jl_reward_id = 25 }
+				check_variable = { DGL_jl_reward_id = 26 }
+				check_variable = { DGL_jl_reward_id = 28 }
+				check_variable = { DGL_jl_reward_id = 30 }
+				check_variable = { DGL_jl_reward_id = 31 }
+				check_variable = { DGL_jl_reward_id = 33 }
+				check_variable = { DGL_jl_reward_id = 35 }
+				check_variable = { DGL_jl_reward_id = 37 }
+				check_variable = { DGL_jl_reward_id = 39 }
+				check_variable = { DGL_jl_reward_id = 44 }
+				check_variable = { DGL_jl_reward_id = 46 }
+				check_variable = { DGL_jl_reward_id = 48 }
+				check_variable = { DGL_jl_reward_id = 50 }
+				check_variable = { DGL_jl_reward_id = 52 }
+				check_variable = { DGL_jl_reward_id = 55 }
+				check_variable = { DGL_jl_reward_id = 57 }
+				check_variable = { DGL_jl_reward_id = 58 }
+				check_variable = { DGL_jl_reward_id = 60 }
+				check_variable = { DGL_jl_reward_id = 62 }
+			}
+		}
+		set_variable = { DGL_jl_rarity = 2 }
+	}
+	set_country_flag = DGL_jl_lottery_pending
+	if = {
+		limit = { is_ai = yes }
+		DGL_jl_lottery_confirm_effect = yes
+	}
+	else = {
+		if = {
+			limit = { check_variable = { DGL_jl_rarity = 3 } }
+			scoped_sound_effect = DGL_jl_wish_gold
+		}
+		else_if = {
+			limit = { check_variable = { DGL_jl_rarity = 2 } }
+			scoped_sound_effect = DGL_jl_wish_purple
+		}
+		else = {
+			scoped_sound_effect = DGL_jl_wish_blue
+		}
+	}
+}
+
+DGL_jl_lottery_confirm_effect = {
+	if = {
+		limit = { has_country_flag = DGL_jl_lottery_pending }
+		clr_country_flag = DGL_jl_lottery_pending
+		if = { limit = { check_variable = { DGL_jl_reward_id = 1 } } country_event = KoKi_YJ_JL_event.1 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 2 } } country_event = KoKi_YJ_JL_event.2 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 3 } } country_event = KoKi_YJ_JL_event.3 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 4 } } country_event = KoKi_YJ_JL_event.4 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 5 } } country_event = KoKi_YJ_JL_event.5 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 6 } } country_event = KoKi_YJ_JL_event.6 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 7 } } country_event = KoKi_YJ_JL_event.7 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 8 } } country_event = KoKi_YJ_JL_event.8 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 9 } } country_event = KoKi_YJ_JL_event.9 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 10 } } country_event = KoKi_YJ_JL_event.10 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 11 } } country_event = KoKi_YJ_JL_event.11 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 12 } } country_event = KoKi_YJ_JL_event.12 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 13 } } country_event = KoKi_YJ_JL_event.13 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 14 } } country_event = KoKi_YJ_JL_event.14 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 15 } } country_event = KoKi_YJ_JL_event.15 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 16 } } country_event = KoKi_YJ_JL_event.16 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 17 } } country_event = KoKi_YJ_JL_event.17 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 18 } } country_event = KoKi_YJ_JL_event.18 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 19 } } country_event = KoKi_YJ_JL_event.19 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 20 } } country_event = KoKi_YJ_JL_event.21 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 21 } } country_event = KoKi_YJ_JL_event.22 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 22 } } country_event = KoKi_YJ_JL_event.23 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 23 } } country_event = KoKi_YJ_JL_event.24 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 24 } } country_event = KoKi_YJ_JL_event.25 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 25 } } country_event = KoKi_YJ_JL_event.26 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 26 } } country_event = KoKi_YJ_JL_event.27 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 27 } } country_event = KoKi_YJ_JL_event.28 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 28 } } country_event = KoKi_YJ_JL_event.29 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 29 } } country_event = KoKi_YJ_JL_event.30 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 30 } } country_event = KoKi_YJ_JL_event.31 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 31 } } country_event = KoKi_YJ_JL_event.32 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 32 } } country_event = KoKi_YJ_JL_event.33 }
+		
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 33 } } country_event = DOG_exe_YJ_new_JL_event.1 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 34 } } country_event = DOG_exe_YJ_new_JL_event.2 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 35 } } country_event = DOG_exe_YJ_new_JL_event.3 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 36 } } country_event = DOG_exe_YJ_new_JL_event.4 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 37 } } country_event = DOG_exe_YJ_new_JL_event.5 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 38 } } country_event = DOG_exe_YJ_new_JL_event.6 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 39 } } country_event = DOG_exe_YJ_new_JL_event.7 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 40 } } country_event = DOG_exe_YJ_new_JL_event.8 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 41 } } country_event = DOG_exe_YJ_new_JL_event.9 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 42 } } country_event = DOG_exe_YJ_new_JL_event.10 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 43 } } country_event = DOG_exe_YJ_new_JL_event.11 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 44 } } country_event = DOG_exe_YJ_new_JL_event.12 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 45 } } country_event = DOG_exe_YJ_new_JL_event.13 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 46 } } country_event = DOG_exe_YJ_new_JL_event.14 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 47 } } country_event = DOG_exe_YJ_new_JL_event.15 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 48 } } country_event = DOG_exe_YJ_new_JL_event.16 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 49 } } country_event = DOG_exe_YJ_new_JL_event.17 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 50 } } country_event = DOG_exe_YJ_new_JL_event.18 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 51 } } country_event = DOG_exe_YJ_new_JL_event.19 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 52 } } country_event = DOG_exe_YJ_new_JL_event.20 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 53 } } country_event = DOG_exe_YJ_new_JL_event.21 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 54 } } country_event = DOG_exe_YJ_new_JL_event.22 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 55 } } country_event = DOG_exe_YJ_new_JL_event.23 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 56 } } country_event = DOG_exe_YJ_new_JL_event.24 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 57 } } country_event = DOG_exe_YJ_new_JL_event.25 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 58 } } country_event = DOG_exe_YJ_new_JL_event.26 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 59 } } country_event = DOG_exe_YJ_new_JL_event.27 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 60 } } country_event = DOG_exe_YJ_new_JL_event.28 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 61 } } country_event = DOG_exe_YJ_new_JL_event.29 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 62 } } country_event = DOG_exe_YJ_new_JL_event.30 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 63 } } country_event = DOG_exe_YJ_new_JL_event.31 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 64 } } country_event = DOG_exe_YJ_new_JL_event.32 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 65 } } country_event = DOG_exe_YJ_new_JL_event.33 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 66 } } country_event = DOG_exe_YJ_new_JL_event.34 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 67 } } country_event = DOG_exe_YJ_new_JL_event.35 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 68 } } country_event = DOG_exe_YJ_new_JL_event.36 }
+		else_if = { limit = { check_variable = { DGL_jl_reward_id = 69 } } country_event = DOG_exe_YJ_new_JL_event.37 }
+		clear_variable = DGL_jl_reward_id
+		clear_variable = DGL_jl_rarity
+	}
+}

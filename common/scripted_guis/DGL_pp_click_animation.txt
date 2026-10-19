@@ -338,6 +338,7 @@ scripted_gui = {
 			confirm_click_enabled = { has_country_flag = DGL_pp_lottery_pending }
 		}
 		effects = {
+			close_click = { clr_country_flag = DGL_pp_lottery_open }
 			confirm_click = { DGL_pp_lottery_confirm_effect = yes }
 			refresh_click = { DGL_pp_lottery_refresh_effect = yes }
 		}

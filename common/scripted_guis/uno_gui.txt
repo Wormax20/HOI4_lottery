@@ -55,6 +55,7 @@ uno_close_click_enabled = { always = yes }
 uno_turn_flag_visible = { check_variable = { global.uno_status = 2 } check_variable = { global.uno_turn_is_ai = 0 } }
 uno_winner_flag_visible = { check_variable = { var = global.uno_status value = 2 compare = greater_than } check_variable = { global.uno_winner_is_ai = 0 } }
 uno_colour_visible = { check_variable = { global.uno_status > 1 } }
+uno_direction_visible = { check_variable = { global.uno_status = 2 } }
 uno_help_visible = { NOT = { uno_can_colour_trigger = yes } }
 uno_card_0_visible = { has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } }
 uno_card_0_click_enabled = { uno_can_play_trigger = yes has_country_flag = uno_player check_variable = { uno_indices^0 > -1 } check_variable = { uno_playable^0 = 1 } }
@@ -166,7 +167,7 @@ uno_add_ai_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_
 uno_remove_ai_visible = { check_variable = { global.uno_status = 1 } }
 uno_remove_ai_click_enabled = { uno_is_player_trigger = yes check_variable = { uno_seat = 0 } check_variable = { global.uno_status = 1 } OR = { AND = { check_variable = { global.uno_players^num = 2 } check_variable = { global.uno_bots^1 = 1 } } AND = { check_variable = { global.uno_players^num = 3 } check_variable = { global.uno_bots^2 = 1 } } AND = { check_variable = { global.uno_players^num = 4 } check_variable = { global.uno_bots^3 = 1 } } AND = { check_variable = { global.uno_players^num = 5 } check_variable = { global.uno_bots^4 = 1 } } AND = { check_variable = { global.uno_players^num = 6 } check_variable = { global.uno_bots^5 = 1 } } AND = { check_variable = { global.uno_players^num = 7 } check_variable = { global.uno_bots^6 = 1 } } AND = { check_variable = { global.uno_players^num = 8 } check_variable = { global.uno_bots^7 = 1 } } AND = { check_variable = { global.uno_players^num = 9 } check_variable = { global.uno_bots^8 = 1 } } AND = { check_variable = { global.uno_players^num = 10 } check_variable = { global.uno_bots^9 = 1 } } } }
 uno_draw_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_ai_turn_trigger = yes } }
-uno_draw_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 0 } }
+uno_draw_click_enabled = { uno_is_turn_trigger = yes OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 5 } } }
 uno_keep_visible = { check_variable = { global.uno_status = 2 } NOT = { uno_has_ai_turn_trigger = yes } }
 uno_keep_click_enabled = { uno_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }
 uno_continue_ai_visible = { uno_has_ai_turn_trigger = yes }

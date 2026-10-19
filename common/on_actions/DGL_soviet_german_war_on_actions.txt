@@ -42,6 +42,24 @@ on_actions = {
 						}
 					}
 				}
+				FIN = {
+					if = {
+						limit = {
+							exists = yes
+							is_ai = no
+							NOT = { has_war_with = SOV }
+							NOT = { has_war_with = GER }
+							NOT = { is_in_faction_with = SOV }
+							NOT = { is_subject_of = SOV }
+						}
+						add_to_war = {
+							targeted_alliance = GER
+							enemy = SOV
+							hostility_reason = asked_to_join
+							single_target_only = yes
+						}
+					}
+				}
 			}
 		}
 	}

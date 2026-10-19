@@ -1,0 +1,1556 @@
+defined_text = {
+	name = GetDGLHBReward1
+	text = { trigger = { original_tag = AST is_ai = no NOT = { AND = { has_idea = YJ_AST_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward2
+	text = { trigger = { original_tag = AST is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_AST_1_ideas } has_idea = YJ_AST_2_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward3
+	text = { trigger = { original_tag = AST is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_AST_1_ideas } has_idea = YJ_AST_3_ideas has_idea = YJ_AST_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward4
+	text = { trigger = { original_tag = AST is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_AST_1_ideas } has_idea = YJ_AST_5_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward5
+	text = { trigger = { original_tag = AUS is_ai = no CZE = { is_ai = no } NOT = { AND = { has_idea = YJ_AUS_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward6
+	text = { trigger = { original_tag = AUS is_ai = no CZE = { is_ai = no } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward7
+	text = { trigger = { original_tag = AUS is_ai = no NOT = { AND = { CZE = { is_ai = no } } } NOT = { AND = { has_idea = YJ_AUS_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward8
+	text = { trigger = { original_tag = AUS is_ai = no NOT = { AND = { CZE = { is_ai = no } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward9
+	text = { trigger = { original_tag = BEL is_ai = no NOT = { AND = { has_idea = YJ_BEL_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward10
+	text = { trigger = { original_tag = BEL is_ai = no NOT = { AND = { OR = { has_idea = YJ_BEL_2_ideas NOT = { has_idea = YJ_BEL_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward11
+	text = { trigger = { original_tag = BEL is_ai = no NOT = { AND = { OR = { has_idea = YJ_BEL_3_ideas NOT = { has_idea = YJ_BEL_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward12
+	text = { trigger = { original_tag = BRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_BRA_2_ideas has_idea = YJ_BRA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward13
+	text = { trigger = { original_tag = BRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_BRA_2_ideas has_idea = YJ_BRA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward14
+	text = { trigger = { original_tag = BRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_BRA_1_ideas NOT = { OR = { has_idea = YJ_BRA_2_ideas has_idea = YJ_BRA_3_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward15
+	text = { trigger = { original_tag = BRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_BRA_4_ideas NOT = { OR = { has_idea = YJ_BRA_2_ideas has_idea = YJ_BRA_3_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward16
+	text = { trigger = { original_tag = CAN is_ai = no NOT = { AND = { has_idea = YJ_CAN_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward17
+	text = { trigger = { original_tag = CAN is_ai = no NOT = { AND = { OR = { has_idea = YJ_CAN_2_ideas NOT = { has_idea = YJ_CAN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward18
+	text = { trigger = { original_tag = CAN is_ai = no NOT = { AND = { OR = { has_idea = YJ_CAN_3_ideas NOT = { has_idea = YJ_CAN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward19
+	text = { trigger = { original_tag = CAN is_ai = no NOT = { AND = { OR = { has_idea = YJ_CAN_4_ideas NOT = { has_idea = YJ_CAN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward20
+	text = { trigger = { original_tag = CHI is_ai = no PRC = { is_ai = yes } NOT = { AND = { has_idea = YJ_CHI_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward21
+	text = { trigger = { original_tag = CHI is_ai = no PRC = { is_ai = yes } NOT = { AND = { OR = { NOT = { has_idea = YJ_CHI_1_ideas } has_idea = YJ_CHI_2_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward22
+	text = { trigger = { original_tag = CHI is_ai = no PRC = { is_ai = yes } NOT = { AND = { OR = { NOT = { has_idea = YJ_CHI_1_ideas } has_idea = YJ_CHI_3_ideas has_idea = YJ_CHI_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward23
+	text = { trigger = { original_tag = CHI is_ai = no PRC = { is_ai = yes } NOT = { AND = { OR = { NOT = { has_idea = YJ_CHI_1_ideas } has_idea = YJ_CHI_3_ideas has_idea = YJ_CHI_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward24
+	text = { trigger = { original_tag = CHI is_ai = no NOT = { AND = { PRC = { is_ai = yes } } } PRC = { is_ai = no } NOT = { has_country_flag = CHI_YJ_event_105_done } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward25
+	text = { trigger = { original_tag = CHI is_ai = no NOT = { AND = { PRC = { is_ai = yes } } } PRC = { is_ai = no } has_country_flag = CHI_YJ_event_105_done } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward26
+	text = { trigger = { original_tag = CZE is_ai = no NOT = { AND = { has_idea = YJ_CZE_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward27
+	text = { trigger = { original_tag = CZE is_ai = no NOT = { AND = { OR = { has_idea = YJ_CZE_2_ideas NOT = { has_idea = YJ_CZE_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward28
+	text = { trigger = { original_tag = CZE is_ai = no NOT = { AND = { OR = { has_idea = YJ_CZE_3_ideas NOT = { has_idea = YJ_CZE_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward29
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward30
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward31
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_2_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward32
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_3_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward33
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_5_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward34
+	text = { trigger = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_6_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward35
+	text = { trigger = { original_tag = FIN is_ai = no NOT = { AND = { has_idea = YJ_FIN_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward36
+	text = { trigger = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_2_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward37
+	text = { trigger = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_3_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward38
+	text = { trigger = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_4_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward39
+	text = { trigger = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward40
+	text = { trigger = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward41
+	text = { trigger = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward42
+	text = { trigger = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward43
+	text = { trigger = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_5_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward44
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_global_flag = KoKi_YJ_TAG_decisions_YJ_2 has_idea = YJ_GER_01_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward45
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas date > 1937.1.1 } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward46
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward47
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_2_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward48
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_3_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward49
+	text = { trigger = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward50
+	text = { trigger = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_2_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward51
+	text = { trigger = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward52
+	text = { trigger = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward53
+	text = { trigger = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_01_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward54
+	text = { trigger = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward55
+	text = { trigger = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward56
+	text = { trigger = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { has_idea = YJ_HUN_02_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward57
+	text = { trigger = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_02_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward58
+	text = { trigger = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward59
+	text = { trigger = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward60
+	text = { trigger = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_dynamic_modifier = { modifier = YJ_ITA_4_ideas } NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward61
+	text = { trigger = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_03_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward62
+	text = { trigger = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_2_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward63
+	text = { trigger = { original_tag = JAP is_ai = no NOT = { AND = { has_idea = YJ_JAP_3_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward64
+	text = { trigger = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_1_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward65
+	text = { trigger = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_2_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward66
+	text = { trigger = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_4_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward67
+	text = { trigger = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_5_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward68
+	text = { trigger = { original_tag = MEX is_ai = no NOT = { AND = { has_idea = YJ_MEX_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward69
+	text = { trigger = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_2_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward70
+	text = { trigger = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_3_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward71
+	text = { trigger = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_4_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward72
+	text = { trigger = { original_tag = PHI is_ai = no NOT = { AND = { has_idea = YJ_PHI_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward73
+	text = { trigger = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_2_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward74
+	text = { trigger = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_3_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward75
+	text = { trigger = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_4_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward76
+	text = { trigger = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward77
+	text = { trigger = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward78
+	text = { trigger = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward79
+	text = { trigger = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward80
+	text = { trigger = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward81
+	text = { trigger = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward82
+	text = { trigger = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward83
+	text = { trigger = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward84
+	text = { trigger = { original_tag = RAJ is_ai = no NOT = { AND = { has_idea = YJ_RAJ_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward85
+	text = { trigger = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_3_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward86
+	text = { trigger = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_4_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward87
+	text = { trigger = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_5_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward88
+	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { has_idea = YJ_ROM_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward89
+	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_2_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward90
+	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_3_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward91
+	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_4_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward92
+	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_5_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward93
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { has_idea = YJ_SIA_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward94
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward95
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward96
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } AND = { NOT = { has_idea = YJ_SIA_2_ideas } NOT = { has_idea = YJ_SIA_3_ideas } } has_idea = YJ_SIA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward97
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward98
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward99
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward100
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward101
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } NOT = { has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward102
+	text = { trigger = { original_tag = SWI is_ai = no NOT = { AND = { has_idea = YJ_SWI_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward103
+	text = { trigger = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_2_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward104
+	text = { trigger = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_3_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward105
+	text = { trigger = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_4_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward106
+	text = { trigger = { original_tag = TUR is_ai = no NOT = { AND = { has_idea = YJ_TUR_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward107
+	text = { trigger = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_2_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward108
+	text = { trigger = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_3_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward109
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward110
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas has_country_flag = KoKi_YJ_TAG_decisions_YJ_2 } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward111
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_2_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward112
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward113
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_5_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHandbookCountry
+	text = { trigger = { original_tag = AST } localization_key = DGL_HB_COUNTRY_AST }
+	text = { trigger = { original_tag = AUS } localization_key = DGL_HB_COUNTRY_AUS }
+	text = { trigger = { original_tag = BEL } localization_key = DGL_HB_COUNTRY_BEL }
+	text = { trigger = { original_tag = BRA } localization_key = DGL_HB_COUNTRY_BRA }
+	text = { trigger = { original_tag = CAN } localization_key = DGL_HB_COUNTRY_CAN }
+	text = { trigger = { original_tag = CHI } localization_key = DGL_HB_COUNTRY_CHI }
+	text = { trigger = { original_tag = CZE } localization_key = DGL_HB_COUNTRY_CZE }
+	text = { trigger = { original_tag = ENG } localization_key = DGL_HB_COUNTRY_ENG }
+	text = { trigger = { original_tag = FIN } localization_key = DGL_HB_COUNTRY_FIN }
+	text = { trigger = { original_tag = FRA } localization_key = DGL_HB_COUNTRY_FRA }
+	text = { trigger = { original_tag = GER } localization_key = DGL_HB_COUNTRY_GER }
+	text = { trigger = { original_tag = HUN } localization_key = DGL_HB_COUNTRY_HUN }
+	text = { trigger = { original_tag = ITA } localization_key = DGL_HB_COUNTRY_ITA }
+	text = { trigger = { original_tag = JAP } localization_key = DGL_HB_COUNTRY_JAP }
+	text = { trigger = { original_tag = MEX } localization_key = DGL_HB_COUNTRY_MEX }
+	text = { trigger = { original_tag = PHI } localization_key = DGL_HB_COUNTRY_PHI }
+	text = { trigger = { original_tag = PRC } localization_key = DGL_HB_COUNTRY_PRC }
+	text = { trigger = { original_tag = RAJ } localization_key = DGL_HB_COUNTRY_RAJ }
+	text = { trigger = { original_tag = ROM } localization_key = DGL_HB_COUNTRY_ROM }
+	text = { trigger = { original_tag = SIA } localization_key = DGL_HB_COUNTRY_SIA }
+	text = { trigger = { original_tag = SOV } localization_key = DGL_HB_COUNTRY_SOV }
+	text = { trigger = { original_tag = SWI } localization_key = DGL_HB_COUNTRY_SWI }
+	text = { trigger = { original_tag = TUR } localization_key = DGL_HB_COUNTRY_TUR }
+	text = { trigger = { original_tag = USA } localization_key = DGL_HB_COUNTRY_USA }
+	text = { trigger = { always = yes } localization_key = DGL_HB_COUNTRY_NONE }
+}
+
+defined_text = {
+	name = GetDGLHBReward114
+	text = { trigger = { NOT = { AND = { has_idea = YJ_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward115
+	text = { trigger = { NOT = { AND = { has_idea = YJ_2_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward116
+	text = { trigger = { NOT = { AND = { has_idea = YJ_3_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward117
+	text = { trigger = { NOT = { AND = { has_idea = YJ_4_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward118
+	text = { trigger = { NOT = { AND = { OR = { has_idea = YJ_10_ideas has_idea = YJ_5_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward119
+	text = { trigger = { NOT = { AND = { has_idea = YJ_6_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward120
+	text = { trigger = { NOT = { AND = { has_idea = YJ_7_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward121
+	text = { trigger = { NOT = { AND = { has_idea = YJ_8_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward122
+	text = { trigger = { NOT = { AND = { has_idea = YJ_9_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward123
+	text = { trigger = { NOT = { AND = { OR = { has_idea = YJ_5_ideas has_idea = YJ_10_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward124
+	text = { trigger = { NOT = { AND = { has_idea = YJ_11_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral2
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_2_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 2 } } } } } localization_key = DGL_HB_JL_2_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_2_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral3
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_3_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 3 } } } } } localization_key = DGL_HB_JL_3_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_3_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral9
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_9_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 9 } } } } } localization_key = DGL_HB_JL_9_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_9_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral13
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_13_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 13 } } } } } localization_key = DGL_HB_JL_13_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_13_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral15
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_15_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 15 } } } } } localization_key = DGL_HB_JL_15_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_15_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral16
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_16_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 16 } } } } } localization_key = DGL_HB_JL_16_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_16_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral21
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 21 } } } } } localization_key = DGL_HB_JL_21_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_21_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral27
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 27 } } } } } localization_key = DGL_HB_JL_27_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_27_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral29
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 29 } } } } } localization_key = DGL_HB_JL_29_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_29_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral32
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 32 } } } } } localization_key = DGL_HB_JL_32_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_32_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral38
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 38 } } } } } localization_key = DGL_HB_JL_38_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_38_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral40
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 40 } } } } } localization_key = DGL_HB_JL_40_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_40_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral51
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 51 } } } } } localization_key = DGL_HB_JL_51_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_51_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral53
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 53 } } } } } localization_key = DGL_HB_JL_53_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_53_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral61
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 61 } } } } } localization_key = DGL_HB_JL_61_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_61_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral65
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 65 } } } } } localization_key = DGL_HB_JL_65_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_65_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral68
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 68 } } } } } localization_key = DGL_HB_JL_68_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_68_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral69
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 69 } } } } } localization_key = DGL_HB_JL_69_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_69_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral1
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_1_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 1 } } } } } localization_key = DGL_HB_JL_1_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_1_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral6
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_6_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 6 } } } } } localization_key = DGL_HB_JL_6_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_6_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral7
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_7_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 7 } } } } } localization_key = DGL_HB_JL_7_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_7_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral8
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_8_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 8 } } } } } localization_key = DGL_HB_JL_8_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_8_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral10
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_10_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 10 } } } } } localization_key = DGL_HB_JL_10_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_10_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral11
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_11_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 11 } } } } } localization_key = DGL_HB_JL_11_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_11_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral12
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_12_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 12 } } } } } localization_key = DGL_HB_JL_12_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_12_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral14
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_14_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 14 } } } } } localization_key = DGL_HB_JL_14_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_14_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral17
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_17_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 17 } } } } } localization_key = DGL_HB_JL_17_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_17_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral18
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_18_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 18 } } } } } localization_key = DGL_HB_JL_18_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_18_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral20
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 20 } } } } } localization_key = DGL_HB_JL_20_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_20_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral22
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 22 } } } } } localization_key = DGL_HB_JL_22_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_22_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral23
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 23 } } } } } localization_key = DGL_HB_JL_23_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_23_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral24
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 24 } } } } } localization_key = DGL_HB_JL_24_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_24_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral25
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 25 } } } } } localization_key = DGL_HB_JL_25_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_25_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral26
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 26 } } } } } localization_key = DGL_HB_JL_26_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_26_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral28
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 28 } } } } } localization_key = DGL_HB_JL_28_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_28_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral30
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 30 } } } } } localization_key = DGL_HB_JL_30_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_30_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral31
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_21_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 31 } } } } } localization_key = DGL_HB_JL_31_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_31_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral33
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 33 } } } } } localization_key = DGL_HB_JL_33_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_33_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral35
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 35 } } } } } localization_key = DGL_HB_JL_35_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_35_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral37
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 37 } } } } } localization_key = DGL_HB_JL_37_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_37_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral39
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 39 } } } } } localization_key = DGL_HB_JL_39_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_39_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral44
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 44 } } } } } localization_key = DGL_HB_JL_44_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_44_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral46
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 46 } } } } } localization_key = DGL_HB_JL_46_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_46_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral48
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 48 } } } } } localization_key = DGL_HB_JL_48_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_48_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral50
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 50 } } } } } localization_key = DGL_HB_JL_50_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_50_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral52
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 52 } } } } } localization_key = DGL_HB_JL_52_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_52_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral55
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 55 } } } } } localization_key = DGL_HB_JL_55_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_55_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral57
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 57 } } } } } localization_key = DGL_HB_JL_57_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_57_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral58
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 58 } } } } } localization_key = DGL_HB_JL_58_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_58_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral60
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 60 } } } } } localization_key = DGL_HB_JL_60_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_60_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral62
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 62 } } } } } localization_key = DGL_HB_JL_62_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_62_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral4
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_4_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 4 } } } } } localization_key = DGL_HB_JL_4_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_4_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral5
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_5_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 5 } } } } } localization_key = DGL_HB_JL_5_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_5_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral19
+	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_19_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 19 } } } } } localization_key = DGL_HB_JL_19_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_19_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral34
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 34 } } } } } localization_key = DGL_HB_JL_34_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_34_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral36
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 36 } } } } } localization_key = DGL_HB_JL_36_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_36_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral41
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 41 } } } } } localization_key = DGL_HB_JL_41_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_41_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral42
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 42 } } } } } localization_key = DGL_HB_JL_42_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_42_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral43
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 43 } } } } } localization_key = DGL_HB_JL_43_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_43_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral45
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 45 } } } } } localization_key = DGL_HB_JL_45_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_45_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral47
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 47 } } } } } localization_key = DGL_HB_JL_47_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_47_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral49
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 49 } } } } } localization_key = DGL_HB_JL_49_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_49_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral54
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 54 } } } } } localization_key = DGL_HB_JL_54_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_54_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral56
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 56 } } } } } localization_key = DGL_HB_JL_56_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_56_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral59
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 59 } } } } } localization_key = DGL_HB_JL_59_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_59_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral63
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 63 } } } } } localization_key = DGL_HB_JL_63_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_63_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral64
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 64 } } } } } localization_key = DGL_HB_JL_64_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_64_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral66
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 66 } } } } } localization_key = DGL_HB_JL_66_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_66_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral67
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 67 } } } } } localization_key = DGL_HB_JL_67_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_67_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHandbookGuide
+	text = { trigger = { original_tag = ABK } localization_key = DGL_HB_GUIDE_ABK }
+	text = { trigger = { original_tag = ADU } localization_key = DGL_HB_GUIDE_ADU }
+	text = { trigger = { original_tag = AFA } localization_key = DGL_HB_GUIDE_AFA }
+	text = { trigger = { original_tag = AFG } localization_key = DGL_HB_GUIDE_AFG }
+	text = { trigger = { original_tag = ALB } localization_key = DGL_HB_GUIDE_ALB }
+	text = { trigger = { original_tag = ALG } localization_key = DGL_HB_GUIDE_ALG }
+	text = { trigger = { original_tag = ALT } localization_key = DGL_HB_GUIDE_ALT }
+	text = { trigger = { original_tag = ANG } localization_key = DGL_HB_GUIDE_ANG }
+	text = { trigger = { original_tag = ANU } localization_key = DGL_HB_GUIDE_ANU }
+	text = { trigger = { original_tag = AOI } localization_key = DGL_HB_GUIDE_AOI }
+	text = { trigger = { original_tag = ARG } localization_key = DGL_HB_GUIDE_ARG }
+	text = { trigger = { original_tag = ARM } localization_key = DGL_HB_GUIDE_ARM }
+	text = { trigger = { original_tag = AST } localization_key = DGL_HB_GUIDE_AST }
+	text = { trigger = { original_tag = ASY } localization_key = DGL_HB_GUIDE_ASY }
+	text = { trigger = { original_tag = ATJ } localization_key = DGL_HB_GUIDE_ATJ }
+	text = { trigger = { original_tag = AUS } localization_key = DGL_HB_GUIDE_AUS }
+	text = { trigger = { original_tag = AZR } localization_key = DGL_HB_GUIDE_AZR }
+	text = { trigger = { original_tag = BAH } localization_key = DGL_HB_GUIDE_BAH }
+	text = { trigger = { original_tag = BAN } localization_key = DGL_HB_GUIDE_BAN }
+	text = { trigger = { original_tag = BAR } localization_key = DGL_HB_GUIDE_BAR }
+	text = { trigger = { original_tag = BAS } localization_key = DGL_HB_GUIDE_BAS }
+	text = { trigger = { original_tag = BAY } localization_key = DGL_HB_GUIDE_BAY }
+	text = { trigger = { original_tag = BEG } localization_key = DGL_HB_GUIDE_BEG }
+	text = { trigger = { original_tag = BEL } localization_key = DGL_HB_GUIDE_BEL }
+	text = { trigger = { original_tag = BHR } localization_key = DGL_HB_GUIDE_BHR }
+	text = { trigger = { original_tag = BHU } localization_key = DGL_HB_GUIDE_BHU }
+	text = { trigger = { original_tag = BIA } localization_key = DGL_HB_GUIDE_BIA }
+	text = { trigger = { original_tag = BLC } localization_key = DGL_HB_GUIDE_BLC }
+	text = { trigger = { original_tag = BLI } localization_key = DGL_HB_GUIDE_BLI }
+	text = { trigger = { original_tag = BLR } localization_key = DGL_HB_GUIDE_BLR }
+	text = { trigger = { original_tag = BLZ } localization_key = DGL_HB_GUIDE_BLZ }
+	text = { trigger = { original_tag = BOL } localization_key = DGL_HB_GUIDE_BOL }
+	text = { trigger = { original_tag = BOS } localization_key = DGL_HB_GUIDE_BOS }
+	text = { trigger = { original_tag = BOT } localization_key = DGL_HB_GUIDE_BOT }
+	text = { trigger = { original_tag = BOU } localization_key = DGL_HB_GUIDE_BOU }
+	text = { trigger = { original_tag = BRA } localization_key = DGL_HB_GUIDE_BRA }
+	text = { trigger = { original_tag = BRD } localization_key = DGL_HB_GUIDE_BRD }
+	text = { trigger = { original_tag = BRI } localization_key = DGL_HB_GUIDE_BRI }
+	text = { trigger = { original_tag = BRM } localization_key = DGL_HB_GUIDE_BRM }
+	text = { trigger = { original_tag = BRN } localization_key = DGL_HB_GUIDE_BRN }
+	text = { trigger = { original_tag = BSK } localization_key = DGL_HB_GUIDE_BSK }
+	text = { trigger = { original_tag = BUK } localization_key = DGL_HB_GUIDE_BUK }
+	text = { trigger = { original_tag = BUL } localization_key = DGL_HB_GUIDE_BUL }
+	text = { trigger = { original_tag = BYA } localization_key = DGL_HB_GUIDE_BYA }
+	text = { trigger = { original_tag = CAM } localization_key = DGL_HB_GUIDE_CAM }
+	text = { trigger = { original_tag = CAN } localization_key = DGL_HB_GUIDE_CAN }
+	text = { trigger = { original_tag = CAR } localization_key = DGL_HB_GUIDE_CAR }
+	text = { trigger = { original_tag = CAT } localization_key = DGL_HB_GUIDE_CAT }
+	text = { trigger = { original_tag = CAY } localization_key = DGL_HB_GUIDE_CAY }
+	text = { trigger = { original_tag = CBV } localization_key = DGL_HB_GUIDE_CBV }
+	text = { trigger = { original_tag = CHA } localization_key = DGL_HB_GUIDE_CHA }
+	text = { trigger = { original_tag = CHI } localization_key = DGL_HB_GUIDE_CHI }
+	text = { trigger = { original_tag = CHL } localization_key = DGL_HB_GUIDE_CHL }
+	text = { trigger = { original_tag = CHM } localization_key = DGL_HB_GUIDE_CHM }
+	text = { trigger = { original_tag = CHR } localization_key = DGL_HB_GUIDE_CHR }
+	text = { trigger = { original_tag = CHU } localization_key = DGL_HB_GUIDE_CHU }
+	text = { trigger = { original_tag = CIN } localization_key = DGL_HB_GUIDE_CIN }
+	text = { trigger = { original_tag = CIP } localization_key = DGL_HB_GUIDE_CIP }
+	text = { trigger = { original_tag = CKK } localization_key = DGL_HB_GUIDE_CKK }
+	text = { trigger = { original_tag = CMR } localization_key = DGL_HB_GUIDE_CMR }
+	text = { trigger = { original_tag = COG } localization_key = DGL_HB_GUIDE_COG }
+	text = { trigger = { original_tag = COL } localization_key = DGL_HB_GUIDE_COL }
+	text = { trigger = { original_tag = COR } localization_key = DGL_HB_GUIDE_COR }
+	text = { trigger = { original_tag = COS } localization_key = DGL_HB_GUIDE_COS }
+	text = { trigger = { original_tag = CPS } localization_key = DGL_HB_GUIDE_CPS }
+	text = { trigger = { original_tag = CRC } localization_key = DGL_HB_GUIDE_CRC }
+	text = { trigger = { original_tag = CRI } localization_key = DGL_HB_GUIDE_CRI }
+	text = { trigger = { original_tag = CRO } localization_key = DGL_HB_GUIDE_CRO }
+	text = { trigger = { original_tag = CSA } localization_key = DGL_HB_GUIDE_CSA }
+	text = { trigger = { original_tag = CUB } localization_key = DGL_HB_GUIDE_CUB }
+	text = { trigger = { original_tag = CYP } localization_key = DGL_HB_GUIDE_CYP }
+	text = { trigger = { original_tag = CZE } localization_key = DGL_HB_GUIDE_CZE }
+	text = { trigger = { original_tag = DAG } localization_key = DGL_HB_GUIDE_DAG }
+	text = { trigger = { original_tag = DAH } localization_key = DGL_HB_GUIDE_DAH }
+	text = { trigger = { original_tag = DDR } localization_key = DGL_HB_GUIDE_DDR }
+	text = { trigger = { original_tag = DEN } localization_key = DGL_HB_GUIDE_DEN }
+	text = { trigger = { original_tag = DIP } localization_key = DGL_HB_GUIDE_DIP }
+	text = { trigger = { original_tag = DJI } localization_key = DGL_HB_GUIDE_DJI }
+	text = { trigger = { original_tag = DNZ } localization_key = DGL_HB_GUIDE_DNZ }
+	text = { trigger = { original_tag = DOM } localization_key = DGL_HB_GUIDE_DOM }
+	text = { trigger = { original_tag = DON } localization_key = DGL_HB_GUIDE_DON }
+	text = { trigger = { original_tag = ECU } localization_key = DGL_HB_GUIDE_ECU }
+	text = { trigger = { original_tag = EGY } localization_key = DGL_HB_GUIDE_EGY }
+	text = { trigger = { original_tag = ELS } localization_key = DGL_HB_GUIDE_ELS }
+	text = { trigger = { original_tag = ENG } localization_key = DGL_HB_GUIDE_ENG }
+	text = { trigger = { original_tag = EQG } localization_key = DGL_HB_GUIDE_EQG }
+	text = { trigger = { original_tag = ERI } localization_key = DGL_HB_GUIDE_ERI }
+	text = { trigger = { original_tag = EST } localization_key = DGL_HB_GUIDE_EST }
+	text = { trigger = { original_tag = ETH } localization_key = DGL_HB_GUIDE_ETH }
+	text = { trigger = { original_tag = EVE } localization_key = DGL_HB_GUIDE_EVE }
+	text = { trigger = { original_tag = EZO } localization_key = DGL_HB_GUIDE_EZO }
+	text = { trigger = { original_tag = FER } localization_key = DGL_HB_GUIDE_FER }
+	text = { trigger = { original_tag = FIJ } localization_key = DGL_HB_GUIDE_FIJ }
+	text = { trigger = { original_tag = FIN } localization_key = DGL_HB_GUIDE_FIN }
+	text = { trigger = { original_tag = FOR } localization_key = DGL_HB_GUIDE_FOR }
+	text = { trigger = { original_tag = FRA } localization_key = DGL_HB_GUIDE_FRA }
+	text = { trigger = { original_tag = FSA } localization_key = DGL_HB_GUIDE_FSA }
+	text = { trigger = { original_tag = FSM } localization_key = DGL_HB_GUIDE_FSM }
+	text = { trigger = { original_tag = GAB } localization_key = DGL_HB_GUIDE_GAB }
+	text = { trigger = { original_tag = GAL } localization_key = DGL_HB_GUIDE_GAL }
+	text = { trigger = { original_tag = GAM } localization_key = DGL_HB_GUIDE_GAM }
+	text = { trigger = { original_tag = GAR } localization_key = DGL_HB_GUIDE_GAR }
+	text = { trigger = { original_tag = GBA } localization_key = DGL_HB_GUIDE_GBA }
+	text = { trigger = { original_tag = GDC } localization_key = DGL_HB_GUIDE_GDC }
+	text = { trigger = { original_tag = GDL } localization_key = DGL_HB_GUIDE_GDL }
+	text = { trigger = { original_tag = GEN } localization_key = DGL_HB_GUIDE_GEN }
+	text = { trigger = { original_tag = GEO } localization_key = DGL_HB_GUIDE_GEO }
+	text = { trigger = { original_tag = GER } localization_key = DGL_HB_GUIDE_GER }
+	text = { trigger = { original_tag = GHA } localization_key = DGL_HB_GUIDE_GHA }
+	text = { trigger = { original_tag = GLC } localization_key = DGL_HB_GUIDE_GLC }
+	text = { trigger = { original_tag = GNA } localization_key = DGL_HB_GUIDE_GNA }
+	text = { trigger = { original_tag = GNB } localization_key = DGL_HB_GUIDE_GNB }
+	text = { trigger = { original_tag = GOW } localization_key = DGL_HB_GUIDE_GOW }
+	text = { trigger = { original_tag = GRE } localization_key = DGL_HB_GUIDE_GRE }
+	text = { trigger = { original_tag = GRN } localization_key = DGL_HB_GUIDE_GRN }
+	text = { trigger = { original_tag = GSM } localization_key = DGL_HB_GUIDE_GSM }
+	text = { trigger = { original_tag = GUA } localization_key = DGL_HB_GUIDE_GUA }
+	text = { trigger = { original_tag = GUM } localization_key = DGL_HB_GUIDE_GUM }
+	text = { trigger = { original_tag = GXC } localization_key = DGL_HB_GUIDE_GXC }
+	text = { trigger = { original_tag = GYA } localization_key = DGL_HB_GUIDE_GYA }
+	text = { trigger = { original_tag = HAI } localization_key = DGL_HB_GUIDE_HAI }
+	text = { trigger = { original_tag = HAN } localization_key = DGL_HB_GUIDE_HAN }
+	text = { trigger = { original_tag = HAR } localization_key = DGL_HB_GUIDE_HAR }
+	text = { trigger = { original_tag = HAW } localization_key = DGL_HB_GUIDE_HAW }
+	text = { trigger = { original_tag = HBC } localization_key = DGL_HB_GUIDE_HBC }
+	text = { trigger = { original_tag = HES } localization_key = DGL_HB_GUIDE_HES }
+	text = { trigger = { original_tag = HOL } localization_key = DGL_HB_GUIDE_HOL }
+	text = { trigger = { original_tag = HON } localization_key = DGL_HB_GUIDE_HON }
+	text = { trigger = { original_tag = HRZ } localization_key = DGL_HB_GUIDE_HRZ }
+	text = { trigger = { original_tag = HUN } localization_key = DGL_HB_GUIDE_HUN }
+	text = { trigger = { original_tag = HYD } localization_key = DGL_HB_GUIDE_HYD }
+	text = { trigger = { original_tag = IAS } localization_key = DGL_HB_GUIDE_IAS }
+	text = { trigger = { original_tag = ICE } localization_key = DGL_HB_GUIDE_ICE }
+	text = { trigger = { original_tag = IMO } localization_key = DGL_HB_GUIDE_IMO }
+	text = { trigger = { original_tag = INC } localization_key = DGL_HB_GUIDE_INC }
+	text = { trigger = { original_tag = INS } localization_key = DGL_HB_GUIDE_INS }
+	text = { trigger = { original_tag = INU } localization_key = DGL_HB_GUIDE_INU }
+	text = { trigger = { original_tag = IRE } localization_key = DGL_HB_GUIDE_IRE }
+	text = { trigger = { original_tag = IRQ } localization_key = DGL_HB_GUIDE_IRQ }
+	text = { trigger = { original_tag = ISR } localization_key = DGL_HB_GUIDE_ISR }
+	text = { trigger = { original_tag = ITA } localization_key = DGL_HB_GUIDE_ITA }
+	text = { trigger = { original_tag = ITZ } localization_key = DGL_HB_GUIDE_ITZ }
+	text = { trigger = { original_tag = IVO } localization_key = DGL_HB_GUIDE_IVO }
+	text = { trigger = { original_tag = JAM } localization_key = DGL_HB_GUIDE_JAM }
+	text = { trigger = { original_tag = JAN } localization_key = DGL_HB_GUIDE_JAN }
+	text = { trigger = { original_tag = JAP } localization_key = DGL_HB_GUIDE_JAP }
+	text = { trigger = { original_tag = JOR } localization_key = DGL_HB_GUIDE_JOR }
+	text = { trigger = { original_tag = KAL } localization_key = DGL_HB_GUIDE_KAL }
+	text = { trigger = { original_tag = KAR } localization_key = DGL_HB_GUIDE_KAR }
+	text = { trigger = { original_tag = KAS } localization_key = DGL_HB_GUIDE_KAS }
+	text = { trigger = { original_tag = KAT } localization_key = DGL_HB_GUIDE_KAT }
+	text = { trigger = { original_tag = KAZ } localization_key = DGL_HB_GUIDE_KAZ }
+	text = { trigger = { original_tag = KBK } localization_key = DGL_HB_GUIDE_KBK }
+	text = { trigger = { original_tag = KEN } localization_key = DGL_HB_GUIDE_KEN }
+	text = { trigger = { original_tag = KHA } localization_key = DGL_HB_GUIDE_KHA }
+	text = { trigger = { original_tag = KHI } localization_key = DGL_HB_GUIDE_KHI }
+	text = { trigger = { original_tag = KHL } localization_key = DGL_HB_GUIDE_KHL }
+	text = { trigger = { original_tag = KHM } localization_key = DGL_HB_GUIDE_KHM }
+	text = { trigger = { original_tag = KKP } localization_key = DGL_HB_GUIDE_KKP }
+	text = { trigger = { original_tag = KLT } localization_key = DGL_HB_GUIDE_KLT }
+	text = { trigger = { original_tag = KOL } localization_key = DGL_HB_GUIDE_KOL }
+	text = { trigger = { original_tag = KOM } localization_key = DGL_HB_GUIDE_KOM }
+	text = { trigger = { original_tag = KOR } localization_key = DGL_HB_GUIDE_KOR }
+	text = { trigger = { original_tag = KOS } localization_key = DGL_HB_GUIDE_KOS }
+	text = { trigger = { original_tag = KSH } localization_key = DGL_HB_GUIDE_KSH }
+	text = { trigger = { original_tag = KUB } localization_key = DGL_HB_GUIDE_KUB }
+	text = { trigger = { original_tag = KUM } localization_key = DGL_HB_GUIDE_KUM }
+	text = { trigger = { original_tag = KUR } localization_key = DGL_HB_GUIDE_KUR }
+	text = { trigger = { original_tag = KUW } localization_key = DGL_HB_GUIDE_KUW }
+	text = { trigger = { original_tag = KYR } localization_key = DGL_HB_GUIDE_KYR }
+	text = { trigger = { original_tag = LAO } localization_key = DGL_HB_GUIDE_LAO }
+	text = { trigger = { original_tag = LAT } localization_key = DGL_HB_GUIDE_LAT }
+	text = { trigger = { original_tag = LBA } localization_key = DGL_HB_GUIDE_LBA }
+	text = { trigger = { original_tag = LBV } localization_key = DGL_HB_GUIDE_LBV }
+	text = { trigger = { original_tag = LEB } localization_key = DGL_HB_GUIDE_LEB }
+	text = { trigger = { original_tag = LIB } localization_key = DGL_HB_GUIDE_LIB }
+	text = { trigger = { original_tag = LIT } localization_key = DGL_HB_GUIDE_LIT }
+	text = { trigger = { original_tag = LUX } localization_key = DGL_HB_GUIDE_LUX }
+	text = { trigger = { original_tag = MAC } localization_key = DGL_HB_GUIDE_MAC }
+	text = { trigger = { original_tag = MAD } localization_key = DGL_HB_GUIDE_MAD }
+	text = { trigger = { original_tag = MAL } localization_key = DGL_HB_GUIDE_MAL }
+	text = { trigger = { original_tag = MAN } localization_key = DGL_HB_GUIDE_MAN }
+	text = { trigger = { original_tag = MAY } localization_key = DGL_HB_GUIDE_MAY }
+	text = { trigger = { original_tag = MEK } localization_key = DGL_HB_GUIDE_MEK }
+	text = { trigger = { original_tag = MEL } localization_key = DGL_HB_GUIDE_MEL }
+	text = { trigger = { original_tag = MEN } localization_key = DGL_HB_GUIDE_MEN }
+	text = { trigger = { original_tag = MEX } localization_key = DGL_HB_GUIDE_MEX }
+	text = { trigger = { original_tag = MIS } localization_key = DGL_HB_GUIDE_MIS }
+	text = { trigger = { original_tag = MLD } localization_key = DGL_HB_GUIDE_MLD }
+	text = { trigger = { original_tag = MLI } localization_key = DGL_HB_GUIDE_MLI }
+	text = { trigger = { original_tag = MLT } localization_key = DGL_HB_GUIDE_MLT }
+	text = { trigger = { original_tag = MLW } localization_key = DGL_HB_GUIDE_MLW }
+	text = { trigger = { original_tag = MNT } localization_key = DGL_HB_GUIDE_MNT }
+	text = { trigger = { original_tag = MOL } localization_key = DGL_HB_GUIDE_MOL }
+	text = { trigger = { original_tag = MON } localization_key = DGL_HB_GUIDE_MON }
+	text = { trigger = { original_tag = MOR } localization_key = DGL_HB_GUIDE_MOR }
+	text = { trigger = { original_tag = MPU } localization_key = DGL_HB_GUIDE_MPU }
+	text = { trigger = { original_tag = MRT } localization_key = DGL_HB_GUIDE_MRT }
+	text = { trigger = { original_tag = MYS } localization_key = DGL_HB_GUIDE_MYS }
+	text = { trigger = { original_tag = MZB } localization_key = DGL_HB_GUIDE_MZB }
+	text = { trigger = { original_tag = NAH } localization_key = DGL_HB_GUIDE_NAH }
+	text = { trigger = { original_tag = NAV } localization_key = DGL_HB_GUIDE_NAV }
+	text = { trigger = { original_tag = NEN } localization_key = DGL_HB_GUIDE_NEN }
+	text = { trigger = { original_tag = NEP } localization_key = DGL_HB_GUIDE_NEP }
+	text = { trigger = { original_tag = NGA } localization_key = DGL_HB_GUIDE_NGA }
+	text = { trigger = { original_tag = NGR } localization_key = DGL_HB_GUIDE_NGR }
+	text = { trigger = { original_tag = NIC } localization_key = DGL_HB_GUIDE_NIC }
+	text = { trigger = { original_tag = NIR } localization_key = DGL_HB_GUIDE_NIR }
+	text = { trigger = { original_tag = NMB } localization_key = DGL_HB_GUIDE_NMB }
+	text = { trigger = { original_tag = NOA } localization_key = DGL_HB_GUIDE_NOA }
+	text = { trigger = { original_tag = NOR } localization_key = DGL_HB_GUIDE_NOR }
+	text = { trigger = { original_tag = NWF } localization_key = DGL_HB_GUIDE_NWF }
+	text = { trigger = { original_tag = NXM } localization_key = DGL_HB_GUIDE_NXM }
+	text = { trigger = { original_tag = NZL } localization_key = DGL_HB_GUIDE_NZL }
+	text = { trigger = { original_tag = OCC } localization_key = DGL_HB_GUIDE_OCC }
+	text = { trigger = { original_tag = OKN } localization_key = DGL_HB_GUIDE_OKN }
+	text = { trigger = { original_tag = OMA } localization_key = DGL_HB_GUIDE_OMA }
+	text = { trigger = { original_tag = ORO } localization_key = DGL_HB_GUIDE_ORO }
+	text = { trigger = { original_tag = OVO } localization_key = DGL_HB_GUIDE_OVO }
+	text = { trigger = { original_tag = PAK } localization_key = DGL_HB_GUIDE_PAK }
+	text = { trigger = { original_tag = PAL } localization_key = DGL_HB_GUIDE_PAL }
+	text = { trigger = { original_tag = PAN } localization_key = DGL_HB_GUIDE_PAN }
+	text = { trigger = { original_tag = PAP } localization_key = DGL_HB_GUIDE_PAP }
+	text = { trigger = { original_tag = PAR } localization_key = DGL_HB_GUIDE_PAR }
+	text = { trigger = { original_tag = PER } localization_key = DGL_HB_GUIDE_PER }
+	text = { trigger = { original_tag = PHI } localization_key = DGL_HB_GUIDE_PHI }
+	text = { trigger = { original_tag = PLU } localization_key = DGL_HB_GUIDE_PLU }
+	text = { trigger = { original_tag = PNG } localization_key = DGL_HB_GUIDE_PNG }
+	text = { trigger = { original_tag = POK } localization_key = DGL_HB_GUIDE_POK }
+	text = { trigger = { original_tag = POL } localization_key = DGL_HB_GUIDE_POL }
+	text = { trigger = { original_tag = POR } localization_key = DGL_HB_GUIDE_POR }
+	text = { trigger = { original_tag = PRC } localization_key = DGL_HB_GUIDE_PRC }
+	text = { trigger = { original_tag = PRE } localization_key = DGL_HB_GUIDE_PRE }
+	text = { trigger = { original_tag = PRU } localization_key = DGL_HB_GUIDE_PRU }
+	text = { trigger = { original_tag = PSH } localization_key = DGL_HB_GUIDE_PSH }
+	text = { trigger = { original_tag = PSR } localization_key = DGL_HB_GUIDE_PSR }
+	text = { trigger = { original_tag = PUE } localization_key = DGL_HB_GUIDE_PUE }
+	text = { trigger = { original_tag = QAT } localization_key = DGL_HB_GUIDE_QAT }
+	text = { trigger = { original_tag = QEM } localization_key = DGL_HB_GUIDE_QEM }
+	text = { trigger = { original_tag = QUE } localization_key = DGL_HB_GUIDE_QUE }
+	text = { trigger = { original_tag = RAA } localization_key = DGL_HB_GUIDE_RAA }
+	text = { trigger = { original_tag = RAJ } localization_key = DGL_HB_GUIDE_RAJ }
+	text = { trigger = { original_tag = RAN } localization_key = DGL_HB_GUIDE_RAN }
+	text = { trigger = { original_tag = RAP } localization_key = DGL_HB_GUIDE_RAP }
+	text = { trigger = { original_tag = RAR } localization_key = DGL_HB_GUIDE_RAR }
+	text = { trigger = { original_tag = RAS } localization_key = DGL_HB_GUIDE_RAS }
+	text = { trigger = { original_tag = RCG } localization_key = DGL_HB_GUIDE_RCG }
+	text = { trigger = { original_tag = RCO } localization_key = DGL_HB_GUIDE_RCO }
+	text = { trigger = { original_tag = RGB } localization_key = DGL_HB_GUIDE_RGB }
+	text = { trigger = { original_tag = RHD } localization_key = DGL_HB_GUIDE_RHD }
+	text = { trigger = { original_tag = RHI } localization_key = DGL_HB_GUIDE_RHI }
+	text = { trigger = { original_tag = RIF } localization_key = DGL_HB_GUIDE_RIF }
+	text = { trigger = { original_tag = RIG } localization_key = DGL_HB_GUIDE_RIG }
+	text = { trigger = { original_tag = RJP } localization_key = DGL_HB_GUIDE_RJP }
+	text = { trigger = { original_tag = RKA } localization_key = DGL_HB_GUIDE_RKA }
+	text = { trigger = { original_tag = RKB } localization_key = DGL_HB_GUIDE_RKB }
+	text = { trigger = { original_tag = RKC } localization_key = DGL_HB_GUIDE_RKC }
+	text = { trigger = { original_tag = RKG } localization_key = DGL_HB_GUIDE_RKG }
+	text = { trigger = { original_tag = RKH } localization_key = DGL_HB_GUIDE_RKH }
+	text = { trigger = { original_tag = RKI } localization_key = DGL_HB_GUIDE_RKI }
+	text = { trigger = { original_tag = RKK } localization_key = DGL_HB_GUIDE_RKK }
+	text = { trigger = { original_tag = RKL } localization_key = DGL_HB_GUIDE_RKL }
+	text = { trigger = { original_tag = RKM } localization_key = DGL_HB_GUIDE_RKM }
+	text = { trigger = { original_tag = RKN } localization_key = DGL_HB_GUIDE_RKN }
+	text = { trigger = { original_tag = RKO } localization_key = DGL_HB_GUIDE_RKO }
+	text = { trigger = { original_tag = RKT } localization_key = DGL_HB_GUIDE_RKT }
+	text = { trigger = { original_tag = RKU } localization_key = DGL_HB_GUIDE_RKU }
+	text = { trigger = { original_tag = RKV } localization_key = DGL_HB_GUIDE_RKV }
+	text = { trigger = { original_tag = RNA } localization_key = DGL_HB_GUIDE_RNA }
+	text = { trigger = { original_tag = RNG } localization_key = DGL_HB_GUIDE_RNG }
+	text = { trigger = { original_tag = ROA } localization_key = DGL_HB_GUIDE_ROA }
+	text = { trigger = { original_tag = ROM } localization_key = DGL_HB_GUIDE_ROM }
+	text = { trigger = { original_tag = RUS } localization_key = DGL_HB_GUIDE_RUS }
+	text = { trigger = { original_tag = RUT } localization_key = DGL_HB_GUIDE_RUT }
+	text = { trigger = { original_tag = RWA } localization_key = DGL_HB_GUIDE_RWA }
+	text = { trigger = { original_tag = SAB } localization_key = DGL_HB_GUIDE_SAB }
+	text = { trigger = { original_tag = SAF } localization_key = DGL_HB_GUIDE_SAF }
+	text = { trigger = { original_tag = SAM } localization_key = DGL_HB_GUIDE_SAM }
+	text = { trigger = { original_tag = SAR } localization_key = DGL_HB_GUIDE_SAR }
+	text = { trigger = { original_tag = SAU } localization_key = DGL_HB_GUIDE_SAU }
+	text = { trigger = { original_tag = SAX } localization_key = DGL_HB_GUIDE_SAX }
+	text = { trigger = { original_tag = SCO } localization_key = DGL_HB_GUIDE_SCO }
+	text = { trigger = { original_tag = SDL } localization_key = DGL_HB_GUIDE_SDL }
+	text = { trigger = { original_tag = SEN } localization_key = DGL_HB_GUIDE_SEN }
+	text = { trigger = { original_tag = SER } localization_key = DGL_HB_GUIDE_SER }
+	text = { trigger = { original_tag = SHL } localization_key = DGL_HB_GUIDE_SHL }
+	text = { trigger = { original_tag = SHX } localization_key = DGL_HB_GUIDE_SHX }
+	text = { trigger = { original_tag = SIA } localization_key = DGL_HB_GUIDE_SIA }
+	text = { trigger = { original_tag = SIC } localization_key = DGL_HB_GUIDE_SIC }
+	text = { trigger = { original_tag = SID } localization_key = DGL_HB_GUIDE_SID }
+	text = { trigger = { original_tag = SIE } localization_key = DGL_HB_GUIDE_SIE }
+	text = { trigger = { original_tag = SIK } localization_key = DGL_HB_GUIDE_SIK }
+	text = { trigger = { original_tag = SIL } localization_key = DGL_HB_GUIDE_SIL }
+	text = { trigger = { original_tag = SIN } localization_key = DGL_HB_GUIDE_SIN }
+	text = { trigger = { original_tag = SKK } localization_key = DGL_HB_GUIDE_SKK }
+	text = { trigger = { original_tag = SLO } localization_key = DGL_HB_GUIDE_SLO }
+	text = { trigger = { original_tag = SLV } localization_key = DGL_HB_GUIDE_SLV }
+	text = { trigger = { original_tag = SMI } localization_key = DGL_HB_GUIDE_SMI }
+	text = { trigger = { original_tag = SND } localization_key = DGL_HB_GUIDE_SND }
+	text = { trigger = { original_tag = SNG } localization_key = DGL_HB_GUIDE_SNG }
+	text = { trigger = { original_tag = SOK } localization_key = DGL_HB_GUIDE_SOK }
+	text = { trigger = { original_tag = SOL } localization_key = DGL_HB_GUIDE_SOL }
+	text = { trigger = { original_tag = SOM } localization_key = DGL_HB_GUIDE_SOM }
+	text = { trigger = { original_tag = SOV } localization_key = DGL_HB_GUIDE_SOV }
+	text = { trigger = { original_tag = SPM } localization_key = DGL_HB_GUIDE_SPM }
+	text = { trigger = { original_tag = SPR } localization_key = DGL_HB_GUIDE_SPR }
+	text = { trigger = { original_tag = SRL } localization_key = DGL_HB_GUIDE_SRL }
+	text = { trigger = { original_tag = SSI } localization_key = DGL_HB_GUIDE_SSI }
+	text = { trigger = { original_tag = SUD } localization_key = DGL_HB_GUIDE_SUD }
+	text = { trigger = { original_tag = SUR } localization_key = DGL_HB_GUIDE_SUR }
+	text = { trigger = { original_tag = SWE } localization_key = DGL_HB_GUIDE_SWE }
+	text = { trigger = { original_tag = SWI } localization_key = DGL_HB_GUIDE_SWI }
+	text = { trigger = { original_tag = SYR } localization_key = DGL_HB_GUIDE_SYR }
+	text = { trigger = { original_tag = TAH } localization_key = DGL_HB_GUIDE_TAH }
+	text = { trigger = { original_tag = TAJ } localization_key = DGL_HB_GUIDE_TAJ }
+	text = { trigger = { original_tag = TAN } localization_key = DGL_HB_GUIDE_TAN }
+	text = { trigger = { original_tag = TAT } localization_key = DGL_HB_GUIDE_TAT }
+	text = { trigger = { original_tag = TAY } localization_key = DGL_HB_GUIDE_TAY }
+	text = { trigger = { original_tag = THU } localization_key = DGL_HB_GUIDE_THU }
+	text = { trigger = { original_tag = TIB } localization_key = DGL_HB_GUIDE_TIB }
+	text = { trigger = { original_tag = TIG } localization_key = DGL_HB_GUIDE_TIG }
+	text = { trigger = { original_tag = TML } localization_key = DGL_HB_GUIDE_TML }
+	text = { trigger = { original_tag = TMS } localization_key = DGL_HB_GUIDE_TMS }
+	text = { trigger = { original_tag = TNE } localization_key = DGL_HB_GUIDE_TNE }
+	text = { trigger = { original_tag = TOG } localization_key = DGL_HB_GUIDE_TOG }
+	text = { trigger = { original_tag = TOS } localization_key = DGL_HB_GUIDE_TOS }
+	text = { trigger = { original_tag = TRA } localization_key = DGL_HB_GUIDE_TRA }
+	text = { trigger = { original_tag = TRI } localization_key = DGL_HB_GUIDE_TRI }
+	text = { trigger = { original_tag = TTS } localization_key = DGL_HB_GUIDE_TTS }
+	text = { trigger = { original_tag = TUN } localization_key = DGL_HB_GUIDE_TUN }
+	text = { trigger = { original_tag = TUR } localization_key = DGL_HB_GUIDE_TUR }
+	text = { trigger = { original_tag = TWN } localization_key = DGL_HB_GUIDE_TWN }
+	text = { trigger = { original_tag = TZN } localization_key = DGL_HB_GUIDE_TZN }
+	text = { trigger = { original_tag = UAE } localization_key = DGL_HB_GUIDE_UAE }
+	text = { trigger = { original_tag = UBD } localization_key = DGL_HB_GUIDE_UBD }
+	text = { trigger = { original_tag = UDM } localization_key = DGL_HB_GUIDE_UDM }
+	text = { trigger = { original_tag = UGA } localization_key = DGL_HB_GUIDE_UGA }
+	text = { trigger = { original_tag = UKR } localization_key = DGL_HB_GUIDE_UKR }
+	text = { trigger = { original_tag = URG } localization_key = DGL_HB_GUIDE_URG }
+	text = { trigger = { original_tag = USA } localization_key = DGL_HB_GUIDE_USA }
+	text = { trigger = { original_tag = USB } localization_key = DGL_HB_GUIDE_USB }
+	text = { trigger = { original_tag = UZB } localization_key = DGL_HB_GUIDE_UZB }
+	text = { trigger = { original_tag = VAN } localization_key = DGL_HB_GUIDE_VAN }
+	text = { trigger = { original_tag = VEN } localization_key = DGL_HB_GUIDE_VEN }
+	text = { trigger = { original_tag = VGE } localization_key = DGL_HB_GUIDE_VGE }
+	text = { trigger = { original_tag = VIN } localization_key = DGL_HB_GUIDE_VIN }
+	text = { trigger = { original_tag = VLA } localization_key = DGL_HB_GUIDE_VLA }
+	text = { trigger = { original_tag = VOL } localization_key = DGL_HB_GUIDE_VOL }
+	text = { trigger = { original_tag = WES } localization_key = DGL_HB_GUIDE_WES }
+	text = { trigger = { original_tag = WGR } localization_key = DGL_HB_GUIDE_WGR }
+	text = { trigger = { original_tag = WIS } localization_key = DGL_HB_GUIDE_WIS }
+	text = { trigger = { original_tag = WLA } localization_key = DGL_HB_GUIDE_WLA }
+	text = { trigger = { original_tag = WLS } localization_key = DGL_HB_GUIDE_WLS }
+	text = { trigger = { original_tag = WPG } localization_key = DGL_HB_GUIDE_WPG }
+	text = { trigger = { original_tag = WUR } localization_key = DGL_HB_GUIDE_WUR }
+	text = { trigger = { original_tag = XIC } localization_key = DGL_HB_GUIDE_XIC }
+	text = { trigger = { original_tag = XSM } localization_key = DGL_HB_GUIDE_XSM }
+	text = { trigger = { original_tag = YAK } localization_key = DGL_HB_GUIDE_YAK }
+	text = { trigger = { original_tag = YAM } localization_key = DGL_HB_GUIDE_YAM }
+	text = { trigger = { original_tag = YEM } localization_key = DGL_HB_GUIDE_YEM }
+	text = { trigger = { original_tag = YUC } localization_key = DGL_HB_GUIDE_YUC }
+	text = { trigger = { original_tag = YUG } localization_key = DGL_HB_GUIDE_YUG }
+	text = { trigger = { original_tag = YUN } localization_key = DGL_HB_GUIDE_YUN }
+	text = { trigger = { original_tag = ZAM } localization_key = DGL_HB_GUIDE_ZAM }
+	text = { trigger = { original_tag = ZIM } localization_key = DGL_HB_GUIDE_ZIM }
+	text = { trigger = { always = yes } localization_key = DGL_HB_GUIDE_DEFAULT }
+}

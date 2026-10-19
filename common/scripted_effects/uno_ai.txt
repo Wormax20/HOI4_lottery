@@ -37,10 +37,11 @@ uno_ai_colours = {
     }
 }
 # First matching ordinary card; hold a wild as fallback. No scored hand scan.
-# A +4 is legal here only after checking every ordinary card for a match.
+# Ordinary turns exhaust matches before using +4; stacks also check the current colour.
 uno_ai_pick_card = {
     set_temp_variable = { uno_ai_best = -1 }
     set_temp_variable = { uno_ai_wild = -1 }
+    set_temp_variable = { uno_ai_four_blocked = 0 }
     set_temp_variable = { uno_ai_found = 0 }
     set_temp_variable = { uno_ai_start = 0 }
     set_temp_variable = { uno_ai_end = global.uno_counts^uno_actor_seat }
@@ -56,6 +57,10 @@ uno_ai_pick_card = {
         set_temp_variable = { uno_card = global.uno_hands^uno_ai_slot }
         if = { limit = { check_variable = { uno_card < 52 } }
             uno_check_match = yes
+            if = { limit = { check_variable = { global.uno_phase = 3 }
+                check_variable = { uno_card_colour = global.uno_colour } }
+                set_temp_variable = { uno_ai_four_blocked = 1 }
+            }
             # Keep drawn skip/reverse cards to avoid computer-only recycling.
             if = { limit = { check_variable = { uno_matches = 1 }
                 NOT = { AND = { check_variable = { global.uno_phase = 1 }
@@ -65,11 +70,16 @@ uno_ai_pick_card = {
             }
         }
         else_if = { limit = { check_variable = { uno_ai_wild = -1 }
-            OR = { check_variable = { global.uno_phase = 0 } check_variable = { uno_card = 52 } } }
+            OR = { check_variable = { global.uno_phase = 0 }
+                AND = { check_variable = { global.uno_phase = 1 } check_variable = { uno_card = 52 } }
+                AND = { check_variable = { global.uno_phase = 3 } check_variable = { uno_card = 53 } } } }
             # A freshly drawn +4 is kept; older cards may still match its colour.
             set_temp_variable = { uno_ai_wild = uno_ai_i }
         }
         add_to_temp_variable = { uno_ai_slot = 1 }
+    }
+    if = { limit = { check_variable = { uno_ai_four_blocked = 1 } }
+        set_temp_variable = { uno_ai_wild = -1 }
     }
     if = { limit = { check_variable = { uno_ai_best = -1 } }
         set_temp_variable = { uno_ai_best = uno_ai_wild }
@@ -89,14 +99,22 @@ uno_ai_turn = {
     set_temp_variable = { uno_actor_seat = global.uno_turn }
     uno_catch_action = yes
     if = { limit = { check_variable = { global.uno_phase = 3 } }
-        # Risk a challenge using public hand counts only, never the stored verdict.
-        set_temp_variable = { uno_challenge = 0 }
-        set_temp_variable = { uno_ai_offender = global.uno_offender }
-        if = { limit = { check_variable = { global.uno_counts^uno_ai_offender > 3 }
-            check_variable = { global.uno_counts^uno_actor_seat < 4 } }
-            set_temp_variable = { uno_challenge = 1 }
+        uno_ai_play_or_keep = yes
+        if = { limit = { check_variable = { global.uno_phase = 2 } }
+            uno_ai_colours = yes
+            set_temp_variable = { uno_choice = uno_ai_colour }
+            uno_choose_colour_action = yes
         }
-        uno_resolve_four_action = yes
+        else = {
+            # Risk a challenge using public hand counts only, never the stored verdict.
+            set_temp_variable = { uno_challenge = 0 }
+            set_temp_variable = { uno_ai_offender = global.uno_offender }
+            if = { limit = { check_variable = { global.uno_counts^uno_ai_offender > 3 }
+                check_variable = { global.uno_counts^uno_actor_seat < 4 } }
+                set_temp_variable = { uno_challenge = 1 }
+            }
+            uno_resolve_four_action = yes
+        }
     }
     else = {
         if = { limit = { OR = { check_variable = { global.uno_phase = 2 } check_variable = { global.uno_phase = 4 } } }
@@ -106,7 +124,8 @@ uno_ai_turn = {
         }
         if = { limit = { uno_actor_can_play_trigger = yes }
             uno_ai_play_or_keep = yes
-            if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 0 }
+            if = { limit = { uno_actor_is_turn_trigger = yes
+                OR = { check_variable = { global.uno_phase = 0 } check_variable = { global.uno_phase = 5 } }
                 check_variable = { uno_ai_best = -1 } }
                 uno_draw_action = yes
                 if = { limit = { uno_actor_is_turn_trigger = yes check_variable = { global.uno_phase = 1 } }

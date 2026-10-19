@@ -1,0 +1,2196 @@
+scripted_gui = {
+	DGL_handbook = {
+		context_type = player_context
+		window_name = "DGL_handbook_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } }
+		effects = {
+			close_click = { set_country_flag = DGL_handbook_closed set_variable = { DGL_handbook_detail = 0 } add_to_variable = { DGL_handbook_revision = 1 } }
+			back_click = { set_variable = { DGL_handbook_detail = 0 } add_to_variable = { DGL_handbook_revision = 1 } }
+			refresh_click = { DGL_handbook_refresh_effect = yes }
+			tab_0_click = { set_variable = { DGL_handbook_page = 0 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			tab_1_click = { set_variable = { DGL_handbook_page = 1 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			tab_2_click = { set_variable = { DGL_handbook_page = 2 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			tab_3_click = { set_variable = { DGL_handbook_page = 3 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			tab_4_click = { set_variable = { DGL_handbook_page = 4 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			tab_5_click = { set_variable = { DGL_handbook_page = 5 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			lottery_0_click = { set_variable = { DGL_handbook_lottery_page = 0 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			lottery_1_click = { set_variable = { DGL_handbook_lottery_page = 1 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+			lottery_2_click = { set_variable = { DGL_handbook_lottery_page = 2 } set_variable = { DGL_handbook_detail = 0 } DGL_handbook_refresh_effect = yes }
+		}
+		triggers = {
+			back_visible = { check_variable = { DGL_handbook_detail > 0 } }
+			tab_0_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 0 } } }
+			tab_1_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 1 } } }
+			tab_2_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 2 } } }
+			tab_3_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 3 } } }
+			tab_4_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 4 } } }
+			tab_5_click_enabled = { NOT = { check_variable = { DGL_handbook_page = 5 } } }
+			lottery_0_visible = { check_variable = { DGL_handbook_page = 5 } }
+			lottery_0_click_enabled = { NOT = { check_variable = { DGL_handbook_lottery_page = 0 } } }
+			lottery_1_visible = { check_variable = { DGL_handbook_page = 5 } }
+			lottery_1_click_enabled = { NOT = { check_variable = { DGL_handbook_lottery_page = 1 } } }
+			lottery_2_visible = { check_variable = { DGL_handbook_page = 5 } }
+			lottery_2_click_enabled = { NOT = { check_variable = { DGL_handbook_lottery_page = 2 } } }
+		}
+	}
+	DGL_handbook_body_0 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_0_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 0 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_0_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_0_content" } }
+	}
+	DGL_handbook_body_1 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_1_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 1 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_1_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_1_content" } }
+	}
+	DGL_handbook_body_2 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_2_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 2 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_2_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_2_content" } }
+	}
+	DGL_handbook_body_3_AST = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_AST_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AST check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_AST_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_AST_content" } }
+		effects = {
+			view_effect_1_click = { set_variable = { DGL_handbook_detail = 1 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_2_click = { set_variable = { DGL_handbook_detail = 2 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_3_click = { set_variable = { DGL_handbook_detail = 3 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_4_click = { set_variable = { DGL_handbook_detail = 4 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_AUS = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_AUS_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AUS check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_AUS_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_AUS_content" } }
+		effects = {
+			view_effect_5_click = { set_variable = { DGL_handbook_detail = 5 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_6_click = { set_variable = { DGL_handbook_detail = 6 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_7_click = { set_variable = { DGL_handbook_detail = 7 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_8_click = { set_variable = { DGL_handbook_detail = 8 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_BEL = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_BEL_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BEL check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_BEL_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_BEL_content" } }
+		effects = {
+			view_effect_9_click = { set_variable = { DGL_handbook_detail = 9 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_10_click = { set_variable = { DGL_handbook_detail = 10 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_11_click = { set_variable = { DGL_handbook_detail = 11 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_BRA = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_BRA_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BRA check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_BRA_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_BRA_content" } }
+		effects = {
+			view_effect_12_click = { set_variable = { DGL_handbook_detail = 12 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_13_click = { set_variable = { DGL_handbook_detail = 13 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_14_click = { set_variable = { DGL_handbook_detail = 14 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_15_click = { set_variable = { DGL_handbook_detail = 15 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_CAN = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_CAN_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CAN check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_CAN_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_CAN_content" } }
+		effects = {
+			view_effect_16_click = { set_variable = { DGL_handbook_detail = 16 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_17_click = { set_variable = { DGL_handbook_detail = 17 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_18_click = { set_variable = { DGL_handbook_detail = 18 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_19_click = { set_variable = { DGL_handbook_detail = 19 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_CHI = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_CHI_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_CHI_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_CHI_content" } }
+		effects = {
+			view_effect_20_click = { set_variable = { DGL_handbook_detail = 20 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_21_click = { set_variable = { DGL_handbook_detail = 21 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_22_click = { set_variable = { DGL_handbook_detail = 22 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_23_click = { set_variable = { DGL_handbook_detail = 23 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_24_click = { set_variable = { DGL_handbook_detail = 24 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_25_click = { set_variable = { DGL_handbook_detail = 25 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_CZE = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_CZE_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CZE check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_CZE_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_CZE_content" } }
+		effects = {
+			view_effect_26_click = { set_variable = { DGL_handbook_detail = 26 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_27_click = { set_variable = { DGL_handbook_detail = 27 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_28_click = { set_variable = { DGL_handbook_detail = 28 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_ENG = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_ENG_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_ENG_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_ENG_content" } }
+		effects = {
+			view_effect_29_click = { set_variable = { DGL_handbook_detail = 29 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_30_click = { set_variable = { DGL_handbook_detail = 30 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_31_click = { set_variable = { DGL_handbook_detail = 31 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_32_click = { set_variable = { DGL_handbook_detail = 32 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_33_click = { set_variable = { DGL_handbook_detail = 33 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_34_click = { set_variable = { DGL_handbook_detail = 34 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_FIN = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_FIN_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FIN check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_FIN_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_FIN_content" } }
+		effects = {
+			view_effect_35_click = { set_variable = { DGL_handbook_detail = 35 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_36_click = { set_variable = { DGL_handbook_detail = 36 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_37_click = { set_variable = { DGL_handbook_detail = 37 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_38_click = { set_variable = { DGL_handbook_detail = 38 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_FRA = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_FRA_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_FRA_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_FRA_content" } }
+		effects = {
+			view_effect_39_click = { set_variable = { DGL_handbook_detail = 39 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_40_click = { set_variable = { DGL_handbook_detail = 40 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_41_click = { set_variable = { DGL_handbook_detail = 41 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_42_click = { set_variable = { DGL_handbook_detail = 42 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_43_click = { set_variable = { DGL_handbook_detail = 43 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_GER = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_GER_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_GER_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_GER_content" } }
+		effects = {
+			view_effect_44_click = { set_variable = { DGL_handbook_detail = 44 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_45_click = { set_variable = { DGL_handbook_detail = 45 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_46_click = { set_variable = { DGL_handbook_detail = 46 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_47_click = { set_variable = { DGL_handbook_detail = 47 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_48_click = { set_variable = { DGL_handbook_detail = 48 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_HUN = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_HUN_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_HUN_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_HUN_content" } }
+		effects = {
+			view_effect_49_click = { set_variable = { DGL_handbook_detail = 49 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_50_click = { set_variable = { DGL_handbook_detail = 50 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_51_click = { set_variable = { DGL_handbook_detail = 51 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_52_click = { set_variable = { DGL_handbook_detail = 52 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_53_click = { set_variable = { DGL_handbook_detail = 53 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_54_click = { set_variable = { DGL_handbook_detail = 54 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_55_click = { set_variable = { DGL_handbook_detail = 55 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_56_click = { set_variable = { DGL_handbook_detail = 56 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_57_click = { set_variable = { DGL_handbook_detail = 57 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_ITA = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_ITA_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_ITA_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_ITA_content" } }
+		effects = {
+			view_effect_58_click = { set_variable = { DGL_handbook_detail = 58 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_59_click = { set_variable = { DGL_handbook_detail = 59 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_60_click = { set_variable = { DGL_handbook_detail = 60 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_61_click = { set_variable = { DGL_handbook_detail = 61 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_62_click = { set_variable = { DGL_handbook_detail = 62 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_JAP = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_JAP_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_JAP_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_JAP_content" } }
+		effects = {
+			view_effect_63_click = { set_variable = { DGL_handbook_detail = 63 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_64_click = { set_variable = { DGL_handbook_detail = 64 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_65_click = { set_variable = { DGL_handbook_detail = 65 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_66_click = { set_variable = { DGL_handbook_detail = 66 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_67_click = { set_variable = { DGL_handbook_detail = 67 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_MEX = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_MEX_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = MEX check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_MEX_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_MEX_content" } }
+		effects = {
+			view_effect_68_click = { set_variable = { DGL_handbook_detail = 68 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_69_click = { set_variable = { DGL_handbook_detail = 69 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_70_click = { set_variable = { DGL_handbook_detail = 70 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_71_click = { set_variable = { DGL_handbook_detail = 71 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_PHI = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_PHI_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PHI check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_PHI_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_PHI_content" } }
+		effects = {
+			view_effect_72_click = { set_variable = { DGL_handbook_detail = 72 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_73_click = { set_variable = { DGL_handbook_detail = 73 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_74_click = { set_variable = { DGL_handbook_detail = 74 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_75_click = { set_variable = { DGL_handbook_detail = 75 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_PRC = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_PRC_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_PRC_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_PRC_content" } }
+		effects = {
+			view_effect_76_click = { set_variable = { DGL_handbook_detail = 76 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_77_click = { set_variable = { DGL_handbook_detail = 77 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_78_click = { set_variable = { DGL_handbook_detail = 78 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_79_click = { set_variable = { DGL_handbook_detail = 79 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_80_click = { set_variable = { DGL_handbook_detail = 80 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_81_click = { set_variable = { DGL_handbook_detail = 81 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_82_click = { set_variable = { DGL_handbook_detail = 82 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_83_click = { set_variable = { DGL_handbook_detail = 83 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_RAJ = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_RAJ_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = RAJ check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_RAJ_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_RAJ_content" } }
+		effects = {
+			view_effect_84_click = { set_variable = { DGL_handbook_detail = 84 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_85_click = { set_variable = { DGL_handbook_detail = 85 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_86_click = { set_variable = { DGL_handbook_detail = 86 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_87_click = { set_variable = { DGL_handbook_detail = 87 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_ROM = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_ROM_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_ROM_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_ROM_content" } }
+		effects = {
+			view_effect_88_click = { set_variable = { DGL_handbook_detail = 88 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_89_click = { set_variable = { DGL_handbook_detail = 89 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_90_click = { set_variable = { DGL_handbook_detail = 90 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_91_click = { set_variable = { DGL_handbook_detail = 91 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_92_click = { set_variable = { DGL_handbook_detail = 92 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_SIA = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_SIA_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SIA check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_SIA_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_SIA_content" } }
+		effects = {
+			view_effect_93_click = { set_variable = { DGL_handbook_detail = 93 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_94_click = { set_variable = { DGL_handbook_detail = 94 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_95_click = { set_variable = { DGL_handbook_detail = 95 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_96_click = { set_variable = { DGL_handbook_detail = 96 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_SOV = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_SOV_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_SOV_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_SOV_content" } }
+		effects = {
+			view_effect_97_click = { set_variable = { DGL_handbook_detail = 97 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_98_click = { set_variable = { DGL_handbook_detail = 98 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_99_click = { set_variable = { DGL_handbook_detail = 99 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_100_click = { set_variable = { DGL_handbook_detail = 100 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_101_click = { set_variable = { DGL_handbook_detail = 101 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_SWI = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_SWI_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SWI check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_SWI_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_SWI_content" } }
+		effects = {
+			view_effect_102_click = { set_variable = { DGL_handbook_detail = 102 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_103_click = { set_variable = { DGL_handbook_detail = 103 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_104_click = { set_variable = { DGL_handbook_detail = 104 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_105_click = { set_variable = { DGL_handbook_detail = 105 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_TUR = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_TUR_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = TUR check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_TUR_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_TUR_content" } }
+		effects = {
+			view_effect_106_click = { set_variable = { DGL_handbook_detail = 106 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_107_click = { set_variable = { DGL_handbook_detail = 107 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_108_click = { set_variable = { DGL_handbook_detail = 108 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_USA = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_USA_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_USA_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_USA_content" } }
+		effects = {
+			view_effect_109_click = { set_variable = { DGL_handbook_detail = 109 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_110_click = { set_variable = { DGL_handbook_detail = 110 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_111_click = { set_variable = { DGL_handbook_detail = 111 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_112_click = { set_variable = { DGL_handbook_detail = 112 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_113_click = { set_variable = { DGL_handbook_detail = 113 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_body_3_default = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_3_default_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } NOT = { OR = { original_tag = AST original_tag = AUS original_tag = BEL original_tag = BRA original_tag = CAN original_tag = CHI original_tag = CZE original_tag = ENG original_tag = FIN original_tag = FRA original_tag = GER original_tag = HUN original_tag = ITA original_tag = JAP original_tag = MEX original_tag = PHI original_tag = PRC original_tag = RAJ original_tag = ROM original_tag = SIA original_tag = SOV original_tag = SWI original_tag = TUR original_tag = USA } } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_3_default_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_3_default_content" } }
+	}
+	DGL_handbook_body_4 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_body_4_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { body_4_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_body_4_content" } }
+	}
+	DGL_handbook_lottery_body_0 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_lottery_body_0_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 0 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { lottery_body_0_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_lottery_body_0_content" } }
+	}
+	DGL_handbook_lottery_body_1 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_lottery_body_1_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { lottery_body_1_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_lottery_body_1_content" } }
+		effects = {
+			view_effect_114_click = { set_variable = { DGL_handbook_detail = 114 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_115_click = { set_variable = { DGL_handbook_detail = 115 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_116_click = { set_variable = { DGL_handbook_detail = 116 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_117_click = { set_variable = { DGL_handbook_detail = 117 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_118_click = { set_variable = { DGL_handbook_detail = 118 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_119_click = { set_variable = { DGL_handbook_detail = 119 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_120_click = { set_variable = { DGL_handbook_detail = 120 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_121_click = { set_variable = { DGL_handbook_detail = 121 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_122_click = { set_variable = { DGL_handbook_detail = 122 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_123_click = { set_variable = { DGL_handbook_detail = 123 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_124_click = { set_variable = { DGL_handbook_detail = 124 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_125_click = { set_variable = { DGL_handbook_detail = 125 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_126_click = { set_variable = { DGL_handbook_detail = 126 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_127_click = { set_variable = { DGL_handbook_detail = 127 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_128_click = { set_variable = { DGL_handbook_detail = 128 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_129_click = { set_variable = { DGL_handbook_detail = 129 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_130_click = { set_variable = { DGL_handbook_detail = 130 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_131_click = { set_variable = { DGL_handbook_detail = 131 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_132_click = { set_variable = { DGL_handbook_detail = 132 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_133_click = { set_variable = { DGL_handbook_detail = 133 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_134_click = { set_variable = { DGL_handbook_detail = 134 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_135_click = { set_variable = { DGL_handbook_detail = 135 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_136_click = { set_variable = { DGL_handbook_detail = 136 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_137_click = { set_variable = { DGL_handbook_detail = 137 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_138_click = { set_variable = { DGL_handbook_detail = 138 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_139_click = { set_variable = { DGL_handbook_detail = 139 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_140_click = { set_variable = { DGL_handbook_detail = 140 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_141_click = { set_variable = { DGL_handbook_detail = 141 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_142_click = { set_variable = { DGL_handbook_detail = 142 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_143_click = { set_variable = { DGL_handbook_detail = 143 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_144_click = { set_variable = { DGL_handbook_detail = 144 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_145_click = { set_variable = { DGL_handbook_detail = 145 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_146_click = { set_variable = { DGL_handbook_detail = 146 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_147_click = { set_variable = { DGL_handbook_detail = 147 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_148_click = { set_variable = { DGL_handbook_detail = 148 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_149_click = { set_variable = { DGL_handbook_detail = 149 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_150_click = { set_variable = { DGL_handbook_detail = 150 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_151_click = { set_variable = { DGL_handbook_detail = 151 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_152_click = { set_variable = { DGL_handbook_detail = 152 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_153_click = { set_variable = { DGL_handbook_detail = 153 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_154_click = { set_variable = { DGL_handbook_detail = 154 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_155_click = { set_variable = { DGL_handbook_detail = 155 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_156_click = { set_variable = { DGL_handbook_detail = 156 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_157_click = { set_variable = { DGL_handbook_detail = 157 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_158_click = { set_variable = { DGL_handbook_detail = 158 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_159_click = { set_variable = { DGL_handbook_detail = 159 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_160_click = { set_variable = { DGL_handbook_detail = 160 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_161_click = { set_variable = { DGL_handbook_detail = 161 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_162_click = { set_variable = { DGL_handbook_detail = 162 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_163_click = { set_variable = { DGL_handbook_detail = 163 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_164_click = { set_variable = { DGL_handbook_detail = 164 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_165_click = { set_variable = { DGL_handbook_detail = 165 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_166_click = { set_variable = { DGL_handbook_detail = 166 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_167_click = { set_variable = { DGL_handbook_detail = 167 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_168_click = { set_variable = { DGL_handbook_detail = 168 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_169_click = { set_variable = { DGL_handbook_detail = 169 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_170_click = { set_variable = { DGL_handbook_detail = 170 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_171_click = { set_variable = { DGL_handbook_detail = 171 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_172_click = { set_variable = { DGL_handbook_detail = 172 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_173_click = { set_variable = { DGL_handbook_detail = 173 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_174_click = { set_variable = { DGL_handbook_detail = 174 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_175_click = { set_variable = { DGL_handbook_detail = 175 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_176_click = { set_variable = { DGL_handbook_detail = 176 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_177_click = { set_variable = { DGL_handbook_detail = 177 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_178_click = { set_variable = { DGL_handbook_detail = 178 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_179_click = { set_variable = { DGL_handbook_detail = 179 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_180_click = { set_variable = { DGL_handbook_detail = 180 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_181_click = { set_variable = { DGL_handbook_detail = 181 } add_to_variable = { DGL_handbook_revision = 1 } }
+			view_effect_182_click = { set_variable = { DGL_handbook_detail = 182 } add_to_variable = { DGL_handbook_revision = 1 } }
+		}
+	}
+	DGL_handbook_lottery_body_2 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_lottery_body_2_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 2 } check_variable = { DGL_handbook_detail = 0 } }
+		dynamic_lists = { lottery_body_2_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_lottery_body_2_content" } }
+	}
+	DGL_handbook_detail_1 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_1_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AST check_variable = { DGL_handbook_detail = 1 } }
+		dynamic_lists = { detail_1_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_1_content" } }
+	}
+	DGL_handbook_detail_2 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_2_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AST check_variable = { DGL_handbook_detail = 2 } }
+		dynamic_lists = { detail_2_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_2_content" } }
+	}
+	DGL_handbook_detail_3 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_3_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AST check_variable = { DGL_handbook_detail = 3 } }
+		dynamic_lists = { detail_3_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_3_content" } }
+	}
+	DGL_handbook_detail_4 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_4_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AST check_variable = { DGL_handbook_detail = 4 } }
+		dynamic_lists = { detail_4_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_4_content" } }
+	}
+	DGL_handbook_detail_5 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_5_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AUS check_variable = { DGL_handbook_detail = 5 } }
+		dynamic_lists = { detail_5_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_5_content" } }
+	}
+	DGL_handbook_detail_6 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_6_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AUS check_variable = { DGL_handbook_detail = 6 } }
+		dynamic_lists = { detail_6_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_6_content" } }
+	}
+	DGL_handbook_detail_7 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_7_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AUS check_variable = { DGL_handbook_detail = 7 } }
+		dynamic_lists = { detail_7_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_7_content" } }
+	}
+	DGL_handbook_detail_8 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_8_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = AUS check_variable = { DGL_handbook_detail = 8 } }
+		dynamic_lists = { detail_8_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_8_content" } }
+	}
+	DGL_handbook_detail_9 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_9_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BEL check_variable = { DGL_handbook_detail = 9 } }
+		dynamic_lists = { detail_9_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_9_content" } }
+	}
+	DGL_handbook_detail_10 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_10_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BEL check_variable = { DGL_handbook_detail = 10 } }
+		dynamic_lists = { detail_10_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_10_content" } }
+	}
+	DGL_handbook_detail_11 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_11_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BEL check_variable = { DGL_handbook_detail = 11 } }
+		dynamic_lists = { detail_11_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_11_content" } }
+	}
+	DGL_handbook_detail_12 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_12_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BRA check_variable = { DGL_handbook_detail = 12 } }
+		dynamic_lists = { detail_12_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_12_content" } }
+	}
+	DGL_handbook_detail_13 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_13_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BRA check_variable = { DGL_handbook_detail = 13 } }
+		dynamic_lists = { detail_13_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_13_content" } }
+	}
+	DGL_handbook_detail_14 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_14_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BRA check_variable = { DGL_handbook_detail = 14 } }
+		dynamic_lists = { detail_14_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_14_content" } }
+	}
+	DGL_handbook_detail_15 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_15_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = BRA check_variable = { DGL_handbook_detail = 15 } }
+		dynamic_lists = { detail_15_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_15_content" } }
+	}
+	DGL_handbook_detail_16 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_16_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CAN check_variable = { DGL_handbook_detail = 16 } }
+		dynamic_lists = { detail_16_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_16_content" } }
+	}
+	DGL_handbook_detail_17 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_17_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CAN check_variable = { DGL_handbook_detail = 17 } }
+		dynamic_lists = { detail_17_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_17_content" } }
+	}
+	DGL_handbook_detail_18 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_18_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CAN check_variable = { DGL_handbook_detail = 18 } }
+		dynamic_lists = { detail_18_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_18_content" } }
+	}
+	DGL_handbook_detail_19 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_19_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CAN check_variable = { DGL_handbook_detail = 19 } }
+		dynamic_lists = { detail_19_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_19_content" } }
+	}
+	DGL_handbook_detail_20 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_20_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 20 } }
+		dynamic_lists = { detail_20_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_20_content" } }
+	}
+	DGL_handbook_detail_21 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_21_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 21 } }
+		dynamic_lists = { detail_21_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_21_content" } }
+	}
+	DGL_handbook_detail_22 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_22_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 22 } }
+		dynamic_lists = { detail_22_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_22_content" } }
+	}
+	DGL_handbook_detail_23 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_23_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 23 } }
+		dynamic_lists = { detail_23_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_23_content" } }
+	}
+	DGL_handbook_detail_24 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_24_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 24 } }
+		dynamic_lists = { detail_24_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_24_content" } }
+	}
+	DGL_handbook_detail_25 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_25_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CHI check_variable = { DGL_handbook_detail = 25 } }
+		dynamic_lists = { detail_25_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_25_content" } }
+	}
+	DGL_handbook_detail_26 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_26_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CZE check_variable = { DGL_handbook_detail = 26 } }
+		dynamic_lists = { detail_26_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_26_content" } }
+	}
+	DGL_handbook_detail_27 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_27_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CZE check_variable = { DGL_handbook_detail = 27 } }
+		dynamic_lists = { detail_27_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_27_content" } }
+	}
+	DGL_handbook_detail_28 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_28_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = CZE check_variable = { DGL_handbook_detail = 28 } }
+		dynamic_lists = { detail_28_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_28_content" } }
+	}
+	DGL_handbook_detail_29 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_29_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 29 } }
+		dynamic_lists = { detail_29_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_29_content" } }
+	}
+	DGL_handbook_detail_30 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_30_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 30 } }
+		dynamic_lists = { detail_30_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_30_content" } }
+	}
+	DGL_handbook_detail_31 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_31_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 31 } }
+		dynamic_lists = { detail_31_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_31_content" } }
+	}
+	DGL_handbook_detail_32 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_32_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 32 } }
+		dynamic_lists = { detail_32_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_32_content" } }
+	}
+	DGL_handbook_detail_33 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_33_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 33 } }
+		dynamic_lists = { detail_33_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_33_content" } }
+	}
+	DGL_handbook_detail_34 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_34_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ENG check_variable = { DGL_handbook_detail = 34 } }
+		dynamic_lists = { detail_34_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_34_content" } }
+	}
+	DGL_handbook_detail_35 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_35_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FIN check_variable = { DGL_handbook_detail = 35 } }
+		dynamic_lists = { detail_35_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_35_content" } }
+	}
+	DGL_handbook_detail_36 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_36_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FIN check_variable = { DGL_handbook_detail = 36 } }
+		dynamic_lists = { detail_36_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_36_content" } }
+	}
+	DGL_handbook_detail_37 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_37_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FIN check_variable = { DGL_handbook_detail = 37 } }
+		dynamic_lists = { detail_37_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_37_content" } }
+	}
+	DGL_handbook_detail_38 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_38_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FIN check_variable = { DGL_handbook_detail = 38 } }
+		dynamic_lists = { detail_38_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_38_content" } }
+	}
+	DGL_handbook_detail_39 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_39_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 39 } }
+		dynamic_lists = { detail_39_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_39_content" } }
+	}
+	DGL_handbook_detail_40 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_40_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 40 } }
+		dynamic_lists = { detail_40_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_40_content" } }
+	}
+	DGL_handbook_detail_41 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_41_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 41 } }
+		dynamic_lists = { detail_41_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_41_content" } }
+	}
+	DGL_handbook_detail_42 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_42_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 42 } }
+		dynamic_lists = { detail_42_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_42_content" } }
+	}
+	DGL_handbook_detail_43 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_43_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = FRA check_variable = { DGL_handbook_detail = 43 } }
+		dynamic_lists = { detail_43_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_43_content" } }
+	}
+	DGL_handbook_detail_44 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_44_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 44 } }
+		dynamic_lists = { detail_44_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_44_content" } }
+	}
+	DGL_handbook_detail_45 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_45_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 45 } }
+		dynamic_lists = { detail_45_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_45_content" } }
+	}
+	DGL_handbook_detail_46 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_46_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 46 } }
+		dynamic_lists = { detail_46_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_46_content" } }
+	}
+	DGL_handbook_detail_47 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_47_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 47 } }
+		dynamic_lists = { detail_47_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_47_content" } }
+	}
+	DGL_handbook_detail_48 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_48_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 48 } }
+		dynamic_lists = { detail_48_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_48_content" } }
+	}
+	DGL_handbook_detail_49 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_49_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 49 } }
+		dynamic_lists = { detail_49_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_49_content" } }
+	}
+	DGL_handbook_detail_50 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_50_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 50 } }
+		dynamic_lists = { detail_50_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_50_content" } }
+	}
+	DGL_handbook_detail_51 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_51_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 51 } }
+		dynamic_lists = { detail_51_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_51_content" } }
+	}
+	DGL_handbook_detail_52 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_52_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 52 } }
+		dynamic_lists = { detail_52_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_52_content" } }
+	}
+	DGL_handbook_detail_53 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_53_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 53 } }
+		dynamic_lists = { detail_53_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_53_content" } }
+	}
+	DGL_handbook_detail_54 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_54_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 54 } }
+		dynamic_lists = { detail_54_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_54_content" } }
+	}
+	DGL_handbook_detail_55 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_55_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 55 } }
+		dynamic_lists = { detail_55_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_55_content" } }
+	}
+	DGL_handbook_detail_56 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_56_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 56 } }
+		dynamic_lists = { detail_56_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_56_content" } }
+	}
+	DGL_handbook_detail_57 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_57_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = HUN check_variable = { DGL_handbook_detail = 57 } }
+		dynamic_lists = { detail_57_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_57_content" } }
+	}
+	DGL_handbook_detail_58 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_58_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 58 } }
+		dynamic_lists = { detail_58_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_58_content" } }
+	}
+	DGL_handbook_detail_59 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_59_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 59 } }
+		dynamic_lists = { detail_59_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_59_content" } }
+	}
+	DGL_handbook_detail_60 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_60_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 60 } }
+		dynamic_lists = { detail_60_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_60_content" } }
+	}
+	DGL_handbook_detail_61 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_61_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 61 } }
+		dynamic_lists = { detail_61_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_61_content" } }
+	}
+	DGL_handbook_detail_62 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_62_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ITA check_variable = { DGL_handbook_detail = 62 } }
+		dynamic_lists = { detail_62_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_62_content" } }
+	}
+	DGL_handbook_detail_63 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_63_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 63 } }
+		dynamic_lists = { detail_63_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_63_content" } }
+	}
+	DGL_handbook_detail_64 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_64_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 64 } }
+		dynamic_lists = { detail_64_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_64_content" } }
+	}
+	DGL_handbook_detail_65 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_65_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 65 } }
+		dynamic_lists = { detail_65_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_65_content" } }
+	}
+	DGL_handbook_detail_66 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_66_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 66 } }
+		dynamic_lists = { detail_66_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_66_content" } }
+	}
+	DGL_handbook_detail_67 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_67_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = JAP check_variable = { DGL_handbook_detail = 67 } }
+		dynamic_lists = { detail_67_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_67_content" } }
+	}
+	DGL_handbook_detail_68 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_68_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = MEX check_variable = { DGL_handbook_detail = 68 } }
+		dynamic_lists = { detail_68_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_68_content" } }
+	}
+	DGL_handbook_detail_69 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_69_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = MEX check_variable = { DGL_handbook_detail = 69 } }
+		dynamic_lists = { detail_69_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_69_content" } }
+	}
+	DGL_handbook_detail_70 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_70_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = MEX check_variable = { DGL_handbook_detail = 70 } }
+		dynamic_lists = { detail_70_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_70_content" } }
+	}
+	DGL_handbook_detail_71 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_71_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = MEX check_variable = { DGL_handbook_detail = 71 } }
+		dynamic_lists = { detail_71_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_71_content" } }
+	}
+	DGL_handbook_detail_72 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_72_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PHI check_variable = { DGL_handbook_detail = 72 } }
+		dynamic_lists = { detail_72_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_72_content" } }
+	}
+	DGL_handbook_detail_73 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_73_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PHI check_variable = { DGL_handbook_detail = 73 } }
+		dynamic_lists = { detail_73_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_73_content" } }
+	}
+	DGL_handbook_detail_74 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_74_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PHI check_variable = { DGL_handbook_detail = 74 } }
+		dynamic_lists = { detail_74_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_74_content" } }
+	}
+	DGL_handbook_detail_75 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_75_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PHI check_variable = { DGL_handbook_detail = 75 } }
+		dynamic_lists = { detail_75_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_75_content" } }
+	}
+	DGL_handbook_detail_76 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_76_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 76 } }
+		dynamic_lists = { detail_76_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_76_content" } }
+	}
+	DGL_handbook_detail_77 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_77_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 77 } }
+		dynamic_lists = { detail_77_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_77_content" } }
+	}
+	DGL_handbook_detail_78 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_78_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 78 } }
+		dynamic_lists = { detail_78_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_78_content" } }
+	}
+	DGL_handbook_detail_79 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_79_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 79 } }
+		dynamic_lists = { detail_79_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_79_content" } }
+	}
+	DGL_handbook_detail_80 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_80_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 80 } }
+		dynamic_lists = { detail_80_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_80_content" } }
+	}
+	DGL_handbook_detail_81 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_81_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 81 } }
+		dynamic_lists = { detail_81_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_81_content" } }
+	}
+	DGL_handbook_detail_82 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_82_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 82 } }
+		dynamic_lists = { detail_82_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_82_content" } }
+	}
+	DGL_handbook_detail_83 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_83_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = PRC check_variable = { DGL_handbook_detail = 83 } }
+		dynamic_lists = { detail_83_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_83_content" } }
+	}
+	DGL_handbook_detail_84 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_84_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = RAJ check_variable = { DGL_handbook_detail = 84 } }
+		dynamic_lists = { detail_84_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_84_content" } }
+	}
+	DGL_handbook_detail_85 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_85_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = RAJ check_variable = { DGL_handbook_detail = 85 } }
+		dynamic_lists = { detail_85_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_85_content" } }
+	}
+	DGL_handbook_detail_86 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_86_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = RAJ check_variable = { DGL_handbook_detail = 86 } }
+		dynamic_lists = { detail_86_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_86_content" } }
+	}
+	DGL_handbook_detail_87 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_87_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = RAJ check_variable = { DGL_handbook_detail = 87 } }
+		dynamic_lists = { detail_87_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_87_content" } }
+	}
+	DGL_handbook_detail_88 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_88_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 88 } }
+		dynamic_lists = { detail_88_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_88_content" } }
+	}
+	DGL_handbook_detail_89 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_89_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 89 } }
+		dynamic_lists = { detail_89_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_89_content" } }
+	}
+	DGL_handbook_detail_90 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_90_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 90 } }
+		dynamic_lists = { detail_90_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_90_content" } }
+	}
+	DGL_handbook_detail_91 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_91_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 91 } }
+		dynamic_lists = { detail_91_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_91_content" } }
+	}
+	DGL_handbook_detail_92 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_92_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = ROM check_variable = { DGL_handbook_detail = 92 } }
+		dynamic_lists = { detail_92_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_92_content" } }
+	}
+	DGL_handbook_detail_93 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_93_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SIA check_variable = { DGL_handbook_detail = 93 } }
+		dynamic_lists = { detail_93_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_93_content" } }
+	}
+	DGL_handbook_detail_94 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_94_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SIA check_variable = { DGL_handbook_detail = 94 } }
+		dynamic_lists = { detail_94_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_94_content" } }
+	}
+	DGL_handbook_detail_95 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_95_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SIA check_variable = { DGL_handbook_detail = 95 } }
+		dynamic_lists = { detail_95_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_95_content" } }
+	}
+	DGL_handbook_detail_96 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_96_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SIA check_variable = { DGL_handbook_detail = 96 } }
+		dynamic_lists = { detail_96_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_96_content" } }
+	}
+	DGL_handbook_detail_97 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_97_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 97 } }
+		dynamic_lists = { detail_97_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_97_content" } }
+	}
+	DGL_handbook_detail_98 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_98_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 98 } }
+		dynamic_lists = { detail_98_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_98_content" } }
+	}
+	DGL_handbook_detail_99 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_99_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 99 } }
+		dynamic_lists = { detail_99_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_99_content" } }
+	}
+	DGL_handbook_detail_100 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_100_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 100 } }
+		dynamic_lists = { detail_100_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_100_content" } }
+	}
+	DGL_handbook_detail_101 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_101_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SOV check_variable = { DGL_handbook_detail = 101 } }
+		dynamic_lists = { detail_101_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_101_content" } }
+	}
+	DGL_handbook_detail_102 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_102_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SWI check_variable = { DGL_handbook_detail = 102 } }
+		dynamic_lists = { detail_102_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_102_content" } }
+	}
+	DGL_handbook_detail_103 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_103_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SWI check_variable = { DGL_handbook_detail = 103 } }
+		dynamic_lists = { detail_103_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_103_content" } }
+	}
+	DGL_handbook_detail_104 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_104_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SWI check_variable = { DGL_handbook_detail = 104 } }
+		dynamic_lists = { detail_104_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_104_content" } }
+	}
+	DGL_handbook_detail_105 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_105_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = SWI check_variable = { DGL_handbook_detail = 105 } }
+		dynamic_lists = { detail_105_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_105_content" } }
+	}
+	DGL_handbook_detail_106 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_106_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = TUR check_variable = { DGL_handbook_detail = 106 } }
+		dynamic_lists = { detail_106_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_106_content" } }
+	}
+	DGL_handbook_detail_107 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_107_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = TUR check_variable = { DGL_handbook_detail = 107 } }
+		dynamic_lists = { detail_107_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_107_content" } }
+	}
+	DGL_handbook_detail_108 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_108_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = TUR check_variable = { DGL_handbook_detail = 108 } }
+		dynamic_lists = { detail_108_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_108_content" } }
+	}
+	DGL_handbook_detail_109 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_109_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 109 } }
+		dynamic_lists = { detail_109_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_109_content" } }
+	}
+	DGL_handbook_detail_110 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_110_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 110 } }
+		dynamic_lists = { detail_110_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_110_content" } }
+	}
+	DGL_handbook_detail_111 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_111_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 111 } }
+		dynamic_lists = { detail_111_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_111_content" } }
+	}
+	DGL_handbook_detail_112 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_112_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 112 } }
+		dynamic_lists = { detail_112_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_112_content" } }
+	}
+	DGL_handbook_detail_113 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_113_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = USA check_variable = { DGL_handbook_detail = 113 } }
+		dynamic_lists = { detail_113_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_113_content" } }
+	}
+	DGL_handbook_detail_114 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_114_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 114 } }
+		dynamic_lists = { detail_114_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_114_content" } }
+	}
+	DGL_handbook_detail_115 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_115_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 115 } }
+		dynamic_lists = { detail_115_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_115_content" } }
+	}
+	DGL_handbook_detail_116 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_116_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 116 } }
+		dynamic_lists = { detail_116_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_116_content" } }
+	}
+	DGL_handbook_detail_117 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_117_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 117 } }
+		dynamic_lists = { detail_117_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_117_content" } }
+	}
+	DGL_handbook_detail_118 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_118_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 118 } }
+		dynamic_lists = { detail_118_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_118_content" } }
+	}
+	DGL_handbook_detail_119 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_119_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 119 } }
+		dynamic_lists = { detail_119_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_119_content" } }
+	}
+	DGL_handbook_detail_120 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_120_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 120 } }
+		dynamic_lists = { detail_120_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_120_content" } }
+	}
+	DGL_handbook_detail_121 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_121_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 121 } }
+		dynamic_lists = { detail_121_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_121_content" } }
+	}
+	DGL_handbook_detail_122 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_122_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 122 } }
+		dynamic_lists = { detail_122_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_122_content" } }
+	}
+	DGL_handbook_detail_123 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_123_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 123 } }
+		dynamic_lists = { detail_123_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_123_content" } }
+	}
+	DGL_handbook_detail_124 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_124_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 124 } }
+		dynamic_lists = { detail_124_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_124_content" } }
+	}
+	DGL_handbook_detail_125 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_125_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 125 } }
+		dynamic_lists = { detail_125_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_125_content" } }
+	}
+	DGL_handbook_detail_126 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_126_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 126 } }
+		dynamic_lists = { detail_126_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_126_content" } }
+	}
+	DGL_handbook_detail_127 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_127_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 127 } }
+		dynamic_lists = { detail_127_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_127_content" } }
+	}
+	DGL_handbook_detail_128 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_128_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 128 } }
+		dynamic_lists = { detail_128_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_128_content" } }
+	}
+	DGL_handbook_detail_129 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_129_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 129 } }
+		dynamic_lists = { detail_129_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_129_content" } }
+	}
+	DGL_handbook_detail_130 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_130_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 130 } }
+		dynamic_lists = { detail_130_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_130_content" } }
+	}
+	DGL_handbook_detail_131 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_131_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 131 } }
+		dynamic_lists = { detail_131_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_131_content" } }
+	}
+	DGL_handbook_detail_132 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_132_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 132 } }
+		dynamic_lists = { detail_132_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_132_content" } }
+	}
+	DGL_handbook_detail_133 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_133_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 133 } }
+		dynamic_lists = { detail_133_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_133_content" } }
+	}
+	DGL_handbook_detail_134 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_134_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 134 } }
+		dynamic_lists = { detail_134_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_134_content" } }
+	}
+	DGL_handbook_detail_135 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_135_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 135 } }
+		dynamic_lists = { detail_135_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_135_content" } }
+	}
+	DGL_handbook_detail_136 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_136_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 136 } }
+		dynamic_lists = { detail_136_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_136_content" } }
+	}
+	DGL_handbook_detail_137 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_137_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 137 } }
+		dynamic_lists = { detail_137_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_137_content" } }
+	}
+	DGL_handbook_detail_138 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_138_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 138 } }
+		dynamic_lists = { detail_138_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_138_content" } }
+	}
+	DGL_handbook_detail_139 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_139_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 139 } }
+		dynamic_lists = { detail_139_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_139_content" } }
+	}
+	DGL_handbook_detail_140 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_140_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 140 } }
+		dynamic_lists = { detail_140_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_140_content" } }
+	}
+	DGL_handbook_detail_141 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_141_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 141 } }
+		dynamic_lists = { detail_141_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_141_content" } }
+	}
+	DGL_handbook_detail_142 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_142_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 142 } }
+		dynamic_lists = { detail_142_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_142_content" } }
+	}
+	DGL_handbook_detail_143 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_143_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 143 } }
+		dynamic_lists = { detail_143_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_143_content" } }
+	}
+	DGL_handbook_detail_144 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_144_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 144 } }
+		dynamic_lists = { detail_144_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_144_content" } }
+	}
+	DGL_handbook_detail_145 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_145_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 145 } }
+		dynamic_lists = { detail_145_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_145_content" } }
+	}
+	DGL_handbook_detail_146 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_146_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 146 } }
+		dynamic_lists = { detail_146_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_146_content" } }
+	}
+	DGL_handbook_detail_147 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_147_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 147 } }
+		dynamic_lists = { detail_147_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_147_content" } }
+	}
+	DGL_handbook_detail_148 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_148_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 148 } }
+		dynamic_lists = { detail_148_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_148_content" } }
+	}
+	DGL_handbook_detail_149 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_149_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 149 } }
+		dynamic_lists = { detail_149_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_149_content" } }
+	}
+	DGL_handbook_detail_150 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_150_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 150 } }
+		dynamic_lists = { detail_150_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_150_content" } }
+	}
+	DGL_handbook_detail_151 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_151_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 151 } }
+		dynamic_lists = { detail_151_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_151_content" } }
+	}
+	DGL_handbook_detail_152 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_152_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 152 } }
+		dynamic_lists = { detail_152_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_152_content" } }
+	}
+	DGL_handbook_detail_153 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_153_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 153 } }
+		dynamic_lists = { detail_153_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_153_content" } }
+	}
+	DGL_handbook_detail_154 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_154_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 154 } }
+		dynamic_lists = { detail_154_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_154_content" } }
+	}
+	DGL_handbook_detail_155 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_155_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 155 } }
+		dynamic_lists = { detail_155_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_155_content" } }
+	}
+	DGL_handbook_detail_156 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_156_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 156 } }
+		dynamic_lists = { detail_156_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_156_content" } }
+	}
+	DGL_handbook_detail_157 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_157_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 157 } }
+		dynamic_lists = { detail_157_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_157_content" } }
+	}
+	DGL_handbook_detail_158 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_158_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 158 } }
+		dynamic_lists = { detail_158_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_158_content" } }
+	}
+	DGL_handbook_detail_159 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_159_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 159 } }
+		dynamic_lists = { detail_159_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_159_content" } }
+	}
+	DGL_handbook_detail_160 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_160_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 160 } }
+		dynamic_lists = { detail_160_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_160_content" } }
+	}
+	DGL_handbook_detail_161 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_161_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 161 } }
+		dynamic_lists = { detail_161_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_161_content" } }
+	}
+	DGL_handbook_detail_162 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_162_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 162 } }
+		dynamic_lists = { detail_162_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_162_content" } }
+	}
+	DGL_handbook_detail_163 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_163_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 163 } }
+		dynamic_lists = { detail_163_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_163_content" } }
+	}
+	DGL_handbook_detail_164 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_164_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 164 } }
+		dynamic_lists = { detail_164_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_164_content" } }
+	}
+	DGL_handbook_detail_165 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_165_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 165 } }
+		dynamic_lists = { detail_165_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_165_content" } }
+	}
+	DGL_handbook_detail_166 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_166_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 166 } }
+		dynamic_lists = { detail_166_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_166_content" } }
+	}
+	DGL_handbook_detail_167 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_167_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 167 } }
+		dynamic_lists = { detail_167_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_167_content" } }
+	}
+	DGL_handbook_detail_168 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_168_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 168 } }
+		dynamic_lists = { detail_168_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_168_content" } }
+	}
+	DGL_handbook_detail_169 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_169_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 169 } }
+		dynamic_lists = { detail_169_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_169_content" } }
+	}
+	DGL_handbook_detail_170 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_170_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 170 } }
+		dynamic_lists = { detail_170_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_170_content" } }
+	}
+	DGL_handbook_detail_171 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_171_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 171 } }
+		dynamic_lists = { detail_171_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_171_content" } }
+	}
+	DGL_handbook_detail_172 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_172_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 172 } }
+		dynamic_lists = { detail_172_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_172_content" } }
+	}
+	DGL_handbook_detail_173 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_173_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 173 } }
+		dynamic_lists = { detail_173_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_173_content" } }
+	}
+	DGL_handbook_detail_174 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_174_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 174 } }
+		dynamic_lists = { detail_174_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_174_content" } }
+	}
+	DGL_handbook_detail_175 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_175_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 175 } }
+		dynamic_lists = { detail_175_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_175_content" } }
+	}
+	DGL_handbook_detail_176 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_176_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 176 } }
+		dynamic_lists = { detail_176_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_176_content" } }
+	}
+	DGL_handbook_detail_177 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_177_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 177 } }
+		dynamic_lists = { detail_177_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_177_content" } }
+	}
+	DGL_handbook_detail_178 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_178_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 178 } }
+		dynamic_lists = { detail_178_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_178_content" } }
+	}
+	DGL_handbook_detail_179 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_179_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 179 } }
+		dynamic_lists = { detail_179_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_179_content" } }
+	}
+	DGL_handbook_detail_180 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_180_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 180 } }
+		dynamic_lists = { detail_180_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_180_content" } }
+	}
+	DGL_handbook_detail_181 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_181_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 181 } }
+		dynamic_lists = { detail_181_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_181_content" } }
+	}
+	DGL_handbook_detail_182 = {
+		context_type = player_context
+		parent_scripted_gui = DGL_handbook
+		window_name = "DGL_handbook_detail_182_window"
+		dirty = DGL_handbook_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 } check_variable = { DGL_handbook_detail = 182 } }
+		dynamic_lists = { detail_182_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_182_content" } }
+	}
+}
