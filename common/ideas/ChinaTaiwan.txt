@@ -348,6 +348,21 @@ ideas = {
 			}
 		}
 	}
+	hidden_ideas = {
+		CHT_Whampoa_Military = {
+			picture = generic_navy_carrier_bonus 
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				army_leader_start_level = 2
+				army_leader_start_attack_level = 3
+			}
+		}
+	}
 	industrial_concern = {
 		idea_Cht_thai_rice_company = {
 			picture = SIA_thai_rice_company
