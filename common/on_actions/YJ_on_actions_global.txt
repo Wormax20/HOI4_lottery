@@ -133,10 +133,7 @@ on_actions = {
 			every_country = {
 				if = {
 					limit = {
-						OR = {
-							is_debug = no #待gui完成後移除
-							is_ai = yes 
-						}
+						is_ai = yes 
 					}
 					set_country_flag = DGL_handbook_closed
 				}
