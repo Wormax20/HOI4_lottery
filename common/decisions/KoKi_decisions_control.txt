@@ -639,6 +639,9 @@ KoKi_YJ_decisions_categories = {
 		target_trigger = {
 			FROM = {
 				is_in_faction_with = ROOT
+				NOT = {
+					add_ideas = YJ_10001_ideas
+				}
 			}
 		}
 		complete_effect = {
@@ -986,12 +989,13 @@ KoKi_YJ_decisions_categories = {
 			original_tag = ROM
 		}
 		available = {
-				date > 1938.1.1
-				has_idea = YJ_ROM_3_ideas
-				FROM = { NOT = { has_idea = YJ_ROM_03_ideas } }
+			date > 1938.1.1
+			has_idea = YJ_ROM_3_ideas
+			FROM = { NOT = { has_idea = YJ_ROM_03_ideas } }
 		}
 		visible = {
 			original_tag = ROM
+			has_idea = YJ_ROM_3_ideas
 		}
 		target_trigger = {
 			FROM = {
@@ -1086,6 +1090,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		visible = {
 			original_tag = ROM
+			has_idea = YJ_ROM_4_ideas
 		}
 		target_trigger = {
 			FROM = {
