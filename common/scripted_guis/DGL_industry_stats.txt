@@ -101,6 +101,31 @@ scripted_gui = {
 				set_variable = { DGL_ic_filter = 2 }
 				DGL_ic_refresh_effect = yes
 			}
+			metric_0_click = {
+				set_variable = { DGL_ic_factory_metric = 0 }
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			metric_1_click = {
+				set_variable = { DGL_ic_factory_metric = 1 }
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			metric_2_click = {
+				set_variable = { DGL_ic_factory_metric = 2 }
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			metric_3_click = {
+				set_variable = { DGL_ic_factory_metric = 3 }
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			metric_4_click = {
+				set_variable = { DGL_ic_factory_metric = 4 }
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
 		}
 		triggers = {
 			selected_visible = {
@@ -131,7 +156,10 @@ scripted_gui = {
 				check_variable = { global.DGL_ic_world_unlocked = 1 }
 			}
 			legend_value_visible = {
-				check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
+				check_variable = { DGL_ic_factory_metric = 0 } check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
+			}
+			legend_count_value_visible = {
+				check_variable = { DGL_ic_factory_metric > 0 } check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
 			}
 			legend_date_visible = {
 				check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
@@ -177,6 +205,48 @@ scripted_gui = {
 			}
 			filter_2_click_enabled = {
 				NOT = { check_variable = { DGL_ic_filter = 2 } }
+			}
+			metric_0_click_enabled = {
+				NOT = { check_variable = { DGL_ic_factory_metric = 0 } }
+			}
+			capacity_title_visible = {
+				check_variable = { DGL_ic_factory_metric = 0 }
+			}
+			metric_1_click_enabled = {
+				NOT = { check_variable = { DGL_ic_factory_metric = 1 } }
+			}
+			count_title_1_visible = {
+				check_variable = { DGL_ic_factory_metric = 1 }
+			}
+			metric_2_click_enabled = {
+				NOT = { check_variable = { DGL_ic_factory_metric = 2 } }
+			}
+			count_title_2_visible = {
+				check_variable = { DGL_ic_factory_metric = 2 }
+			}
+			metric_3_click_enabled = {
+				NOT = { check_variable = { DGL_ic_factory_metric = 3 } }
+			}
+			count_title_3_visible = {
+				check_variable = { DGL_ic_factory_metric = 3 }
+			}
+			metric_4_click_enabled = {
+				NOT = { check_variable = { DGL_ic_factory_metric = 4 } }
+			}
+			count_title_4_visible = {
+				check_variable = { DGL_ic_factory_metric = 4 }
+			}
+			note_capacity_visible = {
+				check_variable = { DGL_ic_factory_metric = 0 }
+			}
+			legend_title_visible = {
+				check_variable = { DGL_ic_factory_metric = 0 }
+			}
+			note_counts_visible = {
+				check_variable = { DGL_ic_factory_metric > 0 }
+			}
+			legend_count_title_visible = {
+				check_variable = { DGL_ic_factory_metric > 0 }
 			}
 			year_previous_visible = {
 				check_variable = { DGL_ic_scale = 1 }

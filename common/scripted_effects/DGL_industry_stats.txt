@@ -18,6 +18,9 @@ DGL_ic_track_players_effect = {
 		}
 		add_to_array = { global.DGL_ic_w_registry = THIS }
 		resize_array = { array = global.DGL_ic_w_capacity@THIS size = global.DGL_ic_w_dates^num value = -1 }
+		resize_array = { array = global.DGL_ic_w_military@THIS size = global.DGL_ic_w_dates^num value = -1 }
+		resize_array = { array = global.DGL_ic_w_civilian@THIS size = global.DGL_ic_w_dates^num value = -1 }
+		resize_array = { array = global.DGL_ic_w_dockyard@THIS size = global.DGL_ic_w_dates^num value = -1 }
 	}
 }
 DGL_ic_daily_effect = {
@@ -43,26 +46,53 @@ DGL_ic_daily_effect = {
 		for_each_scope_loop = {
 			array = global.DGL_ic_w_registry
 			add_to_array = { global.DGL_ic_w_capacity@THIS = -1 }
+			resize_array = { array = global.DGL_ic_w_military@THIS size = dgl_ic_sample value = -1 }
+			add_to_array = { global.DGL_ic_w_military@THIS = -1 }
+			resize_array = { array = global.DGL_ic_w_civilian@THIS size = dgl_ic_sample value = -1 }
+			add_to_array = { global.DGL_ic_w_civilian@THIS = -1 }
+			resize_array = { array = global.DGL_ic_w_dockyard@THIS size = dgl_ic_sample value = -1 }
+			add_to_array = { global.DGL_ic_w_dockyard@THIS = -1 }
 		}
 		add_to_array = { global.DGL_ic_w_capacity_allie = 0 }
+		resize_array = { array = global.DGL_ic_w_military_allie size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_military_allie = 0 }
+		resize_array = { array = global.DGL_ic_w_civilian_allie size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_civilian_allie = 0 }
+		resize_array = { array = global.DGL_ic_w_dockyard_allie size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_dockyard_allie = 0 }
 		add_to_array = { global.DGL_ic_w_capacity_axis = 0 }
+		resize_array = { array = global.DGL_ic_w_military_axis size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_military_axis = 0 }
+		resize_array = { array = global.DGL_ic_w_civilian_axis size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_civilian_axis = 0 }
+		resize_array = { array = global.DGL_ic_w_dockyard_axis size = dgl_ic_sample value = -1 }
+		add_to_array = { global.DGL_ic_w_dockyard_axis = 0 }
 		every_country = {
 			limit = { is_in_array = { global.DGL_ic_w_registry = THIS } }
 			set_temp_variable = { dgl_ic_output = { value = modifier@industrial_capacity_factory add = 1 clamp = { min = 0 max = 2147483 } } }
 			set_temp_variable = { dgl_ic_cap = { value = modifier@production_factory_max_efficiency_factor add = 0.5 clamp = { min = 0 max = 2147483 } } }
 			set_variable = { global.DGL_ic_w_capacity@THIS^dgl_ic_sample = { value = num_of_military_factories multiply = dgl_ic_output multiply = dgl_ic_cap } }
+			set_variable = { global.DGL_ic_w_military@THIS^dgl_ic_sample = num_of_military_factories }
+			set_variable = { global.DGL_ic_w_civilian@THIS^dgl_ic_sample = num_of_civilian_factories }
+			set_variable = { global.DGL_ic_w_dockyard@THIS^dgl_ic_sample = num_of_naval_factories }
 			if = {
 				limit = {
 					has_country_flag = YJ_allie
 					NOT = { has_country_flag = YJ_axis }
 				}
 				add_to_variable = { global.DGL_ic_w_capacity_allie^dgl_ic_sample = global.DGL_ic_w_capacity@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_military_allie^dgl_ic_sample = global.DGL_ic_w_military@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_civilian_allie^dgl_ic_sample = global.DGL_ic_w_civilian@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_dockyard_allie^dgl_ic_sample = global.DGL_ic_w_dockyard@THIS^dgl_ic_sample }
 			}
 			if = {
 				limit = {
 					has_country_flag = YJ_axis
 				}
 				add_to_variable = { global.DGL_ic_w_capacity_axis^dgl_ic_sample = global.DGL_ic_w_capacity@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_military_axis^dgl_ic_sample = global.DGL_ic_w_military@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_civilian_axis^dgl_ic_sample = global.DGL_ic_w_civilian@THIS^dgl_ic_sample }
+				add_to_variable = { global.DGL_ic_w_dockyard_axis^dgl_ic_sample = global.DGL_ic_w_dockyard@THIS^dgl_ic_sample }
 			}
 		}
 	}
@@ -209,17 +239,83 @@ DGL_ic_refresh_effect = {
 					if = {
 						limit = {
 							check_variable = { dgl_ic_k > -1 }
-							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_allie^num }
 						}
-						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_allie^dgl_ic_k }
 						if = {
-							limit = { check_variable = { dgl_ic_value > -1 } }
-							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 0 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_allie^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_allie^dgl_ic_k }
+								if = {
+									limit = {
+										check_variable = { dgl_ic_value > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 1 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military_allie^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_military_allie^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 2 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian_allie^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_civilian_allie^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 3 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard_allie^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_dockyard_allie^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 4 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military_allie^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian_allie^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard_allie^num }
+								}
+								if = {
+									limit = {
+										check_variable = { global.DGL_ic_w_military_allie^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_civilian_allie^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_dockyard_allie^dgl_ic_k > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = global.DGL_ic_w_military_allie^dgl_ic_k add = global.DGL_ic_w_civilian_allie^dgl_ic_k add = global.DGL_ic_w_dockyard_allie^dgl_ic_k } }
+								}
+							}
 						}
 					}
 					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
 					if = {
-						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						limit = {
+							check_variable = { dgl_ic_value > DGL_ic_peak }
+						}
 						set_variable = { DGL_ic_peak = dgl_ic_value }
 					}
 				}
@@ -247,17 +343,83 @@ DGL_ic_refresh_effect = {
 					if = {
 						limit = {
 							check_variable = { dgl_ic_k > -1 }
-							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_axis^num }
 						}
-						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_axis^dgl_ic_k }
 						if = {
-							limit = { check_variable = { dgl_ic_value > -1 } }
-							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 0 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_axis^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_axis^dgl_ic_k }
+								if = {
+									limit = {
+										check_variable = { dgl_ic_value > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 1 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military_axis^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_military_axis^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 2 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian_axis^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_civilian_axis^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 3 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard_axis^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_dockyard_axis^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 4 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military_axis^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian_axis^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard_axis^num }
+								}
+								if = {
+									limit = {
+										check_variable = { global.DGL_ic_w_military_axis^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_civilian_axis^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_dockyard_axis^dgl_ic_k > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = global.DGL_ic_w_military_axis^dgl_ic_k add = global.DGL_ic_w_civilian_axis^dgl_ic_k add = global.DGL_ic_w_dockyard_axis^dgl_ic_k } }
+								}
+							}
 						}
 					}
 					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
 					if = {
-						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						limit = {
+							check_variable = { dgl_ic_value > DGL_ic_peak }
+						}
 						set_variable = { DGL_ic_peak = dgl_ic_value }
 					}
 				}
@@ -286,17 +448,83 @@ DGL_ic_refresh_effect = {
 					if = {
 						limit = {
 							check_variable = { dgl_ic_k > -1 }
-							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity@var:dgl_ic_source^num }
 						}
-						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity@var:dgl_ic_source^dgl_ic_k }
 						if = {
-							limit = { check_variable = { dgl_ic_value > -1 } }
-							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 0 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_capacity@var:dgl_ic_source^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity@var:dgl_ic_source^dgl_ic_k }
+								if = {
+									limit = {
+										check_variable = { dgl_ic_value > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 1 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military@var:dgl_ic_source^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_military@var:dgl_ic_source^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 2 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian@var:dgl_ic_source^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_civilian@var:dgl_ic_source^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 3 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard@var:dgl_ic_source^num }
+								}
+								set_temp_variable = { dgl_ic_value = global.DGL_ic_w_dockyard@var:dgl_ic_source^dgl_ic_k }
+							}
+						}
+						else_if = {
+							limit = {
+								check_variable = { DGL_ic_factory_metric = 4 }
+							}
+							if = {
+								limit = {
+									check_variable = { dgl_ic_k < global.DGL_ic_w_military@var:dgl_ic_source^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_civilian@var:dgl_ic_source^num }
+									check_variable = { dgl_ic_k < global.DGL_ic_w_dockyard@var:dgl_ic_source^num }
+								}
+								if = {
+									limit = {
+										check_variable = { global.DGL_ic_w_military@var:dgl_ic_source^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_civilian@var:dgl_ic_source^dgl_ic_k > -1 }
+										check_variable = { global.DGL_ic_w_dockyard@var:dgl_ic_source^dgl_ic_k > -1 }
+									}
+									set_temp_variable = { dgl_ic_value = { value = global.DGL_ic_w_military@var:dgl_ic_source^dgl_ic_k add = global.DGL_ic_w_civilian@var:dgl_ic_source^dgl_ic_k add = global.DGL_ic_w_dockyard@var:dgl_ic_source^dgl_ic_k } }
+								}
+							}
 						}
 					}
 					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
 					if = {
-						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						limit = {
+							check_variable = { dgl_ic_value > DGL_ic_peak }
+						}
 						set_variable = { DGL_ic_peak = dgl_ic_value }
 					}
 				}

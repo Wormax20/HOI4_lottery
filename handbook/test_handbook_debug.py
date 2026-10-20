@@ -1,0 +1,237 @@
+"""Generated-script checks; these do not execute HOI4 or award any prizes."""
+from copy import deepcopy
+import re
+import unittest
+
+from generate_handbook import ROOT, build, event_data
+from handbook_effects import field, script
+
+
+def matches(nodes, state):
+    def one(key, op, value):
+        if key == "NOT":
+            return not matches(value, state)
+        if key == "is_debug":
+            return state["debug"] == (value == "yes")
+        if key == "is_ai":
+            return state["ai"] == (value == "yes")
+        if key == "has_country_flag":
+            return value in state["flags"]
+        if key == "original_tag":
+            return state["tag"] == value
+        if key == "check_variable":
+            name, compare, number = value[0]
+            assert compare == "="
+            return state["vars"].get(name, 0) == int(number)
+        raise AssertionError((key, op, value))
+    return all(one(*node) for node in nodes)
+
+
+def click(nodes, state):
+    fired = []
+    for key, _, value in nodes:
+        if key == "if":
+            if matches(field(value, "limit"), state):
+                fired.extend(click([n for n in value if n[0] != "limit"], state))
+        elif key == "set_country_flag":
+            state["flags"].add(value)
+        elif key == "add_to_variable":
+            name, _, number = value[0]
+            state["vars"][name] = state["vars"].get(name, 0) + int(number)
+        elif key == "country_event":
+            fired.append(field(value, "id"))
+        else:
+            raise AssertionError(key)
+    return fired
+
+
+class HandbookDebugTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files, cls.data = build()
+        cls.definitions = dict((k, v) for k, _, v in field(
+            script(cls.files["common/scripted_guis/DGL_handbook.txt"]), "scripted_gui"))
+        cls.rows = {str(row["id"]): row for row in cls.data["rows"] if row["event"]}
+        cls.expected = {key: row["event"] for key, row in cls.rows.items()}
+        cls.expected.update((f"pp_{rid}", f"KoKi_YJ_pp.{rid}") for rid in cls.data["pp_ids"])
+        cls.expected.update((f"jl_{row['id']}", row["event"]) for row in cls.data["generals"])
+        cls.expected.update((f"resource_{rid}", f"KoKi_YJ_pp_resource.{rid}")
+                            for _, rid in cls.data["resource_ranges"])
+        cls.handlers = []
+        for panel, nodes in cls.definitions.items():
+            for name, _, body in field(nodes, "effects", []):
+                match = re.fullmatch(r"debug_event_(\w+)_click", name)
+                if match:
+                    cls.handlers.append((panel, name, match[1], body))
+
+    def state(self, panel):
+        state = dict(debug=True, ai=False, flags=set(), tag="GER", vars={})
+        for key, _, value in field(self.definitions[panel], "visible"):
+            if key == "original_tag":
+                state["tag"] = value
+            elif key == "check_variable":
+                name, _, number = value[0]
+                state["vars"][name] = int(number)
+        return state
+
+    def test_every_lottery_reward_has_one_debug_button(self):
+        self.assertEqual(len(self.handlers), len(self.expected))
+        self.assertEqual({rid for _, _, rid, _ in self.handlers}, set(self.expected))
+        self.assertEqual(sum(panel == "DGL_handbook_body_4" for panel, _, _, _ in self.handlers), 11)
+        for panel, _, rid, _ in self.handlers:
+            if rid.startswith("pp_"):
+                self.assertEqual(panel, "DGL_handbook_lottery_body_0")
+            elif rid.startswith("resource_"):
+                self.assertEqual(panel, "DGL_handbook_lottery_body_2")
+            elif rid.startswith("jl_"):
+                self.assertTrue(panel.startswith("DGL_handbook_detail_"))
+                self.assertEqual(self.state(panel)["vars"]["DGL_handbook_lottery_page"], 1)
+            elif self.rows[rid]["pool"] != "YJ_TY_scripted_effects":
+                self.assertTrue(panel.startswith("DGL_handbook_detail_"))
+
+    def test_debug_click_fires_exact_event_and_keeps_current_page_open(self):
+        self.assertTrue(self.handlers)
+        events = event_data()
+        for panel, name, rid, body in self.handlers:
+            with self.subTest(row=rid):
+                state = self.state(panel)
+                page_state = dict(state["vars"])
+                expected = self.expected[rid]
+                triggers = field(self.definitions[panel], "triggers")
+                self.assertTrue(matches(field(triggers, name.removesuffix("_click") + "_visible"), state))
+                self.assertTrue(matches(field(triggers, name + "_enabled"), state))
+                self.assertIn(expected, events)
+                self.assertEqual(click(body, state), [expected])
+                self.assertNotIn("DGL_handbook_closed", state["flags"])
+                self.assertTrue(matches(field(self.definitions[panel], "visible"), state))
+                for variable, number in page_state.items():
+                    self.assertEqual(state["vars"][variable], number)
+                self.assertEqual(state["vars"]["DGL_handbook_revision"], 1)
+                self.assertEqual(click(body, state), [] if rid.startswith("resource_") else [expected])
+
+    def test_visibility_and_backend_reject_non_debug_ai_and_closed_ui(self):
+        self.assertTrue(self.handlers)
+        for panel, name, rid, body in self.handlers:
+            triggers = dict((k, v) for k, _, v in field(self.definitions[panel], "triggers"))
+            for change in ("non_debug", "ai", "closed"):
+                with self.subTest(row=rid, change=change):
+                    state = self.state(panel)
+                    if change == "non_debug":
+                        state["debug"] = False
+                    elif change == "ai":
+                        state["ai"] = True
+                    else:
+                        state["flags"].add("DGL_handbook_closed")
+                    before = deepcopy(state)
+                    self.assertFalse(matches(triggers[name.removesuffix("_click") + "_visible"], state))
+                    self.assertFalse(matches(triggers[name + "_enabled"], state))
+                    self.assertEqual(click(body, state), [])
+                    self.assertEqual(state, before)
+
+    def test_wrong_page_detail_and_country_cannot_trigger_event(self):
+        self.assertTrue(self.handlers)
+        for panel, _, rid, body in self.handlers:
+            for key, value in (("DGL_handbook_page", 0), ("DGL_handbook_detail", 9999)):
+                state = self.state(panel)
+                state["vars"][key] = value
+                self.assertEqual(click(body, state), [], (rid, key))
+            if "DGL_handbook_lottery_page" in self.state(panel)["vars"]:
+                state = self.state(panel)
+                state["vars"]["DGL_handbook_lottery_page"] = 9999
+                self.assertEqual(click(body, state), [], rid)
+            if field(field(self.definitions[panel], "visible"), "original_tag") is not None:
+                state = self.state(panel)
+                state["tag"] = "XXX"
+                self.assertEqual(click(body, state), [], rid)
+
+    def test_no_debug_events_on_empty_redirect_or_navigation_pages(self):
+        controls = self.files["common/scripted_guis/DGL_handbook.txt"]
+        for row in self.data["rows"]:
+            if row["event"] is None:
+                self.assertNotIn(f'debug_event_{row["id"]}_click', controls)
+        for name, nodes in self.definitions.items():
+            if name in ("DGL_handbook_body_0", "DGL_handbook_body_1", "DGL_handbook_body_2",
+                        "DGL_handbook_lottery_body_1") or name.startswith("DGL_handbook_body_3"):
+                self.assertNotIn("country_event", str(nodes))
+        self.assertNotIn("country_event", str(self.definitions["DGL_handbook"]))
+
+    def test_resource_debug_does_not_overwrite_pending_reward(self):
+        resources = [item for item in self.handlers if item[2].startswith("resource_")]
+        self.assertEqual(len(resources), len(self.data["resource_ranges"]))
+        events = event_data()
+        for panel, name, rid, body in resources:
+            for flag in ("DGL_resource_lottery_pending", "DGL_resource_lottery_claim_pending",
+                         "YJ_resource_get_flag"):
+                with self.subTest(row=rid, flag=flag):
+                    state = self.state(panel)
+                    state["flags"].add(flag)
+                    before = deepcopy(state)
+                    triggers = field(self.definitions[panel], "triggers")
+                    self.assertFalse(matches(field(triggers, name + "_enabled"), state))
+                    self.assertEqual(click(body, state), [])
+                    self.assertEqual(state, before)
+            state = self.state(panel)
+            self.assertEqual(click(body, state), [self.expected[rid]])
+            self.assertIn("YJ_resource_get_flag", state["flags"])
+            event = events[self.expected[rid]]["source"]
+            self.assertRegex(event, r"clr_country_flag\s*=\s*YJ_resource_get_flag")
+
+    def test_pp_and_general_events_match_actual_confirmation_dispatch(self):
+        for kind in ("pp", "jl"):
+            source = (ROOT / f"common/scripted_effects/DGL_{kind}_lottery_effects.txt").read_text(encoding="utf-8-sig")
+            confirm = field(field(script(source), f"DGL_{kind}_lottery_confirm_effect"), "if")
+            dispatched = {}
+            for key, _, branch in confirm:
+                if key not in ("if", "else_if"):
+                    continue
+                rid = field(field(field(branch, "limit"), "check_variable"), f"DGL_{kind}_reward_id")
+                event = field(branch, "country_event")
+                dispatched[f"{kind}_{rid}"] = field(event, "id") if isinstance(event, list) else event
+            expected = {key: event for key, event in self.expected.items() if key.startswith(kind + "_")}
+            self.assertEqual(dispatched, expected)
+
+    def test_button_does_not_overlap_its_line_and_has_localised_warning(self):
+        roots = field(script(self.files["interface/DGL_handbook.gui"]), "guiTypes")
+        loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        found = set()
+        for _, _, container in roots:
+            if not isinstance(container, list):
+                continue
+            for kind, _, button in container:
+                name = field(button, "name") if isinstance(button, list) else None
+                if kind != "buttonType" or not name.startswith("debug_event_"):
+                    continue
+                found.add(name)
+                bx = int(field(field(button, "position"), "x"))
+                by = int(field(field(button, "position"), "y"))
+                text = next(v for k, _, v in container if k == "instantTextBoxType"
+                            and int(field(field(v, "position"), "y")) == by)
+                self.assertLess(int(field(field(text, "position"), "x")) + int(field(text, "maxWidth")), bx)
+                self.assertLessEqual(bx + 148, 700)
+                self.assertGreaterEqual(int(field(text, "maxHeight")), 34)
+                tooltip = field(button, "pdx_tooltip")
+                line = next(line for line in loc.splitlines() if line.startswith(" " + tooltip + ":"))
+                self.assertIn("实际", line)
+                self.assertIn(self.expected[name.removeprefix("debug_event_")], line)
+        self.assertEqual(len(found), len(self.expected))
+        self.assertNotRegex(loc, r"@debug_\w+@")
+
+    def test_generator_leaves_merged_decision_in_place(self):
+        self.assertNotIn("common/decisions/DGL_handbook.txt", self.files)
+        self.assertFalse(any(name.startswith("common/decisions/") for name in self.files))
+        locations = [path.relative_to(ROOT).as_posix() for path in (ROOT / "common/decisions").rglob("*.txt")
+                     if re.search(r"(?m)^\s*DGL_handbook_toggle\s*=", path.read_text(encoding="utf-8-sig"))]
+        self.assertEqual(locations, ["common/decisions/KoKi_decisions_control.txt"])
+        categories = script((ROOT / locations[0]).read_text(encoding="utf-8-sig"))
+        decision = field(field(categories, "KoKi_YJ_decisions_categories"), "DGL_handbook_toggle")
+        self.assertEqual(field(decision, "cost"), "0")
+        self.assertIn("DGL_handbook_refresh_effect", str(decision))
+
+    def test_generated_runtime_files_match(self):
+        for name, content in self.files.items():
+            with self.subTest(file=name):
+                self.assertEqual((ROOT / name).read_text(encoding="utf-8"), content)
+
+
+if __name__ == "__main__":
+    unittest.main()
