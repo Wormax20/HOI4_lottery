@@ -23,9 +23,9 @@ ideas = {
 				consumer_goods_factor = -0.20
 				consumer_goods_expected_value = -0.10
 				production_speed_buildings_factor = 0.20
-				global_building_slots_factor = 0.20
+				global_building_slots = 5
 				local_resources_factor = 0.20
-				min_export = -0.20
+				min_export = -0.10
 			}
 		}
 
@@ -46,8 +46,7 @@ ideas = {
 			modifier = {
 				custom_modifier_tooltip = YJ_CAN_2_ideas_tt
 				military_industrial_organization_funds_gain = 0.50
-				production_factory_max_efficiency_factor = 0.10
-				production_factory_efficiency_gain_factor = 0.10
+				license_production_speed = 0.25
 				conscription = 0.10
 				land_reinforce_rate = 0.05
 				land_night_attack = 0.10
@@ -57,16 +56,24 @@ ideas = {
 				naval_invasion_division_cap = 5
 			}
 			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
 				armor = {
-					build_cost_ic = -0.15
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				amphibious_mechanized_equipment = {
-					build_cost_ic = -0.15
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				mechanized_equipment = {
-					build_cost_ic = -0.15
+					build_cost_ic = -0.10
 					instant = yes
 				}
 			}
@@ -89,10 +96,10 @@ ideas = {
 			modifier = {
 				custom_modifier_tooltip = YJ_CAN_3_ideas_tt
 				political_power_factor = 0.10
-				air_superiority_efficiency = 0.20
-				air_range_factor = 0.15
-				air_agility_factor = 0.1
-				air_maximum_speed_factor = 0.1
+				air_superiority_efficiency = 0.10
+				air_range_factor = 0.20
+				air_agility_factor = 0.10
+				air_maximum_speed_factor = 0.10
 			}
 			equipment_bonus = {
 				medium_plane_fighter_airframe = {
@@ -130,11 +137,11 @@ ideas = {
 					instant = yes
 				}
 				amphibious_mechanized_equipment = {
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				mechanized_equipment = {
-					build_cost_ic = -0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				small_plane_airframe = {
@@ -177,29 +184,17 @@ ideas = {
 				coordination_bonus = 0.03
 			}
 			equipment_bonus = {
-				armor = {
-					build_cost_ic = -0.03
-					instant = yes
-				}
-				amphibious_mechanized_equipment = {
-					build_cost_ic = -0.03
-					instant = yes
-				}
-				mechanized_equipment = {
-					build_cost_ic = -0.03
-					instant = yes
-				}
 				small_plane_airframe = {
 					instant = yes
-					build_cost_ic = -0.03
+					build_cost_ic = -0.05
 				}
 				small_plane_cas_airframe = {
 					instant = yes
-					build_cost_ic = -0.03
+					build_cost_ic = -0.05
 				}
 				medium_plane_airframe = {
 					instant = yes
-					build_cost_ic = -0.03
+					build_cost_ic = -0.05
 				}
 			}
 		}

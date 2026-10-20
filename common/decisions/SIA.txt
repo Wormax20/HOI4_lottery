@@ -520,9 +520,9 @@ SIA_movie_theater_cat = {
 		cost = SIA_propaganda_the_king_of_krung_thon_cost
 
 		visible = {
-			BRM = {
-				exists = yes
-				NOT = { is_subject_of = ROOT }
+			original_tag = SIA
+			SIA = {
+				has_war_with = RAJ
 			}
 		}
 
