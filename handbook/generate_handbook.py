@@ -1,4 +1,4 @@
-"""Build the read-only handbook from the existing lottery scripts; emit apply_patch input."""
+"""Build the handbook and debug-only event controls from the existing lottery scripts."""
 from collections import Counter
 from pathlib import Path
 import argparse
@@ -112,6 +112,8 @@ def highlight(source):
 
 
 def build():
+    decisions = fields(parse(ROOT / 'common/decisions/KoKi_decisions_control.txt'))['KoKi_YJ_decisions_categories']
+    assert 'DGL_handbook_toggle' in fields(decisions), 'Keep the handbook toggle in KoKi_decisions_control.txt'
     loc = localisations()
     events = event_data()
     effects = fields(parse(ROOT / 'common/scripted_effects/YJ_scripted_effects.txt'))
@@ -123,6 +125,7 @@ def build():
     rows = []
     previews = {}
     details = []
+    debug_events = {}
     descriptions = Descriptions()
 
     def put(key, text):
@@ -143,9 +146,22 @@ def build():
         assert events[event]['options'] and all(events[event]['options']), event
         return descriptions.event(events[event])
 
-    def detail_link(title, body, trigger):
+    def debug_marker(key, event):
+        key = str(key)
+        assert event in events, event
+        assert key not in debug_events, key
+        debug_events[key] = event
+        put(f'DGL_HB_DEBUG_EVENT_{key}_TT',
+            f'仅 -debug 模式可用。直接向本国调用 {event}，不经过随机抽奖或奖池排除条件。'
+            '§R会实际改变游戏状态，事件中的即时效果和选项照常执行。§!\\n'
+            '点击后保留手册当前页面；领取后可点击「更新条件状态」刷新条件。'
+            + ('\\n请先领取当前资源抽奖奖励，避免覆盖。资源数量由原事件随机生成。'
+               if key.startswith('resource_') else ''))
+        return f'@debug_{key}@'
+
+    def detail_link(title, body, trigger, debug=''):
         detail_id = len(details) + 1
-        key = put(f'DGL_HB_DETAIL_{detail_id}', '§Y' + title + '§!\\n\\n' + body)
+        key = put(f'DGL_HB_DETAIL_{detail_id}', debug + '§Y' + title + '§!\\n\\n' + body)
         details.append(dict(id=detail_id, body=key, trigger=trigger))
         return f'@detail_{detail_id}'
 
@@ -194,6 +210,7 @@ def build():
         title = re.sub(r'^奖品\s*[:：]\s*', '', title)
         desc = preview(event) if event else ''
         row_id = len(rows) + 1
+        debug = debug_marker(row_id, event) if event else ''
         status = f'GetDGLHBReward{row_id}'
         defined(status, [(conditions, 'DGL_HB_ELIGIBLE'), ([('always', '=', 'yes')], 'DGL_HB_BLOCKED')])
         rows.append(dict(id=row_id, pool=pool, event=event, weight=weight, conditions=conditions, disabled=disabled, title=title))
@@ -201,9 +218,12 @@ def build():
         if pool != 'YJ_TY_scripted_effects':
             tag = fields(route_condition)['original_tag']
             text += detail_link(title, desc or ('转入通用抽奖，效果请查看「通用抽奖」页。' if generic else '不发放奖励。'),
-                                'check_variable = { DGL_handbook_page = 3 } original_tag = ' + tag) + '\\n'
+                                'check_variable = { DGL_handbook_page = 3 } original_tag = ' + tag,
+                                debug=debug) + '\\n'
         elif desc:
             text += desc + '\\n'
+        if pool == 'YJ_TY_scripted_effects' and event:
+            text += debug
         text += f'当前概率：§Y[?DGL_handbook_chance_{row_id}|2]%§!'
         text += '\\n排除條件：' + ('；或 '.join(condition_text(c) for c in disabled) if disabled else '無')
         return text
@@ -254,7 +274,8 @@ def build():
         title = re.sub(r'^奖品\s*[:：]\s*', '', label(event['title']))
         color = 'R' if rid in (6, 7, 8, 20, 29) else 'Y'
         probability = rounded_probability(pp_rolls[rid], pp_rolls[rid] + 1, pp_min, pp_max)
-        pp_lines += ['', f'§{color}{title}§!　§Y{probability:.2f}%§!\\n' + preview(f'KoKi_YJ_pp.{rid}')]
+        pp_lines += ['', debug_marker(f'pp_{rid}', f'KoKi_YJ_pp.{rid}') +
+                     f'§{color}{title}§!　§Y{probability:.2f}%§!\\n' + preview(f'KoKi_YJ_pp.{rid}')]
     put('DGL_HB_PP_BODY', '\\n'.join(pp_lines))
 
     generals = inventory()
@@ -278,7 +299,8 @@ def build():
                     ([('always', '=', 'yes')], put(f'DGL_HB_JL_{row["id"]}_AVAILABLE', name))])
                 jl_lines.append(f'• [Root.GetDGLHBGeneral{row["id"]}]｜{roles}' + ('｜可點滿三特質' if row['triple'] else ''))
                 jl_lines += [detail_link(name, descriptions.event(events[row['event']]),
-                                         'check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 }'), '']
+                                         'check_variable = { DGL_handbook_page = 5 } check_variable = { DGL_handbook_lottery_page = 1 }',
+                                         debug=debug_marker(f'jl_{row["id"]}', row['event'])), '']
     put('DGL_HB_JL_BODY', '\\n'.join(jl_lines))
 
     resource_source = read('common/scripted_effects/DGL_resource_lottery_effects.txt')
@@ -301,7 +323,8 @@ def build():
         title = re.sub(r'^奖品\s*[:：]\s*', '', label(events[f'KoKi_YJ_pp_resource.{rid}']['title']))
         probability = rounded_probability(lower, upper, resource_min, resource_max)
         resources = '、'.join(descriptions.label(resource) for resource in resource_rewards[rid])
-        resource_lines += ['', f'§Y{title}§!　§Y{probability:.2f}%§!\\n' + f'{resources}产量' + ('各' if len(resource_rewards[rid]) > 1 else '') + f'增加{quantity}。']
+        resource_lines += ['', debug_marker(f'resource_{rid}', f'KoKi_YJ_pp_resource.{rid}') +
+                           f'§Y{title}§!　§Y{probability:.2f}%§!\\n' + f'{resources}产量' + ('各' if len(resource_rewards[rid]) > 1 else '') + f'增加{quantity}。']
         lower = upper
     put('DGL_HB_RESOURCE_BODY', '\\n'.join(resource_lines))
 
@@ -320,6 +343,7 @@ def build():
     for key, text in {'DGL_HB_TITLE': '狗窩抽獎局｜玩家手冊', 'DGL_HB_SUBTITLE': '[Root.GetName]',
                       'DGL_HB_CLOSE': '關閉玩家手冊', 'DGL_HB_REFRESH': '更新條件狀態',
                       'DGL_HB_VIEW_EFFECT': '查看效果', 'DGL_HB_BACK': '返回列表',
+                      'DGL_HB_DEBUG_EVENT': '调试：触发事件',
                       'DGL_HB_REFRESH_TT': '重新檢查本國獎池條件；不抽獎、不消耗任何資源。',
                       'DGL_HB_PP': 'PP抽獎', 'DGL_HB_JL': '將領抽獎', 'DGL_HB_RESOURCE': '資源抽獎',
                       'DGL_handbook_toggle': '開啟／關閉玩家手冊', 'DGL_handbook_toggle_desc': '免費開關手冊。可查看規則、攻略與抽獎條件，不會進行抽獎或改變任何獎池。'}.items():
@@ -347,12 +371,14 @@ def build():
     panels = []
     panel_gui = []
     panel_actions = {}
+    panel_debug_actions = {}
 
     def panel(name, body, trigger, overview=False, detail=False):
         if not detail:
             trigger += ' check_variable = { DGL_handbook_detail = 0 }'
         panels.append((name, trigger))
         panel_actions[name] = []
+        panel_debug_actions[name] = []
         start = len(gui)
         y = 150 if overview else 103
         gui.append(f'\t\tcontainerWindowType = {{ name = "DGL_handbook_{name}_window" position = {{ x = 194 y = {y} }} size = {{ width = 732 height = {589 - y} }} clipping = yes')
@@ -377,13 +403,24 @@ def build():
                 panel_actions[name].append(detail_id)
                 cursor += 42
                 continue
+            debug_action = re.match(r'@debug_(\w+)@', line)
+            width = 684
+            if debug_action:
+                reward_id = debug_action[1]
+                button(f'debug_event_{reward_id}', 536, cursor, 'DGL_HB_DEBUG_EVENT',
+                       f'DGL_HB_DEBUG_EVENT_{reward_id}_TT')
+                panel_debug_actions[name].append(reward_id)
+                line = line[debug_action.end():]
+                width = 500
             key = put(f'DGL_HB_LINE_{name}_{i}', line)
             measured = re.sub(r'\[[^\]]+\]', '国家名称或当前状态文字', clean(line))
             units = sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in measured)
-            height = 24 * max(1, math.ceil(units / 78)) + 8
+            height = 24 * max(1, math.ceil(units / (56 if debug_action else 78))) + 8
+            if debug_action:
+                height = max(42, height)
             if body.startswith('[Root.GetDGLHandbookGuide]'):
                 height = 420
-            text_box(f'{name}_line_{i}', 12, cursor, 684, height, key, 'hoi_20b')
+            text_box(f'{name}_line_{i}', 12, cursor, width, height, key, 'hoi_20b')
             cursor += height
         height = cursor + 12
         gui[grid_index] = f'\t\tgridBoxType = {{ name = "{name}_list" position = {{ x = 0 y = 0 }} size = {{ width = 700 height = 100%% }} slotsize = {{ width = 700 height = {height} }} max_slots_horizontal = 1 add_horizontal = no }}'
@@ -425,16 +462,32 @@ def build():
         logic += [f'\t\t\tlottery_{i}_visible = {{ check_variable = {{ DGL_handbook_page = 5 }} }}',
                   f'\t\t\tlottery_{i}_click_enabled = {{ NOT = {{ check_variable = {{ DGL_handbook_lottery_page = {i} }} }} }}']
     logic += ['\t\t}', '\t}']
+    resource_guard = ' '.join('NOT = { has_country_flag = ' + flag + ' }' for flag in
+                              ('DGL_resource_lottery_pending', 'DGL_resource_lottery_claim_pending', 'YJ_resource_get_flag'))
     for name, trigger in panels:
         logic += [f'\tDGL_handbook_{name} = {{', '\t\tcontext_type = player_context',
                   '\t\tparent_scripted_gui = DGL_handbook', f'\t\twindow_name = "DGL_handbook_{name}_window"',
                   '\t\tdirty = DGL_handbook_revision', '\t\tai_enabled = { always = no }',
                   '\t\tvisible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } ' + trigger + ' }',
                   f'\t\tdynamic_lists = {{ {name}_list = {{ array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_{name}_content" }} }}']
-        if panel_actions[name]:
+        debug_guard = 'is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } ' + trigger
+        if panel_actions[name] or panel_debug_actions[name]:
             logic.append('\t\teffects = {')
             for detail_id in panel_actions[name]:
                 logic.append(f'\t\t\tview_effect_{detail_id}_click = {{ set_variable = {{ DGL_handbook_detail = {detail_id} }} add_to_variable = {{ DGL_handbook_revision = 1 }} }}')
+            for reward_id in panel_debug_actions[name]:
+                guard = debug_guard + (' ' + resource_guard if reward_id.startswith('resource_') else '')
+                prepare = 'set_country_flag = YJ_resource_get_flag ' if reward_id.startswith('resource_') else ''
+                logic.append(f'\t\t\tdebug_event_{reward_id}_click = {{ if = {{ limit = {{ {guard} }} '
+                             'add_to_variable = { DGL_handbook_revision = 1 } '
+                             f'{prepare}country_event = {{ id = {debug_events[reward_id]} }} }} }}')
+            logic.append('\t\t}')
+        if panel_debug_actions[name]:
+            logic.append('\t\ttriggers = {')
+            for reward_id in panel_debug_actions[name]:
+                for suffix in ('visible', 'click_enabled'):
+                    guard = debug_guard + (' ' + resource_guard if suffix == 'click_enabled' and reward_id.startswith('resource_') else '')
+                    logic.append(f'\t\t\tdebug_event_{reward_id}_{suffix} = {{ {guard} }}')
             logic.append('\t\t}')
         logic.append('\t}')
     logic += ['}']
@@ -458,6 +511,7 @@ def build():
 
     def yaml(data):
         data = {key: re.sub(r'@detail_\d+', '查看效果', text) for key, text in data.items()}
+        data = {key: re.sub(r'@debug_\w+@', '', text) for key, text in data.items()}
         return '\ufeffl_simp_chinese:\n' + ''.join(f' {key}:0 "{text.replace(chr(34), chr(92) + chr(34))}"\n' for key, text in data.items())
 
     guide_path = ROOT / 'localisation/simp_chinese/DGL_handbook_guides_l_simp_chinese.yml'
@@ -469,7 +523,6 @@ def build():
         'common/scripted_effects/DGL_handbook.txt': '\n'.join(refresh) + '\n',
         'localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml': yaml(output_loc),
         'localisation/simp_chinese/DGL_handbook_guides_l_simp_chinese.yml': guide_source,
-        'common/decisions/DGL_handbook.txt': 'KoKi_YJ_decisions_categories = {\n\tDGL_handbook_toggle = {\n\t\ticon = GFX_decision_generic_form_nation\n\t\tvisible = { is_ai = no }\n\t\tcost = 0\n\t\tfire_only_once = no\n\t\tcomplete_effect = {\n\t\t\tif = {\n\t\t\t\tlimit = { has_country_flag = DGL_handbook_closed }\n\t\t\t\tclr_country_flag = DGL_handbook_closed\n\t\t\t}\n\t\t\telse = { set_country_flag = DGL_handbook_closed }\n\t\t\tDGL_handbook_refresh_effect = yes\n\t\t}\n\t\tai_will_do = { factor = 0 }\n\t}\n}\n',
     }
     if descriptions.unknown:
         raise ValueError('Untranslated handbook effects: ' + str(descriptions.unknown))
