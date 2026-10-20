@@ -1,0 +1,595 @@
+DGL_ic_update_access_effect = {
+	if = {
+		limit = {
+			NOT = { check_variable = { global.DGL_ic_world_unlocked = 1 } }
+			OR = {
+				GER = { has_war_with = SOV }
+				has_global_flag = Altria_GER_WAR_SOV_Global_Flag
+			}
+		}
+		set_variable = { global.DGL_ic_world_unlocked = 1 }
+	}
+}
+DGL_ic_track_players_effect = {
+	every_country = {
+		limit = {
+			NOT = { is_in_array = { global.DGL_ic_w_registry = THIS } }
+			OR = { is_ai = no is_in_array = { global.players = THIS } }
+		}
+		add_to_array = { global.DGL_ic_w_registry = THIS }
+		resize_array = { array = global.DGL_ic_w_capacity@THIS size = global.DGL_ic_w_dates^num value = -1 }
+	}
+}
+DGL_ic_daily_effect = {
+	DGL_ic_update_access_effect = yes
+	if = {
+		limit = {
+			check_variable = { global.year > 1935 }
+			check_variable = { global.year < 1946 }
+			NOT = { check_variable = { global.DGL_ic_w_last_day = global.num_days } }
+		}
+		DGL_ic_track_players_effect = yes
+		set_variable = { global.DGL_ic_w_last_day = global.num_days }
+		add_to_array = { global.DGL_ic_w_dates = global.date }
+		set_temp_variable = { dgl_ic_day = { value = global.num_days subtract = 706640 } }
+		if = {
+			limit = {
+				NOT = { has_variable = global.DGL_ic_daily_since }
+			}
+			set_variable = { global.DGL_ic_daily_since = dgl_ic_day }
+		}
+		add_to_array = { global.DGL_ic_w_days = dgl_ic_day }
+		set_temp_variable = { dgl_ic_sample = { value = global.DGL_ic_w_dates^num subtract = 1 } }
+		for_each_scope_loop = {
+			array = global.DGL_ic_w_registry
+			add_to_array = { global.DGL_ic_w_capacity@THIS = -1 }
+		}
+		add_to_array = { global.DGL_ic_w_capacity_allie = 0 }
+		add_to_array = { global.DGL_ic_w_capacity_axis = 0 }
+		every_country = {
+			limit = { is_in_array = { global.DGL_ic_w_registry = THIS } }
+			set_temp_variable = { dgl_ic_output = { value = modifier@industrial_capacity_factory add = 1 clamp = { min = 0 max = 2147483 } } }
+			set_temp_variable = { dgl_ic_cap = { value = modifier@production_factory_max_efficiency_factor add = 0.5 clamp = { min = 0 max = 2147483 } } }
+			set_variable = { global.DGL_ic_w_capacity@THIS^dgl_ic_sample = { value = num_of_military_factories multiply = dgl_ic_output multiply = dgl_ic_cap } }
+			if = {
+				limit = {
+					has_country_flag = YJ_allie
+					NOT = { has_country_flag = YJ_axis }
+				}
+				add_to_variable = { global.DGL_ic_w_capacity_allie^dgl_ic_sample = global.DGL_ic_w_capacity@THIS^dgl_ic_sample }
+			}
+			if = {
+				limit = {
+					has_country_flag = YJ_axis
+				}
+				add_to_variable = { global.DGL_ic_w_capacity_axis^dgl_ic_sample = global.DGL_ic_w_capacity@THIS^dgl_ic_sample }
+			}
+		}
+	}
+}
+DGL_ic_roster_effect = {
+	clear_array = DGL_ic_roster
+	clear_array = DGL_ic_allowed
+	for_each_scope_loop = {
+		array = global.DGL_ic_w_registry
+		if = {
+			limit = { DGL_ic_visible_to_viewer = yes }
+			add_to_array = { PREV.DGL_ic_allowed = THIS }
+			if = {
+				limit = {
+					OR = {
+						check_variable = { PREV.DGL_ic_filter = 0 }
+						AND = { check_variable = { PREV.DGL_ic_filter = 1 } has_country_flag = YJ_allie }
+						AND = { check_variable = { PREV.DGL_ic_filter = 2 } has_country_flag = YJ_axis }
+					}
+				}
+				add_to_array = { PREV.DGL_ic_roster = THIS }
+			}
+		}
+	}
+}
+DGL_ic_init_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = DGL_ic_ui_initialized }
+		}
+		set_country_flag = DGL_ic_ui_initialized
+		set_variable = { DGL_ic_y_limit = 0 }
+		set_variable = { DGL_ic_multi = 1 }
+		add_to_array = { DGL_ic_selected = THIS }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = DGL_ic_weekly_ui_initialized }
+		}
+		set_country_flag = DGL_ic_weekly_ui_initialized
+		set_variable = { DGL_ic_scale = 0 }
+		set_variable = { DGL_ic_view_year = { value = global.year clamp = { min = 1936 max = 1945 } } }
+	}
+}
+DGL_ic_refresh_effect = {
+	DGL_ic_update_access_effect = yes
+	DGL_ic_track_players_effect = yes
+	DGL_ic_init_effect = yes
+	DGL_ic_roster_effect = yes
+	clear_array = DGL_ic_valid_selection
+	for_each_loop = {
+		array = DGL_ic_selected
+		value = dgl_ic_pick
+		if = {
+			limit = { is_in_array = { DGL_ic_allowed = dgl_ic_pick } }
+			add_to_array = { DGL_ic_valid_selection = dgl_ic_pick }
+		}
+	}
+	clear_array = DGL_ic_selected
+	for_each_loop = {
+		array = DGL_ic_valid_selection
+		value = dgl_ic_pick
+		add_to_array = { DGL_ic_selected = dgl_ic_pick }
+	}
+	clear_array = DGL_ic_valid_selection
+	for_loop_effect = {
+		start = 0
+		end = DGL_ic_legend^num
+		value = dgl_ic_old_series
+		clear_array = DGL_ic_plot@var:dgl_ic_old_series
+	}
+	clear_array = DGL_ic_legend
+	clear_array = DGL_ic_line_x
+	clear_array = DGL_ic_line_y
+	clear_array = DGL_ic_line_frame
+	clear_array = DGL_ic_line_gfx
+	clear_array = DGL_ic_dot_x
+	clear_array = DGL_ic_dot_y
+	clear_array = DGL_ic_dot_gfx
+	set_variable = { DGL_ic_peak = 1 }
+	set_variable = { DGL_ic_hidden_points = 0 }
+	set_variable = { DGL_ic_view_year = { value = DGL_ic_view_year clamp = { min = 1936 max = 1945 } } }
+	set_variable = { DGL_ic_axis_start = 0 }
+	set_variable = { DGL_ic_axis_end = 3650 }
+	set_temp_variable = { dgl_ic_year_width = 100 }
+	if = {
+		limit = {
+			check_variable = { DGL_ic_scale = 1 }
+		}
+		set_variable = { DGL_ic_axis_start = { value = DGL_ic_view_year subtract = 1936 multiply = 365 } }
+		set_variable = { DGL_ic_axis_end = { value = DGL_ic_axis_start add = 365 } }
+		set_temp_variable = { dgl_ic_year_width = 1000 }
+	}
+	clear_array = DGL_ic_sample_indices
+	clear_array = DGL_ic_sample_days
+	clear_array = DGL_ic_sample_x
+	for_loop_effect = {
+		start = 0
+		end = global.DGL_ic_w_days^num
+		add = 500
+		value = dgl_ic_index_chunk
+		set_temp_variable = { dgl_ic_index_stop = { value = dgl_ic_index_chunk add = 500 clamp = { min = 0 max = global.DGL_ic_w_days^num } } }
+		for_loop_effect = {
+			start = dgl_ic_index_chunk
+			end = dgl_ic_index_stop
+			value = dgl_ic_index
+			set_temp_variable = { dgl_ic_day = global.DGL_ic_w_days^dgl_ic_index }
+			if = {
+				limit = {
+					check_variable = { var = dgl_ic_day value = DGL_ic_axis_start compare = greater_than_or_equals }
+					check_variable = { dgl_ic_day < DGL_ic_axis_end }
+				}
+				add_to_array = { DGL_ic_sample_indices = dgl_ic_index }
+				add_to_array = { DGL_ic_sample_days = dgl_ic_day }
+				set_temp_variable = { dgl_ic_x = { value = dgl_ic_day subtract = DGL_ic_axis_start multiply = dgl_ic_year_width divide = 365 round = yes } }
+				add_to_array = { DGL_ic_sample_x = dgl_ic_x }
+			}
+		}
+	}
+	set_variable = { DGL_ic_points = DGL_ic_sample_indices^num }
+	if = {
+		limit = {
+			check_variable = { DGL_ic_bloc_mode = 1 }
+		}
+		if = {
+			limit = {
+				OR = { check_variable = { global.DGL_ic_world_unlocked = 1 } AND = { has_country_flag = YJ_allie NOT = { has_country_flag = YJ_axis } } }
+			}
+			set_temp_variable = { dgl_ic_series = DGL_ic_legend^num }
+			add_to_array = { DGL_ic_legend = token:DGL_IC_ALLIE }
+			clear_array = DGL_ic_plot@var:dgl_ic_series
+			for_loop_effect = {
+				start = 0
+				end = DGL_ic_points
+				add = 500
+				value = dgl_ic_j_chunk
+				set_temp_variable = { dgl_ic_j_stop = { value = dgl_ic_j_chunk add = 500 clamp = { min = 0 max = DGL_ic_points } } }
+				for_loop_effect = {
+					start = dgl_ic_j_chunk
+					end = dgl_ic_j_stop
+					value = dgl_ic_j
+					set_temp_variable = { dgl_ic_k = DGL_ic_sample_indices^dgl_ic_j }
+					set_temp_variable = { dgl_ic_value = -1 }
+					if = {
+						limit = {
+							check_variable = { dgl_ic_k > -1 }
+							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_allie^num }
+						}
+						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_allie^dgl_ic_k }
+						if = {
+							limit = { check_variable = { dgl_ic_value > -1 } }
+							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+						}
+					}
+					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
+					if = {
+						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						set_variable = { DGL_ic_peak = dgl_ic_value }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = { check_variable = { global.DGL_ic_world_unlocked = 1 } has_country_flag = YJ_axis }
+			}
+			set_temp_variable = { dgl_ic_series = DGL_ic_legend^num }
+			add_to_array = { DGL_ic_legend = token:DGL_IC_AXIS }
+			clear_array = DGL_ic_plot@var:dgl_ic_series
+			for_loop_effect = {
+				start = 0
+				end = DGL_ic_points
+				add = 500
+				value = dgl_ic_j_chunk
+				set_temp_variable = { dgl_ic_j_stop = { value = dgl_ic_j_chunk add = 500 clamp = { min = 0 max = DGL_ic_points } } }
+				for_loop_effect = {
+					start = dgl_ic_j_chunk
+					end = dgl_ic_j_stop
+					value = dgl_ic_j
+					set_temp_variable = { dgl_ic_k = DGL_ic_sample_indices^dgl_ic_j }
+					set_temp_variable = { dgl_ic_value = -1 }
+					if = {
+						limit = {
+							check_variable = { dgl_ic_k > -1 }
+							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity_axis^num }
+						}
+						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity_axis^dgl_ic_k }
+						if = {
+							limit = { check_variable = { dgl_ic_value > -1 } }
+							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+						}
+					}
+					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
+					if = {
+						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						set_variable = { DGL_ic_peak = dgl_ic_value }
+					}
+				}
+			}
+		}
+	}
+	else = {
+		for_each_loop = {
+			array = DGL_ic_selected
+			value = dgl_ic_source
+			index = dgl_ic_series
+			add_to_array = { DGL_ic_legend = dgl_ic_source }
+			clear_array = DGL_ic_plot@var:dgl_ic_series
+			for_loop_effect = {
+				start = 0
+				end = DGL_ic_points
+				add = 500
+				value = dgl_ic_j_chunk
+				set_temp_variable = { dgl_ic_j_stop = { value = dgl_ic_j_chunk add = 500 clamp = { min = 0 max = DGL_ic_points } } }
+				for_loop_effect = {
+					start = dgl_ic_j_chunk
+					end = dgl_ic_j_stop
+					value = dgl_ic_j
+					set_temp_variable = { dgl_ic_k = DGL_ic_sample_indices^dgl_ic_j }
+					set_temp_variable = { dgl_ic_value = -1 }
+					if = {
+						limit = {
+							check_variable = { dgl_ic_k > -1 }
+							check_variable = { dgl_ic_k < global.DGL_ic_w_capacity@var:dgl_ic_source^num }
+						}
+						set_temp_variable = { dgl_ic_value = global.DGL_ic_w_capacity@var:dgl_ic_source^dgl_ic_k }
+						if = {
+							limit = { check_variable = { dgl_ic_value > -1 } }
+							set_temp_variable = { dgl_ic_value = { value = dgl_ic_value multiply = 3.5 } }
+						}
+					}
+					add_to_array = { DGL_ic_plot@var:dgl_ic_series = dgl_ic_value }
+					if = {
+						limit = { check_variable = { dgl_ic_value > DGL_ic_peak } }
+						set_variable = { DGL_ic_peak = dgl_ic_value }
+					}
+				}
+			}
+		}
+	}
+	resize_array = { array = DGL_ic_legend_value size = DGL_ic_legend^num value = -1 }
+	resize_array = { array = DGL_ic_legend_date size = DGL_ic_legend^num value = 0 }
+	resize_array = { array = DGL_ic_legend_gfx size = DGL_ic_legend^num value = 0 }
+	set_temp_variable = { dgl_ic_y_target = DGL_ic_peak }
+	if = {
+		limit = {
+			check_variable = { DGL_ic_y_limit > 0 }
+		}
+		set_temp_variable = { dgl_ic_y_target = DGL_ic_y_limit }
+	}
+	set_variable = { DGL_ic_y_max = { value = dgl_ic_y_target divide = 400 round = yes multiply = 400 clamp = { min = 400 max = 2147483 } } }
+	if = {
+		limit = {
+			check_variable = { DGL_ic_y_max < dgl_ic_y_target }
+		}
+		add_to_variable = { DGL_ic_y_max = 400 }
+	}
+	set_variable = { DGL_ic_tick_0 = { value = DGL_ic_y_max multiply = 0.0 } }
+	set_variable = { DGL_ic_tick_1 = { value = DGL_ic_y_max multiply = 0.25 } }
+	set_variable = { DGL_ic_tick_2 = { value = DGL_ic_y_max multiply = 0.5 } }
+	set_variable = { DGL_ic_tick_3 = { value = DGL_ic_y_max multiply = 0.75 } }
+	set_variable = { DGL_ic_tick_4 = { value = DGL_ic_y_max multiply = 1.0 } }
+	for_each_loop = {
+		array = DGL_ic_legend
+		index = dgl_ic_series
+		set_temp_variable = { dgl_ic_color = dgl_ic_series }
+		modulo_temp_variable = { var = dgl_ic_color value = 12 }
+		set_variable = { DGL_ic_legend_value^dgl_ic_series = -1 }
+		set_variable = { DGL_ic_legend_date^dgl_ic_series = 0 }
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 0 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_0 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_0 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_0 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_0 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_0 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_0 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_0 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_0 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 1 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_1 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_1 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_1 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_1 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_1 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_1 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_1 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_1 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 2 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_2 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_2 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_2 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_2 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_2 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_2 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_2 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_2 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 3 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_3 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_3 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_3 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_3 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_3 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_3 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_3 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_3 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 4 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_4 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_4 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_4 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_4 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_4 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_4 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_4 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_4 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 5 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_5 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_5 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_5 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_5 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_5 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_5 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_5 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_5 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 6 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_6 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_6 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_6 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_6 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_6 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_6 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_6 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_6 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 7 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_7 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_7 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_7 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_7 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_7 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_7 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_7 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_7 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 8 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_8 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_8 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_8 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_8 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_8 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_8 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_8 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_8 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 9 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_9 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_9 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_9 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_9 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_9 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_9 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_9 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_9 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 10 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_10 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_10 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_10 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_10 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_10 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_10 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_10 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_10 }
+		}
+		if = {
+			limit = {
+				check_variable = { dgl_ic_color = 11 }
+			}
+			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_11 }
+			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_11 }
+			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_11 }
+			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_11 }
+			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_11 }
+			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_11 }
+			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_11 }
+			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_11 }
+		}
+		for_loop_effect = {
+			start = 0
+			end = DGL_ic_points
+			add = 500
+			value = dgl_ic_j_chunk
+			set_temp_variable = { dgl_ic_j_stop = { value = dgl_ic_j_chunk add = 500 clamp = { min = 0 max = DGL_ic_points } } }
+			for_loop_effect = {
+				start = dgl_ic_j_chunk
+				end = dgl_ic_j_stop
+				value = dgl_ic_j
+				set_temp_variable = { dgl_ic_value = DGL_ic_plot@var:dgl_ic_series^dgl_ic_j }
+				if = {
+					limit = { check_variable = { dgl_ic_value > -1 } }
+					set_temp_variable = { dgl_ic_date_i = DGL_ic_sample_indices^dgl_ic_j }
+					set_variable = { DGL_ic_legend_value^dgl_ic_series = dgl_ic_value }
+					set_variable = { DGL_ic_legend_date^dgl_ic_series = global.DGL_ic_w_dates^dgl_ic_date_i }
+					if = {
+						limit = { check_variable = { var = dgl_ic_value value = DGL_ic_y_max compare = less_than_or_equals } }
+						set_temp_variable = { dgl_ic_y1 = { value = dgl_ic_value divide = DGL_ic_y_max multiply = 400 } }
+						set_temp_variable = { dgl_ic_x = DGL_ic_sample_x^dgl_ic_j }
+						add_to_array = { DGL_ic_dot_x = dgl_ic_x }
+						set_temp_variable = { dgl_ic_y = { value = 400 subtract = dgl_ic_y1 } }
+						add_to_array = { DGL_ic_dot_y = dgl_ic_y }
+						add_to_array = { DGL_ic_dot_gfx = dgl_ic_dot_gfx }
+						set_temp_variable = { dgl_ic_next = { value = dgl_ic_j add = 1 } }
+						if = {
+							limit = { check_variable = { dgl_ic_next < DGL_ic_points } }
+							set_temp_variable = { dgl_ic_value2 = DGL_ic_plot@var:dgl_ic_series^dgl_ic_next }
+							set_temp_variable = { dgl_ic_day_gap = { value = DGL_ic_sample_days^dgl_ic_next subtract = DGL_ic_sample_days^dgl_ic_j } }
+							if = {
+								limit = {
+									check_variable = { dgl_ic_value2 > -1 }
+									OR = {
+										check_variable = { dgl_ic_day_gap = 1 }
+										AND = {
+											check_variable = { dgl_ic_day_gap = 7 }
+											OR = {
+												NOT = { has_variable = global.DGL_ic_daily_since }
+												check_variable = { DGL_ic_sample_days^dgl_ic_next < global.DGL_ic_daily_since }
+											}
+										}
+									}
+									check_variable = { var = dgl_ic_value2 value = DGL_ic_y_max compare = less_than_or_equals }
+								}
+								set_temp_variable = { dgl_ic_y2 = { value = dgl_ic_value2 divide = DGL_ic_y_max multiply = 400 } }
+								set_temp_variable = { dgl_ic_line_y = { value = dgl_ic_y1 multiply = -1 } }
+								set_temp_variable = { dgl_ic_frame = { value = dgl_ic_y1 subtract = dgl_ic_y2 divide = 8.0 add = 50 } }
+								set_temp_variable = { dgl_ic_width = { value = DGL_ic_sample_x^dgl_ic_next subtract = dgl_ic_x } }
+								set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0 }
+								if = {
+									limit = {
+										check_variable = { dgl_ic_width = 1 }
+									}
+									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_1 }
+								}
+								if = {
+									limit = {
+										check_variable = { dgl_ic_width = 2 }
+									}
+									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_2 }
+								}
+								if = {
+									limit = {
+										check_variable = { dgl_ic_width = 3 }
+									}
+									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_3 }
+								}
+								if = {
+									limit = {
+										check_variable = { dgl_ic_width = 19 }
+									}
+									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_19 }
+								}
+								if = {
+									limit = {
+										check_variable = { dgl_ic_width = 20 }
+									}
+									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_20 }
+								}
+								add_to_array = { DGL_ic_line_x = dgl_ic_x }
+								add_to_array = { DGL_ic_line_y = dgl_ic_line_y }
+								add_to_array = { DGL_ic_line_frame = dgl_ic_frame }
+								add_to_array = { DGL_ic_line_gfx = dgl_ic_line_gfx }
+							}
+						}
+					}
+					else = { add_to_variable = { DGL_ic_hidden_points = 1 } }
+				}
+			}
+		}
+	}
+	set_country_flag = DGL_ic_access_initialized
+	add_to_variable = { DGL_ic_revision = 1 }
+}
+DGL_ic_toggle_effect = {
+	if = {
+		limit = { has_country_flag = DGL_ic_open has_country_flag = DGL_ic_access_initialized }
+		clr_country_flag = DGL_ic_open
+		add_to_variable = { DGL_ic_revision = 1 }
+	}
+	else = {
+		set_country_flag = DGL_ic_open
+		DGL_ic_refresh_effect = yes
+	}
+}

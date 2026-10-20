@@ -1419,6 +1419,30 @@ KoKi_YJ_decisions_categories = {
 		}
 		ai_will_do = { base = 0 }
 	}
+
+	DGL_handbook_toggle = {
+		icon = GFX_decision_generic_form_nation
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = DGL_handbook_closed }
+				clr_country_flag = DGL_handbook_closed
+			}
+			else = { set_country_flag = DGL_handbook_closed }
+			DGL_handbook_refresh_effect = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	DGL_ic_toggle = {
+		icon = GFX_decision_generic_industry
+		visible = { is_ai = no }
+		cost = 0
+		fire_only_once = no
+		complete_effect = { hidden_effect = { DGL_ic_toggle_effect = yes } }
+		ai_will_do = { factor = 0 }
+	}
 }
 
 DEBUG_decisions_categories = {

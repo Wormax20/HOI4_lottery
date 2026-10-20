@@ -1,0 +1,13 @@
+DGL_ic_visible_to_viewer = {
+	OR = {
+		check_variable = { global.DGL_ic_world_unlocked = 1 }
+		tag = PREV
+		is_in_faction_with = PREV
+		AND = { has_country_flag = YJ_axis PREV = { has_country_flag = YJ_axis } }
+		AND = {
+			has_country_flag = YJ_allie
+			NOT = { has_country_flag = YJ_axis }
+			PREV = { has_country_flag = YJ_allie NOT = { has_country_flag = YJ_axis } }
+		}
+	}
+}

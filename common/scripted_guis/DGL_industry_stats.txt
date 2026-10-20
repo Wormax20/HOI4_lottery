@@ -1,0 +1,271 @@
+scripted_gui = {
+	DGL_ic_gui = {
+		context_type = player_context
+		window_name = "DGL_ic_window"
+		dirty = DGL_ic_revision
+		ai_enabled = { always = no }
+		visible = { is_ai = no has_country_flag = DGL_ic_open has_country_flag = DGL_ic_access_initialized }
+		effects = {
+			close_click = {
+				clr_country_flag = DGL_ic_open
+				add_to_variable = { DGL_ic_revision = 1 }
+			}
+			refresh_click = {
+				DGL_ic_refresh_effect = yes
+			}
+			clear_click = {
+				clear_array = DGL_ic_selected
+				DGL_ic_refresh_effect = yes
+			}
+			single_click = {
+				set_variable = { DGL_ic_multi = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			multi_click = {
+				set_variable = { DGL_ic_multi = 1 }
+				DGL_ic_refresh_effect = yes
+			}
+			countries_click = {
+				set_variable = { DGL_ic_bloc_mode = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			blocs_click = {
+				set_variable = { DGL_ic_bloc_mode = 1 }
+				DGL_ic_refresh_effect = yes
+			}
+			auto_click = {
+				set_variable = { DGL_ic_y_limit = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			y_in_click = {
+				set_variable = { DGL_ic_y_limit = { value = DGL_ic_y_max divide = 2 clamp = { min = 400 max = 2147483 } } }
+				DGL_ic_refresh_effect = yes
+			}
+			y_out_click = {
+				set_variable = { DGL_ic_y_limit = { value = DGL_ic_y_max clamp = { min = 0 max = 1000000 } multiply = 2 } }
+				DGL_ic_refresh_effect = yes
+			}
+			scale_year_click = {
+				set_variable = { DGL_ic_scale = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			scale_month_click = {
+				set_variable = { DGL_ic_scale = 1 }
+				DGL_ic_refresh_effect = yes
+			}
+			year_previous_click = {
+				set_variable = { DGL_ic_view_year = { value = DGL_ic_view_year subtract = 1 } }
+				DGL_ic_refresh_effect = yes
+			}
+			year_next_click = {
+				set_variable = { DGL_ic_view_year = { value = DGL_ic_view_year add = 1 } }
+				DGL_ic_refresh_effect = yes
+			}
+			select_all_click = {
+				set_variable = { DGL_ic_multi = 1 }
+				set_variable = { DGL_ic_bloc_mode = 0 }
+				for_each_loop = {
+					array = DGL_ic_roster
+					value = dgl_ic_pick
+					if = {
+						limit = { NOT = { is_in_array = { DGL_ic_selected = dgl_ic_pick } } }
+						add_to_array = { DGL_ic_selected = dgl_ic_pick }
+					}
+				}
+				DGL_ic_refresh_effect = yes
+			}
+			select_country_click = {
+				set_variable = { DGL_ic_bloc_mode = 0 }
+				set_temp_variable = { dgl_ic_pick = DGL_ic_roster^dgl_ic_row }
+				if = {
+					limit = { check_variable = { DGL_ic_multi = 0 } }
+					clear_array = DGL_ic_selected
+					add_to_array = { DGL_ic_selected = dgl_ic_pick }
+				}
+				else_if = {
+					limit = { is_in_array = { DGL_ic_selected = dgl_ic_pick } }
+					remove_from_array = { array = DGL_ic_selected value = dgl_ic_pick }
+				}
+				else = { add_to_array = { DGL_ic_selected = dgl_ic_pick } }
+				DGL_ic_refresh_effect = yes
+			}
+			filter_0_click = {
+				set_variable = { DGL_ic_filter = 0 }
+				DGL_ic_refresh_effect = yes
+			}
+			filter_1_click = {
+				set_variable = { DGL_ic_filter = 1 }
+				DGL_ic_refresh_effect = yes
+			}
+			filter_2_click = {
+				set_variable = { DGL_ic_filter = 2 }
+				DGL_ic_refresh_effect = yes
+			}
+		}
+		triggers = {
+			selected_visible = {
+				is_in_array = { DGL_ic_selected = DGL_ic_roster^dgl_ic_row }
+			}
+			empty_visible = {
+				check_variable = { DGL_ic_points = 0 }
+			}
+			empty_selection_visible = {
+				check_variable = { DGL_ic_points > 0 } check_variable = { DGL_ic_legend^num = 0 }
+			}
+			overflow_visible = {
+				check_variable = { DGL_ic_hidden_points > 0 }
+			}
+			legend_country_visible = {
+				check_variable = { DGL_ic_bloc_mode = 0 }
+			}
+			legend_flag_visible = {
+				check_variable = { DGL_ic_bloc_mode = 0 }
+			}
+			legend_bloc_visible = {
+				check_variable = { DGL_ic_bloc_mode = 1 }
+			}
+			access_locked_visible = {
+				NOT = { check_variable = { global.DGL_ic_world_unlocked = 1 } }
+			}
+			access_open_visible = {
+				check_variable = { global.DGL_ic_world_unlocked = 1 }
+			}
+			legend_value_visible = {
+				check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
+			}
+			legend_date_visible = {
+				check_variable = { DGL_ic_legend_value^dgl_ic_row > -1 }
+			}
+			no_value_visible = {
+				check_variable = { DGL_ic_legend_value^dgl_ic_row < 0 }
+			}
+			year_previous_click_enabled = {
+				check_variable = { DGL_ic_view_year > 1936 }
+			}
+			year_next_click_enabled = {
+				check_variable = { DGL_ic_view_year < 1945 }
+			}
+			scale_year_click_enabled = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			scale_month_click_enabled = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			y_in_click_enabled = {
+				check_variable = { DGL_ic_y_max > 400 }
+			}
+			y_out_click_enabled = {
+				check_variable = { DGL_ic_y_max < 2000000 }
+			}
+			single_click_enabled = {
+				check_variable = { DGL_ic_multi = 1 }
+			}
+			multi_click_enabled = {
+				check_variable = { DGL_ic_multi = 0 }
+			}
+			countries_click_enabled = {
+				check_variable = { DGL_ic_bloc_mode = 1 }
+			}
+			blocs_click_enabled = {
+				check_variable = { DGL_ic_bloc_mode = 0 }
+			}
+			filter_0_click_enabled = {
+				NOT = { check_variable = { DGL_ic_filter = 0 } }
+			}
+			filter_1_click_enabled = {
+				NOT = { check_variable = { DGL_ic_filter = 1 } }
+			}
+			filter_2_click_enabled = {
+				NOT = { check_variable = { DGL_ic_filter = 2 } }
+			}
+			year_previous_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			year_next_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			view_year_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_year_1936_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1937_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1938_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1939_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1940_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1941_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1942_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1943_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1944_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_year_1945_visible = {
+				check_variable = { DGL_ic_scale = 0 }
+			}
+			x_month_1_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_2_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_3_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_4_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_5_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_6_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_7_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_8_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_9_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_10_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_11_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+			x_month_12_visible = {
+				check_variable = { DGL_ic_scale = 1 }
+			}
+		}
+		properties = {
+			line = { x = DGL_ic_line_x^dgl_ic_row y = DGL_ic_line_y^dgl_ic_row frame = DGL_ic_line_frame^dgl_ic_row image = "[?DGL_ic_line_gfx^dgl_ic_row.GetTokenKey]" }
+			dot = { x = DGL_ic_dot_x^dgl_ic_row y = DGL_ic_dot_y^dgl_ic_row image = "[?DGL_ic_dot_gfx^dgl_ic_row.GetTokenKey]" }
+			swatch = { image = "[?DGL_ic_legend_gfx^dgl_ic_row.GetTokenKey]" }
+			country_flag = { image = "[?DGL_ic_roster^dgl_ic_row.GetFlag]" }
+			legend_flag = { image = "[?DGL_ic_legend^dgl_ic_row.GetFlag]" }
+		}
+		dynamic_lists = {
+			roster_list = { array = DGL_ic_roster index = dgl_ic_row change_scope = no entry_container = "DGL_ic_country_row" }
+			legend_list = { array = DGL_ic_legend index = dgl_ic_row change_scope = no entry_container = "DGL_ic_legend_row" }
+			line_list = { array = DGL_ic_line_x index = dgl_ic_row change_scope = no entry_container = "DGL_ic_line_row" }
+			dot_list = { array = DGL_ic_dot_x index = dgl_ic_row change_scope = no entry_container = "DGL_ic_dot_row" }
+		}
+	}
+}
