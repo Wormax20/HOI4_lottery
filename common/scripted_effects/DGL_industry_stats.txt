@@ -95,6 +95,15 @@ DGL_ic_daily_effect = {
 				add_to_variable = { global.DGL_ic_w_dockyard_axis^dgl_ic_sample = global.DGL_ic_w_dockyard@THIS^dgl_ic_sample }
 			}
 		}
+		every_country = {
+			limit = {
+				is_ai = no
+				has_country_flag = DGL_ic_open
+				has_country_flag = DGL_ic_access_initialized
+				has_country_flag = DGL_ic_auto_refresh_enabled
+			}
+			DGL_ic_refresh_effect = yes
+		}
 	}
 }
 DGL_ic_roster_effect = {
@@ -560,18 +569,31 @@ DGL_ic_refresh_effect = {
 		modulo_temp_variable = { var = dgl_ic_color value = 12 }
 		set_variable = { DGL_ic_legend_value^dgl_ic_series = -1 }
 		set_variable = { DGL_ic_legend_date^dgl_ic_series = 0 }
+		set_temp_variable = { dgl_ic_previous_connected = 0 }
 		if = {
 			limit = {
 				check_variable = { dgl_ic_color = 0 }
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_0 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_0 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_0 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_0 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_0 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_0 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_0 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_0 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_0 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_0 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_0 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_0 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_0 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_0 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_0 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_0 }
 		}
 		if = {
 			limit = {
@@ -579,12 +601,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_1 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_1 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_1 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_1 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_1 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_1 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_1 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_1 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_1 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_1 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_1 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_1 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_1 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_1 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_1 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_1 }
 		}
 		if = {
 			limit = {
@@ -592,12 +626,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_2 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_2 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_2 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_2 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_2 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_2 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_2 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_2 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_2 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_2 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_2 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_2 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_2 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_2 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_2 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_2 }
 		}
 		if = {
 			limit = {
@@ -605,12 +651,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_3 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_3 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_3 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_3 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_3 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_3 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_3 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_3 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_3 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_3 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_3 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_3 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_3 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_3 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_3 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_3 }
 		}
 		if = {
 			limit = {
@@ -618,12 +676,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_4 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_4 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_4 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_4 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_4 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_4 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_4 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_4 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_4 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_4 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_4 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_4 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_4 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_4 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_4 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_4 }
 		}
 		if = {
 			limit = {
@@ -631,12 +701,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_5 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_5 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_5 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_5 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_5 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_5 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_5 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_5 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_5 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_5 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_5 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_5 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_5 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_5 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_5 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_5 }
 		}
 		if = {
 			limit = {
@@ -644,12 +726,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_6 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_6 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_6 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_6 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_6 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_6 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_6 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_6 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_6 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_6 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_6 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_6 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_6 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_6 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_6 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_6 }
 		}
 		if = {
 			limit = {
@@ -657,12 +751,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_7 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_7 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_7 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_7 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_7 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_7 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_7 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_7 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_7 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_7 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_7 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_7 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_7 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_7 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_7 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_7 }
 		}
 		if = {
 			limit = {
@@ -670,12 +776,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_8 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_8 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_8 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_8 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_8 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_8 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_8 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_8 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_8 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_8 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_8 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_8 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_8 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_8 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_8 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_8 }
 		}
 		if = {
 			limit = {
@@ -683,12 +801,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_9 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_9 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_9 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_9 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_9 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_9 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_9 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_9 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_9 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_9 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_9 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_9 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_9 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_9 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_9 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_9 }
 		}
 		if = {
 			limit = {
@@ -696,12 +826,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_10 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_10 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_10 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_10 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_10 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_10 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_10 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_10 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_10 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_10 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_10 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_10 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_10 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_10 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_10 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_10 }
 		}
 		if = {
 			limit = {
@@ -709,12 +851,24 @@ DGL_ic_refresh_effect = {
 			}
 			set_temp_variable = { dgl_ic_dot_gfx = token:GFX_DGL_ic_dot_11 }
 			set_variable = { DGL_ic_legend_gfx^dgl_ic_series = token:GFX_DGL_ic_swatch_11 }
-			set_temp_variable = { dgl_ic_line_gfx_0 = token:GFX_DGL_ic_line_w0_11 }
-			set_temp_variable = { dgl_ic_line_gfx_1 = token:GFX_DGL_ic_line_w1_11 }
-			set_temp_variable = { dgl_ic_line_gfx_2 = token:GFX_DGL_ic_line_w2_11 }
-			set_temp_variable = { dgl_ic_line_gfx_3 = token:GFX_DGL_ic_line_w3_11 }
-			set_temp_variable = { dgl_ic_line_gfx_19 = token:GFX_DGL_ic_line_w19_11 }
-			set_temp_variable = { dgl_ic_line_gfx_20 = token:GFX_DGL_ic_line_w20_11 }
+			set_temp_variable = { dgl_ic_line_gfx_0_8 = token:GFX_DGL_ic_line_w0_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_0_64 = token:GFX_DGL_ic_line_w0_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_0_400 = token:GFX_DGL_ic_line_w0_h400_11 }
+			set_temp_variable = { dgl_ic_line_gfx_1_8 = token:GFX_DGL_ic_line_w1_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_1_64 = token:GFX_DGL_ic_line_w1_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_1_400 = token:GFX_DGL_ic_line_w1_h400_11 }
+			set_temp_variable = { dgl_ic_line_gfx_2_8 = token:GFX_DGL_ic_line_w2_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_2_64 = token:GFX_DGL_ic_line_w2_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_2_400 = token:GFX_DGL_ic_line_w2_h400_11 }
+			set_temp_variable = { dgl_ic_line_gfx_3_8 = token:GFX_DGL_ic_line_w3_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_3_64 = token:GFX_DGL_ic_line_w3_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_3_400 = token:GFX_DGL_ic_line_w3_h400_11 }
+			set_temp_variable = { dgl_ic_line_gfx_19_8 = token:GFX_DGL_ic_line_w19_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_19_64 = token:GFX_DGL_ic_line_w19_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_19_400 = token:GFX_DGL_ic_line_w19_h400_11 }
+			set_temp_variable = { dgl_ic_line_gfx_20_8 = token:GFX_DGL_ic_line_w20_h8_11 }
+			set_temp_variable = { dgl_ic_line_gfx_20_64 = token:GFX_DGL_ic_line_w20_h64_11 }
+			set_temp_variable = { dgl_ic_line_gfx_20_400 = token:GFX_DGL_ic_line_w20_h400_11 }
 		}
 		for_loop_effect = {
 			start = 0
@@ -726,6 +880,7 @@ DGL_ic_refresh_effect = {
 				start = dgl_ic_j_chunk
 				end = dgl_ic_j_stop
 				value = dgl_ic_j
+				set_temp_variable = { dgl_ic_connected = 0 }
 				set_temp_variable = { dgl_ic_value = DGL_ic_plot@var:dgl_ic_series^dgl_ic_j }
 				if = {
 					limit = { check_variable = { dgl_ic_value > -1 } }
@@ -736,10 +891,6 @@ DGL_ic_refresh_effect = {
 						limit = { check_variable = { var = dgl_ic_value value = DGL_ic_y_max compare = less_than_or_equals } }
 						set_temp_variable = { dgl_ic_y1 = { value = dgl_ic_value divide = DGL_ic_y_max multiply = 400 } }
 						set_temp_variable = { dgl_ic_x = DGL_ic_sample_x^dgl_ic_j }
-						add_to_array = { DGL_ic_dot_x = dgl_ic_x }
-						set_temp_variable = { dgl_ic_y = { value = 400 subtract = dgl_ic_y1 } }
-						add_to_array = { DGL_ic_dot_y = dgl_ic_y }
-						add_to_array = { DGL_ic_dot_gfx = dgl_ic_dot_gfx }
 						set_temp_variable = { dgl_ic_next = { value = dgl_ic_j add = 1 } }
 						if = {
 							limit = { check_variable = { dgl_ic_next < DGL_ic_points } }
@@ -761,49 +912,170 @@ DGL_ic_refresh_effect = {
 									check_variable = { var = dgl_ic_value2 value = DGL_ic_y_max compare = less_than_or_equals }
 								}
 								set_temp_variable = { dgl_ic_y2 = { value = dgl_ic_value2 divide = DGL_ic_y_max multiply = 400 } }
-								set_temp_variable = { dgl_ic_line_y = { value = dgl_ic_y1 multiply = -1 } }
-								set_temp_variable = { dgl_ic_frame = { value = dgl_ic_y1 subtract = dgl_ic_y2 divide = 8.0 add = 50 } }
+								set_temp_variable = { dgl_ic_delta = { value = dgl_ic_y1 subtract = dgl_ic_y2 } }
+								set_temp_variable = { dgl_ic_span = 8 }
+								if = {
+									limit = {
+										OR = { check_variable = { dgl_ic_delta > 8 } check_variable = { dgl_ic_delta < -8 } }
+									}
+									set_temp_variable = { dgl_ic_span = 64 }
+								}
+								if = {
+									limit = {
+										OR = { check_variable = { dgl_ic_delta > 64 } check_variable = { dgl_ic_delta < -64 } }
+									}
+									set_temp_variable = { dgl_ic_span = 400 }
+								}
+								set_temp_variable = { dgl_ic_line_y = { value = 400 subtract = dgl_ic_y1 subtract = dgl_ic_span subtract = 2 } }
+								set_temp_variable = { dgl_ic_frame = { value = dgl_ic_delta divide = dgl_ic_span multiply = 50 add = 50 } }
 								set_temp_variable = { dgl_ic_width = { value = DGL_ic_sample_x^dgl_ic_next subtract = dgl_ic_x } }
-								set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0 }
+								set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0_8 }
 								if = {
 									limit = {
-										check_variable = { dgl_ic_width = 1 }
+										check_variable = { dgl_ic_span = 8 }
 									}
-									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_1 }
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 0 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0_8 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 1 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_1_8 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 2 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_2_8 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 3 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_3_8 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 19 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_19_8 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 20 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_20_8 }
+									}
 								}
 								if = {
 									limit = {
-										check_variable = { dgl_ic_width = 2 }
+										check_variable = { dgl_ic_span = 64 }
 									}
-									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_2 }
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 0 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0_64 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 1 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_1_64 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 2 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_2_64 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 3 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_3_64 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 19 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_19_64 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 20 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_20_64 }
+									}
 								}
 								if = {
 									limit = {
-										check_variable = { dgl_ic_width = 3 }
+										check_variable = { dgl_ic_span = 400 }
 									}
-									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_3 }
-								}
-								if = {
-									limit = {
-										check_variable = { dgl_ic_width = 19 }
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 0 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_0_400 }
 									}
-									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_19 }
-								}
-								if = {
-									limit = {
-										check_variable = { dgl_ic_width = 20 }
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 1 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_1_400 }
 									}
-									set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_20 }
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 2 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_2_400 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 3 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_3_400 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 19 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_19_400 }
+									}
+									if = {
+										limit = {
+											check_variable = { dgl_ic_width = 20 }
+										}
+										set_temp_variable = { dgl_ic_line_gfx = dgl_ic_line_gfx_20_400 }
+									}
 								}
-								add_to_array = { DGL_ic_line_x = dgl_ic_x }
+								set_temp_variable = { dgl_ic_line_x = { value = dgl_ic_x subtract = 2 } }
+								add_to_array = { DGL_ic_line_x = dgl_ic_line_x }
 								add_to_array = { DGL_ic_line_y = dgl_ic_line_y }
 								add_to_array = { DGL_ic_line_frame = dgl_ic_frame }
 								add_to_array = { DGL_ic_line_gfx = dgl_ic_line_gfx }
+								set_temp_variable = { dgl_ic_connected = 1 }
 							}
+						}
+						if = {
+							limit = {
+								check_variable = { dgl_ic_previous_connected = 0 }
+								check_variable = { dgl_ic_connected = 0 }
+							}
+							set_temp_variable = { dgl_ic_dot_x = { value = dgl_ic_x subtract = 2 } }
+							set_temp_variable = { dgl_ic_dot_y = { value = 400 subtract = dgl_ic_y1 subtract = 2 } }
+							add_to_array = { DGL_ic_dot_x = dgl_ic_dot_x }
+							add_to_array = { DGL_ic_dot_y = dgl_ic_dot_y }
+							add_to_array = { DGL_ic_dot_gfx = dgl_ic_dot_gfx }
 						}
 					}
 					else = { add_to_variable = { DGL_ic_hidden_points = 1 } }
 				}
+				set_temp_variable = { dgl_ic_previous_connected = dgl_ic_connected }
 			}
 		}
 	}
