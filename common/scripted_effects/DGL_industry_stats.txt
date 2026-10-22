@@ -73,7 +73,7 @@ DGL_ic_daily_effect = {
 			set_temp_variable = { dgl_ic_cap = { value = modifier@production_factory_max_efficiency_factor add = 0.5 clamp = { min = 0 max = 2147483 } } }
 			set_variable = { global.DGL_ic_w_capacity@THIS^dgl_ic_sample = { value = num_of_military_factories multiply = dgl_ic_output multiply = dgl_ic_cap } }
 			set_variable = { global.DGL_ic_w_military@THIS^dgl_ic_sample = num_of_military_factories }
-			set_variable = { global.DGL_ic_w_civilian@THIS^dgl_ic_sample = num_of_civilian_factories }
+			set_variable = { global.DGL_ic_w_civilian@THIS^dgl_ic_sample = { value = num_of_controlled_factories subtract = num_of_military_factories subtract = num_of_naval_factories add = modifier@industrial_factory_donations } }
 			set_variable = { global.DGL_ic_w_dockyard@THIS^dgl_ic_sample = num_of_naval_factories }
 			if = {
 				limit = {
