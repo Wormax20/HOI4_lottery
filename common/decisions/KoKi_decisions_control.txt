@@ -475,7 +475,7 @@ KoKi_YJ_decisions_categories = {
 			custom_trigger_tooltip = {
 				tooltip = KoKi_YJ_decisions_JL_txt
 				check_variable = {
-					KoKi_YJ_decisions_JL < 50
+					KoKi_YJ_decisions_JL < 60
 				}
 			}
 		}
@@ -635,9 +635,10 @@ KoKi_YJ_decisions_categories = {
 		days_remove = 0
 		target_trigger = {
 			FROM = {
+				is_ai = no
 				is_in_faction_with = ROOT
 				NOT = {
-					add_ideas = YJ_10001_ideas
+					has_idea = YJ_10001_ideas
 				}
 			}
 		}

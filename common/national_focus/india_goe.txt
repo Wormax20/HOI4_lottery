@@ -16380,7 +16380,7 @@ focus = {
 	relative_position_id = RAJ_confer_with_the_congress
 	cost = 10
 
-	mutually_exclusive = { focus = RAJ_court_the_princes }
+
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY FOCUS_FILTER_TFV_AUTONOMY }
 
@@ -16451,7 +16451,7 @@ focus = {
 	relative_position_id = RAJ_confer_with_the_congress
 	cost = 5
 
-	mutually_exclusive = { focus = RAJ_favor_the_muslim_league }
+
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
@@ -17768,7 +17768,7 @@ focus = {
 
 	completion_reward = {
 		custom_effect_tooltip = RAJ_modify_a_loyal_government_tt
-		add_to_variable = { RAJ_a_loyal_government_research_speed_factor = 0.05 tooltip = research_speed_factor_tt }
+		add_to_variable = { RAJ_a_loyal_government_research_speed_factor = 0.15 tooltip = research_speed_factor_tt }
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -17832,8 +17832,6 @@ focus = {
 	cost = 10
 
 	available = {
-		has_war = yes
-		arms_factory > 39
 	}
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH FOCUS_FILTER_TFV_AUTONOMY }

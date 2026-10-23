@@ -134,6 +134,15 @@ country_event = {
 		set_cosmetic_tag = SPQR_UNIFIED
 		complete_national_focus = ITA_expanded_corporatism
 		complete_national_focus = ITA_expand_rome_flying_school
+
+		846 = { add_core_of = ROOT }
+		1 = { add_core_of = ROOT }
+		735 = { add_core_of = ROOT }
+		103 = { add_core_of = ROOT }
+		853 = { add_core_of = ROOT }
+		116 = { add_core_of = ROOT }
+		182 = { add_core_of = ROOT }
+		163 = { add_core_of = ROOT }
 		name = KoKi_YJ_ITA_event.1011.a
 		add_ideas = YJ_ITA_01_ideas
 		ai_chance = {
@@ -191,25 +200,81 @@ country_event = {
 	option = {
 		name = KoKi_YJ_ITA_event.1013.a
 		448 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		661 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		449 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		662 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		450 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		663 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		451 = {
-			set_state_category = town
+			set_state_category = city
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = GER
+			}
+			add_dynamic_modifier = {
+				modifier = YJ_ITA_NAF_state_ideas
+				scope = ITA
+			}
 		}
 		add_ideas = YJ_ITA_03_ideas
 		ai_chance = {

@@ -43,6 +43,15 @@ USA_marmon_herrington_organization = {
 		}
 		special_trait_background = yes
 	}
+	override_trait = {
+		token = generic_mio_quality_assurance_routines
+
+		equipment_bonus = {
+			reliability = 0.10
+			build_cost_ic = 0.05
+		}
+		special_trait_background = yes
+	}
 	add_trait = {
 		token = USA_mio_trait_strict_design_specifications
 		name = USA_mio_trait_strict_design_specifications

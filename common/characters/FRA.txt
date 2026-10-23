@@ -44,65 +44,6 @@ characters={
 		}
 	}
 
-	FRA_maurice_thorez={
-		name=FRA_maurice_thorez
-		portraits={
-			army={
-				small="GFX_idea_maurice_thorez"
-			}
-			civilian={
-				large="GFX_portrait_fra_maurice_thorez"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = maurice_thorez
-			allowed  = {
-				original_tag  = FRA
-			}
-			available  = {
-				or  = {
-					has_completed_focus  = FRA_leftist_rhetoric
-					has_completed_focus  = FRA_invite_communist_ministers
-				}
-				not  = {
-					has_country_leader  = {
-						character  = FRA_philippe_petain
-						ruling_only  = yes
-					}
-				}
-				if  = {
-					limit  = {
-						has_dlc = "Man the Guns"
-					}
-					not  = {
-						has_autonomy_state  = autonomy_supervised_state
-					}
-				}
-			}
-			traits  = {
-				communist_revolutionary
-			}
-			do_effect  = {
-				not  = {
-					has_government  = communism
-				}
-			}
-			on_add  = {
-				FRA_right_wing_riot_effect = yes
-			}
-			ai_will_do  = {
-				factor  = 0.000
-			}
-		}
-
-		country_leader={
-			ideology=stalinism
-			expire="1965.1.1.1"
-			id=-1
-		}
-	}
-
 	FRA_rene_nicod={
 		name=FRA_rene_nicod
 		portraits={
@@ -1234,67 +1175,6 @@ characters={
 		}
 	}
 
-	FRA_marcel_bucard = {
-		name = FRA_marcel_bucard
-		portraits = {
-			civilian = {
-				large = GFX_portrait_FRA_marcel_bucard
-				small = GFX_portrait_FRA_marcel_bucard_small
-			}
-		}
-		country_leader = {
-			ideology = fascism_ideology
-			traits = { fascist_corporatist }
-			expire = "1949.1.1.12"
-			id = -1
-		}
-		advisor = {
-			slot = political_advisor
-			idea_token = marcel_bucard
-			allowed  = {
-				original_tag  = FRA
-			}
-			available  = {
-				OR = {
-					has_completed_focus  = FRA_right_wing_rhetoric
-					has_completed_focus  = FRA_utilize_the_leagues
-					has_focus_tree  = vichy_french_focus
-				}
-				IF  = {
-					limit  = {
-						has_dlc = "Man the Guns"
-					}
-					NOT  = {
-						has_autonomy_state  = autonomy_supervised_state
-					}
-				}
-			}
-			traits  = {
-				fascist_demagogue
-			}
-			do_effect  = {
-				NOT  = {
-					has_government  = fascism
-				}
-			}
-			on_add  = {
-				IF  = {
-					limit  = {
-						NOT  = {
-							owner = { tag = VIC }
-						}
-					}
-					owner = {
-						country_event = lar_france_political_violence.2
-					}
-				}
-			}
-			ai_will_do = {
-				factor = 0.000
-			}
-		}
-	}
-
 	FRA_marcel_deat = {
 		name = FRA_marcel_deat
 		portraits = {
@@ -1938,6 +1818,9 @@ characters={
 			id = -1
 		}
 		corps_commander = {
+			visible = {
+				has_government = fascism
+			}
 			traits = {
 				brilliant_strategist
 				armor_officer
@@ -1976,6 +1859,9 @@ characters={
 			id = -1
 		}
 		corps_commander = {
+			visible = {
+				has_government = communism
+			}
 			traits = {
 				brilliant_strategist
 				armor_officer
