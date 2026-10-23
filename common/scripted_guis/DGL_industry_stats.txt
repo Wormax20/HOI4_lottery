@@ -17,6 +17,14 @@ scripted_gui = {
 				clear_array = DGL_ic_selected
 				DGL_ic_refresh_effect = yes
 			}
+			auto_refresh_on_click = {
+				clr_country_flag = DGL_ic_auto_refresh_enabled
+				add_to_variable = { DGL_ic_revision = 1 }
+			}
+			auto_refresh_off_click = {
+				set_country_flag = DGL_ic_auto_refresh_enabled
+				DGL_ic_refresh_effect = yes
+			}
 			single_click = {
 				set_variable = { DGL_ic_multi = 0 }
 				DGL_ic_refresh_effect = yes
@@ -128,6 +136,12 @@ scripted_gui = {
 			}
 		}
 		triggers = {
+			auto_refresh_on_visible = {
+				has_country_flag = DGL_ic_auto_refresh_enabled
+			}
+			auto_refresh_off_visible = {
+				NOT = { has_country_flag = DGL_ic_auto_refresh_enabled }
+			}
 			selected_visible = {
 				is_in_array = { DGL_ic_selected = DGL_ic_roster^dgl_ic_row }
 			}

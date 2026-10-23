@@ -28,11 +28,13 @@ guiTypes = {
 		buttonType = { name = "select_all" position = { x = 204 y = 190 } quadTextureSprite = "GFX_button_148x34" buttonText = "DGL_IC_SELECT_ALL" buttonFont = "hoi_16mbs" clicksound = click_default }
 		buttonType = { name = "clear" position = { x = 28 y = 236 } quadTextureSprite = "GFX_button_148x34" buttonText = "DGL_IC_CLEAR" buttonFont = "hoi_16mbs" clicksound = click_default }
 		buttonType = { name = "refresh" position = { x = 204 y = 236 } quadTextureSprite = "GFX_button_148x34" buttonText = "DGL_IC_REFRESH" buttonFont = "hoi_16mbs" clicksound = click_default }
-		instantTextBoxType = { name = "selection" position = { x = 28 y = 286 } font = "hoi_16mbs" text = "DGL_IC_SELECTION" maxWidth = 344 maxHeight = 24 fixedsize = yes format = left alwaystransparent = yes }
+		buttonType = { name = "auto_refresh_on" position = { x = 204 y = 282 } quadTextureSprite = "GFX_button_148x34" buttonText = "DGL_IC_AUTO_REFRESH_ON" buttonFont = "hoi_16mbs" clicksound = click_default }
+		buttonType = { name = "auto_refresh_off" position = { x = 204 y = 282 } quadTextureSprite = "GFX_button_148x34" buttonText = "DGL_IC_AUTO_REFRESH_OFF" buttonFont = "hoi_16mbs" clicksound = click_default }
+		instantTextBoxType = { name = "selection" position = { x = 28 y = 330 } font = "hoi_16mbs" text = "DGL_IC_SELECTION" maxWidth = 344 maxHeight = 24 fixedsize = yes format = left alwaystransparent = yes }
 		containerWindowType = {
-			name = "roster" position = { x = 28 y = 322 } size = { width = 344 height = 586 } clipping = yes
+			name = "roster" position = { x = 28 y = 366 } size = { width = 344 height = 542 } clipping = yes
 			containerWindowType = {
-				name = "roster_viewport" size = { width = 344 height = 586 } verticalScrollbar = "right_vertical_slider" scroll_wheel_factor = 36 smooth_scrolling = yes
+				name = "roster_viewport" size = { width = 344 height = 542 } verticalScrollbar = "right_vertical_slider" scroll_wheel_factor = 36 smooth_scrolling = yes
 				background = { name = "scroll_input_background" quadTextureSprite = "GFX_tiled_window_thin_border2" }
 				gridBoxType = { name = "roster_list" size = { width = 310 height = 100%% } slotsize = { width = 310 height = 48 } max_slots_horizontal = 1 add_horizontal = no }
 			}
@@ -125,7 +127,7 @@ guiTypes = {
 	}
 	containerWindowType = {
 		name = "DGL_ic_line_row" size = { width = 0 height = 0 }
-		iconType = { name = "line" spriteType = "GFX_DGL_ic_line_w1_0" frame = 100 alwaystransparent = yes }
+		iconType = { name = "line" spriteType = "GFX_DGL_ic_line_w1_h8_0" frame = 100 alwaystransparent = yes }
 	}
 	containerWindowType = {
 		name = "DGL_ic_dot_row" size = { width = 0 height = 0 }
