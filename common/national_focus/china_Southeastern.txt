@@ -32,7 +32,7 @@
 			is_ai = no
 		}
 		completion_reward = { 
-			add_political_power = 300
+			add_political_power = 150
 
 			hidden_effect = {
 				set_country_flag = CHT_focus_china_Southeastern_Has
@@ -491,8 +491,6 @@
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
 			focus = CHT_focus_Permit_Local_Elections
-		}
-		prerequisite = { 
 			focus = CHT_focus_Resist_Communism_and_Oppose_Russia
 		}
 		prerequisite = { 
@@ -506,7 +504,7 @@
 	focus = {
 		id = CHT_focus_Mobilization_to_Suppress_the_Rebellion
 		icon = GFX_focus_chi_one_china_policy
-		cost = 10
+		cost = 20
 		x = 4
 		y = 12
 		available = {
@@ -525,7 +523,7 @@
 	focus = {
 		id = CHT_focus_Focus_on_Taiwans_Development
 		icon = GFX_focus_generic_invade_taiwan
-		cost = 10
+		cost = 20
 		x = -4
 		y = 12
 		available = {
@@ -887,7 +885,7 @@
 			focus = CHT_focus_Stabilize_the_Economy
 		}
 		completion_reward = { 
-			add_political_power = 300
+			add_political_power = 150
 		}
 	}
 	focus = {
@@ -1608,11 +1606,6 @@
 					level = 1
 					instant_build = yes
 				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
 			}
 		}
 	}
@@ -1645,11 +1638,6 @@
 					level = 1
 					instant_build = yes
 				}
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
 			}
 		}
 	}
@@ -1679,11 +1667,6 @@
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
 					level = 1
 					instant_build = yes
 				}
@@ -2191,14 +2174,14 @@
 		id = CHT_focus_Rebuild_the_Whampoa_Military_Academy
 		icon = GFX_focus_chi_army_reform
 		cost = 10
-		x = 7
-		y = 6
+		x = 8
+		y = 10
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Infantry_Equipment_Research
+			focus = CHT_focus_Army_High_Command
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
@@ -2290,7 +2273,7 @@
 		mutually_exclusive = { focus = CHT_focus_Modernize_the_Northern_Faction }
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Rebuild_the_Whampoa_Military_Academy
+			focus = CHT_focus_Special_Projects_Research
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
@@ -2328,7 +2311,7 @@
 		mutually_exclusive = { focus = CHT_focus_The_Soul_of_Whampoa }
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Rebuild_the_Whampoa_Military_Academy
+			focus = CHT_focus_Special_Projects_Research
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
@@ -2351,6 +2334,12 @@
 			add_to_variable = {
 				ChinaTaiwan_Army_supply_consumption_factor = -0.05
 				tooltip = supply_consumption_factor_tt
+			}
+			add_tech_bonus = {
+				name = ARMOUR_TITLE
+				bonus = 1.0
+				uses = 2
+				category = mio_cat_tech_all_armor_and_modules
 			}
 		}
 	}
@@ -3433,16 +3422,35 @@
 		id = CHT_focus_Special_Projects_Research
 		icon = GFX_goal_continuous_research
 		cost = 5
-		x = 8
-		y = 10
+		x = 7
+		y = 6
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Army_High_Command
+			focus = CHT_focus_Infantry_Equipment_Research
 		}
 		completion_reward = { 
+			custom_effect_tooltip = CHT_citta_dell_Land_tt
+			524 = {
+				if = {
+					limit = {
+						524 = {
+							is_fully_controlled_by = ROOT
+							air_facility < 1
+							land_facility < 1
+							naval_facility < 1
+							nuclear_facility < 1
+						}
+					}
+					add_building_construction = {
+						type = land_facility
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
 			add_breakthrough_progress = {
 				specialization = specialization_land
 				value = 3
@@ -3512,18 +3520,10 @@
 			focus = CHT_focus_Expand_Military_Factories
 		}
 		prerequisite = { 
-			focus = CHT_focus_Special_Projects_Research
+			focus = CHT_focus_Rebuild_the_Whampoa_Military_Academy
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
-			add_to_variable = {
-				ChinaTaiwan_Army_army_attack_factor = 0.05
-				tooltip = army_attack_factor_tt
-			}
-			add_to_variable = {
-				ChinaTaiwan_Army_army_defence_factor = 0.05
-				tooltip = army_defence_factor_tt
-			}
 			add_to_variable = {
 				ChinaTaiwan_Army_army_org_factor = 0.05
 				tooltip = army_org_factor_tt

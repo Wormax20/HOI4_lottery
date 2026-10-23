@@ -15,6 +15,7 @@ news_event = {
 
 	option = {
 		name = KoKi_YJ_NEW.1.a
+		set_war_support = 1
 		custom_effect_tooltip = YJ_SOV_3_ideas_event_tt
 		add_to_variable = { SOV_production_factory_max_efficiency_factor = 0.1 tooltip = production_factory_max_efficiency_factor_tt }
 		add_to_variable = { SOV_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
@@ -101,6 +102,7 @@ news_event = {
 
 	option = {
 		name = KoKi_YJ_NEW.1.d
+		add_war_support = 0.10
 		trigger = {
 			is_in_faction_with = SOV
 			NOT = { tag = SOV }
