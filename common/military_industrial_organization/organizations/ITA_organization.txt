@@ -126,14 +126,13 @@ ITA_fiat_organization = {
 
 		mutually_exclusive = { generic_mio_medium_assault_gun_rocket_tubes }
 
-		limit_to_equipment_type = { light_tank_destroyer_chassis }
+		limit_to_equipment_type = { mio_cat_eq_all_light_tank }
 
 		equipment_bonus = {
-			hard_attack = 0.15
-			soft_attack = 0.15
-			breakthrough = 0.15
-			reliability = 0.15
-			build_cost_ic = -0.15
+			build_cost_ic = -0.10
+			hard_attack = 0.10
+			soft_attack = 0.10
+			breakthrough = 0.10
 		}
 
 		ai_will_do = {

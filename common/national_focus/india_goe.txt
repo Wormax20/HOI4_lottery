@@ -16368,12 +16368,10 @@ focus = {
 
 		unlock_decision_category_tooltip = RAJ_concessions_to_the_congress_cat
 
-        custom_effect_tooltip = ENG_no_further_appeasement_tt
-		hidden_effect = {
-			set_rule = { can_declare_war_on_same_ideology = yes }
-			set_rule = { can_puppet = yes }
-		}
 		set_rule = { can_send_volunteers = yes }
+        set_rule = { can_declare_war_on_same_ideology = yes }
+		set_rule = { can_puppet = yes }
+        add_ideas = ENG_no_further_appeasement_idea
 	}
 }
 

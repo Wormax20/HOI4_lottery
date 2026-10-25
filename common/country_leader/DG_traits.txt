@@ -170,8 +170,6 @@ leader_traits = {
 		equipment_bonus = {
 			mio_cat_eq_all_light_tank = {
 				build_cost_ic = -0.10
-				reliability = 0.10
-				ap_attack = 0.10
 				breakthrough = 0.10
 				soft_attack = 0.10
 				hard_attack = 0.10
@@ -180,10 +178,12 @@ leader_traits = {
 			mio_cat_eq_all_medium_tank = {
 				instant = yes
 				build_cost_ic = 0.2
+				breakthrough = -0.2
 			}
 			mio_cat_eq_all_heavy_tank = {
 				instant = yes
 				build_cost_ic = 0.2
+				breakthrough = -0.2
 			}
 		}
 	}
