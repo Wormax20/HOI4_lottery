@@ -3,7 +3,7 @@ DGL_jl_lottery_start_effect = {
 		limit = {
 			NOT = { has_country_flag = DGL_jl_lottery_pending }
 			command_power > 24
-			check_variable = { KoKi_YJ_decisions_JL < 50 }
+			check_variable = { KoKi_YJ_decisions_JL < 60 }
 			OR = {
 				NOT = { has_country_flag = YJ_pool_initialized }
 				check_variable = { YJ_event_pool^num > 0 }
