@@ -304,7 +304,7 @@ KoKi_YJ_decisions_categories = {
 				has_country_flag = YJ_PP_Start_Pull
 			}
 		}
-		cost = 50
+		cost = YJ_country_cost
 
 		complete_effect = {
 		    hidden_effect = {
@@ -327,9 +327,8 @@ KoKi_YJ_decisions_categories = {
 		visible = {
 			has_country_flag = YJ_PP_Start_Pull
 		}
-
+		cost = YJ_country_cost
 		complete_effect = {
-			add_political_power = -50
 		    hidden_effect = {
 				clr_country_flag = YJ_PP_Start_Pull
 			}
@@ -359,7 +358,7 @@ KoKi_YJ_decisions_categories = {
 		}
 
 		cancel_trigger = {
-			has_political_power < YJ_country_cost
+			has_political_power < YJ_country_check
 		}
 		cancel_effect = {
 			clr_country_flag = YJ_PP_Start_Pull

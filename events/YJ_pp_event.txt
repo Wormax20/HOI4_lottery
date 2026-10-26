@@ -352,10 +352,9 @@ country_event = {
 					limit = {
 						industrial_complex > 0
 					}
-					add_building_construction = {
+					remove_building = {
 						type = industrial_complex
-						level = -1
-						instant_build = yes
+						level = 1
 					}
 				}
 			}
@@ -375,10 +374,9 @@ country_event = {
 					limit = {
 						arms_factory > 0
 					}
-					add_building_construction = {
+					remove_building = {
 						type = arms_factory
-						level = -1
-						instant_build = yes
+						level = 1
 					}
 				}
 			}
@@ -761,10 +759,9 @@ country_event = {
 					limit = {
 						industrial_complex > 0
 					}
-					add_building_construction = {
+					remove_building = {
 						type = industrial_complex
-						level = -1
-						instant_build = yes
+						level = 1
 					}
 				}
 			}
@@ -784,10 +781,9 @@ country_event = {
 					limit = {
 						arms_factory > 0
 					}
-					add_building_construction = {
+					remove_building = {
 						type = arms_factory
-						level = -1
-						instant_build = yes
+						level = 1
 					}
 				}
 			}
