@@ -135,6 +135,18 @@ country_event = {
 	option = {
 		name = KoKi_YJ_MEX_event.102.a
 		add_ideas = YJ_MEX_2_ideas
+		add_tech_bonus = {
+			name = artillery
+			bonus = 1
+			uses = 2
+			category = artillery
+		}
+		add_tech_bonus = {
+			name = armor
+			bonus = 1
+			uses = 2
+			category = armor
+		}
 		ai_chance = {
 			factor = 100
 		}
@@ -200,6 +212,7 @@ country_event = {
 			amphibious_tank = 1
 			amphibious_drive = 1
 			amphibious_mechanized_infantry = 1
+			MEX_amphibious_tank_tech = 1
 		}
 		ai_chance = {
 			factor = 100

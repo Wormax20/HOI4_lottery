@@ -279,48 +279,95 @@ KoKi_YJ_decisions_categories = {
 		priority = 99999
 	}
 
-	KoKi_YJ_decisions_pp = {
+	KoKi_YJ_decisions_pp_Start = {
 		icon = GFX_decision_generic_form_nation
 		allowed = {
 			always = yes
 		}
 		available = {
-			custom_trigger_tooltip = {
-				tooltip = DGL_pp_lottery_not_pending
-				NOT = { has_country_flag = DGL_pp_lottery_pending }
-			}
 			OR = {
 				hidden_trigger = {
 					is_debug = yes
 				}
 				AND = {
+					is_ai = no
 					date > 1936.12.31
-					custom_trigger_tooltip = {
-						tooltip = KoKi_YJ_decisions_pp_txt
-						check_variable = {
-							KoKi_YJ_decisions_pp < YJ_country_limit
-						}
+					has_political_power > 50
+					NOT = {
+						has_active_mission = KoKi_YJ_decisions_pp
+						has_country_flag = YJ_PP_Start_Pull
 					}
 				}
 			}
 		}
 		visible = {
-			NOT = { has_country_flag = DGL_pp_lottery_pending }
 		}
-		cost = YJ_country_cost
-		days_remove = 15
-		modifier = {
-		}
+
 		complete_effect = {
+			add_political_power = -50
+		    hidden_effect = {
+				set_country_flag = YJ_PP_Start_Pull
+				clr_country_flag = YJ_PP_Cancel_Pull
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	KoKi_YJ_decisions_pp_Cancel = {
+		icon = GFX_decision_generic_form_nation
+		allowed = {
+			always = yes
+		}
+		available = {
+			OR = {
+				hidden_trigger = {
+					is_debug = yes
+				}
+				AND = {
+					is_ai = no
+					date > 1936.12.31
+					has_active_mission = KoKi_YJ_decisions_pp
+				}
+			}
+		}
+		visible = {
+		}
+
+		complete_effect = {
+			add_political_power = -50
+		    hidden_effect = {
+				set_country_flag = YJ_PP_Cancel_Pull
+				clr_country_flag = YJ_PP_Start_Pull
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	KoKi_YJ_decisions_pp = {
+		icon = GFX_decision_generic_form_nation
+		is_good = no
+		days_mission_timeout = 15
+		available = {
+			always = no
+		}
+		activation = {
+			has_country_flag = YJ_PP_Start_Pull
+		}
+		cancel_trigger = {
+			OR = {
+				has_country_flag = YJ_PP_Cancel_Pull
+				has_political_power < 0
+			}
+		}
+		timeout_effect = {
+			add_political_power = YJ_country_cost
 			hidden_effect = {
 				DGL_pp_lottery_start_effect = yes
 		    }
-		}
-		cancel_trigger = {
-		}
-		cancel_effect = {
-		}
-		remove_effect = {
 		}
 		ai_will_do = {
 			base = 0
