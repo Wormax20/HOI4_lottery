@@ -285,29 +285,30 @@ KoKi_YJ_decisions_categories = {
 			always = yes
 		}
 		available = {
-			OR = {
-				hidden_trigger = {
-					is_debug = yes
-				}
-				AND = {
-					is_ai = no
-					date > 1936.12.31
-					has_political_power > 50
-					NOT = {
-						has_active_mission = KoKi_YJ_decisions_pp
-						has_country_flag = YJ_PP_Start_Pull
+			hidden_trigger = {
+				OR = {
+					hidden_trigger = {
+						is_debug = yes
+					}
+					AND = {
+						date > 1936.12.31
+						NOT = {
+							has_country_flag = YJ_PP_Start_Pull
+						}
 					}
 				}
 			}
 		}
 		visible = {
+			NOT = {
+				has_country_flag = YJ_PP_Start_Pull
+			}
 		}
+		cost = 50
 
 		complete_effect = {
-			add_political_power = -50
 		    hidden_effect = {
 				set_country_flag = YJ_PP_Start_Pull
-				clr_country_flag = YJ_PP_Cancel_Pull
 			}
 		}
 		ai_will_do = {
@@ -321,24 +322,15 @@ KoKi_YJ_decisions_categories = {
 			always = yes
 		}
 		available = {
-			OR = {
-				hidden_trigger = {
-					is_debug = yes
-				}
-				AND = {
-					is_ai = no
-					date > 1936.12.31
-					has_active_mission = KoKi_YJ_decisions_pp
-				}
-			}
+			always = yes
 		}
 		visible = {
+			has_country_flag = YJ_PP_Start_Pull
 		}
 
 		complete_effect = {
 			add_political_power = -50
 		    hidden_effect = {
-				set_country_flag = YJ_PP_Cancel_Pull
 				clr_country_flag = YJ_PP_Start_Pull
 			}
 		}
@@ -350,25 +342,37 @@ KoKi_YJ_decisions_categories = {
 	KoKi_YJ_decisions_pp = {
 		icon = GFX_decision_generic_form_nation
 		is_good = no
-		days_mission_timeout = 15
-		available = {
-			always = no
-		}
+		days_mission_timeout = 14
+
 		activation = {
 			has_country_flag = YJ_PP_Start_Pull
 		}
-		cancel_trigger = {
-			OR = {
-				has_country_flag = YJ_PP_Cancel_Pull
-				has_political_power < 0
+
+		available = {
+			NOT = {
+				has_country_flag = YJ_PP_Start_Pull
 			}
 		}
+		complete_effect = {
+			clr_country_flag = YJ_PP_Start_Pull
+			add_political_power = -50
+		}
+
+		cancel_trigger = {
+			has_political_power < YJ_country_cost
+		}
+		cancel_effect = {
+			clr_country_flag = YJ_PP_Start_Pull
+		}
+
 		timeout_effect = {
 			add_political_power = YJ_country_cost
 			hidden_effect = {
 				DGL_pp_lottery_start_effect = yes
 		    }
+			activate_mission = KoKi_YJ_decisions_pp
 		}
+
 		ai_will_do = {
 			base = 0
 		}
@@ -385,7 +389,7 @@ KoKi_YJ_decisions_categories = {
 		visible = {
 		}
 		cost = 0
-		days_remove = 30
+		days_remove = 360
 		days_re_enable = 0
 		modifier = {
 			experience_gain_air = 100
