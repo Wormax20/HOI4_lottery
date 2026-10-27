@@ -341,7 +341,7 @@ KoKi_YJ_decisions_categories = {
 	KoKi_YJ_decisions_pp = {
 		icon = GFX_decision_generic_form_nation
 		is_good = no
-		days_mission_timeout = 14
+		days_mission_timeout = 30
 
 		activation = {
 			has_country_flag = YJ_PP_Start_Pull
@@ -399,13 +399,7 @@ KoKi_YJ_decisions_categories = {
 		    army_experience = 500
 			navy_experience = 500
 			air_experience = 500
-		}
-		cancel_trigger = {
-		}
-		cancel_effect = {
-		}
-		remove_effect = {
-		    add_mastery_bonus = {
+			add_mastery_bonus = {
 				bonus = 1000
 				days = 1460
 				name = YJ_mastery_bonus
@@ -471,9 +465,12 @@ KoKi_YJ_decisions_categories = {
 				days = 1460
 				sub_doctrine = rangers_2
 			}
-			army_experience = 500
-			navy_experience = 500
-			air_experience = 500
+		}
+		cancel_trigger = {
+		}
+		cancel_effect = {
+		}
+		remove_effect = {
 		}
 		ai_will_do = {
 			base = 0
@@ -1492,6 +1489,22 @@ KoKi_YJ_decisions_categories = {
 		cost = 0
 		fire_only_once = no
 		complete_effect = { hidden_effect = { DGL_ic_toggle_effect = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	GER_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		allowed = {
+			is_ai = no
+			original_tag = GER
+		}
+		visible = {
+			is_ai = no
+			original_tag = GER
+		}
+		available = {
+			is_ai = no
+			original_tag = GER
+		}
 		ai_will_do = { factor = 0 }
 	}
 }
