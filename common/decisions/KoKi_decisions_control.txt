@@ -304,7 +304,7 @@ KoKi_YJ_decisions_categories = {
 				has_country_flag = YJ_PP_Start_Pull
 			}
 		}
-		cost = YJ_country_cost
+		cost = YJ_country_check
 
 		complete_effect = {
 		    hidden_effect = {
@@ -327,7 +327,7 @@ KoKi_YJ_decisions_categories = {
 		visible = {
 			has_country_flag = YJ_PP_Start_Pull
 		}
-		cost = YJ_country_cost
+		cost = YJ_country_check
 		complete_effect = {
 		    hidden_effect = {
 				clr_country_flag = YJ_PP_Start_Pull
@@ -354,7 +354,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		complete_effect = {
 			clr_country_flag = YJ_PP_Start_Pull
-			add_political_power = -50
+			add_political_power = YJ_country_check
 		}
 
 		cancel_trigger = {
@@ -1495,14 +1495,17 @@ KoKi_YJ_decisions_categories = {
 		icon = GFX_decision_generic_industry
 		allowed = {
 			is_ai = no
+			is_debug = yes
 			original_tag = GER
 		}
 		visible = {
 			is_ai = no
+			is_debug = yes
 			original_tag = GER
 		}
 		available = {
 			is_ai = no
+			is_debug = yes
 			original_tag = GER
 		}
 		ai_will_do = { factor = 0 }
