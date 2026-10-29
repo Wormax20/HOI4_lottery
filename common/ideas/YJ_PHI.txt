@@ -15,43 +15,31 @@ ideas = {
 			picture = generic_the_london_naval_treaty
 
 			modifier = {
-				global_building_slots = 10
-				political_power_gain = 0.25
-				production_speed_buildings_factor = 0.2
-				industrial_capacity_dockyard = 0.2
-				navy_capital_ship_attack_factor = 0.15
-				local_resources_factor = 0.20
-				min_export = -0.10
 				stability_weekly = 0.002
 				war_support_weekly = 0.002
+				political_power_gain = 0.25
+				global_building_slots = 10
+				industrial_capacity_dockyard = 0.20
+				production_speed_buildings_factor = 0.20
+				local_resources_factor = 0.20
+				min_export = -0.10
+				resource_trade_cost_bonus_per_factory = 1
 				surrender_limit = 0.5
 				forced_surrender_limit = 0.5
 			}
 			equipment_bonus = {
-				ship_hull_cruiser = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ship_hull_heavy = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
 				ship_hull_light = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ship_hull_submarine = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ship_hull_torpedo_cruiser = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
-				ship_hull_carrier = {
-					instant = yes
-					build_cost_ic = -0.15
-				}
+                    build_cost_ic = -0.15
+                    instant = yes
+                }
+                ship_hull_cruiser = {
+                    build_cost_ic = -0.15
+                    instant = yes
+                }
+                ship_hull_heavy = {
+                    build_cost_ic = -0.15
+                    instant = yes
+                }
 				convoy = {
 					instant = yes
 					build_cost_ic = -0.5
@@ -76,7 +64,7 @@ ideas = {
 			modifier = {
 				political_power_factor = 0.10
 				production_speed_naval_base_factor = 2
-				army_strength_factor = 0.1
+				army_strength_factor = 0.10
 				army_org_factor = 0.10
 				max_planning = 0.10
 				max_planning_factor = 0.10
@@ -122,10 +110,6 @@ ideas = {
 					instant = yes
 				}
 				infantry_equipment = {
-					build_cost_ic = -0.10
-					instant = yes
-				}
-				artillery_equipment = {
 					build_cost_ic = -0.10
 					instant = yes
 				}
