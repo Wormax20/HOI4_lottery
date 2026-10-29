@@ -1472,6 +1472,7 @@ KoKi_YJ_decisions_categories = {
 	GER_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1575,6 +1576,7 @@ KoKi_YJ_decisions_categories = {
 	ITA_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1633,6 +1635,7 @@ KoKi_YJ_decisions_categories = {
 	TUR_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1681,6 +1684,7 @@ KoKi_YJ_decisions_categories = {
 	FRA_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1772,6 +1776,7 @@ KoKi_YJ_decisions_categories = {
 	FIN_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1820,6 +1825,7 @@ KoKi_YJ_decisions_categories = {
 	SOV_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1881,6 +1887,7 @@ KoKi_YJ_decisions_categories = {
 	RAJ_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1923,6 +1930,7 @@ KoKi_YJ_decisions_categories = {
 	BRA_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
 		fire_only_once = yes
+		cost = 100
 		allowed = {
 			OR = {
 				is_debug = yes
@@ -1962,29 +1970,92 @@ KoKi_YJ_decisions_categories = {
 			transfer_state = 692
 			transfer_state = 694
 			transfer_state = 308
+
+			310 = { add_core_of = ROOT }
+			309 = { add_core_of = ROOT }
+			687 = { add_core_of = ROOT }
+			691 = { add_core_of = ROOT }
+			695 = { add_core_of = ROOT }
+			692 = { add_core_of = ROOT }
+			694 = { add_core_of = ROOT }
+			308 = { add_core_of = ROOT }
+			every_state = {
+				limit = {
+					is_core_of = VEN
+				}
+				add_core_of = ROOT
+			}
 			annex_country = {
 				target = VEN
+			}
+			every_state = {
+				limit = {
+					is_core_of = COL
+				}
+				add_core_of = ROOT
 			}
 			annex_country = {
 				target = COL
 			}
+			every_state = {
+				limit = {
+					is_core_of = ECU
+				}
+				add_core_of = ROOT
+			}
 			annex_country = {
 				target = ECU
+			}
+			every_state = {
+				limit = {
+					is_core_of = PRU
+				}
+				add_core_of = ROOT
 			}
 			annex_country = {
 				target = PRU
 			}
+			every_state = {
+				limit = {
+					is_core_of = BOL
+				}
+				add_core_of = ROOT
+			}
 			annex_country = {
 				target = BOL
+			}
+			every_state = {
+				limit = {
+					is_core_of = PAR
+				}
+				add_core_of = ROOT
 			}
 			annex_country = {
 				target = PAR
 			}
+			every_state = {
+				limit = {
+					is_core_of = CHL
+				}
+				add_core_of = ROOT
+			}
 			annex_country = {
 				target = CHL
 			}
+			every_state = {
+				limit = {
+					is_core_of = ARG
+				}
+				add_core_of = ROOT
+			}
 			annex_country = {
 				target = ARG
+			}
+			every_state = {
+				limit = {
+					is_core_of = URG
+				}
+				add_core_of = ROOT
 			}
 			annex_country = {
 				target = URG
