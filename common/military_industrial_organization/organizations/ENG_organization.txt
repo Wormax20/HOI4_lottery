@@ -234,6 +234,39 @@ ENG_vauxhall_organization = {
 		}
 	}
 
+	add_trait = {
+		token = ENG_mio_trait_SuperTank
+		name = ENG_mio_trait_SuperTank
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_quality
+		special_trait_background = yes
+
+		limit_to_equipment_type = { mio_cat_eq_all_heavy_tank }
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_trait_interleaved_track_wheels
+
+		any_parent = { generic_mio_trait_interleaved_track_wheels generic_mio_trait_overlapped_track_wheels }
+
+		visible = {
+			FROM = {
+				original_tag = USA
+			}
+		}
+		
+		available = {
+			FROM = {
+				original_tag = USA
+			}
+		}
+
+		equipment_bonus = {
+			hard_attack = 0.02
+			soft_attack = 0.02
+			breakthrough = 0.05
+			build_cost_ic = 0.05
+		}
+	}
+
 	initial_trait = {
 		equipment_bonus = {
 			armor_value = 0.05

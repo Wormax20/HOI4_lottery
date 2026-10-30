@@ -219,7 +219,7 @@
 	}
 	focus = {
 		id = CHT_focus_Universalize_Public_Education
-		icon = GFX_focus_generic_education
+		icon = GFX_focus_PRC_reestablish_moscow_sun_yat_sen_university
 		cost = 10
 		x = -2
 		y = 7
@@ -232,6 +232,13 @@
 		}
 		completion_reward = { 
 			add_research_slot = 1
+
+			hidden_effect = {
+				country_event = {
+					id = ChinaTaiwan_event.107
+					days = 5
+				}
+			}
 		}
 	}
 	focus = {

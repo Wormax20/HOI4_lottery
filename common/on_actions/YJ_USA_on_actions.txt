@@ -50,10 +50,35 @@ on_actions = {
 					date > 1937.12.1
 					NOT = { has_global_flag = Beta_USA_1_on_flag }
 				}
+				set_technology = { early_bombs = 1 }
+				set_technology = { armor_piercing_bombs = 1 }
+				set_technology = { heavy_bombs = 1 }
+				set_technology = { aa_lmg = 1 }
+				set_technology = { survivability_studies = 1 }
+				set_technology = { aa_hmg = 1 }
+				set_technology = { aa_cannon_1 = 1 }
+				set_technology = { aa_cannon_2 = 1 }
+				set_technology = { air_torpedoe_1 = 1 }
+				set_technology = { air_torpedoe_2 = 1 }
+				set_technology = { engines_1 = 1 }
+				set_technology = { aircraft_construction = 1 }
+				set_technology = { engines_2 = 1 }
+				set_technology = { range_improvements = 1 }
+				set_technology = { engines_3 = 1 }
+				set_technology = { engines_4 = 1 }
+				set_technology = { improved_medium_airframe = 1 }
+				set_global_flag = Beta_USA_1_on_flag
+			}
+			IF = {
+				limit = {
+					has_idea = YJ_USA_2_ideas
+					date > 1940.12.1
+					NOT = { has_global_flag = Beta_USA_2_on_flag }
+				}
 				complete_special_project = {
 					project = sp:sp_air_mothership_aircraft
 				}
-				set_global_flag = Beta_USA_1_on_flag
+				set_global_flag = Beta_USA_2_on_flag
 			}
 			else_if = {
 				limit = {

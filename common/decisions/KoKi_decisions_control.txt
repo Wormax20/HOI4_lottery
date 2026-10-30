@@ -358,7 +358,7 @@ KoKi_YJ_decisions_categories = {
 		}
 
 		cancel_trigger = {
-			has_political_power < YJ_country_check
+			has_political_power < 0
 		}
 		cancel_effect = {
 			clr_country_flag = YJ_PP_Start_Pull
@@ -806,28 +806,6 @@ KoKi_YJ_decisions_categories = {
 				activate_mission = YJ_60d_resource
 			}
 			custom_effect_tooltip = YJ_60d_resource_tt
-		}
-	}
-
-	YJ_90d_extra = {
-		activation = {
-			date > 1938.12.31
-		}
-		available = {
-			always = no
-		}
-		is_good = yes
-		days_mission_timeout = 90
-		fire_only_once = yes
-
-		timeout_effect = {
-			hidden_effect = {
-				add_to_variable = {
-					YJ_country_limit = 1
-				}
-				activate_mission = YJ_90d_extra
-			}
-			custom_effect_tooltip = YJ_90d_extra_tt
 		}
 	}
 
@@ -1493,20 +1471,601 @@ KoKi_YJ_decisions_categories = {
 	}
 	GER_Annex_Nesd = {
 		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
 		allowed = {
-			is_ai = no
-			is_debug = yes
-			original_tag = GER
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = GER
+					date > 1938.6.1
+				}
+			}
 		}
 		visible = {
-			is_ai = no
-			is_debug = yes
-			original_tag = GER
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = GER
+				}
+			}
 		}
 		available = {
-			is_ai = no
-			is_debug = yes
-			original_tag = GER
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = GER
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = POL
+			}
+			if = {
+				limit = {
+					BEL = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = HOL
+				}
+				annex_country = {
+					target = INS
+				}
+				annex_country = {
+					target = BEL
+				}
+				annex_country = {
+					target = COG
+				}
+				annex_country = {
+					target = LUX
+				}
+			}
+			if = {
+				limit = {
+					ROM = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = ROM
+				}
+			}
+			if = {
+				limit = {
+					SWI = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = SWI
+				}
+			}
+			if = {
+				limit = {
+					FRA = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = FRA
+				}
+				annex_country = {
+					target = SYR
+				}
+				annex_country = {
+					target = LEB
+				}
+			}
+			if = {
+				limit = {
+					JAP = { is_ai = no }
+				}
+				country_event = KoKi_YJ_GER_event.10003
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ITA_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = ITA
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = ITA
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = ITA
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = YUG
+			}
+			if = {
+				limit = {
+					TUR = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = ALB
+				}
+				annex_country = {
+					target = BUL
+				}
+				annex_country = {
+					target = GRE
+				}
+				annex_country = {
+					target = TUR
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TUR_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = TUR
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = TUR
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = TUR
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = BUL
+			}
+			annex_country = {
+				target = GRE
+			}
+			annex_country = {
+				target = ALB
+			}
+			transfer_state = 803
+			transfer_state = 106
+			transfer_state = 970
+		}
+		ai_will_do = { factor = 0 }
+	}
+	FRA_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FRA
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FRA
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FRA
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = POR
+			}
+			transfer_state = 171
+			transfer_state = 790
+			transfer_state = 174
+			transfer_state = 791
+			transfer_state = 792
+			transfer_state = 176
+			transfer_state = 172
+			transfer_state = 166
+			transfer_state = 794
+			transfer_state = 165
+			transfer_state = 177
+			transfer_state = 788
+			transfer_state = 793
+			transfer_state = 167
+			transfer_state = 170
+			transfer_state = 175
+			transfer_state = 168
+			transfer_state = 789
+			transfer_state = 169
+			transfer_state = 173
+			transfer_state = 290
+			transfer_state = 783
+			transfer_state = 178
+			transfer_state = 699
+			transfer_state = 297
+			transfer_state = 41
+			171 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			790 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			174 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			791 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			792 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			176 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			172 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			166 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			794 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			165 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			177 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			788 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			793 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			167 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			170 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			175 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			168 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			789 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			169 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			173 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			290 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			783 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			178 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			699 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			297 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+			41 = {remove_dynamic_modifier = {modifier = unplanned_offensive}}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	FIN_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FIN
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FIN
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = FIN
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = SWE
+			}
+			annex_country = {
+				target = NOR
+			}
+			annex_country = {
+				target = DEN
+			}
+			annex_country = {
+				target = ICE
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	SOV_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = SOV
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = SOV
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = SOV
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = LIT
+			}
+			annex_country = {
+				target = LAT
+			}
+			annex_country = {
+				target = EST
+			}
+			annex_country = {
+				target = TAN
+			}
+			if = {
+				limit = {
+					RAJ = { 
+						is_ai = yes 
+					}
+				}
+				annex_country = {
+					target = PER
+				}
+				annex_country = {
+					target = AFG
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	RAJ_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = RAJ
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = RAJ
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = RAJ
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			annex_country = {
+				target = PER
+			}
+			annex_country = {
+				target = AFG
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	BRA_Annex_Nesd = {
+		icon = GFX_decision_generic_industry
+		fire_only_once = yes
+		cost = 100
+		allowed = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = BRA
+					date > 1938.6.1
+				}
+			}
+		}
+		visible = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = BRA
+					has_idea = YJ_BRA_2_ideas
+				}
+			}
+		}
+		available = {
+			OR = {
+				is_debug = yes
+				AND = {
+					is_ai = no
+					original_tag = BRA
+					date > 1938.6.1
+				}
+			}
+		}
+		complete_effect = {
+			transfer_state = 687
+			transfer_state = 309
+			transfer_state = 310
+			transfer_state = 695
+			transfer_state = 691
+			transfer_state = 692
+			transfer_state = 694
+			transfer_state = 308
+
+			310 = { add_core_of = ROOT }
+			309 = { add_core_of = ROOT }
+			687 = { add_core_of = ROOT }
+			691 = { add_core_of = ROOT }
+			695 = { add_core_of = ROOT }
+			692 = { add_core_of = ROOT }
+			694 = { add_core_of = ROOT }
+			308 = { add_core_of = ROOT }
+			every_state = {
+				limit = {
+					is_core_of = VEN
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = VEN
+			}
+			every_state = {
+				limit = {
+					is_core_of = COL
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = COL
+			}
+			every_state = {
+				limit = {
+					is_core_of = ECU
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = ECU
+			}
+			every_state = {
+				limit = {
+					is_core_of = PRU
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = PRU
+			}
+			every_state = {
+				limit = {
+					is_core_of = BOL
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = BOL
+			}
+			every_state = {
+				limit = {
+					is_core_of = PAR
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = PAR
+			}
+			every_state = {
+				limit = {
+					is_core_of = CHL
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = CHL
+			}
+			every_state = {
+				limit = {
+					is_core_of = ARG
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = ARG
+			}
+			every_state = {
+				limit = {
+					is_core_of = URG
+				}
+				add_core_of = ROOT
+			}
+			annex_country = {
+				target = URG
+			}
+			121 = {
+				add_resource = {
+					type = aluminium
+					amount = 48
+				}
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}

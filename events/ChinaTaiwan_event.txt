@@ -266,3 +266,17 @@ country_event = {
 		add_manpower = -1
 	}
 }
+country_event = {
+	id = ChinaTaiwan_event.107
+	title = ChinaTaiwan_event.107.t
+	desc = ChinaTaiwan_event.107.d
+	picture = GFX_report_event_CHOSANMOK
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.107.a
+		add_timed_idea = {
+			idea = CHT_CHOSAMOK
+			days = 180
+		}
+	}
+}

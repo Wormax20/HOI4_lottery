@@ -1,0 +1,17 @@
+on_actions = {
+	on_monthly_ROM = {
+	    effect = {
+			IF = {
+				limit = {
+					has_idea = YJ_ROM_1_ideas
+					NOT = { has_global_flag = Beta_ROM_1_on_flag }
+					date > 1939.12.1
+				}
+				complete_special_project = {
+					project = sp:sp_land_super_heavy_railway_gun
+				}
+				set_global_flag = Beta_ROM_1_on_flag
+			}
+		}
+	}
+}
