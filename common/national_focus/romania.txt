@@ -1353,11 +1353,19 @@ focus_tree = {
 				mio:ROM_iar_organization = {
 					complete_mio_trait = generic_mio_trait_heavily_armed_aircraft
 					add_mio_funds = 2500
+					add_mio_size = 2
+					add_mio_funds_gain_factor = 0.25
+					add_mio_research_bonus = 0.05
 				}
 			}
 			else = {
 				custom_effect_tooltip = available_designer
 				show_ideas_tooltip = ROM_iar
+			}
+			mio:GER_junkers_organization = {
+				add_mio_size = 2
+				add_mio_funds_gain_factor = 0.25
+				add_mio_research_bonus = 0.05
 			}
 		}
 	}

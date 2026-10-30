@@ -1877,6 +1877,7 @@ GER_junkers_organization = {
 	allowed = {
 		OR = {
 			original_tag = GER
+			original_tag = ROM
 			AND = {
 				original_tag = ETH
 				has_dlc = "By Blood Alone"
@@ -1903,6 +1904,7 @@ GER_junkers_organization = {
 		IF = {
 			limit = {
 				FROM = { NOT  = { original_tag = GER } }
+				FROM = { NOT  = { original_tag = ROM } }
 			}
 			custom_trigger_tooltip = {
 				tooltip = has_invited_mio_tt
@@ -1923,6 +1925,13 @@ GER_junkers_organization = {
 		position = { x=2 y=0 }
 		relative_position_id = generic_mio_trait_reinforced_wings
 
+		visible = {
+			FROM = { original_tag = GER }
+		}
+		available = {
+			FROM = { original_tag = GER }
+		}
+
 		equipment_bonus = {
 			fuel_consumption = -0.05
 		}
@@ -1938,6 +1947,13 @@ GER_junkers_organization = {
 		position = { x=0 y=1 }
 		relative_position_id = generic_mio_trait_automatic_pull_out
 		all_parents = { generic_mio_trait_automatic_pull_out }
+
+		visible = {
+			FROM = { original_tag = GER }
+		}
+		available = {
+			FROM = { original_tag = GER }
+		}
 
 		equipment_bonus = {
 			air_ground_attack = 0.05
