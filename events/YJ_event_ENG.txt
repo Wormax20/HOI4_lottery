@@ -24,6 +24,60 @@ country_event = {
 		annex_country = {
 			target = PAL
 		}
+		if = {
+			limit = {
+				AST = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = AST
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				CAN = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = CAN
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				SAF = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = SAF
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				NZL = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = NZL
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				BRM = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = BRM
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				RAJ = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = RAJ
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
 		119 = { add_core_of = ROOT }
 		set_cosmetic_tag = ENG_imperial_federation_unified
 		complete_national_focus = ENG_steady_as_she_goes
@@ -185,6 +239,60 @@ country_event = {
 		}
 		annex_country = {
 			target = PAL
+		}
+		if = {
+			limit = {
+				AST = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = AST
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				CAN = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = CAN
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				SAF = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = SAF
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				NZL = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = NZL
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				BRM = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = BRM
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				RAJ = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = RAJ
+				autonomy_state = autonomy_integrated_puppet
+			}
 		}
 		119 = { add_core_of = ROOT }
 		set_cosmetic_tag = ENG_imperial_federation_unified

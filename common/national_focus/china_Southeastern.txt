@@ -1366,22 +1366,22 @@
 		completion_reward = { 
 			add_resource = {
 				type = steel
-				amount = 36
+				amount = 24
 				state = 1091
 			}
 			add_resource = {
 				type = steel
-				amount = 24
+				amount = 16
 				state = 1092
 			}
 			add_resource = {
 				type = steel
-				amount = 36
+				amount = 24
 				state = 1087
 			}
 			add_resource = {
 				type = steel
-				amount = 24
+				amount = 16
 				state = 1086
 			}
 		}
@@ -1402,7 +1402,7 @@
 		completion_reward = { 
 			add_resource = {
 				type = rubber
-				amount = 24
+				amount = 16
 				state = 1090
 			}
 			add_resource = {
@@ -1433,7 +1433,7 @@
 		completion_reward = { 
 			add_resource = {
 				type = oil
-				amount = 16
+				amount = 12
 				state = 1086
 			}
 			add_resource = {
@@ -1535,17 +1535,17 @@
 		completion_reward = { 
 			add_resource = {
 				type = tungsten
-				amount = 24
+				amount = 16
 				state = 1086
 			}
 			add_resource = {
 				type = tungsten
-				amount = 16
+				amount = 8
 				state = 1092
 			}
 			add_resource = {
 				type = tungsten
-				amount = 20
+				amount = 12
 				state = 1091
 			}
 		}
@@ -1574,7 +1574,7 @@
 			}
 			add_resource = {
 				type = aluminium
-				amount = 28
+				amount = 12
 				state = 1091
 			}
 			add_resource = {
@@ -1699,7 +1699,7 @@
 		completion_reward = { 
 			add_resource = {
 				type = coal
-				amount = 48
+				amount = 36
 				state = 524
 			}
 			add_resource = {
@@ -2864,19 +2864,13 @@
 		icon = GFX_goal_generic_air_fighter2
 		cost = 10
 		x = 16
-		y = 8
+		y = 10
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Aircraft_Weapons_Research
-		}
-		prerequisite = { 
-			focus = CHT_focus_Train_Flight_Instructors
-		}
-		prerequisite = { 
-			focus = CHT_focus_Small_Airframe_Research
+			focus = CHT_focus_Deploy_Air_Defense_Systems
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
@@ -3214,7 +3208,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Aspire_to_the_Skies
+			focus = CHT_focus_Assistance_from_Italian_Instructors
 		}
 		completion_reward = { 
 			1091 = {
@@ -3242,7 +3236,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Aspire_to_the_Skies
+			focus = CHT_focus_Assistance_from_Italian_Instructors
 		}
 		completion_reward = { 
 			524 = {
@@ -3270,7 +3264,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Aspire_to_the_Skies
+			focus = CHT_focus_Assistance_from_Italian_Instructors
 		}
 		completion_reward = { 
 			524 = {
@@ -3304,15 +3298,22 @@
 		icon = GFX_focus_ITA_italian_irredentism
 		cost = 10
 		x = 16
-		y = 10
+		y = 8
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Deploy_Air_Defense_Systems
+			focus = CHT_focus_Aircraft_Weapons_Research
+		}
+		prerequisite = { 
+			focus = CHT_focus_Train_Flight_Instructors
+		}
+		prerequisite = { 
+			focus = CHT_focus_Small_Airframe_Research
 		}
 		completion_reward = { 
+			custom_effect_tooltip = Unlock_ITA_PLMER
 			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
 			add_to_variable = {
 				ChinaTaiwan_AirForce_air_attack_factor = 0.05
@@ -3343,7 +3344,7 @@
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
-			focus = CHT_focus_Assistance_from_Italian_Instructors
+			focus = CHT_focus_Aspire_to_the_Skies
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
