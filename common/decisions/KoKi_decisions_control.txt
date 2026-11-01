@@ -361,6 +361,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		cancel_effect = {
 			clr_country_flag = YJ_PP_Start_Pull
+			country_event = KoKi_YJ_pp.Stop
 		}
 
 		timeout_effect = {
@@ -1505,6 +1506,9 @@ KoKi_YJ_decisions_categories = {
 			annex_country = {
 				target = POL
 			}
+			807 = { add_core_of = ROOT }
+			85 = { add_core_of = ROOT }
+			86 = { add_core_of = ROOT }
 			if = {
 				limit = {
 					BEL = {

@@ -3704,16 +3704,7 @@ focus_tree = {
 			is_faction_leader = yes
 		}
 	 	prerequisite = { focus = FRA_strengthen_the_little_entente }
-	 	bypass = {
-	 		YUG = {
-	 			OR = {
-	 				exists = no
-	 				is_puppet = yes
-	 				has_war_with = ROOT
-	 				is_in_faction = yes
-	 			}
-	 		}
-	 	}
+
 		x = -1
 		y = 1
 		relative_position_id = FRA_strengthen_the_little_entente
