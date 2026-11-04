@@ -4,11 +4,68 @@ on_actions = {
 			add_to_variable = {
 				YJ_ENG_ideas_DOCKYARD_DONATIONS = 1
 			}
+			if = {
+				limit = {
+					has_idea = YJ_ENG_11_ideas
+					date > 1939.12.31
+					NOT = { has_global_flag = Beta_ENG_11_on_flag }
+				}
+				add_tech_bonus = {
+					name = YJ_ENG_11_ideas
+					bonus = 3
+					uses = 1
+					category = industry
+				}
+				set_global_flag = Beta_ENG_11_on_flag
+			}
+			IF = {
+				limit = {
+					has_idea = YJ_ENG_11_ideas
+					date > 1937.1.31
+					NOT = { has_global_flag = Beta_ENG_11_2_flag }
+				}
+				random_list = {
+					50 = {
+						set_technology = { iw_small_airframe = 1 }
+						set_technology = { basic_small_airframe = 1 }
+						set_technology = { improved_small_airframe = 1 }
+					}
+					25 = {
+						set_technology = { iw_medium_airframe = 1 }
+						set_technology = { basic_medium_airframe = 1 }
+						set_technology = { improved_medium_airframe = 1 }
+					}
+					25 = {
+						set_technology = { iw_large_airframe = 1 }
+						set_technology = { basic_large_airframe = 1 }
+						set_technology = { improved_large_airframe = 1 }
+					}
+				}
+				set_technology = { early_bombs = 1 }
+				set_technology = { armor_piercing_bombs = 1 }
+				set_technology = { heavy_bombs = 1 }
+				set_technology = { aa_lmg = 1 }
+				set_technology = { survivability_studies = 1 }
+				set_technology = { aa_hmg = 1 }
+				set_technology = { aa_cannon_1 = 1 }
+				set_technology = { aa_cannon_2 = 1 }
+				set_technology = { air_torpedoe_1 = 1 }
+				set_technology = { air_torpedoe_2 = 1 }
+				set_technology = { engines_1 = 1 }
+				set_technology = { aircraft_construction = 1 }
+				set_technology = { engines_2 = 1 }
+				set_technology = { range_improvements = 1 }
+				set_technology = { engines_3 = 1 }
+				set_technology = { engines_4 = 1 }
+				set_technology = { improved_small_airframe = 1 }
+				set_global_flag = Beta_ENG_11_2_flag
+			}
 			IF = {
 				limit = {
 					OR = {
 						has_idea = YJ_ENG_1_ideas
 						has_idea = YJ_ENG_10_ideas
+						has_idea = YJ_ENG_11_ideas
 					}
 					date > 1936.12.1
 					NOT = { has_global_flag = Beta_ENG_1_flag }
@@ -125,6 +182,7 @@ on_actions = {
 					OR = {
 						has_idea = YJ_ENG_1_ideas
 						has_idea = YJ_ENG_10_ideas
+						has_idea = YJ_ENG_11_ideas
 					}
 					date > 1938.12.1
 					NOT = { has_global_flag = Beta_ENG_3_flag }

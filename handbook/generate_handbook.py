@@ -15,6 +15,7 @@ from handbook_effects import Descriptions
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'DGL_handbook'
 CONVERTER = OpenCC('t2s')
+FOLLOWUP_PREVIEWS = {'KoKi_YJ_ENG_event.108': ('KoKi_YJ_ENG_event.109',)}
 
 
 def read(path):
@@ -144,7 +145,12 @@ def build():
         if event not in previews:
             previews[event] = f'hb_reward_{len(previews) + 1}'
         assert events[event]['options'] and all(events[event]['options']), event
-        return descriptions.event(events[event])
+        body = descriptions.event(events[event])
+        for followup in FOLLOWUP_PREVIEWS.get(event, ()):
+            assert followup in events and followup in events[event]['source'], (event, followup)
+            body += '\\n\\n§Y后续事件：' + label(events[followup]['title']) + '§!\\n'
+            body += descriptions.event(events[followup])
+        return body
 
     def debug_marker(key, event):
         key = str(key)

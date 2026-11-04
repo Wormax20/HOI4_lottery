@@ -1,0 +1,43 @@
+characters = {
+	karl_marx = {
+		name = karl_marx
+		portraits={
+			civilian={
+				large="gfx/leaders/ENG/portrait_karl_marx.png"
+				small = "GFX_idea_karl_marx_idea"
+			}
+		}
+	}
+
+	friedrich_engels = {
+		name = friedrich_engels
+		portraits={
+			civilian={
+				large="gfx/leaders/ENG/portrait_friedrich_engels.png"
+				small="gfx/interface/ideas/portrait_friedrich_engels_small.png"
+			}
+		}
+		advisor = {
+			available  = {
+				is_country_leader = no
+				has_country_leader  = {
+					ruling_only  = yes
+					character  = karl_marx
+				}
+			}
+			visible = {
+				is_country_leader = no
+				has_government = communism
+			}
+			slot = political_advisor
+			cost = 150
+			idea_token = friedrich_engels
+			allowed = {
+				original_tag = ENG
+			}
+			traits = {
+				friedrich_engels_advisor_traits
+			}
+		}
+	}
+}

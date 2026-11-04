@@ -142,17 +142,19 @@ DGL_handbook_refresh_effect = {
 	}
 	set_variable = { DGL_handbook_total = 0 }
 	set_variable = { DGL_handbook_chance_29 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } set_variable = { DGL_handbook_chance_29 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } set_variable = { DGL_handbook_chance_29 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_30 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } set_variable = { DGL_handbook_chance_30 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } set_variable = { DGL_handbook_chance_30 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_31 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_2_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } set_variable = { DGL_handbook_chance_31 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } set_variable = { DGL_handbook_chance_31 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_32 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_3_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } set_variable = { DGL_handbook_chance_32 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_2_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } } } set_variable = { DGL_handbook_chance_32 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_33 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_5_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } set_variable = { DGL_handbook_chance_33 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { OR = { has_idea = YJ_ENG_3_ideas has_idea = YJ_ENG_11_ideas } NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } } } set_variable = { DGL_handbook_chance_33 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_34 = 0 }
-	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_6_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas } } } } } } set_variable = { DGL_handbook_chance_34 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_5_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } } } set_variable = { DGL_handbook_chance_34 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_35 = 0 }
+	if = { limit = { original_tag = ENG is_ai = no NOT = { AND = { OR = { has_idea = YJ_ENG_6_ideas has_idea = YJ_ENG_13_ideas NOT = { OR = { has_idea = YJ_ENG_1_ideas has_idea = YJ_ENG_10_ideas has_idea = YJ_ENG_11_ideas } } } } } } set_variable = { DGL_handbook_chance_35 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_29 = 100 }
 		divide_variable = { DGL_handbook_chance_29 = DGL_handbook_total }
@@ -166,40 +168,40 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_33 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_34 = 100 }
 		divide_variable = { DGL_handbook_chance_34 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_35 = 0 }
-	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { has_idea = YJ_FIN_1_ideas } } } set_variable = { DGL_handbook_chance_35 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_36 = 0 }
-	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_2_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_36 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_37 = 0 }
-	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_3_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_37 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_38 = 0 }
-	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_4_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_38 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_35 = 100 }
 		divide_variable = { DGL_handbook_chance_35 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_36 = 0 }
+	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { has_idea = YJ_FIN_1_ideas } } } set_variable = { DGL_handbook_chance_36 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_37 = 0 }
+	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_2_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_37 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_38 = 0 }
+	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_3_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_38 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_39 = 0 }
+	if = { limit = { original_tag = FIN is_ai = no NOT = { AND = { OR = { has_idea = YJ_FIN_4_ideas NOT = { has_idea = YJ_FIN_1_ideas } } } } } set_variable = { DGL_handbook_chance_39 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_36 = 100 }
 		divide_variable = { DGL_handbook_chance_36 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_37 = 100 }
 		divide_variable = { DGL_handbook_chance_37 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_38 = 100 }
 		divide_variable = { DGL_handbook_chance_38 = DGL_handbook_total }
+		multiply_variable = { DGL_handbook_chance_39 = 100 }
+		divide_variable = { DGL_handbook_chance_39 = DGL_handbook_total }
 	}
 	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_39 = 0 }
-	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } set_variable = { DGL_handbook_chance_39 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_40 = 0 }
 	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } set_variable = { DGL_handbook_chance_40 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_41 = 0 }
 	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } set_variable = { DGL_handbook_chance_41 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_42 = 0 }
-	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_4_ideas } } } } set_variable = { DGL_handbook_chance_42 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } } } set_variable = { DGL_handbook_chance_42 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_43 = 0 }
-	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_5_ideas } } } } set_variable = { DGL_handbook_chance_43 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_4_ideas } } } } set_variable = { DGL_handbook_chance_43 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_44 = 0 }
+	if = { limit = { original_tag = FRA is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_FRA_1_ideas has_idea = YJ_FRA_2_ideas has_idea = YJ_FRA_3_ideas } } has_idea = YJ_FRA_5_ideas } } } } set_variable = { DGL_handbook_chance_44 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
-		multiply_variable = { DGL_handbook_chance_39 = 100 }
-		divide_variable = { DGL_handbook_chance_39 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_40 = 100 }
 		divide_variable = { DGL_handbook_chance_40 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_41 = 100 }
@@ -208,21 +210,21 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_42 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_43 = 100 }
 		divide_variable = { DGL_handbook_chance_43 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_44 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_global_flag = KoKi_YJ_TAG_decisions_YJ_2 has_idea = YJ_GER_01_ideas } } } } set_variable = { DGL_handbook_chance_44 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_45 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas date > 1937.1.1 } } } } set_variable = { DGL_handbook_chance_45 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_46 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_1_ideas } } } set_variable = { DGL_handbook_chance_46 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_47 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_2_ideas } } } set_variable = { DGL_handbook_chance_47 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_48 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_3_ideas } } } set_variable = { DGL_handbook_chance_48 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_44 = 100 }
 		divide_variable = { DGL_handbook_chance_44 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_45 = 0 }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_global_flag = KoKi_YJ_TAG_decisions_YJ_2 has_idea = YJ_GER_01_ideas } } } } set_variable = { DGL_handbook_chance_45 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_46 = 0 }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas date > 1937.1.1 } } } } set_variable = { DGL_handbook_chance_46 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_47 = 0 }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_1_ideas } } } set_variable = { DGL_handbook_chance_47 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_48 = 0 }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_2_ideas } } } set_variable = { DGL_handbook_chance_48 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_49 = 0 }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_3_ideas } } } set_variable = { DGL_handbook_chance_49 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_45 = 100 }
 		divide_variable = { DGL_handbook_chance_45 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_46 = 100 }
@@ -231,66 +233,66 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_47 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_48 = 100 }
 		divide_variable = { DGL_handbook_chance_48 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_49 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_1_ideas } } } set_variable = { DGL_handbook_chance_49 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_50 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_2_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_50 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_51 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_51 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_52 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_52 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_49 = 100 }
 		divide_variable = { DGL_handbook_chance_49 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_50 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_1_ideas } } } set_variable = { DGL_handbook_chance_50 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_51 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_2_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_51 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_52 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_52 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_53 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no AUS = { is_ai = yes } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_1_ideas } } } } } set_variable = { DGL_handbook_chance_53 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_50 = 100 }
 		divide_variable = { DGL_handbook_chance_50 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_51 = 100 }
 		divide_variable = { DGL_handbook_chance_51 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_52 = 100 }
 		divide_variable = { DGL_handbook_chance_52 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_53 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_01_ideas } } } set_variable = { DGL_handbook_chance_53 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	set_variable = { DGL_handbook_chance_54 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } set_variable = { DGL_handbook_chance_54 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	set_variable = { DGL_handbook_chance_55 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } set_variable = { DGL_handbook_chance_55 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_53 = 100 }
 		divide_variable = { DGL_handbook_chance_53 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_54 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { has_idea = YJ_HUN_01_ideas } } } set_variable = { DGL_handbook_chance_54 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	set_variable = { DGL_handbook_chance_55 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } set_variable = { DGL_handbook_chance_55 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	set_variable = { DGL_handbook_chance_56 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_HUN_4_ideas NOT = { has_idea = YJ_HUN_01_ideas } } } } } set_variable = { DGL_handbook_chance_56 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_54 = 100 }
 		divide_variable = { DGL_handbook_chance_54 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_55 = 100 }
 		divide_variable = { DGL_handbook_chance_55 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_56 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { has_idea = YJ_HUN_02_ideas } } } set_variable = { DGL_handbook_chance_56 = 50 } add_to_variable = { DGL_handbook_total = 50 } }
-	set_variable = { DGL_handbook_chance_57 = 0 }
-	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_02_ideas } } } } } set_variable = { DGL_handbook_chance_57 = 50 } add_to_variable = { DGL_handbook_total = 50 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_56 = 100 }
 		divide_variable = { DGL_handbook_chance_56 = DGL_handbook_total }
-		multiply_variable = { DGL_handbook_chance_57 = 100 }
-		divide_variable = { DGL_handbook_chance_57 = DGL_handbook_total }
 	}
 	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_57 = 0 }
+	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { has_idea = YJ_HUN_02_ideas } } } set_variable = { DGL_handbook_chance_57 = 50 } add_to_variable = { DGL_handbook_total = 50 } }
 	set_variable = { DGL_handbook_chance_58 = 0 }
-	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } set_variable = { DGL_handbook_chance_58 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = HUN is_ai = no NOT = { AND = { AUS = { is_ai = yes } CZE = { is_ai = yes } } } NOT = { AND = { AUS = { is_ai = no } CZE = { is_ai = yes } } } AUS = { is_ai = no } CZE = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_HUN_3_ideas NOT = { has_idea = YJ_HUN_02_ideas } } } } } set_variable = { DGL_handbook_chance_58 = 50 } add_to_variable = { DGL_handbook_total = 50 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
+		multiply_variable = { DGL_handbook_chance_57 = 100 }
+		divide_variable = { DGL_handbook_chance_57 = DGL_handbook_total }
+		multiply_variable = { DGL_handbook_chance_58 = 100 }
+		divide_variable = { DGL_handbook_chance_58 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
 	set_variable = { DGL_handbook_chance_59 = 0 }
 	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } set_variable = { DGL_handbook_chance_59 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_60 = 0 }
-	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_dynamic_modifier = { modifier = YJ_ITA_4_ideas } NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_60 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } set_variable = { DGL_handbook_chance_60 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_61 = 0 }
-	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_03_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_61 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_dynamic_modifier = { modifier = YJ_ITA_4_ideas } NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_61 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_62 = 0 }
-	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_2_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_62 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_03_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_62 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_63 = 0 }
+	if = { limit = { original_tag = ITA is_ai = no NOT = { AND = { OR = { has_idea = YJ_ITA_2_ideas NOT = { OR = { has_idea = YJ_ITA_01_ideas has_idea = YJ_ITA_02_ideas } } } } } } set_variable = { DGL_handbook_chance_63 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
-		multiply_variable = { DGL_handbook_chance_58 = 100 }
-		divide_variable = { DGL_handbook_chance_58 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_59 = 100 }
 		divide_variable = { DGL_handbook_chance_59 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_60 = 100 }
@@ -299,21 +301,21 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_61 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_62 = 100 }
 		divide_variable = { DGL_handbook_chance_62 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_63 = 0 }
-	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { has_idea = YJ_JAP_3_ideas } } } set_variable = { DGL_handbook_chance_63 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_64 = 0 }
-	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_1_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_64 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_65 = 0 }
-	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_2_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_65 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_66 = 0 }
-	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_4_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_66 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_67 = 0 }
-	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_5_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_67 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_63 = 100 }
 		divide_variable = { DGL_handbook_chance_63 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_64 = 0 }
+	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { has_idea = YJ_JAP_3_ideas } } } set_variable = { DGL_handbook_chance_64 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_65 = 0 }
+	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_1_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_65 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_66 = 0 }
+	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_2_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_66 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_67 = 0 }
+	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_4_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_67 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_68 = 0 }
+	if = { limit = { original_tag = JAP is_ai = no NOT = { AND = { OR = { has_idea = YJ_JAP_5_ideas NOT = { has_idea = YJ_JAP_3_ideas } } } } } set_variable = { DGL_handbook_chance_68 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_64 = 100 }
 		divide_variable = { DGL_handbook_chance_64 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_65 = 100 }
@@ -322,116 +324,116 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_66 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_67 = 100 }
 		divide_variable = { DGL_handbook_chance_67 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_68 = 0 }
-	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { has_idea = YJ_MEX_1_ideas } } } set_variable = { DGL_handbook_chance_68 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_69 = 0 }
-	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_2_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_69 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_70 = 0 }
-	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_3_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_70 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_71 = 0 }
-	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_4_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_71 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_68 = 100 }
 		divide_variable = { DGL_handbook_chance_68 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_69 = 0 }
+	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { has_idea = YJ_MEX_1_ideas } } } set_variable = { DGL_handbook_chance_69 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_70 = 0 }
+	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_2_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_70 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_71 = 0 }
+	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_3_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_71 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_72 = 0 }
+	if = { limit = { original_tag = MEX is_ai = no NOT = { AND = { OR = { has_idea = YJ_MEX_4_ideas NOT = { has_idea = YJ_MEX_1_ideas } } } } } set_variable = { DGL_handbook_chance_72 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_69 = 100 }
 		divide_variable = { DGL_handbook_chance_69 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_70 = 100 }
 		divide_variable = { DGL_handbook_chance_70 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_71 = 100 }
 		divide_variable = { DGL_handbook_chance_71 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_72 = 0 }
-	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { has_idea = YJ_PHI_1_ideas } } } set_variable = { DGL_handbook_chance_72 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_73 = 0 }
-	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_2_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_73 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_74 = 0 }
-	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_3_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_74 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_75 = 0 }
-	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_4_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_75 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_72 = 100 }
 		divide_variable = { DGL_handbook_chance_72 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_73 = 0 }
+	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { has_idea = YJ_PHI_1_ideas } } } set_variable = { DGL_handbook_chance_73 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_74 = 0 }
+	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_2_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_74 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_75 = 0 }
+	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_3_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_75 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_76 = 0 }
+	if = { limit = { original_tag = PHI is_ai = no NOT = { AND = { OR = { has_idea = YJ_PHI_4_ideas NOT = { has_idea = YJ_PHI_1_ideas } } } } } set_variable = { DGL_handbook_chance_76 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_73 = 100 }
 		divide_variable = { DGL_handbook_chance_73 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_74 = 100 }
 		divide_variable = { DGL_handbook_chance_74 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_75 = 100 }
 		divide_variable = { DGL_handbook_chance_75 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_76 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } set_variable = { DGL_handbook_chance_76 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_77 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_77 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_78 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_78 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_79 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_79 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_76 = 100 }
 		divide_variable = { DGL_handbook_chance_76 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_77 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } set_variable = { DGL_handbook_chance_77 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_78 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_78 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_79 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_79 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_80 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no CHI = { is_ai = yes } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_80 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_77 = 100 }
 		divide_variable = { DGL_handbook_chance_77 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_78 = 100 }
 		divide_variable = { DGL_handbook_chance_78 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_79 = 100 }
 		divide_variable = { DGL_handbook_chance_79 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_80 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } set_variable = { DGL_handbook_chance_80 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_81 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_81 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_82 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_82 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_83 = 0 }
-	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_83 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_80 = 100 }
 		divide_variable = { DGL_handbook_chance_80 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_81 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { has_idea = YJ_PRC_1_ideas } } } set_variable = { DGL_handbook_chance_81 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_82 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_2_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_82 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_83 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_3_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_83 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_84 = 0 }
+	if = { limit = { original_tag = PRC is_ai = no NOT = { AND = { CHI = { is_ai = yes } } } CHI = { is_ai = no } NOT = { AND = { OR = { has_idea = YJ_PRC_4_ideas NOT = { has_idea = YJ_PRC_1_ideas } } } } } set_variable = { DGL_handbook_chance_84 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_81 = 100 }
 		divide_variable = { DGL_handbook_chance_81 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_82 = 100 }
 		divide_variable = { DGL_handbook_chance_82 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_83 = 100 }
 		divide_variable = { DGL_handbook_chance_83 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_84 = 0 }
-	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { has_idea = YJ_RAJ_1_ideas } } } set_variable = { DGL_handbook_chance_84 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_85 = 0 }
-	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_3_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_85 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_86 = 0 }
-	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_4_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_86 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_87 = 0 }
-	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_5_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_87 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_84 = 100 }
 		divide_variable = { DGL_handbook_chance_84 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_85 = 0 }
+	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { has_idea = YJ_RAJ_1_ideas } } } set_variable = { DGL_handbook_chance_85 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_86 = 0 }
+	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_3_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_86 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_87 = 0 }
+	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_4_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_87 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_88 = 0 }
+	if = { limit = { original_tag = RAJ is_ai = no NOT = { AND = { OR = { has_idea = YJ_RAJ_5_ideas NOT = { has_idea = YJ_RAJ_1_ideas } } } } } set_variable = { DGL_handbook_chance_88 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_85 = 100 }
 		divide_variable = { DGL_handbook_chance_85 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_86 = 100 }
 		divide_variable = { DGL_handbook_chance_86 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_87 = 100 }
 		divide_variable = { DGL_handbook_chance_87 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_88 = 0 }
-	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { has_idea = YJ_ROM_1_ideas } } } set_variable = { DGL_handbook_chance_88 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_89 = 0 }
-	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_2_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_89 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_90 = 0 }
-	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_3_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_90 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_91 = 0 }
-	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_4_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_91 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_92 = 0 }
-	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_5_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_92 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_88 = 100 }
 		divide_variable = { DGL_handbook_chance_88 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_89 = 0 }
+	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { has_idea = YJ_ROM_1_ideas } } } set_variable = { DGL_handbook_chance_89 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_90 = 0 }
+	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_2_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_90 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_91 = 0 }
+	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_3_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_91 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_92 = 0 }
+	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_4_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_92 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_93 = 0 }
+	if = { limit = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_5_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } set_variable = { DGL_handbook_chance_93 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_89 = 100 }
 		divide_variable = { DGL_handbook_chance_89 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_90 = 100 }
@@ -440,40 +442,40 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_91 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_92 = 100 }
 		divide_variable = { DGL_handbook_chance_92 = DGL_handbook_total }
+		multiply_variable = { DGL_handbook_chance_93 = 100 }
+		divide_variable = { DGL_handbook_chance_93 = DGL_handbook_total }
 	}
 	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_93 = 0 }
-	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { has_idea = YJ_SIA_1_ideas } } } set_variable = { DGL_handbook_chance_93 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
 	set_variable = { DGL_handbook_chance_94 = 0 }
-	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } set_variable = { DGL_handbook_chance_94 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { has_idea = YJ_SIA_1_ideas } } } set_variable = { DGL_handbook_chance_94 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
 	set_variable = { DGL_handbook_chance_95 = 0 }
 	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } set_variable = { DGL_handbook_chance_95 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
 	set_variable = { DGL_handbook_chance_96 = 0 }
-	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } AND = { NOT = { has_idea = YJ_SIA_2_ideas } NOT = { has_idea = YJ_SIA_3_ideas } } has_idea = YJ_SIA_4_ideas } } } } set_variable = { DGL_handbook_chance_96 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } set_variable = { DGL_handbook_chance_96 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_97 = 0 }
+	if = { limit = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } AND = { NOT = { has_idea = YJ_SIA_2_ideas } NOT = { has_idea = YJ_SIA_3_ideas } } has_idea = YJ_SIA_4_ideas } } } } set_variable = { DGL_handbook_chance_97 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
-		multiply_variable = { DGL_handbook_chance_93 = 100 }
-		divide_variable = { DGL_handbook_chance_93 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_94 = 100 }
 		divide_variable = { DGL_handbook_chance_94 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_95 = 100 }
 		divide_variable = { DGL_handbook_chance_95 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_96 = 100 }
 		divide_variable = { DGL_handbook_chance_96 = DGL_handbook_total }
+		multiply_variable = { DGL_handbook_chance_97 = 100 }
+		divide_variable = { DGL_handbook_chance_97 = DGL_handbook_total }
 	}
 	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_97 = 0 }
-	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } set_variable = { DGL_handbook_chance_97 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_98 = 0 }
 	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } set_variable = { DGL_handbook_chance_98 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_99 = 0 }
-	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } set_variable = { DGL_handbook_chance_99 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } set_variable = { DGL_handbook_chance_99 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_100 = 0 }
-	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } set_variable = { DGL_handbook_chance_100 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } set_variable = { DGL_handbook_chance_100 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_101 = 0 }
-	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } NOT = { has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } } set_variable = { DGL_handbook_chance_101 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } set_variable = { DGL_handbook_chance_101 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_102 = 0 }
+	if = { limit = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } NOT = { has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } } set_variable = { DGL_handbook_chance_102 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
-		multiply_variable = { DGL_handbook_chance_97 = 100 }
-		divide_variable = { DGL_handbook_chance_97 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_98 = 100 }
 		divide_variable = { DGL_handbook_chance_98 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_99 = 100 }
@@ -482,55 +484,55 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_100 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_101 = 100 }
 		divide_variable = { DGL_handbook_chance_101 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_102 = 0 }
-	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { has_idea = YJ_SWI_1_ideas } } } set_variable = { DGL_handbook_chance_102 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_103 = 0 }
-	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_2_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_103 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_104 = 0 }
-	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_3_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_104 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	set_variable = { DGL_handbook_chance_105 = 0 }
-	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_4_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_105 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_102 = 100 }
 		divide_variable = { DGL_handbook_chance_102 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_103 = 0 }
+	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { has_idea = YJ_SWI_1_ideas } } } set_variable = { DGL_handbook_chance_103 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_104 = 0 }
+	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_2_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_104 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_105 = 0 }
+	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_3_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_105 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	set_variable = { DGL_handbook_chance_106 = 0 }
+	if = { limit = { original_tag = SWI is_ai = no NOT = { AND = { OR = { has_idea = YJ_SWI_4_ideas NOT = { has_idea = YJ_SWI_1_ideas } } } } } set_variable = { DGL_handbook_chance_106 = 25 } add_to_variable = { DGL_handbook_total = 25 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_103 = 100 }
 		divide_variable = { DGL_handbook_chance_103 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_104 = 100 }
 		divide_variable = { DGL_handbook_chance_104 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_105 = 100 }
 		divide_variable = { DGL_handbook_chance_105 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_106 = 0 }
-	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { has_idea = YJ_TUR_1_ideas } } } set_variable = { DGL_handbook_chance_106 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	set_variable = { DGL_handbook_chance_107 = 0 }
-	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_2_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } set_variable = { DGL_handbook_chance_107 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	set_variable = { DGL_handbook_chance_108 = 0 }
-	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_3_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } set_variable = { DGL_handbook_chance_108 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_106 = 100 }
 		divide_variable = { DGL_handbook_chance_106 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_107 = 0 }
+	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { has_idea = YJ_TUR_1_ideas } } } set_variable = { DGL_handbook_chance_107 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	set_variable = { DGL_handbook_chance_108 = 0 }
+	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_2_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } set_variable = { DGL_handbook_chance_108 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	set_variable = { DGL_handbook_chance_109 = 0 }
+	if = { limit = { original_tag = TUR is_ai = no NOT = { AND = { OR = { has_idea = YJ_TUR_3_ideas NOT = { has_idea = YJ_TUR_1_ideas } } } } } set_variable = { DGL_handbook_chance_109 = 33.3 } add_to_variable = { DGL_handbook_total = 33.3 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_107 = 100 }
 		divide_variable = { DGL_handbook_chance_107 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_108 = 100 }
 		divide_variable = { DGL_handbook_chance_108 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_109 = 0 }
-	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas } } } } set_variable = { DGL_handbook_chance_109 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_110 = 0 }
-	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas has_country_flag = KoKi_YJ_TAG_decisions_YJ_2 } } } } set_variable = { DGL_handbook_chance_110 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_111 = 0 }
-	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_2_ideas } } } } set_variable = { DGL_handbook_chance_111 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_112 = 0 }
-	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_3_ideas } } } } set_variable = { DGL_handbook_chance_112 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	set_variable = { DGL_handbook_chance_113 = 0 }
-	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_5_ideas } } } } set_variable = { DGL_handbook_chance_113 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_109 = 100 }
 		divide_variable = { DGL_handbook_chance_109 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_110 = 0 }
+	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas } } } } set_variable = { DGL_handbook_chance_110 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_111 = 0 }
+	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas has_country_flag = KoKi_YJ_TAG_decisions_YJ_2 } } } } set_variable = { DGL_handbook_chance_111 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_112 = 0 }
+	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_2_ideas } } } } set_variable = { DGL_handbook_chance_112 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_113 = 0 }
+	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_3_ideas } } } } set_variable = { DGL_handbook_chance_113 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	set_variable = { DGL_handbook_chance_114 = 0 }
+	if = { limit = { original_tag = USA is_ai = no NOT = { AND = { OR = { AND = { NOT = { has_idea = YJ_USA_1_ideas } NOT = { has_idea = YJ_USA_4_ideas } } has_idea = YJ_USA_5_ideas } } } } set_variable = { DGL_handbook_chance_114 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_110 = 100 }
 		divide_variable = { DGL_handbook_chance_110 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_111 = 100 }
@@ -539,33 +541,33 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_112 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_113 = 100 }
 		divide_variable = { DGL_handbook_chance_113 = DGL_handbook_total }
-	}
-	set_variable = { DGL_handbook_total = 0 }
-	set_variable = { DGL_handbook_chance_114 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_1_ideas } } } set_variable = { DGL_handbook_chance_114 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_115 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_2_ideas } } } set_variable = { DGL_handbook_chance_115 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_116 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_3_ideas } } } set_variable = { DGL_handbook_chance_116 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_117 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_4_ideas } } } set_variable = { DGL_handbook_chance_117 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_118 = 0 }
-	if = { limit = { NOT = { AND = { OR = { has_idea = YJ_10_ideas has_idea = YJ_5_ideas } } } } set_variable = { DGL_handbook_chance_118 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_119 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_6_ideas } } } set_variable = { DGL_handbook_chance_119 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_120 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_7_ideas } } } set_variable = { DGL_handbook_chance_120 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_121 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_8_ideas } } } set_variable = { DGL_handbook_chance_121 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_122 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_9_ideas } } } set_variable = { DGL_handbook_chance_122 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_123 = 0 }
-	if = { limit = { NOT = { AND = { OR = { has_idea = YJ_5_ideas has_idea = YJ_10_ideas } } } } set_variable = { DGL_handbook_chance_123 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	set_variable = { DGL_handbook_chance_124 = 0 }
-	if = { limit = { NOT = { AND = { has_idea = YJ_11_ideas } } } set_variable = { DGL_handbook_chance_124 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
-	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_114 = 100 }
 		divide_variable = { DGL_handbook_chance_114 = DGL_handbook_total }
+	}
+	set_variable = { DGL_handbook_total = 0 }
+	set_variable = { DGL_handbook_chance_115 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_1_ideas } } } set_variable = { DGL_handbook_chance_115 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_116 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_2_ideas } } } set_variable = { DGL_handbook_chance_116 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_117 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_3_ideas } } } set_variable = { DGL_handbook_chance_117 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_118 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_4_ideas } } } set_variable = { DGL_handbook_chance_118 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_119 = 0 }
+	if = { limit = { NOT = { AND = { OR = { has_idea = YJ_10_ideas has_idea = YJ_5_ideas } } } } set_variable = { DGL_handbook_chance_119 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_120 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_6_ideas } } } set_variable = { DGL_handbook_chance_120 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_121 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_7_ideas } } } set_variable = { DGL_handbook_chance_121 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_122 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_8_ideas } } } set_variable = { DGL_handbook_chance_122 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_123 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_9_ideas } } } set_variable = { DGL_handbook_chance_123 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_124 = 0 }
+	if = { limit = { NOT = { AND = { OR = { has_idea = YJ_5_ideas has_idea = YJ_10_ideas } } } } set_variable = { DGL_handbook_chance_124 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	set_variable = { DGL_handbook_chance_125 = 0 }
+	if = { limit = { NOT = { AND = { has_idea = YJ_11_ideas } } } set_variable = { DGL_handbook_chance_125 = 9.09 } add_to_variable = { DGL_handbook_total = 9.09 } }
+	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_115 = 100 }
 		divide_variable = { DGL_handbook_chance_115 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_116 = 100 }
@@ -586,6 +588,8 @@ DGL_handbook_refresh_effect = {
 		divide_variable = { DGL_handbook_chance_123 = DGL_handbook_total }
 		multiply_variable = { DGL_handbook_chance_124 = 100 }
 		divide_variable = { DGL_handbook_chance_124 = DGL_handbook_total }
+		multiply_variable = { DGL_handbook_chance_125 = 100 }
+		divide_variable = { DGL_handbook_chance_125 = DGL_handbook_total }
 	}
 	clear_variable = DGL_handbook_total
 	add_to_variable = { DGL_handbook_revision = 1 }
