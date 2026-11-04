@@ -280,3 +280,16 @@ country_event = {
 		}
 	}
 }
+country_event = {
+	id = ChinaTaiwan_event.108
+	title = ChinaTaiwan_event.108.t
+	desc = ChinaTaiwan_event.108.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.108.a
+		hidden_effect = {
+			set_country_flag = CHT_Democratization_Reform
+		}
+	}
+}

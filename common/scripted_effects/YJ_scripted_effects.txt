@@ -494,6 +494,7 @@ ENG_YJ_scripted_effects = {
 				OR = {
 					has_idea = YJ_ENG_1_ideas
 					has_idea = YJ_ENG_10_ideas
+					has_idea = YJ_ENG_11_ideas
 				}
 				factor = 0
 			}
@@ -504,10 +505,22 @@ ENG_YJ_scripted_effects = {
 				OR = {
 					has_idea = YJ_ENG_1_ideas
 					has_idea = YJ_ENG_10_ideas
+					has_idea = YJ_ENG_11_ideas
 				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_ENG_event.107
+		}
+		20 = {
+			modifier = {
+				OR = {
+					has_idea = YJ_ENG_1_ideas
+					has_idea = YJ_ENG_10_ideas
+					has_idea = YJ_ENG_11_ideas
+				}
+				factor = 0
+			}
+			country_event = KoKi_YJ_ENG_event.108
 		}
 		20 = {
 			modifier = {
@@ -517,6 +530,7 @@ ENG_YJ_scripted_effects = {
 						OR = {
 							has_idea = YJ_ENG_1_ideas
 							has_idea = YJ_ENG_10_ideas
+							has_idea = YJ_ENG_11_ideas
 						}
 					}
 				}
@@ -527,11 +541,15 @@ ENG_YJ_scripted_effects = {
 		20 = {
 			modifier = {
 				OR = {
-					has_idea = YJ_ENG_3_ideas
+					OR = {
+						has_idea = YJ_ENG_3_ideas
+						has_idea = YJ_ENG_11_ideas
+					}
 					NOT = {
 						OR = {
 							has_idea = YJ_ENG_1_ideas
 							has_idea = YJ_ENG_10_ideas
+							has_idea = YJ_ENG_11_ideas
 						}
 					}
 				}
@@ -547,6 +565,7 @@ ENG_YJ_scripted_effects = {
 						OR = {
 							has_idea = YJ_ENG_1_ideas
 							has_idea = YJ_ENG_10_ideas
+							has_idea = YJ_ENG_11_ideas
 						}
 					}
 				}
@@ -558,16 +577,32 @@ ENG_YJ_scripted_effects = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ENG_6_ideas
+					has_idea = YJ_ENG_13_ideas
 					NOT = {
 						OR = {
 							has_idea = YJ_ENG_1_ideas
 							has_idea = YJ_ENG_10_ideas
+							has_idea = YJ_ENG_11_ideas
 						}
 					}
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_ENG_event.106
+			if = {
+				limit = {
+					has_idea = YJ_ENG_11_ideas
+				}
+				country_event = KoKi_YJ_ENG_event.1066
+			}
+			else_if = {
+				limit = { 
+					OR = {
+						has_idea = YJ_ENG_1_ideas
+						has_idea = YJ_ENG_10_ideas
+					}
+				}
+				country_event = KoKi_YJ_ENG_event.106
+			}
 		}
 	}
 }

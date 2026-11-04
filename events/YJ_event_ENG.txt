@@ -216,6 +216,24 @@ country_event = {
 }
 
 country_event = {
+	id = KoKi_YJ_ENG_event.1066
+	title = KoKi_YJ_ENG_event.1066.title
+	desc = KoKi_YJ_ENG_event.1066.desc
+
+	picture = GFX_report_event_china_ledo_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = KoKi_YJ_ENG_event.1066.a
+		add_ideas = YJ_ENG_13_ideas
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
 	id = KoKi_YJ_ENG_event.107
 	title = KoKi_YJ_ENG_event.107.title
 	desc = KoKi_YJ_ENG_event.107.desc
@@ -305,5 +323,160 @@ country_event = {
 			factor = 100
 		}
 	}
+}
 
+country_event = {
+	id = KoKi_YJ_ENG_event.108
+	title = KoKi_YJ_ENG_event.108.title
+	desc = KoKi_YJ_ENG_event.108.desc
+
+	picture = GFX_report_event_china_ledo_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = KoKi_YJ_ENG_event.107.a
+		every_state = {
+			limit = {
+				is_core_of = IRE
+			}
+			add_core_of = ROOT
+		}
+		annex_country = {
+			target = IRE
+		}
+		annex_country = {
+			target = JOR
+		}
+		annex_country = {
+			target = PAL
+		}
+		if = {
+			limit = {
+				AST = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = AST
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				CAN = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = CAN
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				SAF = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = SAF
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				NZL = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = NZL
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				BRM = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = BRM
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		if = {
+			limit = {
+				RAJ = { is_ai = yes }
+			}
+			set_autonomy = {
+				target = RAJ
+				autonomy_state = autonomy_integrated_puppet
+			}
+		}
+		119 = { add_core_of = ROOT }
+		complete_national_focus = ENG_revisit_colonial_policy
+		complete_national_focus = ENG_a_change_in_course
+		complete_national_focus = ENG_concessions_to_the_trade_unions
+		add_popularity = { ideology = communism popularity = 1 }
+		set_war_support = 1
+		set_politics = {
+            ruling_party = communism
+        	elections_allowed = no
+        	last_election = "1936.1.1"
+        	election_frequency = 48
+        }
+		set_technology = {
+			amphibious_mechanized_infantry = 1
+		}
+		set_party_name = { 
+			ideology = communism
+			long_name = international
+			name = international
+
+		}
+		add_ideas = YJ_ENG_11_ideas
+		add_ideas = YJ_ENG_12_ideas
+		country_event = { id = KoKi_YJ_ENG_event.109 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = KoKi_YJ_ENG_event.109
+	title = KoKi_YJ_ENG_event.109.title
+	desc = KoKi_YJ_ENG_event.109.desc
+
+	picture = GFX_Marx_Engels_event
+
+	is_triggered_only = yes
+
+	option = {
+		name = KoKi_YJ_ENG_event.109.a
+		add_country_leader_role = { 
+    		character =  karl_marx
+   	 		promote_leader = yes 
+  	 		country_leader = { 
+				expire = "1965.1.1"
+      			ideology = marxism
+        		traits = { karl_marx_trait }
+			}
+		}
+		effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = available_political_advisor
+		show_ideas_tooltip = friedrich_engels
+		ai_chance = {
+			factor = 100
+		}
+	}
+	option = {
+		name = KoKi_YJ_ENG_event.109.b
+		add_country_leader_role = { 
+    		character =  friedrich_engels
+   	 		promote_leader = yes 
+  	 		country_leader = { 
+				expire = "1965.1.1"
+      			ideology = marxism
+        		traits = { friedrich_engels_leader_traits }
+			}
+		}
+		effect_tooltip = generic_skip_one_line_tt
+		add_ideas = karl_marx_idea
+		ai_chance = {
+			factor = 100
+		}
+	}
 }

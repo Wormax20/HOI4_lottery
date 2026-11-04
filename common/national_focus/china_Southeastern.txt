@@ -25,7 +25,7 @@
 		id = CHT_focus_china_Southeastern
 		icon = GFX_focus_CHI_southern_naval_logistics
 		cost = 5
-		x = 20
+		x = 24
 		y = 0
 		
 		available = {
@@ -35,6 +35,26 @@
 			add_political_power = 150
 
 			hidden_effect = {
+				set_party_name = { 
+					ideology = fascism
+					long_name = CHT_fascism_party_long 
+					name = CHT_fascism_party 
+				}
+				set_party_name = { 
+					ideology = democratic
+					long_name = CHT_democratic_party_long 
+					name = CHT_democratic_party
+				}
+				set_party_name = { 
+					ideology = communism
+					long_name = CHT_communism_party_long 
+					name = CHT_communism_party
+				}
+				set_party_name = { 
+					ideology = neutrality 
+					long_name = CHT_neutrality_party_long 
+					name = CHT_neutrality_party
+				}
 				set_country_flag = CHT_focus_china_Southeastern_Has
 				add_opinion_modifier = {
 					target = PRC
@@ -185,9 +205,10 @@
 		x = -1
 		y = 10
 		available = {
-			is_ai = no
+			always = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
+		mutually_exclusive = { focus = CHT_focus_Resist_Communism_and_Oppose_Russia }
 		prerequisite = { 
 			focus = CHT_focus_German_Tank_Technology
 			focus = CHT_focus_Accept_Japanese_Aid
@@ -197,6 +218,12 @@
 			add_popularity = {
 				ideology = democratic
 				popularity = 0.10
+			}
+			hidden_effect = {
+				country_event = {
+					id = ChinaTaiwan_event.108
+					days = 1
+				}
 			}
 		}
 	}
@@ -374,6 +401,7 @@
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
+		mutually_exclusive = { focus = CHT_focus_Permit_Local_Elections }
 		prerequisite = { 
 			focus = CHT_focus_German_Tank_Technology
 			focus = CHT_focus_Accept_Japanese_Aid
@@ -408,7 +436,7 @@
 		icon = GFX_focus_JAP_greater_east_asian_co_properity_sphere
 		cost = 10
 		x = -3
-		y = 10
+		y = 11
 		available = {
 			is_ai = no
 		}
@@ -449,7 +477,7 @@
 		icon = GFX_focus_CHI_utilize_german_contacts
 		cost = 10
 		x = 3
-		y = 10
+		y = 11
 		available = {
 			is_ai = no
 		}
@@ -491,7 +519,7 @@
 		icon = GFX_focus_GER_ally_chiang_kai_shek
 		cost = 10
 		x = 0
-		y = 11
+		y = 12
 		available = {
 			is_ai = no
 		}
@@ -509,16 +537,74 @@
 		}
 	}
 	focus = {
+		id = CHT_focus_An_Unimagined_Path
+		icon = GFX_goal_support_democracy
+		cost = 10
+		x = -12
+		y = 13
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		mutually_exclusive = { 
+			focus = CHT_focus_Focus_on_Taiwans_Development
+			focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion
+		}
+		prerequisite = { 
+			focus = CHT_focus_The_Savior_of_the_Nation
+		}
+		completion_reward = { 
+			add_ideas = CHT_idea_Democratization_Wave
+		}
+	}
+	focus = {
+		id = CHT_focus_Utilize_Local_Consciousness
+		icon = GFX_goal_generic_improve_relations
+		cost = 10
+		x = -12
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_An_Unimagined_Path
+		}
+		completion_reward = { 
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.10
+			}
+			hidden_effect = {
+				set_party_name = { 
+					ideology = democratic
+					long_name = CHT_democratic_party_DPP_long 
+					name = CHT_democratic_party_DPP 
+				}
+			}
+		}
+	}
+	focus = {
 		id = CHT_focus_Mobilization_to_Suppress_the_Rebellion
-		icon = GFX_focus_chi_one_china_policy
+		icon = GFX_focus_PRC_towards_one_china
 		cost = 20
 		x = 4
-		y = 12
+		y = 13
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
-		mutually_exclusive = { focus = CHT_focus_Focus_on_Taiwans_Development }
+		mutually_exclusive = { 
+			focus = CHT_focus_Focus_on_Taiwans_Development
+			focus = CHT_focus_An_Unimagined_Path
+		}
 		prerequisite = { 
 			focus = CHT_focus_The_Savior_of_the_Nation
 		}
@@ -532,12 +618,15 @@
 		icon = GFX_focus_generic_invade_taiwan
 		cost = 20
 		x = -4
-		y = 12
+		y = 13
 		available = {
 			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
-		mutually_exclusive = { focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion }
+		mutually_exclusive = { 
+			focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion
+			focus = CHT_focus_An_Unimagined_Path
+		}
 		prerequisite = { 
 			focus = CHT_focus_The_Savior_of_the_Nation
 		}
@@ -720,7 +809,7 @@
 		icon = GFX_focus_CHI_dang_guo
 		cost = 10
 		x = 2
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -737,7 +826,7 @@
 		icon = GFX_goal_continuous_boost_freedom
 		cost = 10
 		x = 4
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -754,7 +843,7 @@
 		icon = GFX_focus_CHI_weaponise_the_faithful
 		cost = 10
 		x = 6
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -771,7 +860,7 @@
 		icon = GFX_focus_DEN_limited_regulations
 		cost = 10
 		x = -6
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -796,7 +885,7 @@
 		icon = GFX_focus_GER_autarky_achieved
 		cost = 10
 		x = -4
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -813,7 +902,7 @@
 		icon = GFX_focus_CHI_meritocratic_principles
 		cost = 10
 		x = -2
-		y = 13
+		y = 14
 		available = {
 			is_ai = no
 		}
@@ -830,7 +919,7 @@
 		icon = GFX_focus_CHI_victory_over_the_invaders
 		cost = 10
 		x = 4
-		y = 14
+		y = 15
 		available = {
 			is_ai = no
 			owner = { controls_state = 608 }
@@ -856,7 +945,7 @@
 		icon = GFX_focus_CHI_generalissimo_for_all_of_china
 		cost = 10
 		x = -4
-		y = 14
+		y = 15
 		available = {
 			is_ai = no
 			num_of_factories > 200

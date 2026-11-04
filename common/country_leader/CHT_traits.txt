@@ -57,6 +57,44 @@ leader_traits = {
 
 
 
+	Cht_Chinas_Founding_Father = {
+		random = no
+		conscription = 0.1
+		conscription_factor = 0.25
+		stability_factor = 1
+		war_support_factor = 1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_Grand_President = {
+		random = no
+		political_power_factor = 0.15
+		political_power_gain = 0.15
+		political_advisor_cost_factor = -1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_Generalissimo_of_the_Army_and_Navy = {
+		random = no
+		army_attack_factor = 0.10
+		naval_damage_factor = 0.10
+		army_chief_cost_factor = -1
+		navy_advisor_cost_factor = -1
+		theorist_cost_factor = -1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+
+
+
+
 	Cht_Chiang_Ching_kuo_buff = {
 		random = no
 		political_power_gain = 0.10

@@ -34,6 +34,20 @@ ideas = {
 			research_bonus = {
 				electronics = 0.25
 			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				small_plane_cas_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				cv_small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
 		}
 		YJ_ENG_2_ideas = {
 
@@ -55,7 +69,7 @@ ideas = {
 				army_attack_factor = 0.1
 				army_defence_factor = 0.1
 				air_cas_efficiency = 0.1
-				air_range_factor = 0.10
+				air_range_factor = 0.1
 			}
 			research_bonus = {
 				artillery = 0.25
@@ -64,18 +78,6 @@ ideas = {
 				armor = {
 					build_cost_ic = -0.10
 					instant = yes
-				}
-				small_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				small_plane_cas_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				cv_small_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
 				}
 			}
 		}
@@ -176,14 +178,6 @@ ideas = {
 				armor = {
 					build_cost_ic = -0.10
 					instant = yes
-				}
-				small_plane_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
-				}
-				small_plane_cas_airframe = {
-					instant = yes
-					build_cost_ic = -0.05
 				}
 			}
 		}
@@ -394,6 +388,20 @@ ideas = {
 			research_bonus = {
 				armor = 0.25
 			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				small_plane_cas_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+				cv_small_plane_airframe = {
+					instant = yes
+					build_cost_ic = -0.10
+				}
+			}
 		}
 		YJ_ENG_arms_race = {
 			allowed = {
@@ -409,6 +417,133 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.10
+			}
+		}
+		YJ_ENG_11_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = rock_island_arsenal
+
+			modifier = {
+				custom_modifier_tooltip = YJ_ENG_11_ideas_tt
+				conscription = 0.1
+				communism_drift = 10
+				global_building_slots = 10
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.15
+				production_speed_buildings_factor = 0.15
+				production_factory_start_efficiency_factor = 0.20
+				line_change_production_efficiency_factor = -0.2
+
+			}
+		}
+		YJ_ENG_12_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = man_five_year_plan_tank
+
+			modifier = {
+				army_org_factor = 0.2
+				army_morale_factor = -0.25
+				supply_consumption_factor = 0.2
+				army_armor_attack_factor = 0.2
+				army_armor_defence_factor = 0.2
+				command_power_gain = 1
+				max_command_power = 500
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.05
+					soft_attack = 0.1
+					hard_attack = 0.1
+					reliability = 0.1
+					maximum_speed = 0.1
+					instant = yes
+				}
+				amphibious_mechanized_equipment = {
+                    build_cost_ic = -0.1
+					reliability = 0.1
+                    instant = yes
+                }
+			}
+			research_bonus = {
+				armor = 0.2
+			}
+		}
+
+
+		YJ_ENG_13_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = SOV_third_five_year_plan_civilian
+
+			modifier = {
+				army_defence_factor = 0.20
+				land_reinforce_rate = 0.05
+				supply_consumption_factor = -0.2
+				command_power_gain = 0.5
+				max_command_power = 200
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		karl_marx_idea = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				compliance_gain = 0.01
+				political_power_factor = 0.1
+				stability_factor = 0.1
+				war_support_factor = 0.1
+				political_advisor_cost_factor = -0.15
 			}
 		}
 	}

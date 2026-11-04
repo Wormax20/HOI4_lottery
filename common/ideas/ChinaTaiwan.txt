@@ -359,6 +359,18 @@ ideas = {
 				local_resources_bread_factor = -0.10
 			}
 		}
+		CHT_idea_Democratization_Wave = {
+			picture = SPA_recovering_from_the_civil_war
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				democratic_drift = 0.1
+			}
+		}
 	}
 	hidden_ideas = {
 		CHT_Whampoa_Military = {
