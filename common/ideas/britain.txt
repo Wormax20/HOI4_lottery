@@ -1142,8 +1142,8 @@ ideas = {
 			}
 
 			picture = generic_production_bonus
-			
-			removal_cost = -1	
+
+			removal_cost = -1
 
 		}
 
@@ -1323,6 +1323,30 @@ ideas = {
 
 			modifier = {
 				war_support_weekly = 0.005
+			}
+
+			picture = generic_political_support
+
+			removal_cost = -1
+
+		}
+
+		ENG_trade_union_war_propaganda_support_2 = {
+
+			name = ENG_trade_union_war_propaganda_support
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				war_support_weekly = 0.005
+				army_non_core_attack_factor = 0.1
+				army_non_core_defence_factor = 0.1
 			}
 
 			picture = generic_political_support
@@ -2062,7 +2086,63 @@ ideas = {
 			}
 		}
 
-	}
+
+		ENG_tackle_fascism_idea_2 = {
+
+			name = ENG_tackle_fascism
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				fascism_drift = -0.02
+			}
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			picture = generic_fascism_banned
+
+			removal_cost = -1
+
+		}
+
+		ENG_tackle_fascism_idea_3 = {
+
+			name = ENG_tackle_fascism
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				fascism_drift = -0.02
+			}
+
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+
+			picture = generic_fascism_banned
+
+			removal_cost = -1
+
+		}
+}
 	
 	naval_manufacturer = {
 		

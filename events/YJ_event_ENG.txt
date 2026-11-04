@@ -207,7 +207,15 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_ENG_event.106.a
-		add_ideas = YJ_ENG_6_ideas
+		if = {
+			limit = {
+				has_government = communism
+			}
+			add_ideas = YJ_ENG_13_ideas
+		}
+		else = {
+			add_ideas = YJ_ENG_6_ideas
+		}
 		ai_chance = {
 			factor = 100
 		}

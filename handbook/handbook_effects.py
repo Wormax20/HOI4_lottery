@@ -67,6 +67,7 @@ class Descriptions:
         self.dynamic = definitions('dynamic_modifiers')
         self.effects = definitions('scripted_effects')
         self.traits = definitions('country_leader', ('leader_traits',))
+        self.characters = definitions('characters', ('characters',))
         self.unit_traits = definitions('unit_leader', ('leader_traits',))
         self.unknown = Counter()
         self.missing_traits = set()
@@ -352,6 +353,19 @@ class Descriptions:
             elif lower == 'add_country_leader_role':
                 lines.append('任命国家领导人：' + self.label(field(val, 'character', '本角色')))
                 lines += self.character(val, variables)
+            elif lower == 'show_ideas_tooltip':
+                if val in self.ideas:
+                    lines += self.idea(val, variables)
+                else:
+                    matches=[(name,advisor) for name,character in self.characters.items()
+                             for key,_,advisor in character if key=='advisor'
+                             and field(advisor,'idea_token',name)==val]
+                    if matches:
+                        for name,advisor in matches:
+                            lines.append('可任命顾问：' + self.label(name))
+                            lines += self.character([('advisor','=',advisor)],variables)
+                    else:
+                        self.unknown['advisor:' + val] += 1
             elif lower in ('add_trait', 'remove_trait'):
                 name = field(val, 'trait') if isinstance(val, list) else val
                 lines += self.trait(name, variables) if lower == 'add_trait' else ['移除特质：' + self.label(name)]
@@ -402,6 +416,8 @@ class Descriptions:
                 lines.append('地区类别：' + self.label(val))
             elif lower == 'set_politics':
                 lines.append('执政党：' + self.label(field(val, 'ruling_party')))
+            elif lower == 'set_party_name':
+                lines.append(self.label(field(val, 'ideology')) + '政党名称：' + self.label(field(val, 'name')))
             elif lower == 'change_tag_from':
                 lines.append('切换操控国家：' + self.label(val))
             elif lower == 'add_popularity':
