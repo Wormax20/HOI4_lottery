@@ -27,6 +27,7 @@ ideas = {
 				industrial_capacity_dockyard = 0.20
 				production_factory_max_efficiency_factor = 0.10
 				production_factory_efficiency_gain_factor = 0.10
+				production_speed_buildings_factor = 0.10
 				air_manpower_requirement_factor = -0.5
 				air_mission_efficiency = 0.1
 				air_range_factor = 0.1
@@ -438,15 +439,14 @@ ideas = {
 				conscription = 0.1
 				communism_drift = 10
 				global_building_slots = 10
-				industrial_capacity_factory = 0.15
-				industrial_capacity_dockyard = 0.15
-				production_speed_industrial_complex_factor = 0.15
-				production_speed_arms_factory_factor = 0.15
-				production_factory_efficiency_gain_factor = 0.15
-				production_speed_buildings_factor = 0.15
-				production_factory_start_efficiency_factor = 0.20
-				line_change_production_efficiency_factor = -0.2
-
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_factory_efficiency_gain_factor = 0.20
+				production_factory_start_efficiency_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				line_change_production_efficiency_factor = -0.10
 			}
 		}
 		YJ_ENG_12_ideas = {
@@ -464,31 +464,25 @@ ideas = {
 			picture = man_five_year_plan_tank
 
 			modifier = {
-				army_org_factor = 0.2
-				army_morale_factor = -0.25
-				supply_consumption_factor = 0.2
-				army_armor_attack_factor = 0.2
-				army_armor_defence_factor = 0.2
+				army_org_factor = 0.1
+				army_morale_factor = 0.1
+				army_armor_attack_factor = 0.1
+				army_armor_defence_factor = 0.1
 				command_power_gain = 1
-				max_command_power = 500
+				max_command_power = 300
 			}
 			equipment_bonus = {
 				armor = {
-					build_cost_ic = -0.05
-					soft_attack = 0.1
-					hard_attack = 0.1
+					build_cost_ic = -0.1
 					reliability = 0.1
 					maximum_speed = 0.1
+					soft_attack = 0.1
+					hard_attack = 0.1
 					instant = yes
 				}
-				amphibious_mechanized_equipment = {
-                    build_cost_ic = -0.1
-					reliability = 0.1
-                    instant = yes
-                }
 			}
 			research_bonus = {
-				armor = 0.2
+				armor = 0.25
 			}
 		}
 
@@ -507,25 +501,22 @@ ideas = {
 			picture = SOV_third_five_year_plan_civilian
 
 			modifier = {
-				army_defence_factor = 0.20
 				land_reinforce_rate = 0.05
-				supply_consumption_factor = -0.2
-				command_power_gain = 0.5
-				max_command_power = 200
+				supply_consumption_factor = -0.1
+				mechanized_attack_factor = 0.1
+				mechanized_defence_factor = 0.1
+				command_power_gain = 1
+				max_command_power = 300
 			}
 			equipment_bonus = {
-				infantry_equipment = {
-					build_cost_ic = -0.10
-					instant = yes
-				}
-				support_equipment = {
-					build_cost_ic = -0.10
-					instant = yes
-				}
-				armor = {
-					build_cost_ic = -0.10
-					instant = yes
-				}
+				amphibious_mechanized_equipment = {
+                    build_cost_ic = -0.1
+					reliability = 0.1
+					maximum_speed = 0.1
+					soft_attack = 0.1
+					hard_attack = 0.1
+                    instant = yes
+                }
 			}
 		}
 		karl_marx_idea = {

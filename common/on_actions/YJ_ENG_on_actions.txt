@@ -34,12 +34,12 @@ on_actions = {
 			}
 			if = {
 				limit = {
-					has_idea = YJ_ENG_11_ideas
+					has_idea = YJ_ENG_12_ideas
 					date > 1938.12.31
 					NOT = { has_global_flag = Beta_ENG_13_on_flag }
 				}
 				add_tech_bonus = {
-					name = YJ_ENG_11_ideas
+					name = YJ_ENG_12_ideas
 					bonus = 2
 					ahead_reduction = 1
 					uses = 1

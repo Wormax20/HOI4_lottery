@@ -543,7 +543,7 @@ ENG_YJ_scripted_effects = {
 				OR = {
 					OR = {
 						has_idea = YJ_ENG_3_ideas
-						has_idea = YJ_ENG_11_ideas
+						has_idea = YJ_ENG_12_ideas
 					}
 					NOT = {
 						OR = {
@@ -555,7 +555,21 @@ ENG_YJ_scripted_effects = {
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_ENG_event.103
+			if = {
+				limit = {
+					has_idea = YJ_ENG_11_ideas
+				}
+				country_event = KoKi_YJ_ENG_event.110
+			}
+			else_if = {
+				limit = { 
+					OR = {
+						has_idea = YJ_ENG_1_ideas
+						has_idea = YJ_ENG_10_ideas
+					}
+				}
+				country_event = KoKi_YJ_ENG_event.103
+			}
 		}
 		20 = {
 			modifier = {

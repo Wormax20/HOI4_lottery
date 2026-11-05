@@ -234,6 +234,12 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_ENG_event.1066.a
+		add_tech_bonus = {
+			name = cat_mechanized_equipment
+			bonus = 10
+			uses = 3
+			category = cat_mechanized_equipment
+		}
 		add_ideas = YJ_ENG_13_ideas
 		ai_chance = {
 			factor = 100
@@ -435,7 +441,7 @@ country_event = {
 
 		}
 		add_ideas = YJ_ENG_11_ideas
-		add_ideas = YJ_ENG_12_ideas
+		
 		country_event = { id = KoKi_YJ_ENG_event.109 }
 		ai_chance = {
 			factor = 100
@@ -483,6 +489,24 @@ country_event = {
 		}
 		effect_tooltip = generic_skip_one_line_tt
 		add_ideas = karl_marx_idea
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = KoKi_YJ_ENG_event.110
+	title = KoKi_YJ_ENG_event.110.title
+	desc = KoKi_YJ_ENG_event.110.desc
+
+	picture = GFX_report_event_china_ledo_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = KoKi_YJ_ENG_event.110.a
+		add_ideas = YJ_ENG_12_ideas
 		ai_chance = {
 			factor = 100
 		}
