@@ -69,6 +69,18 @@ on_actions = {
 				set_technology = { improved_small_airframe = 1 }
 				set_global_flag = Beta_ITA_67_on_flag
 			}
+			IF = {
+				limit = {
+					OR = {
+						has_idea = YJ_ITA_01_ideas
+						has_idea = YJ_ITA_02_ideas
+					}
+					NOT = { has_global_flag = Beta_ITA_76_on_flag }
+					date > 1939.12.31
+				}
+				set_technology = { advanced_small_airframe = 1 }
+				set_global_flag = Beta_ITA_76_on_flag
+			}
 		}
 	}
 

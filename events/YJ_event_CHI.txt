@@ -361,6 +361,16 @@ country_event = {
 					}
 					promote_leader = yes 
 				}
+				add_country_leader_role = {
+					character = Cht_chiang_kai_shek
+					country_leader = {
+						ideology = conservatism
+						traits={ Cht_Generalissimo Cht_Chairman }
+						expire="1965.1.1.1"
+						id=-1
+					}
+					promote_leader = yes 
+				}
 				add_ideas = CHT_The_Mainlands_Failure
 				add_ideas = CHT_Finance
 				add_ideas = CHT_Three_Principles_of_the_People

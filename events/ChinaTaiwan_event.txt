@@ -288,8 +288,68 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = ChinaTaiwan_event.108.a
+
 		hidden_effect = {
 			set_country_flag = CHT_Democratization_Reform
+			hidden_effect = {
+				set_party_name = { 
+					ideology = democratic
+					long_name = CHT_democratic_party_DPP_long 
+					name = CHT_democratic_party_DPP 
+				}
+			}
+		}
+	}
+}
+country_event = {
+	id = ChinaTaiwan_event.109
+	title = ChinaTaiwan_event.109.t
+	desc = ChinaTaiwan_event.109.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.109.a
+		add_popularity = {
+			ideology = democratic
+			popularity = 1
+		}
+		add_country_leader_role = {
+			character = Cht_sun_yat_sen
+			country_leader = {
+				ideology = conservatism
+				traits={ Cht_Chinas_Founding_Father Cht_Grand_President Cht_Generalissimo_of_the_Army_and_Navy Cht_China_first_Lolicon }
+				expire="1965.1.1.1"
+				id=-1
+			}
+			promote_leader = yes 
+		}
+		
+	}
+	option = {
+		name = ChinaTaiwan_event.109.b
+		add_popularity = {
+			ideology = democratic
+			popularity = 1
+		}
+		set_capital = {
+			state = 1092
+		}
+		add_victory_points = {
+			province = 1091
+			value = 30
+		}
+		add_country_leader_role = {
+			character = Cht_lai_ching_te
+			country_leader = {
+				ideology = conservatism
+				traits={ Cht_Protect_Fathers_House_with_Care Cht_Taiwan_Independence_Golden_Grandson Cht_The_Sun_of_Tainan Cht_Dictator_in_Opposition }
+				expire="1965.1.1.1"
+				id=-1
+			}
+			promote_leader = yes 
+		}
+		hidden_effect = {
+			set_country_flag = CHT_Chs_lai_ching_te
 		}
 	}
 }

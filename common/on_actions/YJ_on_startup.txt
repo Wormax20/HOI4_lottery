@@ -423,6 +423,31 @@ on_actions = {
 					modifier = YJ_GEN_state_ideas
 				}
 			}
+			if = {
+				limit = {
+					TUR = { is_ai = no }
+				}
+				797 = {
+					add_resource = {
+						type = aluminium
+						amount = 100
+					}
+					add_resource = {
+						type = oil
+						amount = 200
+					}
+					add_resource = {
+						type = tungsten
+						amount = 100
+					}
+				}
+			}
+			797 = {
+				add_resource = {
+					type = oil
+					amount = 100
+				}
+			}
 			46 = {
 				add_resource = {
 					type = oil
@@ -535,20 +560,6 @@ on_actions = {
 					amount = 60
 				}
 
-			}
-			797 = {
-				add_resource = {
-					type = aluminium
-					amount = 100
-				}
-				add_resource = {
-					type = oil
-					amount = 300
-				}
-				add_resource = {
-					type = tungsten
-					amount = 100
-				}
 			}
 			275 = {
 				add_resource = {

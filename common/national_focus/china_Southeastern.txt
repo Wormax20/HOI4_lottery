@@ -205,7 +205,7 @@
 		x = -1
 		y = 10
 		available = {
-			always = no
+			is_ai = no
 		}
 		relative_position_id = CHT_focus_china_Southeastern
 		mutually_exclusive = { focus = CHT_focus_Resist_Communism_and_Oppose_Russia }
@@ -248,7 +248,7 @@
 		id = CHT_focus_Universalize_Public_Education
 		icon = GFX_focus_PRC_reestablish_moscow_sun_yat_sen_university
 		cost = 10
-		x = -2
+		x = 0
 		y = 7
 		available = {
 			is_ai = no
@@ -310,7 +310,7 @@
 		relative_position_id = CHT_focus_china_Southeastern
 		mutually_exclusive = { focus = CHT_focus_Approach_Japan }
 		prerequisite = { 
-			focus = CHT_focus_Arrest_Dissidents
+			focus = CHT_focus_Universalize_Public_Education
 		}
 		prerequisite = { 
 			focus = CHT_focus_Chinese_Cultural_Renaissance_Movement
@@ -414,7 +414,7 @@
 		id = CHT_focus_Arrest_Dissidents
 		icon = GFX_focus_CHI_arrest_the_seven_gentlemen
 		cost = 5
-		x = 0
+		x = -2
 		y = 7
 		available = {
 			is_ai = no
@@ -557,14 +557,20 @@
 			focus = CHT_focus_The_Savior_of_the_Nation
 		}
 		completion_reward = { 
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = no
+				last_election = "1936.1.1"
+				election_frequency = 48
+			}
 			add_ideas = CHT_idea_Democratization_Wave
 		}
 	}
 	focus = {
 		id = CHT_focus_Utilize_Local_Consciousness
 		icon = GFX_goal_generic_improve_relations
-		cost = 10
-		x = -12
+		cost = 5
+		x = -11
 		y = 14
 		available = {
 			is_ai = no
@@ -582,13 +588,125 @@
 				ideology = democratic
 				popularity = 0.10
 			}
-			hidden_effect = {
-				set_party_name = { 
-					ideology = democratic
-					long_name = CHT_democratic_party_DPP_long 
-					name = CHT_democratic_party_DPP 
-				}
+		}
+	}
+	focus = {
+		id = CHT_focus_Lift_Martial_Law
+		icon = GFX_focus_AST_under_the_rule_of_canberra
+		cost = 5
+		x = -13
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_An_Unimagined_Path
+		}
+		completion_reward = { 
+			remove_ideas = CHT_Declare_Martial_Law
+		}
+	}
+	focus = {
+		id = CHT_focus_End_Political_Persecution
+		icon = GFX_focus_generic_anti_fascist_diplomacy
+		cost = 5
+		x = -12
+		y = 15
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_An_Unimagined_Path
+		}
+		completion_reward = { 
+			add_stability = 0.10
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.10
 			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Fear_Is_a_Biological_Instinct
+		icon = GFX_focus_SWE_neither_death_nor_dishonor
+		cost = 5
+		x = -13
+		y = 16
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Lift_Martial_Law
+		}
+		completion_reward = { 
+			custom_effect_tooltip = CHT_TWSteel_company_tt
+			hidden_effect = {
+				set_country_flag = CHT_steel_company_on
+			}
+		}
+	}
+	focus = {
+		id = CHT_focus_Courage_Is_the_Hymn_of_Humanity
+		icon = GFX_focus_PRC_reorganize_divisions
+		cost = 5
+		x = -11
+		y = 16
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Utilize_Local_Consciousness
+		}
+		completion_reward = { 
+			add_ideas = CHT_idea_Courage_Is_the_Hymn_of_Humanity
+		}
+	}
+	focus = {
+		id = CHT_focus_First_Direct_Presidential_Election
+		icon = GFX_focus_AFG_pashtunistan_referendum
+		cost = 10
+		x = -12
+		y = 17
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Fear_Is_a_Biological_Instinct
+		}
+		prerequisite = { 
+			focus = CHT_focus_End_Political_Persecution
+		}
+		prerequisite = { 
+			focus = CHT_focus_Courage_Is_the_Hymn_of_Humanity
+		}
+		completion_reward = { 
+			remove_ideas = CHT_The_Mainlands_Failure
+			country_event = ChinaTaiwan_event.109
 		}
 	}
 	focus = {
@@ -3633,11 +3751,18 @@
 				ChinaTaiwan_Army_supply_consumption_factor = -0.05
 				tooltip = supply_consumption_factor_tt
 			}
-			every_state = {
+			if = {
 				limit = {
-					is_core_of = PRC
+					NOT = {
+						has_country_flag = CHT_Chs_lai_ching_te
+					}
 				}
-				add_core_of = ROOT
+				every_state = {
+					limit = {
+						is_core_of = PRC
+					}
+					add_core_of = ROOT
+				}
 			}
 		}
 	}

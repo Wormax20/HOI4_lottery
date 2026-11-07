@@ -59,8 +59,8 @@ leader_traits = {
 
 	Cht_Chinas_Founding_Father = {
 		random = no
-		conscription = 0.1
-		conscription_factor = 0.25
+		conscription = 0.10
+		conscription_factor = 0.50
 		stability_factor = 1
 		war_support_factor = 1
 
@@ -73,6 +73,7 @@ leader_traits = {
 		political_power_factor = 0.15
 		political_power_gain = 0.15
 		political_advisor_cost_factor = -1
+		army_org_factor = 0.10
 
 		ai_will_do = {
 			factor = 1
@@ -85,6 +86,58 @@ leader_traits = {
 		army_chief_cost_factor = -1
 		navy_advisor_cost_factor = -1
 		theorist_cost_factor = -1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_China_first_Lolicon = {
+		random = no
+		weekly_manpower = -1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+
+
+	Cht_Protect_Fathers_House_with_Care = {
+		random = no
+		global_building_slots = 5
+		production_speed_buildings_factor = 0.10
+		army_core_attack_factor = 0.20
+		army_core_defence_factor = 0.20
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_Taiwan_Independence_Golden_Grandson = {
+		random = no
+		political_power_factor = 0.10
+		political_power_gain = 0.10
+		production_factory_max_efficiency_factor = 0.10
+		production_factory_efficiency_gain_factor = 0.10
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_The_Sun_of_Tainan = {
+		random = no
+		local_resources_factor = 0.10
+		military_industrial_organization_funds_gain = 0.20
+		industrial_capacity_factory = 0.10
+		industrial_capacity_dockyard = 0.10
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	Cht_Dictator_in_Opposition = {
+		random = no
+		political_power_factor = -0.05
 
 		ai_will_do = {
 			factor = 1
@@ -217,7 +270,7 @@ leader_traits = {
 
 	Cht_Chou_Chih_jou_buff = {
 		random = no
-		air_superiority_efficiency = 0.20
+		air_superiority_efficiency = 0.10
 
 		sprite = 1
 

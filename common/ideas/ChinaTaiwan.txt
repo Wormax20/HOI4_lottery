@@ -371,6 +371,19 @@ ideas = {
 				democratic_drift = 0.1
 			}
 		}
+		CHT_idea_Courage_Is_the_Hymn_of_Humanity = {
+			picture = generic_manpower_bonus
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				breakthrough_factor = 0.10
+				army_morale_factor = 0.10
+			}
+		}
 	}
 	hidden_ideas = {
 		CHT_Whampoa_Military = {
@@ -407,6 +420,32 @@ ideas = {
 				production_speed_buildings_factor = 0.10
 				local_building_slots = 2
 				consumer_goods_factor = 0.10
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+		}
+
+		idea_Cht_steel_company = {
+			picture = generic_industrial_concern_1
+			allowed = {
+				tag = TWN
+			}
+			visible = {
+				has_country_flag = CHT_Democratization_Reform
+			}
+			available = {
+				has_country_flag = CHT_steel_company_on
+			}
+			cost = 25
+
+			#traits = { industrial_concern }
+			modifier = {
+				local_resources_steel_factor = 0.20
+				country_resource_coal = 100
+				country_resource_steel = 100
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
 			}
 			research_bonus = {
 				industry = 0.15
