@@ -531,7 +531,12 @@ USA_detroit_arsenal_organization = {
 		visible = {
 			FROM = {
 				OR = {
-					original_tag = ENG
+					AND = {
+						original_tag = ENG
+						NOT = {
+							has_idea = YJ_ENG_11_ideas
+						}
+					}
 					original_tag = CAN
 					original_tag = USA
 				}
@@ -558,7 +563,12 @@ USA_detroit_arsenal_organization = {
 		visible = {
 			FROM = {
 				OR = {
-					original_tag = ENG
+					AND = {
+						original_tag = ENG
+						NOT = {
+							has_idea = YJ_ENG_11_ideas
+						}
+					}
 					original_tag = CAN
 					original_tag = USA
 				}

@@ -16273,13 +16273,13 @@ focus = {
 	x = -4
 	y = 1
 	relative_position_id = RAJ_his_majestys_loyal_government
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 
 	completion_reward = {
         custom_effect_tooltip = RAJ_modify_a_loyal_government_tt
-		add_to_variable = { RAJ_a_loyal_government_political_power_factor = 0.25 tooltip = political_power_factor_tt}
+		add_to_variable = { RAJ_a_loyal_government_political_power_factor = 0.15 tooltip = political_power_factor_tt}
 		clear_variable = RAJ_pp_bonus_based_on_compliance
 
 		custom_effect_tooltip = generic_skip_one_line_tt
@@ -16301,7 +16301,7 @@ focus = {
 	x = 0
 	y = 1
 	relative_position_id = RAJ_the_government_of_india_act
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
 
@@ -16880,7 +16880,7 @@ focus = {
 	x = -1
 	y = 1
 	relative_position_id = RAJ_curtail_the_zamindars
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
@@ -16947,7 +16947,7 @@ focus = {
 	x = 1
 	y = 1
 	relative_position_id = RAJ_raise_import_duties
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 
@@ -17676,7 +17676,7 @@ focus = {
 	x = 1
 	y = 1
 	relative_position_id = RAJ_rural_development_plan
-	cost = 5
+	cost = 10
 
 	search_filters = { FOCUS_FILTER_INDUSTRY }
 

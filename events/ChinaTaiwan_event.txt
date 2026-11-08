@@ -350,6 +350,12 @@ country_event = {
 		}
 		hidden_effect = {
 			set_country_flag = CHT_Chs_lai_ching_te
+			every_state = {
+				limit = {
+					is_core_of = PRC
+				}
+				remove_core_of = ROOT
+			}
 		}
 	}
 }

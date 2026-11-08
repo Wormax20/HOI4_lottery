@@ -5071,7 +5071,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism  }
 			check_variable = { trade_unions_demand < 4 }
 			NOT = {has_country_flag = trade_unions_demand_minister_on }
 		}
@@ -5173,7 +5173,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism  }
 			check_variable = { trade_unions_demand < 4 }
 			NOT = {has_country_flag = trade_unions_demand_minister_on }
 		}
@@ -5275,7 +5275,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism  }
 			check_variable = { trade_unions_demand < 4 }
 			NOT = {has_country_flag = trade_unions_demand_minister_on }
 		}
@@ -5377,7 +5377,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism  }
 			check_variable = { trade_unions_demand < 4 }
 			NOT = {has_country_flag = trade_unions_demand_minister_on }
 		}
@@ -5479,7 +5479,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism  }
 			check_variable = { trade_unions_demand < 4 }
 			NOT = {has_country_flag = trade_unions_demand_minister_on }
 		}
@@ -5763,11 +5763,10 @@ ENG_concessions_to_the_trade_unions = {
 		icon = eng_trade_unions_demand
 		
 		available = {
-			 OR = {
-				has_government = communism 
+			OR = {
+				NOT = { has_government = communism  }
 				has_country_flag = ENG_trade_unions_demand_minister_appointment
 			}
-			
 		}
 
 		days_mission_timeout = 200
@@ -5838,7 +5837,6 @@ ENG_concessions_to_the_trade_unions = {
 		timeout_effect = {
 			add_political_power = -25
 			add_stability = -0.03
-			 
 		}
 	}
 
@@ -5956,7 +5954,7 @@ ENG_concessions_to_the_trade_unions = {
 		
 		available = {
 			OR = {
-				has_government = communism 
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_legislation_amendment_done_flag
 			}
 		
@@ -6003,7 +6001,6 @@ ENG_concessions_to_the_trade_unions = {
 
 		available = {
 			NOT = { has_country_flag = ENG_trade_unions_demand_timer }
-			
 		}
 
 		cost = 75
@@ -6011,7 +6008,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -6147,7 +6144,7 @@ ENG_concessions_to_the_trade_unions = {
 		
 		available = {
 			OR = {
-				has_government = communism 
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_conscription_limitations_done_flag
 			}
 			
@@ -6202,7 +6199,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -6336,8 +6333,8 @@ ENG_concessions_to_the_trade_unions = {
 		icon = eng_trade_unions_demand
 		
 		available = {
-			 OR = {
-				has_government = communism 
+			OR = {
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_workplace_safety_legislation_done_flag
 			}
 			
@@ -6370,7 +6367,6 @@ ENG_concessions_to_the_trade_unions = {
 		timeout_effect = {
 			add_political_power = -25
 			add_stability = -0.03
-			 
 		}
 	}
 
@@ -6392,7 +6388,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -6526,8 +6522,8 @@ ENG_concessions_to_the_trade_unions = {
 		icon = eng_trade_unions_demand
 		
 		available = {
-			 OR = {
-				has_government = communism 
+			OR = {
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_increase_in_paid_leave_done_flag
 			}
 			
@@ -6582,7 +6578,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -6717,7 +6713,7 @@ ENG_concessions_to_the_trade_unions = {
 		
 		available = {
 			OR = {
-				has_government = communism 
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_minimum_pay_increase_done_flag
 			}
 			
@@ -6772,7 +6768,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -6880,7 +6876,7 @@ ENG_concessions_to_the_trade_unions = {
 		
 		available = {
 			 OR = {
-				has_government = communism 
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_construction_safety_legislation_done_flag
 			}
 			
@@ -6913,7 +6909,6 @@ ENG_concessions_to_the_trade_unions = {
 		timeout_effect = {
 			add_political_power = -25
 			add_stability = -0.03
-			 
 		}
 	}
 
@@ -6935,7 +6930,7 @@ ENG_concessions_to_the_trade_unions = {
 		fire_only_once = yes
 
 		visible = {
-			has_government = communism 
+			NOT = { has_government = communism }
 			check_variable = { trade_unions_demand < 4 }
 		}
 
@@ -7040,7 +7035,7 @@ ENG_concessions_to_the_trade_unions = {
 		
 		available = {
 			 OR = {
-				has_government = communism 
+				NOT = { has_government = communism }
 				has_country_flag = ENG_trade_unions_demand_mandatory_union_days_done_flag
 			}
 			
@@ -7086,7 +7081,6 @@ ENG_concessions_to_the_trade_unions = {
 		}
 
 		available = {
-			communism > 0.5
 			has_country_flag = ENG_trade_unions_demand_minister_appointment
 			has_country_flag = ENG_trade_unions_demand_legislation_amendment_done_flag
 			has_country_flag = ENG_trade_unions_demand_conscription_limitations_done_flag
@@ -7105,7 +7099,7 @@ ENG_concessions_to_the_trade_unions = {
 		visible = {
 			NOT = { has_government = communism }
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 
 		complete_effect = {
@@ -7165,7 +7159,7 @@ ENG_concessions_to_the_trade_unions = {
 		icon = eng_trade_unions_demand
 		
 		available = {
-			has_government = communism
+			NOT = { has_government = communism }
 		}
 
 		days_mission_timeout = 200
@@ -7174,7 +7168,6 @@ ENG_concessions_to_the_trade_unions = {
 
 		activation = {
 			tag = ENG
-			communism > 0.5
 			has_country_flag = ENG_trade_unions_demand_minister_appointment
 			has_country_flag = ENG_trade_unions_demand_legislation_amendment_done_flag
 			has_country_flag = ENG_trade_unions_demand_conscription_limitations_done_flag
@@ -7188,7 +7181,6 @@ ENG_concessions_to_the_trade_unions = {
 
 		visible = {
 			tag = ENG
-			communism > 0.5
 			has_country_flag = ENG_trade_unions_demand_minister_appointment
 			has_country_flag = ENG_trade_unions_demand_legislation_amendment_done_flag
 			has_country_flag = ENG_trade_unions_demand_conscription_limitations_done_flag
@@ -7232,7 +7224,7 @@ ENG_concessions_to_the_trade_unions = {
 
 		visible = {
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 		days_remove = 10
 		remove_effect = {
@@ -7279,13 +7271,13 @@ ENG_concessions_to_the_trade_unions = {
 		available = {
 		}
 
-		cost = ENG_trade_unions_support_75_cost?75
+		cost = 150
 
 		fire_only_once = no
 
 		visible = {
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 
 		days_remove = 180
@@ -7353,13 +7345,13 @@ ENG_concessions_to_the_trade_unions = {
 		available = {
 		}
 
-		cost = ENG_trade_unions_support_75_cost?75
+		cost = 150
 
 		fire_only_once = no
 
 		visible = {
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 		days_remove = 180
 
@@ -7425,13 +7417,13 @@ ENG_concessions_to_the_trade_unions = {
 		available = {
 		}
 
-		cost = ENG_trade_unions_support_75_cost?75
+		cost = 150
 
 		fire_only_once = no
 
 		visible = {
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 		days_remove = 180
 
@@ -7483,13 +7475,13 @@ ENG_concessions_to_the_trade_unions = {
 
 		days_remove = 180
 
-		cost = ENG_trade_unions_support_75_cost?75
+		cost = 150
 
 		fire_only_once = no
 
 		visible = {
 			tag = ENG
-			has_completed_focus = ENG_concessions_to_the_trade_unions
+			NOT = { has_completed_focus = ENG_concessions_to_the_trade_unions }
 		}
 		modifier = {
 		}

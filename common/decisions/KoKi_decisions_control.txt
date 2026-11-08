@@ -1037,7 +1037,7 @@ KoKi_YJ_decisions_categories = {
 					limit = { NOT = { has_idea = YJ_ROM_03_ideas } }
 					add_timed_idea = {
 						idea = YJ_ROM_03_ideas
-						days = 90
+						days = 100
 					}
 				}
 			}
@@ -1132,7 +1132,7 @@ KoKi_YJ_decisions_categories = {
 					limit = { NOT = { has_idea = YJ_ROM_04_ideas } }
 					add_timed_idea = {
 						idea = YJ_ROM_04_ideas
-						days = 90
+						days = 100
 					}
 				}
 			}
@@ -1506,6 +1506,18 @@ KoKi_YJ_decisions_categories = {
 			annex_country = {
 				target = POL
 			}
+			55 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
+			50 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
 			807 = { add_core_of = ROOT }
 			85 = { add_core_of = ROOT }
 			86 = { add_core_of = ROOT }
@@ -1612,6 +1624,18 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = YUG
+			}
+			159 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
+			736 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
 			}
 			if = {
 				limit = {
@@ -1727,6 +1751,18 @@ KoKi_YJ_decisions_categories = {
 			annex_country = {
 				target = POR
 			}
+			32 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
+			18 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
 			transfer_state = 171
 			transfer_state = 790
 			transfer_state = 174
@@ -1827,6 +1863,18 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = ICE
+			}
+			917 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
+			}
+			916 = {
+				add_resource = {
+					type = oil
+					amount = 36
+				}
 			}
 		}
 		ai_will_do = { factor = 0 }
@@ -1932,6 +1980,12 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = AFG
+			}
+			annex_country = {
+				target = NEP
+			}
+			annex_country = {
+				target = BHU
 			}
 		}
 		ai_will_do = { factor = 0 }

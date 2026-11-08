@@ -857,6 +857,19 @@ focus_tree = {
 				uses = 2
 				category = industry
 			}
+			every_core_state = {
+				if = {
+					limit = {
+						is_fully_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
 		}
 	}
 
@@ -987,19 +1000,19 @@ focus_tree = {
 			83 = {
 				add_resource = {
 					type = bread
-					amount = 12
+					amount = 24
 				}
 			}
 			81 = {
 				add_resource = {
 					type = bread
-					amount = 12
+					amount = 24
 				}
 			}
 			82 = {
 				add_resource = {
 					type = bread
-					amount = 12
+					amount = 24
 				}
 			}
 		}
@@ -1253,7 +1266,7 @@ focus_tree = {
 				}
 				add_resource = {
 					type = steel
-					amount = 8
+					amount = 36
 				}
 			}
 		}
@@ -1353,7 +1366,7 @@ focus_tree = {
 				mio:ROM_iar_organization = {
 					complete_mio_trait = generic_mio_trait_heavily_armed_aircraft
 					add_mio_funds = 2500
-					add_mio_size = 2
+					add_mio_size = 6
 					add_mio_funds_gain_factor = 0.25
 					add_mio_research_bonus = 0.05
 				}
@@ -1363,7 +1376,7 @@ focus_tree = {
 				show_ideas_tooltip = ROM_iar
 			}
 			mio:GER_junkers_organization = {
-				add_mio_size = 2
+				add_mio_size = 6
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
 			}
@@ -1402,13 +1415,13 @@ focus_tree = {
 			46 = {
 				add_resource = {
 					type = oil
-					amount = 24
+					amount = 48
 				}
 			}
 			add_tech_bonus = {
 				name = excavation_tech
 				bonus = 1
-				uses = 1
+				uses = 2
 				category = excavation_tech
 			}
 		}
@@ -1910,7 +1923,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_political_power = 120
+			add_political_power = 300
 			create_country_leader = {
 				name = "Carol II"
 				desc = "POLITICS_CAROL_II_DESC"
@@ -2829,7 +2842,7 @@ focus_tree = {
 				remove_ideas = ROM_the_sentinel_of_the_motherland
 			}
 
-			add_timed_idea = { idea = ROM_king_carol_emptied_accounts days = 360 }
+			add_timed_idea = { idea = ROM_king_carol_emptied_accounts days = 180 }
 			hidden_effect = {
 				news_event = { id = news.323 days = 1 }
 			}
@@ -3119,7 +3132,7 @@ focus_tree = {
 		x = 32
 		y = 0
 
-		cost = 10
+		cost = 5
 
 		ai_will_do = {
 			factor = 5
@@ -3803,7 +3816,7 @@ focus_tree = {
 		x = 40
 		y = 0
 
-		cost = 10
+		cost = 5
 
 		ai_will_do = {
 			factor = 9
@@ -3834,7 +3847,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = ROM_army_maneuvers
 
-		cost = 10
+		cost = 5
 
 		ai_will_do = {
 			factor = 1
@@ -3878,7 +3891,7 @@ focus_tree = {
 		y = 1
 		relative_position_id = ROM_army_war_college
 
-		cost = 10
+		cost = 5
 
 		ai_will_do = {
 			factor = 1
@@ -4493,7 +4506,7 @@ focus_tree = {
 		x = 47
 		y = 0
 
-		cost = 10
+		cost = 5
 
 		ai_will_do = {
 			factor = 3
