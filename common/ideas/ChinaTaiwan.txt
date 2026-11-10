@@ -165,8 +165,21 @@ ideas = {
 			}
 			modifier = {
 				training_time_factor = -0.10
-				mic_to_target_factor = 0.15
-				cic_to_target_factor = 0.15
+				custom_modifier_tooltip = CHT_Axis_support_cic_amount_tt
+			}
+		}
+
+		CHT_AxisSup_for = {
+			picture = SPA_recovering_from_the_civil_war
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				consumer_goods_factor = 0.05
+				civilian_factory_use = 5
 			}
 		}
 

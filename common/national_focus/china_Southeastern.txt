@@ -35,6 +35,7 @@
 			add_political_power = 150
 
 			hidden_effect = {
+				set_variable = { CHT_Axis_support_cic_amount = 0 }
 				set_party_name = { 
 					ideology = fascism
 					long_name = CHT_fascism_party_long 
@@ -971,6 +972,11 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Strive_for
+			custom_effect_tooltip = CHT_Axis_support_cic_tt
+			add_to_variable = { 
+				CHT_Axis_support_cic_amount = 800
+				tooltip = add_cic_monthly_tt
+			}
 		}
 	}
 	focus = {

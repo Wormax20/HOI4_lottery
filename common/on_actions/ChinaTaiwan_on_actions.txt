@@ -23,6 +23,12 @@ on_actions = {
 					ChinaTaiwan_Operation_National_Glory_army_bonus_air_superiority_factor = 0.0025
 				}
 			}
+			if = {
+				limit = {
+					has_idea = CHT_Strive_for
+				}
+				add_cic = var:CHT_Axis_support_cic_amount
+			}
 		}
 	}
 }

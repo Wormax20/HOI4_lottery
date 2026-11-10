@@ -359,3 +359,86 @@ country_event = {
 		}
 	}
 }
+country_event = {
+	id = ChinaTaiwan_event.110
+	title = ChinaTaiwan_event.110.t
+	desc = ChinaTaiwan_event.110.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.110.a
+		add_political_power = -150
+		add_timed_idea = {
+			idea = CHT_AxisSup_for
+			days = 120
+		}
+		TWN = {
+			add_to_variable = { 
+				CHT_Axis_support_cic_amount = 800
+				tooltip = add_cic_monthly_tt
+			}
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = ChinaTaiwan_event.111 hours = 8 random_hours = 4 } }
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+	option = {
+		name = ChinaTaiwan_event.110.b
+		add_political_power = -50
+		add_timed_idea = {
+			idea = CHT_AxisSup_for
+			days = 90
+		}
+		TWN = {
+			add_to_variable = { 
+				CHT_Axis_support_cic_amount = 400
+				tooltip = add_cic_monthly_tt
+			}
+		}
+		hidden_effect = {
+			FROM = { country_event = { id = ChinaTaiwan_event.112 hours = 8 random_hours = 4 } }
+		}
+	}
+	option = {
+		name = ChinaTaiwan_event.110.c
+		hidden_effect = {
+			FROM = { country_event = { id = ChinaTaiwan_event.113 hours = 8 random_hours = 4 } }
+		}
+	}
+}
+
+country_event = {
+	id = ChinaTaiwan_event.111
+	title = ChinaTaiwan_event.111.t
+	desc = ChinaTaiwan_event.111.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.111.a
+	}
+}
+
+country_event = {
+	id = ChinaTaiwan_event.112
+	title = ChinaTaiwan_event.112.t
+	desc = ChinaTaiwan_event.112.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.112.a
+	}
+}
+
+country_event = {
+	id = ChinaTaiwan_event.113
+	title = ChinaTaiwan_event.113.t
+	desc = ChinaTaiwan_event.113.d
+	
+	is_triggered_only = yes
+	option = {
+		name = ChinaTaiwan_event.113.a
+	}
+}
