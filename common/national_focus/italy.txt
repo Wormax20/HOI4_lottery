@@ -3274,7 +3274,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
-			add_to_variable = { ITA_iri_consumer_goods_factor = 0.02 }
+			add_to_variable = { ITA_iri_consumer_goods_factor = 0.01 }
 			custom_effect_tooltip = ITA_ricostruzione_industriale_cg_penalty_tt
 
 			if = {
@@ -3484,7 +3484,7 @@ focus_tree = {
 				}
 			}
 
-			add_timed_idea = { idea = ITA_foggia_farm_fields years = 1 }
+			add_timed_idea = { idea = ITA_foggia_farm_fields years = 3 }
 		}
 	}
 

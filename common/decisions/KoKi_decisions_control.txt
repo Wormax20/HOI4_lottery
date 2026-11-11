@@ -306,6 +306,7 @@ KoKi_YJ_decisions_categories = {
 		}
 
 		complete_effect = {
+			add_ideas = YJ_PP_ING
 		    hidden_effect = {
 				set_country_flag = YJ_PP_Start_Pull
 			}
@@ -328,6 +329,7 @@ KoKi_YJ_decisions_categories = {
 		}
 		cost = YJ_country_check
 		complete_effect = {
+			remove_ideas = YJ_PP_ING
 		    hidden_effect = {
 				clr_country_flag = YJ_PP_Start_Pull
 			}
@@ -357,10 +359,11 @@ KoKi_YJ_decisions_categories = {
 		}
 
 		cancel_trigger = {
-			has_political_power < YJ_country_check
+			has_political_power < 0
 		}
 		cancel_effect = {
 			clr_country_flag = YJ_PP_Start_Pull
+			remove_ideas = YJ_PP_ING
 			country_event = KoKi_YJ_pp.Stop
 		}
 

@@ -45,3 +45,11 @@ YJ_ALLIE_BAL_ideas = {
 	refit_speed = global.YJ_allie_dockyard_advantage
 	refit_ic_cost = global.YJ_allie_refit_cost
 }
+
+YJ_Africa_Nodevelop_ideas = {
+	enable = { always = yes }
+	icon = GFX_idea_RAJ_state_of_famine_country
+
+	local_building_slots_factor = -0.3
+	state_production_speed_buildings_factor = -0.3
+}
