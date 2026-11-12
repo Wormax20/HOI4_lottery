@@ -4334,6 +4334,13 @@ focus_tree = {
 				category = recon_tech
 			}
 
+			add_tech_bonus = {
+				name = ITA_a_bandits_war
+				bonus = 1
+				uses = 2
+				category = cat_light_armor
+			}
+
 			if = {
 				limit = {
 					has_dlc = "La Resistance"
@@ -4500,6 +4507,7 @@ focus_tree = {
 
 			add_tech_bonus = {
 				name = ITA_italian_tankettes
+				ahead_reduction = 1
 				bonus = 1
 				uses = 1
 				category = cat_light_armor
