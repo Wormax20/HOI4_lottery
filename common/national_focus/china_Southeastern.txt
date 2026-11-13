@@ -348,14 +348,12 @@
 			}
 			add_tech_bonus = {
 				name = industry_bonus
-				ahead_reduction = 0.5
       			bonus = 1.0
       			uses = 2
         		category = industry
 			}
 			add_tech_bonus = {
 				name = electronics_bonus
-				ahead_reduction = 0.5
 				bonus = 1.0
 				uses = 2
 				category = electronics
@@ -553,6 +551,7 @@
 		mutually_exclusive = { 
 			focus = CHT_focus_Focus_on_Taiwans_Development
 			focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion
+			focus = CHT_focus_Respect_the_Market
 		}
 		prerequisite = { 
 			focus = CHT_focus_The_Savior_of_the_Nation
@@ -641,8 +640,8 @@
 		id = CHT_focus_Fear_Is_a_Biological_Instinct
 		icon = GFX_focus_SWE_neither_death_nor_dishonor
 		cost = 5
-		x = -13
-		y = 16
+		x = -14
+		y = 15
 		available = {
 			is_ai = no
 		}
@@ -665,8 +664,8 @@
 		id = CHT_focus_Courage_Is_the_Hymn_of_Humanity
 		icon = GFX_focus_PRC_reorganize_divisions
 		cost = 5
-		x = -11
-		y = 16
+		x = -10
+		y = 15
 		available = {
 			is_ai = no
 		}
@@ -687,7 +686,7 @@
 		icon = GFX_focus_AFG_pashtunistan_referendum
 		cost = 10
 		x = -12
-		y = 17
+		y = 16
 		available = {
 			is_ai = no
 		}
@@ -711,6 +710,181 @@
 		}
 	}
 	focus = {
+		id = CHT_focus_Respect_the_Market
+		icon = GFX_focus_PRC_establish_shorter_market_plans
+		cost = 10
+		x = 13
+		y = 13
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		mutually_exclusive = { 
+			focus = CHT_focus_Focus_on_Taiwans_Development
+			focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion
+			focus = CHT_focus_An_Unimagined_Path
+		}
+		prerequisite = { 
+			focus = CHT_focus_The_Savior_of_the_Nation
+		}
+		completion_reward = { 
+			remove_ideas = CHT_Declare_Martial_Law
+		}
+	}
+	focus = {
+		id = CHT_focus_Master_Advanced_Technology
+		icon = GFX_focus_NORDIC_dem_selector_research
+		cost = 10
+		x = 10
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Respect_the_Market
+		}
+		completion_reward = { 
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = CHT_focus_Seize_the_Initiative
+		icon = GFX_focus_NORDIC_dem_capstone_navy
+		cost = 10
+		x = 16
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Respect_the_Market
+		}
+		completion_reward = { 
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = CHT_focus_Advanced_Experience_From_the_Future
+		icon = GFX_focus_NORDIC_dem_capstone_civilian
+		cost = 10
+		x = 12
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Respect_the_Market
+		}
+		completion_reward = { 
+			add_tech_bonus = {
+				name = electronics_bonus
+				ahead_reduction = 2
+				bonus = 2
+				uses = 3
+				category = electronics
+			}
+			add_ideas = CHT_idea_Advanced_Experience_From_the_Future
+		}
+	}
+	focus = {
+		id = CHT_focus_Establish_NVIDIA_Supply_Chain
+		icon = GFX_focus_NORDIC_dem_civilian
+		cost = 10
+		x = 14
+		y = 14
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Respect_the_Market
+		}
+		completion_reward = { 
+			524 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1091 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1086 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1092 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1087 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1090 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1088 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+			1089 = { add_dynamic_modifier = { modifier = CHT_Supply_Chain } }
+		}
+	}
+	focus = {
+		id = CHT_focus_Powerful_Successor
+		icon = GFX_focus_prc_remove_chiang_kai_shek
+		cost = 10
+		x = 13
+		y = 15
+		available = {
+			is_ai = no
+		}
+		allow_branch = {
+			has_country_flag = CHT_Democratization_Reform
+		}
+		relative_position_id = CHT_focus_china_Southeastern
+		
+		prerequisite = { 
+			focus = CHT_focus_Master_Advanced_Technology
+		}
+		prerequisite = { 
+			focus = CHT_focus_Advanced_Experience_From_the_Future
+		}
+		prerequisite = { 
+			focus = CHT_focus_Establish_NVIDIA_Supply_Chain
+		}
+		prerequisite = { 
+			focus = CHT_focus_Seize_the_Initiative
+		}
+		completion_reward = { 
+			remove_ideas = CHT_The_Mainlands_Failure
+			add_country_leader_role = {
+				character = Cht_Huang_kai_shek
+				country_leader = {
+					ideology = despotism
+					traits={ 
+						Cht_The_God_Who_Rules_the_World  
+						Cht_Leather_Jacket_Swordsman
+						Cht_The_Father_He_Once_Was
+						Cht_A_Letter_to_Our_Company
+					}
+					expire="1965.1.1.1"
+					id=-1
+				}
+				promote_leader = yes 
+			}
+			hidden_effect = {
+				set_party_name = { 
+					ideology = neutrality 
+					long_name = CHT_neutrality_party_NVD_long 
+					name = CHT_neutrality_party_NVD
+				}
+			}
+		}
+	}
+	focus = {
 		id = CHT_focus_Mobilization_to_Suppress_the_Rebellion
 		icon = GFX_focus_PRC_towards_one_china
 		cost = 20
@@ -723,6 +897,7 @@
 		mutually_exclusive = { 
 			focus = CHT_focus_Focus_on_Taiwans_Development
 			focus = CHT_focus_An_Unimagined_Path
+			focus = CHT_focus_Respect_the_Market
 		}
 		prerequisite = { 
 			focus = CHT_focus_The_Savior_of_the_Nation
@@ -745,6 +920,7 @@
 		mutually_exclusive = { 
 			focus = CHT_focus_Mobilization_to_Suppress_the_Rebellion
 			focus = CHT_focus_An_Unimagined_Path
+			focus = CHT_focus_Respect_the_Market
 		}
 		prerequisite = { 
 			focus = CHT_focus_The_Savior_of_the_Nation
@@ -3221,8 +3397,8 @@
 			}
 			add_tech_bonus = {
 				name = artillery
-				ahead_reduction = 0.5
-				bonus = 1.0
+				ahead_reduction = 1
+				bonus = 2.0
 				uses = 2
 				category = artillery
 			}

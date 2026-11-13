@@ -397,6 +397,21 @@ ideas = {
 				army_morale_factor = 0.10
 			}
 		}
+		CHT_idea_Advanced_Experience_From_the_Future = {
+			picture = generic_research_bonus
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				research_speed_factor = 0.15
+			}
+			research_bonus = {
+				electronics = 0.30
+			}
+		}
 	}
 	hidden_ideas = {
 		CHT_Whampoa_Military = {

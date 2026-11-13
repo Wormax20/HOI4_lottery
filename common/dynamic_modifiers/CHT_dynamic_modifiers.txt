@@ -74,3 +74,14 @@ CHT_Land_Reform = {
 	local_building_slots_factor = 0.10
 	local_resources = 0.10
 }
+CHT_Supply_Chain = {
+	enable = {
+		always = yes
+	}
+	icon = GFX_modifiers_generic_military_industry
+
+	local_resources = 0.1
+	local_factories = 0.2
+	local_supplies = 0.1
+	state_production_speed_buildings_factor = 0.1
+}
