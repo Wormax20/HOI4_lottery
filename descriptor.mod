@@ -1,8 +1,8 @@
-version="4.4.3"
+version="4.4.4"
 tags={
 	"Events"
 	"Gameplay"
 }
 name="狗窩抽獎修復+平衡"
-supported_version="1.19.4.0"
+supported_version="1.19.5.0"
 remote_file_id="3715247457"
