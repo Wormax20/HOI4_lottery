@@ -171,5 +171,28 @@ ideas = {
 				}
 			}
 		}
+		YJ_JAP_The_Pacific_war = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = JAP_imperial_navy
+
+			modifier = {
+				naval_hit_chance = 0.05
+				navy_visibility = -0.05
+				navy_max_range_factor = 0.10
+				naval_damage_factor = 0.10
+				naval_defense_factor = 0.10
+				navy_org_factor = 0.10
+			}
+		}
 	}
 }

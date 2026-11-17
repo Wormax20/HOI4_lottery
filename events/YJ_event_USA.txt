@@ -51,17 +51,12 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_USA_event.103.a
-		add_dynamic_modifier = {
-			modifier = YJ_USA_3_ideas
-		}
+		add_ideas = YJ_USA_3_ideas
 		set_technology = {
 			amphibious_tank = 1
 			amphibious_drive = 1
 			amphibious_mechanized_infantry = 1
 			USA_mechanized_tech = 1
-		}
-		hidden_effect = {
-			add_ideas = YJ_USA_3_ideas
 		}
 		ai_chance = {
 			factor = 100

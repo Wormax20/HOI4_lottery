@@ -1052,6 +1052,11 @@ GER_deschimag_organization = {
 		position = { x=-2 y=2 }
 	}
 
+	equipment_type = {
+        screen_ship
+        convoy_1
+    }
+
 	allowed = {
 		original_tag = GER
 	}
@@ -1065,7 +1070,7 @@ GER_deschimag_organization = {
 		relative_position_id = generic_mio_trait_escort_in_force
 
 		any_parent = { generic_mio_trait_anti_air_ships generic_mio_trait_escort_in_force }
-
+		
 		position = { x=0 y=1 }
 
 		equipment_bonus = {
@@ -1087,7 +1092,7 @@ GER_deschimag_organization = {
 		relative_position_id = GER_mio_trait_krupp_contacts
 
 		all_parents = { GER_mio_trait_krupp_contacts }
-
+		
 		position = { x=0 y=1 }
 
 		equipment_bonus = {

@@ -170,7 +170,75 @@ news_event = {
 			NOT = { tag = USA }
 		}
 	}
+}
 
+news_event = {
+	id = KoKi_YJ_NEW.111
+	title = KoKi_YJ_NEW.111.title
+	desc = KoKi_YJ_NEW.111.desc
+
+	picture = GFX_news_event_JAP_The_Pacific_war
+
+	major = yes
+
+	immediate = {
+		set_global_flag = KoKi_YJ_NEW_111_flag
+	}
+
+	mean_time_to_happen = {
+		days = 2
+	}
+
+	trigger = {
+		USA = { has_war_with = JAP }
+		has_global_flag = {
+			flag = YJ_USA_Asia_defence
+			days > 5
+		}
+		NOT = { has_global_flag = KoKi_YJ_NEW_111_flag }
+	}
+
+	option = {
+		name = KoKi_YJ_NEW.111.a
+		
+		if = {
+			limit = {
+				JAP = { is_ai = no }
+			}
+			add_timed_idea = {
+				idea = YJ_JAP_The_Pacific_war
+				days = 120
+			}
+		}
+		
+		trigger = {
+			tag = JAP
+		}
+	}
+
+	option = {
+		name = KoKi_YJ_NEW.111.b
+		trigger = {
+			has_war_with = JAP
+		}
+	}
+
+	option = {
+		name = KoKi_YJ_NEW.111.c
+		trigger = {
+			NOT = { has_war_with = JAP }
+			NOT = { tag = JAP }
+			NOT = { is_in_faction_with = JAP }
+		}
+	}
+
+	option = {
+		name = KoKi_YJ_NEW.111.d
+		trigger = {
+			is_in_faction_with = JAP
+			NOT = { tag = JAP }
+		}
+	}
 }
 
 news_event = {

@@ -1505,6 +1505,7 @@ KoKi_YJ_decisions_categories = {
 			}
 		}
 		complete_effect = {
+			complete_national_focus = GER_the_swiss_gold
 			annex_country = {
 				target = POL
 			}
@@ -1579,6 +1580,16 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = LEB
+				}
+			}
+			if = {
+				limit = {
+					CZE = {
+						is_ai = yes
+					}
+				}
+				annex_country = {
+					target = HUN
 				}
 			}
 			if = {
@@ -1752,6 +1763,26 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = POR
+			}
+			if = {
+				limit = {
+					SIA = { is_ai = yes }
+					JAP = { is_ai = yes }
+				}
+				annex_country = {
+					target = SIA
+				}
+			}
+			if = {
+				limit = {
+					SIA = { is_ai = yes }
+					JAP = { is_ai = no }
+				}
+				JAP = {
+					annex_country = {
+						target = SIA
+					}
+				}
 			}
 			32 = {
 				add_resource = {
