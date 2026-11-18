@@ -35,6 +35,15 @@ technologies = {
 			industry
 			cat_production
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_basic_machine_tools } }
+					set_variable = { DGL_researched_basic_machine_tools = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	improved_machine_tools = {
@@ -73,6 +82,15 @@ technologies = {
 			industry
 			cat_production
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_machine_tools } }
+					set_variable = { DGL_researched_improved_machine_tools = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	advanced_machine_tools = {
@@ -105,6 +123,15 @@ technologies = {
 		categories = {
 			industry
 			cat_production
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_machine_tools } }
+					set_variable = { DGL_researched_advanced_machine_tools = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 	
@@ -145,6 +172,15 @@ technologies = {
 			industry
 			cat_production
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_assembly_line_production } }
+					set_variable = { DGL_researched_assembly_line_production = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	flexible_line = {
@@ -176,6 +212,15 @@ technologies = {
 		categories = {
 			industry
 			cat_production
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_flexible_line } }
+					set_variable = { DGL_researched_flexible_line = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 	
@@ -209,6 +254,15 @@ technologies = {
 		categories = {
 			industry
 			cat_production
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_streamlined_line } }
+					set_variable = { DGL_researched_streamlined_line = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 
@@ -254,6 +308,15 @@ technologies = {
 			construction_tech
 			excavation_tech		
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_equipment_conversion } }
+					set_variable = { DGL_researched_improved_equipment_conversion = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	advanced_equipment_conversion = {
@@ -292,6 +355,15 @@ technologies = {
 			cat_production
 			construction_tech
 			excavation_tech	
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_equipment_conversion } }
+					set_variable = { DGL_researched_advanced_equipment_conversion = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 
@@ -366,6 +438,15 @@ technologies = {
 		ai_research_weights = {
 			offensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_concentrated_industry } }
+					set_variable = { DGL_researched_concentrated_industry = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	concentrated_industry2 = {
@@ -406,6 +487,15 @@ technologies = {
 		ai_research_weights = {
 			offensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_concentrated_industry2 } }
+					set_variable = { DGL_researched_concentrated_industry2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	concentrated_industry3 = {
@@ -444,6 +534,15 @@ technologies = {
 		
 		ai_research_weights = {
 			offensive = -1.0
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_concentrated_industry3 } }
+					set_variable = { DGL_researched_concentrated_industry3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 	
@@ -484,6 +583,15 @@ technologies = {
 		ai_research_weights = {
 			offensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_concentrated_industry4 } }
+					set_variable = { DGL_researched_concentrated_industry4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	concentrated_industry5 = {
@@ -522,6 +630,15 @@ technologies = {
 		
 		ai_research_weights = {
 			offensive = -1.0
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_concentrated_industry5 } }
+					set_variable = { DGL_researched_concentrated_industry5 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 	
@@ -598,6 +715,15 @@ technologies = {
 		ai_research_weights = {
 			defensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_dispersed_industry } }
+					set_variable = { DGL_researched_dispersed_industry = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	dispersed_industry2 = {
@@ -639,6 +765,15 @@ technologies = {
 		
 		ai_research_weights = {
 			defensive = -1.0
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_dispersed_industry2 } }
+					set_variable = { DGL_researched_dispersed_industry2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 	
@@ -682,6 +817,15 @@ technologies = {
 		ai_research_weights = {
 			defensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_dispersed_industry3 } }
+					set_variable = { DGL_researched_dispersed_industry3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	dispersed_industry4 = {
@@ -724,6 +868,15 @@ technologies = {
 		ai_research_weights = {
 			defensive = -1.0
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_dispersed_industry4 } }
+					set_variable = { DGL_researched_dispersed_industry4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	dispersed_industry5 = {
@@ -762,6 +915,15 @@ technologies = {
 		
 		ai_research_weights = {
 			defensive = -1.0
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_dispersed_industry5 } }
+					set_variable = { DGL_researched_dispersed_industry5 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 
@@ -859,6 +1021,15 @@ technologies = {
 				date < "1938.1.1"
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_silos } }
+					set_variable = { DGL_researched_fuel_silos = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	fuel_refining = {
@@ -924,6 +1095,15 @@ technologies = {
 			}
 		}
 		
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_refining } }
+					set_variable = { DGL_researched_fuel_refining = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	fuel_refining2 = {
@@ -981,6 +1161,15 @@ technologies = {
 			}			
 		}
 		
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_refining2 } }
+					set_variable = { DGL_researched_fuel_refining2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	fuel_refining3 = {
@@ -1028,6 +1217,15 @@ technologies = {
 				num_of_naval_factories > 30
 			}				
 		}		
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_refining3 } }
+					set_variable = { DGL_researched_fuel_refining3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	fuel_refining4 = {
@@ -1075,6 +1273,15 @@ technologies = {
 				num_of_naval_factories > 30
 			}				
 		}		
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_refining4 } }
+					set_variable = { DGL_researched_fuel_refining4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	fuel_refining5 = {
@@ -1118,6 +1325,15 @@ technologies = {
 				num_of_naval_factories > 40
 			}				
 		}		
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_fuel_refining5 } }
+					set_variable = { DGL_researched_fuel_refining5 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	synth_oil_experiments = {
@@ -1150,6 +1366,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_synth_oil_experiments } }
+					set_variable = { DGL_researched_synth_oil_experiments = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			
 			if = {
 				limit = {
@@ -1250,6 +1473,15 @@ technologies = {
 		}
 		
 		show_effect_as_desc = yes
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_oil_processing } }
+					set_variable = { DGL_researched_oil_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	improved_oil_processing = {
@@ -1310,6 +1542,15 @@ technologies = {
 		}
 		
 		show_effect_as_desc = yes
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_oil_processing } }
+					set_variable = { DGL_researched_improved_oil_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	advanced_oil_processing = {
@@ -1365,6 +1606,15 @@ technologies = {
 		}
 		
 		show_effect_as_desc = yes
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_oil_processing } }
+					set_variable = { DGL_researched_advanced_oil_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	modern_oil_processing = {
@@ -1406,12 +1656,28 @@ technologies = {
 		}
 		
 		show_effect_as_desc = yes
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_modern_oil_processing } }
+					set_variable = { DGL_researched_modern_oil_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	
 	rubber_processing = {
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_rubber_processing } }
+					set_variable = { DGL_researched_rubber_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			modify_building_resources = {
 				building = synthetic_refinery
 				resource = rubber
@@ -1477,6 +1743,13 @@ technologies = {
 	improved_rubber_processing = {
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_rubber_processing } }
+					set_variable = { DGL_researched_improved_rubber_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			modify_building_resources = {
 				building = synthetic_refinery
 				resource = rubber
@@ -1537,6 +1810,13 @@ technologies = {
 	advanced_rubber_processing = {
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_rubber_processing } }
+					set_variable = { DGL_researched_advanced_rubber_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			modify_building_resources = {
 				building = synthetic_refinery
 				resource = rubber
@@ -1597,6 +1877,13 @@ technologies = {
 	modern_rubber_processing = {
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_modern_rubber_processing } }
+					set_variable = { DGL_researched_modern_rubber_processing = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			modify_building_resources = {
 				building = synthetic_refinery
 				resource = rubber
@@ -1677,6 +1964,15 @@ technologies = {
 				date > "1937.1.1"
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_construction1 } }
+					set_variable = { DGL_researched_construction1 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	excavation1 = {
@@ -1731,6 +2027,15 @@ technologies = {
 				}
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_excavation1 } }
+					set_variable = { DGL_researched_excavation1 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 	
 	construction2 = {
@@ -1768,6 +2073,15 @@ technologies = {
 				factor = 10
 				date > "1937.1.1"
 			}			
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_construction2 } }
+					set_variable = { DGL_researched_construction2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 		}
 	}
 
@@ -1825,6 +2139,15 @@ technologies = {
 				}
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_excavation2 } }
+					set_variable = { DGL_researched_excavation2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}	
 	
 	construction3 = {
@@ -1871,6 +2194,15 @@ technologies = {
 			modifier = {
 				factor = 3
 				date > "1940.1.1"
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_construction3 } }
+					set_variable = { DGL_researched_construction3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
 			}
 		}
 	}
@@ -1929,6 +2261,15 @@ technologies = {
 				}
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_excavation3 } }
+					set_variable = { DGL_researched_excavation3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}		
 	
 	construction4 = {
@@ -1938,6 +2279,13 @@ technologies = {
 		industry_repair_factor = 0.10
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_construction4 } }
+					set_variable = { DGL_researched_construction4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = {
 				localization_key = SP_UNLOCK_PROJECT
 				PROJECT = sp_commercial_nuclear_reactor	
@@ -2029,6 +2377,15 @@ technologies = {
 				}
 			}
 		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_excavation4 } }
+					set_variable = { DGL_researched_excavation4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}			
 	
 	construction5 = {
@@ -2062,6 +2419,15 @@ technologies = {
 			modifier = {
 				factor = 10
 				date > "1943.1.1"
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_construction5 } }
+					set_variable = { DGL_researched_construction5 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
 			}
 		}
 	}
@@ -2117,6 +2483,15 @@ technologies = {
 					steel > 8
 					chromium > 8
 					coal > 8
+				}
+			}
+		}
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_excavation5 } }
+					set_variable = { DGL_researched_excavation5 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
 				}
 			}
 		}

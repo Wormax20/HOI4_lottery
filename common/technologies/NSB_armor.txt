@@ -69,30 +69,39 @@ technologies = {
 			medium_armor
 			heavy_armor
 		}
-		on_research_complete_limit = {
-			NOT = {	has_template_containing_unit = light_armor }
-			NOT = {	has_template_containing_unit = heavy_armor }
-			NOT = {	has_template_containing_unit = medium_armor }
-		}
 		on_research_complete = {
 			hidden_effect = {
 				if = {
-					limit = {
-						has_tech = motorised_infantry
-					}
-
-					load_oob = "unlock_tanks_mot"
-				}
-				if = {
-					limit = {
-						NOT = { has_tech = motorised_infantry }
-					}
-
-					load_oob = "unlock_tanks"
+					limit = { NOT = { has_variable = DGL_researched_gwtank_chassis } }
+					set_variable = { DGL_researched_gwtank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
 				}
 			}
+			if = {
+				limit = {
+					NOT = {	has_template_containing_unit = light_armor }
+					NOT = {	has_template_containing_unit = heavy_armor }
+					NOT = {	has_template_containing_unit = medium_armor }
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							has_tech = motorised_infantry
+						}
 
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+						load_oob = "unlock_tanks_mot"
+					}
+					if = {
+						limit = {
+							NOT = { has_tech = motorised_infantry }
+						}
+
+						load_oob = "unlock_tanks"
+					}
+				}
+
+				custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+			}
 		}
 
 		path = {
@@ -168,6 +177,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_basic_light_tank_chassis } }
+					set_variable = { DGL_researched_basic_light_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_light_tank_generation_1
 				bonus = {
@@ -337,6 +353,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_light_tank_chassis } }
+					set_variable = { DGL_researched_improved_light_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_light_tank_generation_2
 				bonus = {
@@ -456,6 +479,15 @@ technologies = {
 			mio_cat_tech_light_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_amphibious_tank_chassis } }
+					set_variable = { DGL_researched_amphibious_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	amphibious_drive = {
@@ -519,6 +551,15 @@ technologies = {
 			mio_cat_tech_light_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_amphibious_drive } }
+					set_variable = { DGL_researched_amphibious_drive = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	advanced_light_tank_chassis = {
@@ -574,6 +615,13 @@ technologies = {
 		}
 		special_project_specialization = { specialization_land }
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_light_tank_chassis } }
+					set_variable = { DGL_researched_advanced_light_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_light_tank_generation_3
 				bonus = {
@@ -601,6 +649,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_basic_medium_tank_chassis } }
+					set_variable = { DGL_researched_basic_medium_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_medium_tank_generation_1
 				bonus = {
@@ -756,6 +811,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_medium_tank_chassis } }
+					set_variable = { DGL_researched_improved_medium_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_medium_tank_generation_2
 				bonus = {
@@ -917,6 +979,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_medium_tank_chassis } }
+					set_variable = { DGL_researched_advanced_medium_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_medium_tank_generation_3
 				bonus = {
@@ -1079,6 +1148,13 @@ technologies = {
 		}
 		special_project_specialization = { specialization_land }
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_main_battle_tank_chassis } }
+					set_variable = { DGL_researched_main_battle_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_modern_tank_generation_1
 				bonus = {
@@ -1108,6 +1184,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_basic_heavy_tank_chassis } }
+					set_variable = { DGL_researched_basic_heavy_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_heavy_tank_generation_1
 				bonus = {
@@ -1229,6 +1312,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_improved_heavy_tank_chassis } }
+					set_variable = { DGL_researched_improved_heavy_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_heavy_tank_generation_2
 				bonus = {
@@ -1320,6 +1410,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_advanced_heavy_tank_chassis } }
+					set_variable = { DGL_researched_advanced_heavy_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			add_equipment_bonus = {
 				name = DGL_heavy_tank_generation_3
 				bonus = {
@@ -1423,6 +1520,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_super_heavy_tank_chassis } }
+					set_variable = { DGL_researched_super_heavy_tank_chassis = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			if = {
 				limit = {
 					original_tag = ITA
@@ -1529,6 +1633,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_armor_tech_1 } }
+					set_variable = { DGL_researched_armor_tech_1 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = armor_tech_1_tt
 		}
 		show_effect_as_desc = yes
@@ -1589,6 +1700,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_armor_tech_2 } }
+					set_variable = { DGL_researched_armor_tech_2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = armor_tech_2_tt
 		}
 		show_effect_as_desc = yes
@@ -1650,6 +1768,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_armor_tech_3 } }
+					set_variable = { DGL_researched_armor_tech_3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = armor_tech_3_tt
 		}
 		show_effect_as_desc = yes
@@ -1709,6 +1834,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_armor_tech_4 } }
+					set_variable = { DGL_researched_armor_tech_4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = armor_tech_4_tt
 		}
 		show_effect_as_desc = yes
@@ -1759,6 +1891,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_engine_tech_1 } }
+					set_variable = { DGL_researched_engine_tech_1 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = engine_tech_1_tt
 		}
 		show_effect_as_desc = yes
@@ -1816,6 +1955,13 @@ technologies = {
 		}
 
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_engine_tech_2 } }
+					set_variable = { DGL_researched_engine_tech_2 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = engine_tech_2_tt
 		}
 		show_effect_as_desc = yes
@@ -1873,6 +2019,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_engine_tech_3 } }
+					set_variable = { DGL_researched_engine_tech_3 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = engine_tech_3_tt
 		}
 		show_effect_as_desc = yes
@@ -1930,6 +2083,13 @@ technologies = {
 			position = { x = 2 y = @1944 }
 		}
 		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_engine_tech_4 } }
+					set_variable = { DGL_researched_engine_tech_4 = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
 			custom_effect_tooltip = engine_tech_4_tt
 		}
 		show_effect_as_desc = yes
@@ -2095,6 +2255,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_advanced_flamethrower_tech } }
+					set_variable = { DGL_researched_sp_armored_advanced_flamethrower_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	sp_armored_lc_naval_engine_conversion_tech = {
@@ -2169,6 +2338,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_lc_naval_engine_conversion_tech } }
+					set_variable = { DGL_researched_sp_armored_lc_naval_engine_conversion_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	sp_armored_lc_transmission_improvements_tech = {
@@ -2263,6 +2441,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_lc_transmission_improvements_tech } }
+					set_variable = { DGL_researched_sp_armored_lc_transmission_improvements_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	sp_armored_lc_specialized_field_manuals_tech = {
@@ -2333,6 +2520,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_lc_specialized_field_manuals_tech } }
+					set_variable = { DGL_researched_sp_armored_lc_specialized_field_manuals_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	sp_armored_lc_weapon_fire_control_tech = {
@@ -2397,6 +2593,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_lc_weapon_fire_control_tech } }
+					set_variable = { DGL_researched_sp_armored_lc_weapon_fire_control_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 	sp_armored_lc_high_impact_obliterator_cannon_tech = {
@@ -2455,6 +2660,15 @@ technologies = {
 			mio_cat_tech_heavy_armor_and_modules
 		}
 		special_project_specialization = { specialization_land }
+		on_research_complete = {
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_variable = DGL_researched_sp_armored_lc_high_impact_obliterator_cannon_tech } }
+					set_variable = { DGL_researched_sp_armored_lc_high_impact_obliterator_cannon_tech = { value = global.date subtract = { value = global.date mod = 0.00024 } } }
+					add_to_variable = { DGL_research_revision = 1 }
+				}
+			}
+		}
 	}
 
 }
