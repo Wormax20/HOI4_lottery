@@ -46,7 +46,7 @@ ideas = {
 				global_building_slots =  5
 				production_speed_buildings_factor = 0.1
 				production_factory_max_efficiency_factor = 0.1
-				production_factory_efficiency_gain_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.1
 				industrial_capacity_factory = 0.1
 				command_power_gain = 1
 				max_command_power = 100
@@ -67,15 +67,15 @@ ideas = {
 			picture = CHL_ligas_patrioticas
 
 			modifier = {
-				acclimatization_hot_climate_gain_factor = 0.5
+				political_power_factor = 0.15
 				consumer_goods_factor = -0.1
-				heat_attrition_factor =  -0.5
-				special_forces_training_time_factor = -0.1
-				production_speed_arms_factory_factor = 0.15
-				production_speed_industrial_complex_factor = 0.15
-				production_speed_infrastructure_factor = 0.5
+				production_speed_arms_factory_factor = 0.20
+				production_speed_industrial_complex_factor = 0.20
+				production_speed_infrastructure_factor = 0.50
 				research_speed_factor = 0.1
 				global_building_slots = 10
+				acclimatization_hot_climate_gain_factor = 0.5
+				heat_attrition_factor =  -0.5
 			}
 		}
 		YJ_BRA_4_ideas = {
@@ -95,7 +95,7 @@ ideas = {
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.1
 				line_change_production_efficiency_factor = 0.3
-				production_factory_start_efficiency_factor = 0.15
+				production_factory_start_efficiency_factor = 0.3
 				air_superiority_efficiency = 0.10
 			}
 			equipment_bonus = {

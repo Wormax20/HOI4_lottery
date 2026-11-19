@@ -1513,15 +1513,14 @@ RAJ_YJ_scripted_effects = {
 
 CAN_YJ_scripted_effects = {
 	random_list = {
-		
-		25 = {
+		33.3 = {
 			modifier = {
 				has_idea = YJ_CAN_1_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ_CAN_event.101
 		}
-		25 = {
+		33.3 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_CAN_2_ideas
@@ -1533,7 +1532,7 @@ CAN_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_CAN_event.102
 		}
-		25 = {
+		33.3 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_CAN_3_ideas
@@ -1544,18 +1543,6 @@ CAN_YJ_scripted_effects = {
 				factor = 0
 			}
 			country_event = KoKi_YJ_CAN_event.103
-		}
-		25 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_CAN_4_ideas
-					NOT = {
-						has_idea = YJ_CAN_1_ideas
-					}
-				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_CAN_event.104
 		}
 	}
 }
