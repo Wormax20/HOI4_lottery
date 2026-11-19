@@ -1,0 +1,25 @@
+on_actions = {
+	# Run after the YJ startup grants and country history. Technologies supplied
+	# by the bookmark have no known research date. Clear their timestamps once.
+	# Completions in existing saves are recorded immediately by each callback.
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = DGL_research_history_started } }
+				every_country = {
+					limit = { has_variable = DGL_research_revision }
+					for_each_loop = {
+						array = researched_techs
+						value = dgl_starting_tech
+						meta_effect = {
+							text = { clear_variable = DGL_researched_[TECH] }
+							TECH = "[?dgl_starting_tech.GetTokenKey]"
+						}
+					}
+					clear_variable = DGL_research_revision
+				}
+				set_global_flag = DGL_research_history_started
+			}
+		}
+	}
+}
