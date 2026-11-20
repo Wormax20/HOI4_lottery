@@ -9955,6 +9955,7 @@ focus_tree = {
 						}
 						CZE = {
 							NOT = {
+								has_guaranteed = ROM
 								is_subject_of = ROM
 							}
 						}
@@ -11739,7 +11740,9 @@ focus_tree = {
 			ROM = {
 				fascism > 0.35
 				has_full_control_of_state = 46
-				NOT = { has_war_with = ROOT }
+				NOT = {
+					has_war_with = ROOT
+				}
 				OR = {
 					is_in_faction = no
 					is_in_faction_with = ROOT
@@ -11754,29 +11757,157 @@ focus_tree = {
 		completion_reward = {
 
 			ROM = {
-				country_event = { 
-					id = wuw_GER_diplomacy.111 
-					days = 2 
+				if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+						has_completed_focus = ROM_romanian_axis_membership
+						is_in_faction_with = ROOT
+					}
+					country_event = {
+						id = BA_romania_german_four_year_plan.41
+						days = 2
+					}
+				}
+				else_if = { # ROM asked to join but is not in the faction, e.g. we declined in BA_romania_german_four_year_plan.100
+					limit = {
+						has_dlc = "To The Bitter End"
+						has_completed_focus = ROM_romanian_axis_membership
+					}
+					country_event = {
+						id = wuw_GER_diplomacy.111
+						days = 2
+					}
+				}
+				else_if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+						AND = {
+							NOT = {
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					set_country_flag = ROM_four_year_plan_initiate_GER
+					country_event = {
+						id = BA_romania_german_four_year_plan.102
+						days = 2
+					}
+				}
+				else_if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+					}
+					country_event = {
+						id = wuw_GER_diplomacy.111
+						days = 2
+					}
+				}
+				else = {
+					country_event = {
+						id = wuw_GER_diplomacy.111
+						days = 2
+					}
 				}
 			}
 
 			custom_effect_tooltip = if_they_accept_tt
 			effect_tooltip = {
-				ROM = {
-					add_ideas = GER_development_of_economic_relations_ns
-					custom_effect_tooltip = generic_skip_one_line_tt
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = GER_trading_partners
+				if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+						ROM = {
+							has_completed_focus = ROM_romanian_axis_membership
+							is_in_faction_with = ROOT
+						}
 					}
-					add_opinion_modifier = {
-						target = ROOT
-						modifier = GER_align_romania
-					}	
-					custom_effect_tooltip = generic_skip_one_line_tt
-					add_ideas = GER_align_romania
+					ROM = {
+						give_resource_rights = {
+							receiver = GER
+							state = 46
+							resources = { oil }
+						}
+						add_tech_bonus = {
+							name = ROM_romanian_axis_membership
+							ahead_reduction = 1
+							uses = 2
+							category = synth_resources
+						}
+						add_offsite_building = {
+							type = industrial_complex
+							level = 2
+						}
+					}
 				}
-				custom_effect_tooltip = war_will_cancel_deal_tt
+				else_if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+						AND = {
+							ROM = {
+								NOT = {
+									is_in_faction_with = ROOT
+									has_completed_focus = ROM_romanian_axis_membership
+								}
+							}
+						}
+					}
+					ROM = {
+						give_resource_rights = {
+							receiver = GER
+							state = 46
+							resources = { oil }
+						}
+						add_tech_bonus = {
+							name = ROM_romanian_axis_membership
+							ahead_reduction = 1
+							uses = 2
+							category = synth_resources
+						}
+						add_offsite_building = {
+							type = industrial_complex
+							level = 2
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					custom_effect_tooltip = ROM_counter_proposal_tip_tt
+				}
+				else_if = {
+					limit = {
+						has_dlc = "To The Bitter End"
+
+					}
+					ROM = {
+						add_ideas = GER_development_of_economic_relations_ns
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = GER_trading_partners
+						}
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = GER_align_romania
+						}
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_ideas = GER_align_romania
+					}
+					custom_effect_tooltip = war_will_cancel_deal_tt
+				}
+				else = {
+					ROM = {
+						add_ideas = GER_development_of_economic_relations_ns
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = GER_trading_partners
+						}
+						add_opinion_modifier = {
+							target = ROOT
+							modifier = GER_align_romania
+						}
+						custom_effect_tooltip = generic_skip_one_line_tt
+						add_ideas = GER_align_romania
+					}
+					custom_effect_tooltip = war_will_cancel_deal_tt
+				}
 			}
 
 		}
@@ -17675,78 +17806,56 @@ focus_tree = {
 		alternate_icon = GFX_focus_GER_support_the_fuhrer_historical
 
 		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_todt = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_fritz_todt
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_todt
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_speer = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_albert_speer
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_speer
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_goring = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_hermann_goring
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_goring
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_himmler = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_heinrich_himmler
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_himmler
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_goebbels = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_joseph_goebbels
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_goebbels
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_hess = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_rudolf_hess
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_hess
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_bormann = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_martin_bormann
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_bormann
-		}
-		icon = {
-			trigger = {
+			GFX_focus_GER_fuhrerprinzip_braun = {
 				has_country_leader = {
 					ruling_only = yes
 					character = GER_eva_braun
 				}
 			}
-			value = GFX_focus_GER_fuhrerprinzip_braun
+			GFX_focus_GER_support_the_fuhrer = yes
 		}
-		icon = GFX_focus_GER_support_the_fuhrer
 
 		prerequisite = { focus = GER_remilitarize_the_rhineland }
 		x = -17
@@ -29148,19 +29257,11 @@ focus_tree = {
 		id = GER_german_hegemony_in_the_middle_east
 
 		icon = {
-			trigger = {
+			GFX_focus_GER_german_hegemony_in_the_middle_east_demcoratic = {
 				has_government = democratic
 			}
-			value = GFX_focus_GER_german_hegemony_in_the_middle_east_demcoratic
+			GFX_focus_GER_german_hegemony_in_the_middle_east_neutrality = yes
 		}
-		icon = {
-			trigger = {
-				NOT = {
-					has_government = democratic
-				}
-			}
-			value = GFX_focus_GER_german_hegemony_in_the_middle_east_neutrality
-		} 
 
 		prerequisite = { focus = GER_conquer_italy focus = GER_european_confederation focus = GER_align_italy focus = GER_prepare_italian_coup_ww }
 		mutually_exclusive = { focus = GER_bring_turkey_into_the_fold }
@@ -29267,19 +29368,11 @@ focus_tree = {
 		mutually_exclusive = { focus = GER_german_hegemony_in_the_middle_east }
 
 		icon = {
-			trigger = {
+			GFX_focus_TUR_pivot_to_the_past = {
 				has_government = neutrality
 			}
-			value = GFX_focus_TUR_pivot_to_the_past
+			GFX_focus_generic_befriend_turkey = yes
 		}
-		icon = {
-			trigger = {
-				NOT = {
-					has_government = neutrality
-				}
-			}
-			value = GFX_focus_generic_befriend_turkey
-		} 
 
 		x = 1
 		y = 1 

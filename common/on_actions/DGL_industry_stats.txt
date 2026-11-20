@@ -1,6 +1,6 @@
 on_actions = {
-	on_startup = { effect = { DGL_ic_track_players_effect = yes DGL_ic_update_access_effect = yes } }
-	on_daily = { effect = { DGL_ic_daily_effect = yes } }
+	on_startup = { effect = { GER = { DGL_ic_track_players_effect = yes DGL_ic_update_access_effect = yes } } }
+	on_daily = { effect = { GER = { DGL_ic_daily_effect = yes } } }
 	on_war_relation_added = {
 		effect = {
 			if = {

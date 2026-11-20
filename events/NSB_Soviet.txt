@@ -1979,11 +1979,14 @@ country_event = {
 		trigger = {
 			FROM = {
 				is_faction_leader = yes
+				NOT = {	#we're not interested in that
+					original_tag = ROM
+				}
 			}
 		}
 
 		ai_chance = {
-			base = 10
+			base = 20
 			modifier = {
 				factor = 2
 				strength_ratio = {
@@ -2065,23 +2068,60 @@ country_event = {
 		ai_chance = {
 			base = 10
 			modifier = {
-				factor = 5
+				factor = 2
 				OR = {
 					FROM = {
 						has_government = communism
-						communism > 0.5
+						ROOT = {
+							communism > 0.5
+						}
 					}
 					FROM = {
 						has_government = democratic
-						democratic > 0.5
+						ROOT = {
+							democratic > 0.5
+						}
 					}
 					FROM = {
 						has_government = fascism
-						fascism > 0.5
+						ROOT = {
+							fascism > 0.5
+						}
 					}
 					FROM = {
 						has_government = neutrality
-						neutrality > 0.5
+						ROOT = {
+							neutrality > 0.5
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				OR = {
+					FROM = {
+						has_government = communism
+						ROOT = {
+							communism > 0.25
+						}
+					}
+					FROM = {
+						has_government = democratic
+						ROOT = {
+							democratic > 0.25
+						}
+					}
+					FROM = {
+						has_government = fascism
+						ROOT = {
+							fascism > 0.25
+						}
+					}
+					FROM = {
+						has_government = neutrality
+						ROOT = {
+							neutrality > 0.25
+						}
 					}
 				}
 			}
@@ -2093,6 +2133,20 @@ country_event = {
 				}
 			}
 			modifier = {
+				factor = 1.5
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.75
+				}
+			}
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = FROM
+					ratio < 0.5
+				}
+			}
+			modifier = { #Appropriate PC for Foreign Affairs
 				factor = 2
 				OR = {
 					FROM = {
@@ -2127,7 +2181,6 @@ country_event = {
 			limit = {
 				FROM = {
 					has_government = communism
-					original_tag = CZE
 				}
 			}
 			if = {
@@ -2139,7 +2192,7 @@ country_event = {
     				popularity = 0.15
 				}
 			}
-			if = {
+			else_if = {
 				limit = {
 					communism < 0.31
 				}
@@ -2148,7 +2201,7 @@ country_event = {
     				popularity = 0.10
 				}
 			}
-			if = {
+			else_if = {
 				limit = {
 					communism < 0.41
 				}
@@ -2157,7 +2210,7 @@ country_event = {
     				popularity = 0.05
 				}
 			}
-			if = {
+			else_if = {
 				limit = {
 					communism < 0.51
 				}
