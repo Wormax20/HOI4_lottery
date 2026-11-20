@@ -6,6 +6,7 @@ ideas = {
 
 		undisturbed_isolation = {
 
+
 			allowed = {
 				always = no
 			}
@@ -99,6 +100,7 @@ ideas = {
 
 		civilian_economy = {
 
+
 			cost = 150
 			removal_cost = -1
 
@@ -122,12 +124,12 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = civilian_economy }
 					}
 					if = {
 						limit = { check_variable = { SIA_current_economy_law > 0 } }
-						SIA_decrease_military_approval = yes
 						SIA_increase_civilian_approval = yes
+						SIA_decrease_military_approval = yes
+
 					}
 					else = {
 						SIA_increase_military_approval = yes
@@ -143,7 +145,7 @@ ideas = {
 
 			available = {
 				has_war_support > 0.15
-
+				
 				IF = {
 					limit = {
 						original_tag = HUN
@@ -173,26 +175,26 @@ ideas = {
 						}
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_aat_wuw
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_aat_wuw 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff 
 								}
 							}
-
-						}
+							
+						}		
 					}
 					ELSE = {
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_wuw
-									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_wuw 
+									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff 
 								}
 							}
 						}
@@ -250,7 +252,6 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = low_economic_mobilisation }
 					}
 					if = {
 						limit = { check_variable = { SIA_current_economy_law > 1 } }
@@ -289,7 +290,7 @@ ideas = {
 				}
 				modifier = {
 					has_war_support > 0.25
-					factor = 0
+					factor = 0 #don't even look at it if you could be taking partial mob
 				}
 				modifier = {
 					tag = ENG
@@ -415,7 +416,6 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = partial_economic_mobilisation }
 					}
 					if = {
 						limit = { check_variable = { SIA_current_economy_law > 2 } }
@@ -438,28 +438,28 @@ ideas = {
 
 					is_major = yes
 				}
-
+				
 				modifier = {
 					add = 80
 					original_tag = SOV
 					date < 1937.1.1
-					NOT = {
+					NOT = { 
 						OR = {
-							has_idea = war_economy
+							has_idea = war_economy 
 							has_idea = tot_economic_mobilisation
 						}
 					}
 				}
-
+				
 				modifier = {
 					original_tag = SIA
-					NOT = {
+					NOT = { 
 						OR = {
-							has_idea = war_economy
+							has_idea = war_economy 
 							has_idea = tot_economic_mobilisation
 						}
 					}
-					add = 1200
+					add = 1200 #Prep for invasion
 				}
 
 				modifier = {
@@ -477,6 +477,7 @@ ideas = {
 		}
 
 		war_economy = {
+
 
 			available = {
 				has_war_support > 0.5
@@ -500,11 +501,11 @@ ideas = {
 							has_idea = PHI_ties_with_nationalist_spain_2
 						}
 						else = {
-							hidden_trigger = { always = no }
+							hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 						}
 					}
 					else = {
-						hidden_trigger = { always = no }
+						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 					custom_trigger_tooltip = { tooltip = or_clarification_tooltip always = no }
 					AND = {
@@ -547,26 +548,26 @@ ideas = {
 						}
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_aat_wuw
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_aat_wuw 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff 
 								}
 							}
-
-						}
+							
+						}		
 					}
 					ELSE = {
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_wuw
-									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_wuw 
+									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff 
 								}
 							}
 						}
@@ -637,7 +638,6 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = war_economy }
 					}
 					if = {
 						limit = { check_variable = { SIA_current_economy_law > 3 } }
@@ -656,13 +656,13 @@ ideas = {
    				base = 3
 
 				modifier = {
-
+					#High prio on production
 					factor = 20
 					manpower_per_military_factory >  1000
 				}
 
 				modifier = {
-
+					# If we CAN go for total mobilization and have enough manpower for it, skip war economy, it's only a waste of PP
 					factor = 0
 
 					manpower_per_military_factory > 15000
@@ -679,12 +679,13 @@ ideas = {
 				modifier = {
 					add = 1800
 
+					# revert from closed_economy if we have large allies
 					has_idea = closed_economy
 					has_large_ally_not_pick_closed_economy = yes
 				}
 
 				modifier = {
-
+					# We will lose the war support after the war anyway
 					factor = 0
 					original_tag = GER
 					has_civil_war = yes
@@ -692,7 +693,7 @@ ideas = {
 				}
 
 				modifier = {
-
+					# They will take the focus to gain this for free, so they shouldn't spend pp on it too willy-nilly 
 					factor = 0.5
 					original_tag = JAP
 					OR = {
@@ -718,9 +719,9 @@ ideas = {
 					limit = {
 						original_tag = JAP
 					}
-					NOT = {
-						has_completed_focus = JAP_sea_national_defense_state
-						has_completed_focus = JAP_prepare_for_the_final_war
+					NOT = { 
+						has_completed_focus = JAP_sea_national_defense_state 
+						has_completed_focus = JAP_prepare_for_the_final_war 
 					}
 				}
 			}
@@ -764,32 +765,32 @@ ideas = {
 						}
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_aat_wuw
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_aat_wuw 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_aat_wuw_no_air_or_army_debuff 
 								}
 							}
-
-						}
+							
+						}		
 					}
 					ELSE = {
 						custom_trigger_tooltip = {
 							tooltip = wuw_HUN_not_has_trianon_for_laws_tt
-							NOT = {
+							NOT = { 
 								OR = {
-									has_idea = HUN_treaty_of_triannon_wuw
-									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff
-									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff
+									has_idea = HUN_treaty_of_triannon_wuw 
+									has_idea = HUN_treaty_of_triannon_wuw_no_army_exp_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_debuff 
+									has_idea = HUN_treaty_of_triannon_wuw_no_air_or_army_debuff 
 								}
 							}
 						}
 					}
 				}
-
+				
 				if = {
 					limit = {
 						has_completed_focus = USA_limited_intervention
@@ -841,7 +842,6 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = tot_economic_mobilisation }
 					}
 					if = {
 						limit = { check_variable = { SIA_current_economy_law > 4 } }
@@ -861,18 +861,19 @@ ideas = {
 
 				modifier = {
 					factor = 25
-
+					#Prio this if nation has a lot of manpower compared to MIC
 					manpower_per_military_factory > 15000
 				}
 
 				modifier = {
-
+					#Block  unless nation has a lot of manpower
 					factor = 0
 					manpower_per_military_factory <  10000
 				}
 
-				modifier = {
 
+				modifier = {
+					# never take this if we are on low conscription laws for safety
 					factor = 0
 					OR = {
 						has_idea = volunteer_only
@@ -880,6 +881,7 @@ ideas = {
 					}
 				}
 
+				# Germany needs to be careful
 				modifier = {
 					factor = 0
 
@@ -975,9 +977,7 @@ ideas = {
 			picture = JAP_national_defense_state
 
 			visible = {
-				OR = {
-					original_tag = JAP
-				}
+				original_tag = JAP
 				OR = {
 					has_completed_focus = JAP_prepare_for_the_final_war
 					has_completed_focus = JAP_sea_national_defense_state
@@ -1154,6 +1154,7 @@ ideas = {
 
 		uncontrolled_exports = {
 
+
 			allowed = {
 				always = no
 			}
@@ -1201,7 +1202,7 @@ ideas = {
 						limit = {
 							tag = POL
 							85 = { is_demilitarized_zone = no }
-							has_civil_war = no
+							has_civil_war = no 
 						}
 						85 = {
 							if = {
@@ -1214,7 +1215,7 @@ ideas = {
 					}
 				}
 			}
-
+			
 			cancel_if_invalid = no
 		}
 
@@ -1284,7 +1285,7 @@ ideas = {
 					factor = 300
 
 					tag = BRA
-					date > 1943.1.1
+					date > 1943.1.1 # at this point we can probably cash in on rubber lack in the world
 				}
 
 				modifier = {
@@ -1293,6 +1294,7 @@ ideas = {
 					date > 1941.6.1
 				}
 
+				# Oil for hitlers oil throne!
 				modifier = {
 					factor = 600
 					tag = ROM
@@ -1305,20 +1307,20 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = free_trade }
 					}
 					if = {
-						limit = { check_variable = { SIA_current_trade_law > -1 } }
+						limit = { check_variable = { SIA_current_trade_law > 0 } }
 
+
+						SIA_increase_civilian_approval = yes
+						SIA_decrease_military_approval = yes
+					}
+					else = {
 						SIA_increase_military_approval = yes
 						SIA_decrease_civilian_approval = yes
 					}
-					else = {
-						SIA_decrease_military_approval = yes
-						SIA_increase_civilian_approval = yes
-					}
 
-					set_variable = { SIA_current_trade_law = -1 }
+					set_variable = { SIA_current_trade_law = 0 }
 				}
    			}
 		}
@@ -1357,6 +1359,7 @@ ideas = {
 				}
 			}
 
+
 			cost = 150
 			removal_cost = -1
 
@@ -1392,17 +1395,18 @@ ideas = {
 					has_war = no
 					is_in_faction = no
 					OR = {
-
+						# portugal and sweden are special tungsten snowflakes
 						tag = POR
 						tag = SWE
 
+						# Iraq & Iran are special oil snowflakes
 						tag = PER
 						tag = IRQ
 					}
 				}
 				modifier = {
 					factor = 1000
-					has_idea = uncontrolled_exports
+					has_idea = uncontrolled_exports #Poland should try and escape this as soon as they can
 				}
    			}
 
@@ -1411,20 +1415,20 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = export_focus }
 					}
 					if = {
-						limit = { check_variable = { SIA_current_trade_law > 0 } }
+						limit = { check_variable = { SIA_current_trade_law > 1 } }
 
+
+						SIA_increase_civilian_approval = yes
+						SIA_decrease_military_approval = yes
+					}
+					else = {
 						SIA_increase_military_approval = yes
 						SIA_decrease_civilian_approval = yes
 					}
-					else = {
-						SIA_decrease_military_approval = yes
-						SIA_increase_civilian_approval = yes
-					}
 
-					set_variable = { SIA_current_trade_law = 0 }
+					set_variable = { SIA_current_trade_law = 1 }
 				}
    			}
 		}
@@ -1455,7 +1459,7 @@ ideas = {
 								has_idea = totaler_krieg_economy
 							}
 							else = {
-								hidden_trigger = { always = no }
+								hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 							}
 						}
 					}
@@ -1467,7 +1471,7 @@ ideas = {
 						has_completed_focus = RAJ_raise_import_duties
 					}
 					else = {
-						hidden_trigger = { always = no }
+						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 				}
 
@@ -1522,6 +1526,7 @@ ideas = {
 					has_war = yes
 				}
 
+				# minors not at war should want to get the bonuses from free trade
 				modifier = {
 					add = -1
 
@@ -1536,12 +1541,24 @@ ideas = {
 					is_major = yes
 				}
 				modifier = {
+					factor = 1000
+					original_tag = SOV
+					has_war = no
+					NOT = { has_idea = closed_economy }
+					OR = {
+						NOT = { country_exists = FRA }
+						FRA = { has_capitulated = yes }
+						FRA = { is_subject = yes }
+					}
+				}
+				modifier = {
 					add = 1500
 
+					# revert from closed_economy if we have large allies
 					has_idea = closed_economy
 					has_large_ally_not_pick_closed_economy = yes
 				}
-				modifier = {
+				modifier = { #Germany should keep its Autarkic Economy
 					factor = 0.5
 					original_tag = GER
 					OR = {
@@ -1556,20 +1573,20 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = limited_exports }
 					}
 					if = {
-						limit = { check_variable = { SIA_current_trade_law > 1 } }
+						limit = { check_variable = { SIA_current_trade_law > 2 } }
 
-						SIA_increase_military_approval = yes
-						SIA_decrease_civilian_approval = yes
-					}
-					else = {
+
 						SIA_decrease_military_approval = yes
 						SIA_increase_civilian_approval = yes
 					}
+					else = {
+						SIA_increase_military_approval = yes
+						SIA_decrease_civilian_approval = yes
+					}
 
-					set_variable = { SIA_current_trade_law = 1 }
+					set_variable = { SIA_current_trade_law = 2 }
 				}
    			}
 		}
@@ -1598,17 +1615,18 @@ ideas = {
 
 			modifier = {
 				min_export = 0.15
-
+				#industrial_capacity_factory = 0.05
+				#industrial_capacity_dockyard = 0.05
 				production_speed_buildings_factor = 0.05
 				research_speed_factor = 0.05
 				lend_lease_tension = 0.20
 				faction_trade_opinion_factor = 0.25
-
+				#cic_construction_boost = -0.05
 			}
 
 			cancel_if_invalid = no
 
-			ai_will_do = {
+			ai_will_do = { #Germany should always for AutarkicEconomy if its available
    				factor = 100
 
    				modifier = {
@@ -1646,12 +1664,12 @@ ideas = {
 				research_speed_factor = 0.05
 				lend_lease_tension = 0.20
 				faction_trade_opinion_factor = 0.5
-
+				#cic_construction_boost = -0.05
 			}
 
 			cancel_if_invalid = no
 
-			ai_will_do = {
+			ai_will_do = { #Germany should always for AutarkicEconomy if its available
    				factor = 100
 
    				modifier = {
@@ -1668,6 +1686,7 @@ ideas = {
 		}
 
 		closed_economy = {
+
 
 			available = {
 
@@ -1697,7 +1716,7 @@ ideas = {
 						}
 					}
 				}
-
+				
 				OR = {
 					has_idea = war_economy
 					has_idea = tot_economic_mobilisation
@@ -1711,11 +1730,11 @@ ideas = {
 						limit = {
 							original_tag = JAP
 						}
-
+						#has_completed_focus = JAP_sea_state_general_mobilization_law
 						has_idea = national_defense_state
 					}
 					ELSE = {
-						hidden_trigger = { always = no }
+						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 				}
 				OR = {
@@ -1743,7 +1762,7 @@ ideas = {
 
 			modifier = {
 				min_export = 0
-
+				#civilian_intel_to_others = 0.0
 				lend_lease_tension = 0.40
 				cic_construction_boost = -0.1
 			}
@@ -1761,6 +1780,7 @@ ideas = {
 					has_war = yes
 				}
 
+				# minors not at war should want to get the bonuses from free trade
 				modifier = {
 					factor = 0
 
@@ -1771,9 +1791,11 @@ ideas = {
 				modifier = {
 					factor = 0
 
+					# don't take if we have a reasonable sized ally
+					# since they will require our trades
 					has_large_ally_not_pick_closed_economy = yes
 				}
-				modifier = {
+				modifier = { #Germany should keep its Autarkic Economy
 					factor = 0.5
 					original_tag = GER
 					is_in_faction = yes
@@ -1789,20 +1811,20 @@ ideas = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
 						original_tag = SIA
-						NOT = { has_idea = closed_economy }
 					}
 					if = {
-						limit = { check_variable = { SIA_current_trade_law > 2 } }
+						limit = { check_variable = { SIA_current_trade_law > 3 } }
 
-						SIA_increase_military_approval = yes
-						SIA_decrease_civilian_approval = yes
-					}
-					else = {
+
 						SIA_decrease_military_approval = yes
 						SIA_increase_civilian_approval = yes
 					}
+					else = {
+						SIA_increase_military_approval = yes
+						SIA_decrease_civilian_approval = yes
+					}
 
-					set_variable = { SIA_current_trade_law = 2 }
+					set_variable = { SIA_current_trade_law = 3 }
 				}
    			}
 		}

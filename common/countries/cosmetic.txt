@@ -43,7 +43,7 @@ HUN_EMPIRE = {
 	color_ui = rgb { 255 255 255 }
 }
 
-AUS_NOT_WHITE = {
+AUS_NOT_WHITE = {	
 	color = rgb { 249 126 98 }
 	color_ui = rgb { 255 164 127 }
 }
@@ -83,27 +83,27 @@ BAL_UNIFIED = {
 	color_ui = rgb { 0 102 102 }
 }
 
-OTT_UNIFIED = {
+OTT_UNIFIED = { #WTT
 	color = rgb { 26 138 4 }
 	color_ui = rgb { 26 138 4 }
 }
 
-OTT_UNIFIED_communism = {
+OTT_UNIFIED_communism = { #BftB
 	color = rgb { 26 138 4 }
 	color_ui = rgb { 26 138 4 }
 }
 
-OTT_UNIFIED_democratic = {
+OTT_UNIFIED_democratic = { #BftB
 	color = rgb { 26 138 4 }
 	color_ui = rgb { 26 138 4 }
 }
 
-OTT_UNIFIED_fascism = {
+OTT_UNIFIED_fascism = { #BftB
 	color = rgb { 26 138 4 }
 	color_ui = rgb { 26 138 4 }
 }
 
-OTT_UNIFIED_neutrality = {
+OTT_UNIFIED_neutrality = { #BftB
 	color = rgb { 26 138 4 }
 	color_ui = rgb { 26 138 4 }
 }
@@ -229,7 +229,7 @@ GER_german_kaiserreich = {
 }
 
 CHI_warlord_leader = {
-	color = hsv { 0.18 0.6 0.9 }
+	color = hsv { 0.18 0.6 0.9 } #255 244 190
 	color_ui = hsv { 0.18 0.3 0.9 }
 }
 MAN_restored = {
@@ -423,6 +423,7 @@ POR_empire = {
 	color_ui = rgb { 19  83  180 }
 }
 
+
 GRE_dem_monarchy = {
 	color = rgb { 93 181 227 }
 	color_ui = rgb { 93 181 227 }
@@ -518,7 +519,7 @@ MAE_neutrality = {
 	color_ui = rgb { 35 65 153 }
 }
 
-ARM_UK = {
+ARM_UK = { 
 	color = rgb { 201 56 93 }
 	color_ui = rgb { 201 56 93 }
 }
@@ -703,6 +704,7 @@ TBE_third_bulgarian_empire_neutrality = {
 	color_ui = rgb { 138 249 195 }
 }
 
+#NSB
 POL_SANATION = {
 	color = rgb { 212  33  61 }
 	color_ui = rgb { 212  33  61 }
@@ -815,7 +817,7 @@ SOV_PROVISIONAL = {
 }
 
 WGR = {
-    color = rgb { 195 236 230 }
+    color = rgb { 195 236 230 } # The colors are set to be more are less what we are used to
     color_ui = rgb { 225 255 255 }
 }
 DDR = {
@@ -914,7 +916,7 @@ papal_states = {
 	color_ui = rgb { 255 255 26 }
 }
 
-ITA_socialist_republic = {
+ITA_socialist_republic = { #200 56 10 #114 47 55
 	color = rgb { 150 50 20 }
 	color_ui = rgb { 200 56 10 }
 }
@@ -936,7 +938,7 @@ ITA_rds = {
 
 SWI_GER_puppet_fascism ={
 	color = rgb{ 125 0 0 }
-	color_ui = rgb { 255 255 255 }
+	color_ui = rgb { 255 255 255 } 
 }
 
 SWI_FRA_puppet_fascism = {
@@ -956,7 +958,7 @@ SWI_ENG_puppet_fascism = {
 
 SWI_GER_puppet_democratic = {
 	color = rgb { 140 140 140 }
-	color_ui = rgb { 255 255 255 }
+	color_ui = rgb { 255 255 255 }  
 }
 
 SWI_FRA_puppet_democratic = {
@@ -976,7 +978,7 @@ SWI_ENG_puppet_democratic = {
 
 SWI_SOV_puppet_communism = {
 	color = rgb { 192 50 50 }
-	color_ui = rgb { 255 255 255 }
+	color_ui = rgb { 255 255 255 } 
 }
 
 SWI_alpine_democratic = {
@@ -1026,7 +1028,7 @@ FIN_greater_finland = {
 }
 
 FIN_red_finland = {
-	color = rgb { 254 26 63 }
+	color = rgb { 254 26 63 } #Arrabiata Red :)
 	color_ui = rgb { 254 26 63 }
 }
 
@@ -1035,25 +1037,27 @@ FIN_grand_finnish_federation = {
 	color_ui = rgb { 167 195 187 }
 }
 
-FIN_kingdom_of_finland = {
+FIN_kingdom_of_finland = { #Purple
 	color = rgb { 126 59 110 }
 	color_ui = rgb { 126 59 110 }
 }
 
-FIN_greater_kingdom_of_finland = {
+FIN_greater_kingdom_of_finland = { #Dark Purple
 	color = rgb { 90 38 106 }
 	color_ui = rgb { 90 38 106 }
 }
 
 FIN_confederated_finno_russian_republics = {
-	color = rgb { 255 231 71 }
+	color = rgb { 255 231 71 } #Yellow
 	color_ui = rgb { 255 231 71 }
 }
 
 FIN_finnish_democratic_republic = {
-	color = rgb { 200 122 125 }
+	color = rgb { 200 122 125 } #Reddish
 	color_ui = rgb { 200 122 125 }
-
+	#Alternative
+	#color = rgb { 234 180 174 } #Reddish
+	#color_ui = rgb { 234 180 174 }
 }
 
 SWE_greater_nordic_reich_tag = {
@@ -1080,7 +1084,7 @@ NOR_SOV_communism = {
 	color = rgb { 180 40 40 }
 	color_ui = rgb { 255 120 120 }
 }
-
+ 
 NOR_trotsky_communism = {
 	color = rgb { 205 69 0 }
 	color_ui = rgb { 122 145 93 }
@@ -1101,7 +1105,7 @@ NOR_GER_fascism = {
 	color_ui = rgb { 122 145 93 }
 }
 
-NOR_fascism = {
+NOR_fascism = {	
 	color = rgb { 134 120 66 }
 	color_ui = rgb { 178 172 0 }
 }
@@ -1128,7 +1132,7 @@ DEN_imperial = {
 
 SWE_the_new_order = {
 	color = rgb { 152 107 16 }
-	color_ui = rgb  { 152 107 16  }
+	color_ui = rgb  { 152 107 16  }		
 }
 
 DEN_greater_denmark = {
@@ -1176,6 +1180,7 @@ CHL_new_fatherland = {
 	color_ui = rgb { 204 163 0 }
 }
 
+# TODO JA, implement flags for these once in
 true_plurinational_bolivia = {
 	color = rgb { 179 0 179 }
 	color_ui = rgb { 77 0 77 }
@@ -1239,7 +1244,7 @@ ARG_fourth_reich_fascism = {
 PAR_anti_imperialism = {
 	color = rgb { 92 28 119}
 	color_ui = rgb { 92 28 119}
-
+	
 }
 
 URG_anti_imperialism = {
@@ -1644,7 +1649,7 @@ RAJ_akhand_bharat_tag = {
 
 RAJ_eic_tag = {
 	color = rgb { 25 25 255 }
-	color_ui = rgb { 25 25 255  }
+	color_ui = rgb { 25 25 255  }	
 }
 
 RAJ_mughal_breakaway_state = {
@@ -1669,12 +1674,12 @@ RAJ_al_hind = {
 
 IRQ_kurdistan_tag = {
 	color = rgb { 230 184 0 }
-	color_ui = rgb { 153 122 0 }
+	color_ui = rgb { 153 122 0 }	
 }
 
 greater_kurdistan = {
 	color = rgb { 230 184 0 }
-	color_ui = rgb { 153 122 0 }
+	color_ui = rgb { 153 122 0 }	
 }
 
 RAJ_azad_hind = {
@@ -1848,19 +1853,25 @@ PHI_hispanic_empire_tag_war = {
 }
 
 JAP_pacific_union = {
-	color = rgb { 230 184 0 }
+	color = rgb { 230 184 0 } 
 	color_ui = rgb { 230 184 0 }
 }
 
-SIA_thailand = {
-	color = rgb { 90 80 180 }
-	color_ui = rgb { 90 80 180 }
+SIA_thailand = { #Mandate 1, Phibun, historical
+	color = rgb { 244 25 2 } 
+	color_ui = rgb { 244 25 2 }
 }
 
-SIA_great_thai_empire = {
+SIA_great_thai_empire = { #Mandate 1, Phibun, historical
 	color = rgb { 252 253 254 }
 	color_ui = rgb { 252 253 254 }
 }
+
+SIA_pan_tai_empire = { 
+	color = rgb { 212 160 23 }
+	color_ui = rgb { 212 160 23 }
+}
+
 CZE_puppet = {
 	color = rgb { 54 167 156 }
 	color_ui = rgb { 70 217 203 }
@@ -1904,6 +1915,38 @@ CZE_fascist_color = {
 CZE_first_monarchy_color = {
 	color = rgb { 111 110 137 }
 	color_ui = rgb { 111 110 137 }
+}
+
+AST_australasia = {
+	color = rgb { 0 102 180 }
+	color_ui = rgb { 0 102 180 }
+}
+
+ROM_CRO_legionary_state = {
+	color = rgb { 72 143 70 }
+	color_ui = rgb { 72 143 69 }
+}
+ROM_GRE_legionary_state = {
+	color = rgb { 72 143 71 }
+	color_ui = rgb { 72 143 69 }
+}
+
+AST_monarchy = {
+	color = rgb { 218 165 32 }
+	color_ui = rgb { 218 165 32 }
+}
+
+ROM_DACIA = {
+	color = rgb { 192 192 192 }
+	color_ui = rgb { 192 192 192 }
+}
+ROM_romanian_bulgarian_ssr = {
+	color = rgb { 170  10  9 }
+	color_ui = rgb { 200  10  9 }
+}
+ROM_legionary_balkan_state = {
+	color = rgb { 72 143 69 }
+    color_ui = rgb { 72 143 69 }
 }
 
 OTT_UNIFIED = {

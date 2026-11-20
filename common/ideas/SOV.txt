@@ -1,13 +1,22 @@
 ideas = {
 
+##    ##  #######      ######  ######## ######## ########     ########     ###     ######  ##    ##
+###   ## ##     ##    ##    ##    ##    ##       ##     ##    ##     ##   ## ##   ##    ## ##   ##
+####  ## ##     ##    ##          ##    ##       ##     ##    ##     ##  ##   ##  ##       ##  ##
+## ## ## ##     ##     ######     ##    ######   ########     ########  ##     ## ##       #####
+##  #### ##     ##          ##    ##    ##       ##           ##     ## ######### ##       ##  ##
+##   ### ##     ##    ##    ##    ##    ##       ##           ##     ## ##     ## ##    ## ##   ##
+##    ##  #######      ######     ##    ######## ##           ########  ##     ##  ######  ##    ##
+
+
 	country= {
 
-		SOV_second_five_year_plan_fake_1936_ns = {
+		SOV_second_five_year_plan_fake_1936_ns = { #Only used for 1936 bookmark (dynamic modifiers don't show up there)
 			name = SOV_second_five_year_plan_dynamic_modifier
 
 			removal_cost = -1
 
-			picture = SOV_second_five_year_plan_ccp_2d_sov_compatibility
+			picture = SOV_second_five_year_plan_ccp_2d_sov_compatibility # New GFX entry pointing to the original icon, so it can be safely overwritten by CCP 2D Sov Art without impacting other content using the same icon
 
 			allowed = {
 				always = no
@@ -25,12 +34,12 @@ ideas = {
 			}
 		}
 
-		SOV_second_five_year_plan_fake_1939_ns = {
+		SOV_second_five_year_plan_fake_1939_ns = { #Only used for 1939 bookmark (dynamic modifiers don't show up there)
 			name = SOV_second_five_year_plan_dynamic_modifier
 
 			removal_cost = -1
 
-			picture = SOV_third_five_year_plan_ccp_2d_sov_compatibility
+			picture = SOV_third_five_year_plan_ccp_2d_sov_compatibility # New GFX entry pointing to the original icon, so it can be safely overwritten by CCP 2D Sov Art without impacting other content using the same icon
 
 			allowed = {
 				always = no
@@ -41,11 +50,11 @@ ideas = {
 			}
 
 			modifier = {
-				production_factory_efficiency_gain_factor = -0.1
-				production_factory_max_efficiency_factor = 0.05
-				consumer_goods_factor = 0.2
-				production_speed_industrial_complex_factor = 0.05
-				industrial_concern_cost_factor = -0.15
+				production_factory_efficiency_gain_factor = -0.1 #-0.1
+				production_factory_max_efficiency_factor = 0.05 #0.05
+				consumer_goods_factor = 0.2 #0.2
+				production_speed_industrial_complex_factor = 0.05 #0.05
+				industrial_concern_cost_factor = -0.15 #-0.15
 			}
 		}
 
@@ -63,7 +72,7 @@ ideas = {
 			allowed_civil_war = {
 				OR = {
 					SOV_is_right_opposition = yes
-					NOT = { tag = SOV }
+					NOT = { tag = SOV } #Stalin/Beriya
 				}
 			}
 
@@ -79,7 +88,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -95,7 +104,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -116,7 +125,7 @@ ideas = {
 			picture = soviet_german_friendship
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -128,11 +137,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = generic_democratic_opposition
@@ -150,11 +159,11 @@ ideas = {
 			picture = SOV_conspiracy_in_the_academy_army
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			research_bonus = {
@@ -176,11 +185,11 @@ ideas = {
 			picture = generic_army_problems
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			modifier = {
@@ -190,15 +199,16 @@ ideas = {
 			}
 		}
 
+
 		SOV_purged_junior_army_officers_1 = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_army_officers
@@ -226,11 +236,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_army_officers
@@ -258,11 +268,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_army_officers
@@ -280,7 +290,7 @@ ideas = {
 				max_dig_in_factor = -0.45
 				supply_consumption_factor = 0.3
 				land_doctrine_cost_factor = 0.6
-				custom_modifier_tooltip = SOV_purged_junior_army_officers_3_tt
+				custom_modifier_tooltip = SOV_purged_junior_army_officers_3_tt #Reliability and only Politically Connected as available trait for new Generals
 			}
 		}
 
@@ -290,11 +300,11 @@ ideas = {
 			picture = SOV_conspiracy_in_the_academy_navy
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			modifier = {
@@ -309,11 +319,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_shipyard_staff_purged
@@ -333,11 +343,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_navy_officers
@@ -356,11 +366,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_navy_officers
@@ -379,11 +389,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_purged_junior_navy_officers
@@ -393,7 +403,7 @@ ideas = {
 				naval_doctrine_cost_factor = 0.6
 				experience_gain_navy_factor = -0.3
 				positioning = -0.3
-				custom_modifier_tooltip = SOV_purged_junior_navy_officers_3_tt
+				custom_modifier_tooltip = SOV_purged_junior_navy_officers_3_tt #Politically Connected as available trait for new Admirals
 			}
 		}
 
@@ -403,11 +413,11 @@ ideas = {
 			picture = SOV_conspiracy_in_the_academy_airforce
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			modifier = {
@@ -421,11 +431,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
-				NOT = { tag = SOV }
+				NOT = { tag = SOV } #Go to Stalinist side
 			}
 
 			picture = SOV_ground_based_training
@@ -437,13 +447,15 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_eng = {
+
+
+		SOV_anti_capitalist_campaign_eng = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -459,13 +471,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_fra = {
+		SOV_anti_capitalist_campaign_fra = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -481,13 +493,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_ger = {
+		SOV_anti_capitalist_campaign_ger = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -503,13 +515,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_ita = {
+		SOV_anti_capitalist_campaign_ita = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -525,13 +537,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_usa = {
+		SOV_anti_capitalist_campaign_usa = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -547,13 +559,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_capitalist_campaign_jap = {
+		SOV_anti_capitalist_campaign_jap = { #Comes from Propaganda Campaign
 			name = SOV_anti_capitalist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -569,13 +581,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_eng = {
+		SOV_anti_fascist_campaign_eng = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -591,13 +603,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_fra = {
+		SOV_anti_fascist_campaign_fra = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -613,13 +625,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_ger = {
+		SOV_anti_fascist_campaign_ger = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -635,13 +647,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_ita = {
+		SOV_anti_fascist_campaign_ita = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -657,13 +669,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_usa = {
+		SOV_anti_fascist_campaign_usa = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -679,13 +691,13 @@ ideas = {
 			}
 		}
 
-		SOV_anti_fascist_campaign_jap = {
+		SOV_anti_fascist_campaign_jap = { #Comes from Propaganda Campaign
 			name = SOV_anti_fascist_campaign_generic
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -701,11 +713,11 @@ ideas = {
 			}
 		}
 
-		SOV_young_builders_of_communism = {
+		SOV_young_builders_of_communism = { #Comes from Propaganda Campaign
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -720,15 +732,15 @@ ideas = {
 			}
 		}
 
-		SOV_broken_peace_dreams_attacker = {
+		SOV_broken_peace_dreams_attacker = { #Comes from Propaganda Campaign
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV suffers from this
 			}
 
 			picture = EST_democratic_opposition
@@ -740,15 +752,15 @@ ideas = {
 			}
 		}
 
-		SOV_broken_peace_dreams_defender = {
+		SOV_broken_peace_dreams_defender = { #Comes from Propaganda Campaign
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV suffers from this
 			}
 
 			picture = EST_democratic_opposition
@@ -760,11 +772,12 @@ ideas = {
 			}
 		}
 
-		SOV_restoration_and_development_idea = {
+
+		SOV_restoration_and_development_idea = { #Comes from focus
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -780,11 +793,11 @@ ideas = {
 			}
 		}
 
-		SOV_no_time_for_peace_idea = {
+		SOV_no_time_for_peace_idea = { #Comes from focus
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -801,11 +814,11 @@ ideas = {
 			}
 		}
 
-		SOV_transformation_of_nature = {
+		SOV_transformation_of_nature = { #Comes from focus
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -827,7 +840,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -857,7 +870,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -887,7 +900,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -917,7 +930,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -945,7 +958,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -966,7 +979,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			picture = CZE_planning_bonus
@@ -981,7 +994,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1003,7 +1016,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			picture = generic_japanese_conflict
@@ -1023,7 +1036,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1046,11 +1059,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			equipment_bonus = {
@@ -1073,11 +1086,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				tag = SOV
+				tag = SOV #Main SOV
 			}
 
 			modifier = {
@@ -1095,16 +1108,16 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				tag = SOV
+				tag = SOV #Main SOV
 			}
 
 			modifier = {
-				mobilization_speed = 0.25
-				minimum_training_level = -0.05
+				mobilization_speed = 0.50
+				minimum_training_level = -0.1
 				training_time_factor = -0.1
 			}
 		}
@@ -1117,7 +1130,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -1134,7 +1147,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -1151,7 +1164,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1173,7 +1186,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1194,7 +1207,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1216,7 +1229,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1228,7 +1241,6 @@ ideas = {
 				conscription_factor = 0.15
 				non_core_manpower = 0.05
 				army_morale_factor = 0.05
-				local_resources_bread_factor = 0.10
 			}
 		}
 
@@ -1240,7 +1252,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1261,7 +1273,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1274,7 +1286,6 @@ ideas = {
 				drift_defence_factor = 0.05
 				communism_drift = 0.05
 				consumer_goods_factor = -0.05
-				local_resources_bread_factor = 0.10
 			}
 		}
 
@@ -1286,7 +1297,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1307,7 +1318,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1327,7 +1338,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1345,7 +1356,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1364,7 +1375,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1386,7 +1397,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1408,7 +1419,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1426,7 +1437,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1444,7 +1455,7 @@ ideas = {
 			picture = MEX_politicised_army
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1467,7 +1478,7 @@ ideas = {
 			picture = MEX_politicised_army
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1487,7 +1498,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -1495,13 +1506,13 @@ ideas = {
 			}
 		}
 
-		SOV_national_academy_of_sciences_fake = {
+		SOV_national_academy_of_sciences_fake = { #Don't look at me I'm a fake (never really added just used for tooltip reasons)
 			name = SOV_ussr_academy_of_sciences_dynamic_modifier
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -1509,13 +1520,13 @@ ideas = {
 			}
 		}
 
-		SOV_national_academy_of_sciences_alt_fake = {
+		SOV_national_academy_of_sciences_alt_fake = { #Don't look at me I'm a fake (never really added just used for tooltip reasons)
 			name = SOV_ussr_academy_of_sciences_dynamic_modifier_alt
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -1529,7 +1540,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1545,7 +1556,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1561,7 +1572,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1577,7 +1588,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1599,7 +1610,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1622,7 +1633,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1647,7 +1658,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1663,7 +1674,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1679,7 +1690,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1695,7 +1706,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1717,7 +1728,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1740,7 +1751,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1765,7 +1776,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			cancel = {
@@ -1773,12 +1784,19 @@ ideas = {
 			}
 
 			on_remove = {
-
+				#var:SOV_capital_for_soviet_imports = { #This is where the German capital is stored and where Soviet Imports state modifier was added
+				#	if = {
+				#		limit = {
+				#			has_dynamic_modifier = { modifier = SOV_soviet_imports }
+				#		}
+				#		remove_dynamic_modifier = { modifier = SOV_soviet_imports }
+				#	}
+				#}
 			}
 
 			modifier = {
 				consumer_goods_factor = -0.10
-				country_resource_steel = 20
+				country_resource_steel = 20 
 				country_resource_oil = 30
 				country_resource_chromium = 6
 				country_resource_rubber = 6
@@ -1793,7 +1811,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			allowed_civil_war = {
@@ -1817,7 +1835,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1839,7 +1857,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1862,7 +1880,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1877,14 +1895,14 @@ ideas = {
 			}
 		}
 
-		SOV_expanded_exploitation_of_gold_mines = {
+		SOV_expanded_exploitation_of_gold_mines = { #NS for Sinkiang, when prospecting for resources in Dzungaria and granting resource rights to SOV
 
 			picture = SPR_seize_the_gold_reserves
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -1903,7 +1921,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via decision
 			}
 
 			available = {
@@ -1931,7 +1949,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -1953,7 +1971,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -1981,7 +1999,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -1999,7 +2017,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			modifier = {
@@ -2017,7 +2035,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			targeted_modifier = {
@@ -2028,6 +2046,11 @@ ideas = {
 			}
 		}
 
+###  ##   ##  ##  ###  ## ###     ### ###  ###  ##   ##
+#   #  # #   #  #  #  #    #       #  #  # #   #  # #   {~._.~}
+##  ####  #  #     #   #   #       #  #  # ##  ####  #   ( Y )
+#   #  #   # #  #  #    #  #       #  #  # #   #  #   # ()~*~()
+#   #  # ##   ##  ### ##   #      ### ###  ### #  # ##  (_)-(_)
 		SOV_fascist_womens_movement_idea = {
 
 			picture = SOV_fascist_womens_movement
@@ -2068,6 +2091,27 @@ ideas = {
 				stability_factor = 0.1
 			}
 		}
+
+#		SOV_organize_wreckers_idea = {
+#
+#			picture = SOV_organize_wreckers
+#
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				industrial_capacity_factory = -0.2
+#				industrial_capacity_dockyard = -0.2
+#				production_speed_buildings_factor = -0.2
+#			}
+#		}
 
 		SOV_aristocratic_investments_idea = {
 
@@ -2110,7 +2154,7 @@ ideas = {
 
 		SOV_multi_religious_empire = {
 
-			picture = generic_neutrality_drift_bonus
+			picture = generic_neutrality_drift_bonus #TODO jo update
 
 			removal_cost = -1
 
@@ -2123,7 +2167,7 @@ ideas = {
 			}
 
 			modifier = {
-
+				#todo jo update
 			}
 		}
 
@@ -2371,7 +2415,7 @@ ideas = {
 			}
 		}
 
-		SOV_modernize_the_far_eastern_fleet_vanilla = {
+		SOV_modernize_the_far_eastern_fleet_vanilla = { #Non-MTG version of the NS above
 			name = SOV_modernize_the_far_eastern_fleet
 
 			picture = SOV_modernize_the_far_eastern_fleet_vanilla_ccp_sov_compatibility
@@ -2583,6 +2627,13 @@ ideas = {
 			}
 		}
 
+		### ###   ##  ### ### # # #   #
+		 #  #  # #  #  #    # # #  # #
+		 #  ###  #  #  #   #  ##    #
+		 #  #  # #  #  #  #   # #   #
+		 #  #  #  ##   #  ### # #   #
+
+		# Left Opposition Ideas
 		SOV_workers_government_idea = {
 
 			picture = generic_production_bonus
@@ -2620,8 +2671,7 @@ ideas = {
 
 			modifier = {
 				weekly_manpower = 1000
-				army_attack_factor = 0.1
-				army_defence_factor = 0.1
+				army_attack_factor = 0.15
 			}
 		}
 
@@ -3004,7 +3054,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			picture = SPR_international_brigades
@@ -3025,7 +3075,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3041,11 +3091,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 			allowed_civil_war = {
-				original_tag = SOV
-				has_government = communism
+				original_tag = SOV #Every SOV has this
+				has_government = communism # Not if exiles, right?
 			}
 
 			modifier = {
@@ -3067,11 +3117,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 			allowed_civil_war = {
-				original_tag = SOV
-				has_government = communism
+				original_tag = SOV #Every SOV has this
+				has_government = communism # Not if exiles, right?
 			}
 
 			modifier = {
@@ -3094,7 +3144,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3121,7 +3171,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3148,7 +3198,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3173,7 +3223,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3191,13 +3241,13 @@ ideas = {
 			}
 		}
 
-		SOV_politicized_military_battle_priests = {
+		SOV_politicized_military_battle_priests = { #Exiles version of Keep Commissars
 			picture = SOV_politicized_military_battle_priests_ccp_sov_compatibility
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			modifier = {
@@ -3214,17 +3264,18 @@ ideas = {
 			}
 		}
 
-		SOV_for_the_common_good_allies = {
+		SOV_for_the_common_good_allies = { #NS for Soviet Allies
 
 			picture = can_wartime_prices_and_trade_board
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			cancel = {
+				NOT = { is_in_faction_with = SOV }
 			}
 
 			targeted_modifier = {
@@ -3234,36 +3285,18 @@ ideas = {
 				cic_to_target_factor = 0.05
 			}
 			modifier = {
-				
-			}
-			equipment_bonus = {
-				amphibious_mechanized_equipment = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
-				mechanized_equipment = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
-				fighter = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
-				cas = {
-					build_cost_ic = -0.1
-					instant = yes
-				}
+				consumer_goods_factor = -0.10
 			}
 		}
 
-		SOV_for_the_common_good_subjects = {
+		SOV_for_the_common_good_subjects = { #NS for Soviet Puppets
 
 			picture = can_wartime_prices_and_trade_board
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			cancel = {
@@ -3289,12 +3322,24 @@ ideas = {
 		}
 	}
 
+
+
+##     ## #### ########  ########  ######## ##    ##    #### ########  ########    ###     ######
+##     ##  ##  ##     ## ##     ## ##       ###   ##     ##  ##     ## ##         ## ##   ##    ##
+##     ##  ##  ##     ## ##     ## ##       ####  ##     ##  ##     ## ##        ##   ##  ##
+#########  ##  ##     ## ##     ## ######   ## ## ##     ##  ##     ## ######   ##     ##  ######
+##     ##  ##  ##     ## ##     ## ##       ##  ####     ##  ##     ## ##       #########       ##
+##     ##  ##  ##     ## ##     ## ##       ##   ###     ##  ##     ## ##       ##     ## ##    ##
+##     ## #### ########  ########  ######## ##    ##    #### ########  ######## ##     ##  ######
+
+
+
 	hidden_ideas = {
 		SOV_non_communism_aversion_ns = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
@@ -3314,11 +3359,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			modifier = {
@@ -3332,11 +3377,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			equipment_bonus = {
@@ -3353,11 +3398,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			equipment_bonus = {
@@ -3378,11 +3423,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			equipment_bonus = {
@@ -3399,11 +3444,11 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			allowed_civil_war = {
-				original_tag = SOV
+				original_tag = SOV #Every SOV has this
 			}
 
 			equipment_bonus = {
@@ -3419,7 +3464,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3438,7 +3483,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3457,7 +3502,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3476,7 +3521,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3495,7 +3540,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3514,7 +3559,7 @@ ideas = {
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3528,17 +3573,17 @@ ideas = {
 			}
 		}
 
-		SOV_increased_aircraft_production_ns_bonus = {
+		SOV_increased_aircraft_production_ns_bonus = { #Used as a hidden idea to prevent overcrowding in the regular Soviet Aircraft ns tt
 			removal_cost = -1
 
 			picture = generic_neutrality_drift_bonus
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			equipment_bonus = {
-
+				#AIRCRAFT
 				small_plane_airframe = {
 					build_cost_ic = -0.05 instant = yes
 				}
@@ -3575,13 +3620,14 @@ ideas = {
 			}
 		}
 
-		SOV_purged_junior_army_officers_equipment_effects_1 = {
+
+		SOV_purged_junior_army_officers_equipment_effects_1 = { #Used as a hidden idea to prevent overcrowding in the regular Purged Junior Army Officers tooltip
 			name = SOV_purged_junior_army_officers_1
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
@@ -3592,7 +3638,7 @@ ideas = {
 			}
 
 			equipment_bonus = {
-
+				#VEHICLES
 				amphibious_mechanized_equipment = {
 					reliability = -0.1 instant = yes
 				}
@@ -3629,13 +3675,13 @@ ideas = {
 			}
 		}
 
-		SOV_purged_junior_army_officers_equipment_effects_2 = {
+		SOV_purged_junior_army_officers_equipment_effects_2 = { #Used as a hidden idea to prevent overcrowding in the regular Purged Junior Army Officers tooltip
 			name = SOV_purged_junior_army_officers_1
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
@@ -3646,7 +3692,7 @@ ideas = {
 			}
 
 			equipment_bonus = {
-
+				#VEHICLES
 				amphibious_mechanized_equipment = {
 					reliability = -0.2 instant = yes
 				}
@@ -3683,13 +3729,13 @@ ideas = {
 			}
 		}
 
-		SOV_purged_junior_army_officers_equipment_effects_3 = {
+		SOV_purged_junior_army_officers_equipment_effects_3 = { #Used as a hidden idea to prevent overcrowding in the regular Purged Junior Army Officers tooltip
 			name = SOV_purged_junior_army_officers_1
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via purges
 			}
 
 			allowed_civil_war = {
@@ -3700,7 +3746,7 @@ ideas = {
 			}
 
 			equipment_bonus = {
-
+				#VEHICLES
 				amphibious_mechanized_equipment = {
 					reliability = -0.3 instant = yes
 				}
@@ -3738,14 +3784,26 @@ ideas = {
 		}
 	}
 
+
+
+
+##     ##    ###    ##    ## #### ##       ##          ###
+##     ##   ## ##   ###   ##  ##  ##       ##         ## ##
+##     ##  ##   ##  ####  ##  ##  ##       ##        ##   ##
+##     ## ##     ## ## ## ##  ##  ##       ##       ##     ##
+ ##   ##  ######### ##  ####  ##  ##       ##       #########
+  ## ##   ##     ## ##   ###  ##  ##       ##       ##     ##
+   ###    ##     ## ##    ## #### ######## ######## ##     ##
+
+
 	country = {
 
-		comintern_influence = {
+		comintern_influence = { #Apparently not used
 
 			removal_cost = -1
 
 			allowed = {
-				always = no
+				always = no # Added via focus
 			}
 
 			allowed_civil_war = {
@@ -3764,7 +3822,7 @@ ideas = {
 			picture = generic_research_bonus
 
 			allowed = {
-				always = no
+				always = no # Added via event
 			}
 
 			research_bonus = {
@@ -3772,11 +3830,571 @@ ideas = {
 			}
 		}
 
+#		militarized_schools = {
+#
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				NOT = {
+#					has_government = democratic
+#				}
+#			}
+#
+#			picture = generic_manpower_bonus
+#
+#			modifier = {
+#				conscription = 0.005
+#			}
+#		}
+#
+#		workers_culture = {
+#
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			picture = generic_production_bonus
+#
+#			modifier = {
+#				production_speed_buildings_factor = 0.10
+#			}
+#		}
+#
+#		partisan_suppression_focus = {
+#
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				NOT = {
+#					has_government = democratic
+#				}
+#			}
+#
+#			picture = generic_intel_bonus
+#
+#			modifier = {
+#				resistance_damage_to_garrison = -0.25
+#			}
+#		}
+#
+#
+#		nkvd = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				subversive_activites_upkeep = -0.5
+#				operative_slot = 1
+#			}
+#		}
+#
+#		nkvd_2 = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				subversive_activites_upkeep = -0.5
+#				operative_slot = 1
+#				land_reinforce_rate = 0.05
+#			}
+#		}
+#
+#		progress_cult_focus = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				always = yes
+#			}
+#
+#			picture = generic_research_bonus
+#
+#			modifier = {
+#				research_speed_factor = 0.10
+#			}
+#		}
+#
+#		socialist_science_focus = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			picture = generic_manpower_bonus
+#
+#			modifier = {
+#				conscription = 0.03
+#			}
+#		}
+#
+#		peoples_commissariat_focus = {
+#			allowed = {
+#				always = no
+#			}
+#
+#			removal_cost = -1
+#
+#			picture = generic_production_bonus
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				conversion_cost_civ_to_mil_factor= -0.2
+#			}
+#		}
+#
+#		trotskyite_plot = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				stability_factor = -0.2
+#			}
+#		}
+#
+#
+#		officers_purged = {
+#			removal_cost = -1
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.5
+#				send_volunteer_factor = -0.8
+#				industrial_capacity_factory = -0.2
+#				training_time_factor = 0.5
+#				land_doctrine_cost_factor = 0.1
+#				naval_doctrine_cost_factor = 0.1
+#				air_doctrine_cost_factor = 0.1
+#			}
+#		}
+#
+#		officers_purged_2 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.45
+#				send_volunteer_factor = -0.74
+#				industrial_capacity_factory = -0.18
+#				training_time_factor = 0.45
+#				land_doctrine_cost_factor = 0.09
+#				naval_doctrine_cost_factor = 0.09
+#				air_doctrine_cost_factor = 0.09
+#			}
+#		}
+#		officers_purged_3 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.4
+#				send_volunteer_factor = -0.68
+#				industrial_capacity_factory = -0.16
+#				training_time_factor = 0.4
+#				land_doctrine_cost_factor = 0.08
+#				naval_doctrine_cost_factor = 0.08
+#				air_doctrine_cost_factor = 0.08
+#			}
+#		}
+#		officers_purged_4 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.35
+#				send_volunteer_factor = -0.62
+#				industrial_capacity_factory = -0.14
+#				training_time_factor = 0.35
+#				land_doctrine_cost_factor = 0.07
+#				naval_doctrine_cost_factor = 0.07
+#				air_doctrine_cost_factor = 0.07
+#			}
+#		}
+#		officers_purged_5 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.30
+#				send_volunteer_factor = -0.56
+#				industrial_capacity_factory = -0.12
+#				training_time_factor = 0.3
+#				land_doctrine_cost_factor = 0.06
+#				naval_doctrine_cost_factor = 0.06
+#				air_doctrine_cost_factor = 0.06
+#			}
+#		}
+#		officers_purged_6 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.25
+#				send_volunteer_factor = -0.5
+#				industrial_capacity_factory = -0.10
+#				training_time_factor = 0.25
+#				land_doctrine_cost_factor = 0.05
+#				naval_doctrine_cost_factor = 0.05
+#				air_doctrine_cost_factor = 0.05
+#			}
+#		}
+#		officers_purged_7 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.20
+#				send_volunteer_factor = -0.44
+#				industrial_capacity_factory = -0.08
+#				training_time_factor = 0.2
+#				land_doctrine_cost_factor = 0.04
+#				naval_doctrine_cost_factor = 0.04
+#				air_doctrine_cost_factor = 0.04
+#			}
+#		}
+#		officers_purged_8 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.15
+#				send_volunteer_factor = -0.38
+#				industrial_capacity_factory = -0.06
+#				training_time_factor = 0.15
+#				land_doctrine_cost_factor = 0.03
+#				naval_doctrine_cost_factor = 0.03
+#				air_doctrine_cost_factor = 0.03
+#			}
+#		}
+#		officers_purged_9 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.10
+#				send_volunteer_factor = -0.32
+#				industrial_capacity_factory = -0.04
+#				training_time_factor = 0.1
+#				land_doctrine_cost_factor = 0.02
+#				naval_doctrine_cost_factor = 0.02
+#				air_doctrine_cost_factor = 0.02
+#			}
+#		}
+#		officers_purged_10 = {
+#			removal_cost = -1
+#
+#			picture = officers_purged
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = -0.05
+#				send_volunteer_factor = -0.26
+#				industrial_capacity_factory = -0.02
+#				training_time_factor = 0.05
+#				land_doctrine_cost_factor = 0.01
+#				naval_doctrine_cost_factor = 0.01
+#				air_doctrine_cost_factor = 0.01
+#			}
+#		}
+#
+#		SOV_great_patriotic_war = {
+#			removal_cost = -1
+#
+#			picture = generic_intel_bonus
+#
+#			allowed = {
+#				always = no # Added via event
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = 0.45
+#				war_support_factor = 0.2
+#				land_doctrine_cost_factor = -0.05
+#				naval_doctrine_cost_factor = -0.05
+#				air_doctrine_cost_factor = -0.05
+#			}
+#		}
+#
+#		SOV_great_patriotic_war_2 = {
+#			removal_cost = -1
+#
+#			picture = generic_intel_bonus
+#
+#			allowed = {
+#				always = no # Added via event
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			research_bonus = {
+#
+#			}
+#
+#			modifier = {
+#				army_org_factor = 0.35
+#				war_support_factor = 0.15
+#				land_doctrine_cost_factor = -0.04
+#				naval_doctrine_cost_factor = -0.04
+#				air_doctrine_cost_factor = -0.04
+#			}
+#		}
+#
+#		SOV_great_patriotic_war_3 = {
+#			removal_cost = -1
+#
+#			picture = generic_intel_bonus
+#
+#			allowed = {
+#				always = no # Added via event
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = 0.25
+#				war_support_factor = 0.1
+#				land_doctrine_cost_factor = -0.03
+#				naval_doctrine_cost_factor = -0.03
+#				air_doctrine_cost_factor = -0.03
+#			}
+#		}
+#
+#		SOV_great_patriotic_war_4 = {
+#			removal_cost = -1
+#
+#			picture = generic_intel_bonus
+#
+#			allowed = {
+#				always = no # Added via event
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = 0.15
+#				war_support_factor = 0.05
+#				land_doctrine_cost_factor = -0.02
+#				naval_doctrine_cost_factor = -0.02
+#				air_doctrine_cost_factor = -0.02
+#			}
+#		}
+#
+#		SOV_great_patriotic_war_5 = {
+#			removal_cost = -1
+#
+#			picture = generic_intel_bonus
+#
+#			allowed = {
+#				always = no # Added via event
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				army_org_factor = 0.05
+#				land_doctrine_cost_factor = -0.01
+#				naval_doctrine_cost_factor = -0.01
+#				air_doctrine_cost_factor = -0.01
+#			}
+#		}
+#
+#
+#		SOV_collectivist_propaganda = {
+#			removal_cost = -1
+#
+#			picture = generic_communism_drift_bonus
+#
+#			allowed = {
+#				always = no # Added via focus
+#			}
+#
+#			allowed_civil_war = {
+#				has_government = communism
+#			}
+#
+#			modifier = {
+#				stability_factor = 0.2
+#			}
+#
+#		}
 	}
+
+
+########  ########  ######  ####  ######   ##    ## ######## ########   ######
+##     ## ##       ##    ##  ##  ##    ##  ###   ## ##       ##     ## ##    ##
+##     ## ##       ##        ##  ##        ####  ## ##       ##     ## ##
+##     ## ######    ######   ##  ##   #### ## ## ## ######   ########   ######
+##     ## ##             ##  ##  ##    ##  ##  #### ##       ##   ##         ##
+##     ## ##       ##    ##  ##  ##    ##  ##   ### ##       ##    ##  ##    ##
+########  ########  ######  ####  ######   ##    ## ######## ##     ##  ######
+
+
+########    ###    ##    ## ##    ##  ######
+   ##      ## ##   ###   ## ##   ##  ##    ##
+   ##     ##   ##  ####  ## ##  ##   ##
+   ##    ##     ## ## ## ## #####     ######
+   ##    ######### ##  #### ##  ##         ##
+   ##    ##     ## ##   ### ##   ##  ##    ##
+   ##    ##     ## ##    ## ##    ##  ######
+
 
 	tank_manufacturer = {
 
 		designer = yes
+
+		### NSB ###
+
+
+ #    #   ####   #####    ####   ######   ####   #    #
+ ##  ##  #    #  #    #  #    #      #   #    #  #    #
+ # ## #  #    #  #    #  #    #     #    #    #  #    #
+ #    #  #    #  #####   #    #    #     #    #  #    #
+ #    #  #    #  #   #   #    #   #      #    #   #  #
+ #    #   ####   #    #   ####   ######   ####     ##
+
 
 		SOV_morozov_design_bureau = {
 			name = morozov_design_bureau
@@ -3807,14 +4425,14 @@ ideas = {
 						has_dlc = "No Compromise, No Surrender"
 						FROM = { original_tag = CHI }
 					}
-					FROM = {
-						has_completed_focus = CHI_secure_the_soviet_border
+					FROM = { 
+						has_completed_focus = CHI_secure_the_soviet_border 
 						NOT = {
 							has_country_flag = SOV_accepted_Astrov
 							has_country_flag = SOV_accepted_OKMO
 						}
 					}
-				}
+				}	
 			}
 
 			available = {
@@ -3833,7 +4451,7 @@ ideas = {
 				}
 				IF = {
 					limit = {
-						has_dlc = "No Compromise, No Surrender"
+						has_dlc = "No Compromise, No Surrender" 
 						original_tag = CHI
 					}
 					has_country_flag = SOV_accepted_Morozov
@@ -4069,6 +4687,15 @@ ideas = {
 			}
 		}
 
+
+   ##     ####   #####  #####    ####   #    #
+  #  #   #         #    #    #  #    #  #    #
+ #    #   ####     #    #    #  #    #  #    #
+ ######       #    #    #####   #    #  #    #
+ #    #  #    #    #    #   #   #    #   #  #
+ #    #   ####     #    #    #   ####     ##
+
+
 		SOV_astrov_design_bureau = {
 			name = astrov_design_bureau
 
@@ -4095,8 +4722,8 @@ ideas = {
 						has_dlc = "No Compromise, No Surrender"
 						FROM = { original_tag = CHI }
 					}
-					FROM = {
-						has_completed_focus = CHI_secure_the_soviet_border
+					FROM = { 
+						has_completed_focus = CHI_secure_the_soviet_border 
 						NOT = {
 							has_country_flag = SOV_accepted_Morozov
 							has_country_flag = SOV_accepted_OKMO
@@ -4107,7 +4734,7 @@ ideas = {
 			available = {
 				IF = {
 					limit = {
-						has_dlc = "No Compromise, No Surrender"
+						has_dlc = "No Compromise, No Surrender" 
 						original_tag = CHI
 					}
 					has_country_flag = SOV_accepted_Astrov
@@ -4342,6 +4969,15 @@ ideas = {
 			}
 		}
 
+
+  ####   #    #  #    #   ####
+ #    #  #   #   ##  ##  #    #
+ #    #  ####    # ## #  #    #
+ #    #  #  #    #    #  #    #
+ #    #  #   #   #    #  #    #
+  ####   #    #  #    #   ####
+
+
 		SOV_okmo = {
 			name = okmo
 
@@ -4368,8 +5004,8 @@ ideas = {
 						has_dlc = "No Compromise, No Surrender"
 						FROM = { original_tag = CHI }
 					}
-					FROM = {
-						has_completed_focus = CHI_secure_the_soviet_border
+					FROM = { 
+						has_completed_focus = CHI_secure_the_soviet_border 
 						NOT = {
 							has_country_flag = SOV_accepted_Morozov
 							has_country_flag = SOV_accepted_Astrov
@@ -4381,7 +5017,7 @@ ideas = {
 			available = {
 				IF = {
 					limit = {
-						has_dlc = "No Compromise, No Surrender"
+						has_dlc = "No Compromise, No Surrender" 
 						original_tag = CHI
 					}
 					has_country_flag = SOV_accepted_OKMO
@@ -4615,6 +5251,15 @@ ideas = {
 				}
 			}
 		}
+
+
+ #    #  #   #  #####  #   ####   #    #   ####   #    #  #
+ ##  ##   # #     #    #  #       #    #  #    #  #    #  #
+ # ## #    #      #    #   ####   ######  #       ######  #
+ #    #    #      #    #       #  #    #  #       #    #  #
+ #    #    #      #    #  #    #  #    #  #    #  #    #  #
+ #    #    #      #    #   ####   #    #   ####   #    #  #
+
 
 		SOV_mytishchy_machine_building_plant = {
 
@@ -4902,6 +5547,16 @@ ideas = {
 			}
 		}
 
+
+
+ #    #  #  #####    ####   #    #
+ #   #   #  #    #  #    #  #    #
+ ####    #  #    #  #    #  #    #
+ #  #    #  #####   #    #  #    #
+ #   #   #  #   #   #    #   #  #
+ #    #  #  #    #   ####     ##
+
+
 		SOV_kirov = {
 
 			picture = SOV_kirov
@@ -5150,6 +5805,18 @@ ideas = {
 	naval_manufacturer = {
 
 		designer = yes
+
+		### NSB ###
+
+
+ #     #
+ ##    #  ######  #    #   ####   #    #   ####   #   #  ######
+ # #   #  #       #    #  #       #   #   #    #   # #   #
+ #  #  #  #####   #    #   ####   ####    #    #    #    #####
+ #   # #  #       #    #       #  #  #    #    #    #    #
+ #    ##  #        #  #   #    #  #   #   #    #    #    #
+ #     #  ######    ##     ####   #    #   ####     #    ######
+
 
 		SOV_nevskoye_design_bureau = {
 			name = nevskoye_design_bureau
@@ -5583,6 +6250,16 @@ ideas = {
 			}
 		}
 
+
+ ######
+ #     #  #    #  #####   #  #    #
+ #     #  #    #  #    #  #  ##   #
+ ######   #    #  #####   #  # #  #
+ #   #    #    #  #    #  #  #  # #
+ #    #   #    #  #    #  #  #   ##
+ #     #   ####   #####   #  #    #
+
+
 		SOV_rubin_design_bureau = {
 
 			picture = SOV_rubin_design_bureau
@@ -6002,6 +6679,16 @@ ideas = {
 			}
 		}
 
+
+ ######                                        #####                        #####
+ #     #  #         ##     ####   #    #      #     #  ######    ##        #     #  #    #  #  #####   #   #    ##    #####   #####
+ #     #  #        #  #   #    #  #   #       #        #        #  #       #        #    #  #  #    #   # #    #  #   #    #  #    #
+ ######   #       #    #  #       ####         #####   #####   #    #       #####   ######  #  #    #    #    #    #  #    #  #    #
+ #     #  #       ######  #       #  #              #  #       ######            #  #    #  #  #####     #    ######  #####   #    #
+ #     #  #       #    #  #    #  #   #       #     #  #       #    #      #     #  #    #  #  #         #    #    #  #   #   #    #
+ ######   ######  #    #   ####   #    #       #####   ######  #    #       #####   #    #  #  #         #    #    #  #    #  #####
+
+
 		SOV_black_sea_shipyard = {
 
 			picture = SOV_black_sea_shipyard
@@ -6417,6 +7104,16 @@ ideas = {
 				}
 			}
 		}
+
+
+  #####
+ #     #  ######  #    #    ##     ####   #####   ####   #####    ####   #
+ #        #       #    #   #  #   #         #    #    #  #    #  #    #  #
+  #####   #####   #    #  #    #   ####     #    #    #  #    #  #    #  #
+       #  #       #    #  ######       #    #    #    #  #####   #    #  #
+ #     #  #        #  #   #    #  #    #    #    #    #  #       #    #  #
+  #####   ######    ##    #    #   ####     #     ####   #        ####   ######
+
 
 		SOV_sevastopol_marine_plant = {
 
@@ -6884,6 +7581,17 @@ ideas = {
 
 		designer = yes
 
+
+
+ #     #  ###   #####
+ ##   ##   #   #     #
+ # # # #   #   #
+ #  #  #   #   #  ####
+ #     #   #   #     #
+ #     #   #   #     #
+ #     #  ###   #####
+
+
 		SOV_mig_design_bureau = {
 			name = mig_design_bureau
 
@@ -7167,6 +7875,16 @@ ideas = {
 				}
 			}
 		}
+
+
+ ###
+  #   #       #   #   ####   #    #   ####   #    #  #  #    #
+  #   #        # #   #       #    #  #       #    #  #  ##   #
+  #   #         #     ####   #    #   ####   ######  #  # #  #
+  #   #         #         #  #    #       #  #    #  #  #  # #
+  #   #         #    #    #  #    #  #    #  #    #  #  #   ##
+ ###  ######    #     ####    ####    ####   #    #  #  #    #
+
 
 		SOV_ilyushin_design_bureau = {
 			name = ilyushin_design_bureau
@@ -7452,6 +8170,17 @@ ideas = {
 			}
 		}
 
+
+
+ #######
+    #     #    #   ####   #####   #       ######  #    #
+    #     #    #  #    #  #    #  #       #       #    #
+    #     #    #  #    #  #    #  #       #####   #    #
+    #     #    #  #    #  #####   #       #       #    #
+    #     #    #  #    #  #       #       #        #  #
+    #      ####    ####   #       ######  ######    ##
+
+
 		SOV_tupolev_design_bureau = {
 			name = tupolev_design_bureau
 
@@ -7735,6 +8464,16 @@ ideas = {
 				}
 			}
 		}
+
+
+ #     #
+  #   #     ##    #    #   ####   #    #  #       ######  #    #
+   # #     #  #   #   #   #    #  #    #  #       #       #    #
+    #     #    #  ####    #    #  #    #  #       #####   #    #
+    #     ######  #  #    #    #  #    #  #       #       #    #
+    #     #    #  #   #   #    #   #  #   #       #        #  #
+    #     #    #  #    #   ####     ##    ######  ######    ##
+
 
 		SOV_yakovlev_design_bureau = {
 			name = yakovlev_design_bureau
@@ -8021,9 +8760,20 @@ ideas = {
 		}
 	}
 
+
 	materiel_manufacturer = {
 
 		designer = yes
+
+		### NSB ###
+
+  #####
+ #     #  #####     ##    #####   #  #    #
+ #        #    #   #  #   #    #  #  ##   #
+ #  ####  #    #  #    #  #####   #  # #  #
+ #     #  #####   ######  #    #  #  #  # #
+ #     #  #   #   #    #  #    #  #  #   ##
+  #####   #    #  #    #  #####   #  #    #
 
 		SOV_grabin_design_bureau = {
 			name = grabin_design_bureau
@@ -8273,6 +9023,16 @@ ideas = {
 			}
 		}
 
+
+
+ #######
+    #     #    #  #         ##
+    #     #    #  #        #  #
+    #     #    #  #       #    #
+    #     #    #  #       ######
+    #     #    #  #       #    #
+    #      ####   ######  #    #
+
 		SOV_tula_arms_plant = {
 			name = tula_arms_plant
 
@@ -8521,6 +9281,15 @@ ideas = {
 			}
 		}
 
+
+  #####      #     #######
+ #     #    # #         #
+ #         #   #       #
+ #  ####  #     #     #
+ #     #  #######    #
+ #     #  #     #   #
+  #####   #     #  #######
+
 		SOV_gaz = {
 			name = gaz
 
@@ -8676,6 +9445,7 @@ ideas = {
 			}
 		}
 
+
 		SOV_gaz_1_3 = {
 			name = gaz
 
@@ -8792,6 +9562,7 @@ ideas = {
 			visible = {
 			}
 
+			
 			ai_will_do = {
 				factor = 0
 			}
@@ -8818,6 +9589,15 @@ ideas = {
 
 	industrial_concern = {
 
+  #####                                                                         #######
+ #     #  #####    ##    #       #  #    #   ####   #####     ##    #####          #     #####     ##    #    #  #####   ####   #####
+ #          #     #  #   #       #  ##   #  #    #  #    #   #  #   #    #         #     #    #   #  #   #   #     #    #    #  #    #
+  #####     #    #    #  #       #  # #  #  #       #    #  #    #  #    #         #     #    #  #    #  ####      #    #    #  #    #
+       #    #    ######  #       #  #  # #  #  ###  #####   ######  #    #         #     #####   ######  #  #      #    #    #  #####
+ #     #    #    #    #  #       #  #   ##  #    #  #   #   #    #  #    #         #     #   #   #    #  #   #     #    #    #  #   #
+  #####     #    #    #  ######  #  #    #   ####   #    #  #    #  #####          #     #    #  #    #  #    #    #     ####   #    #
+
+
 		stalingrad_tractor_factory = {
 
 			allowed = {
@@ -8839,7 +9619,7 @@ ideas = {
 			}
 		}
 
-		stalingrad_tractor_factory_improved = {
+		stalingrad_tractor_factory_improved = { #NSB
 			name = stalingrad_tractor_factory
 
 			picture = stalingrad_tractor_factory
@@ -8861,7 +9641,7 @@ ideas = {
 			modifier = {
 				consumer_goods_factor = -0.05
 			}
-
+			
 			ai_will_do = {
 				base = 2
 				modifier = {
@@ -8870,6 +9650,16 @@ ideas = {
 				}
 			}
 		}
+
+
+ #                                                                       ######
+ #        ######  #    #  #  #    #   ####   #####     ##    #####       #     #   ####   #       #   #  #####  ######   ####   #    #  #    #  #   ####     ##    #
+ #        #       ##   #  #  ##   #  #    #  #    #   #  #   #    #      #     #  #    #  #        # #     #    #       #    #  #    #  ##   #  #  #    #   #  #   #
+ #        #####   # #  #  #  # #  #  #       #    #  #    #  #    #      ######   #    #  #         #      #    #####   #       ######  # #  #  #  #       #    #  #
+ #        #       #  # #  #  #  # #  #  ###  #####   ######  #    #      #        #    #  #         #      #    #       #       #    #  #  # #  #  #       ######  #
+ #        #       #   ##  #  #   ##  #    #  #   #   #    #  #    #      #        #    #  #         #      #    #       #    #  #    #  #   ##  #  #    #  #    #  #
+ #######  ######  #    #  #  #    #   ####   #    #  #    #  #####       #         ####   ######    #      #    ######   ####   #    #  #    #  #   ####   #    #  ######
+
 
 		leningrad_polytechnical_institute = {
 
@@ -8916,7 +9706,17 @@ ideas = {
 			}
 		}
 
-		SOV_soviet_railways = {
+
+  #####                                         ######
+ #     #   ####   #    #  #  ######  #####      #     #    ##    #  #       #    #    ##    #   #   ####
+ #        #    #  #    #  #  #         #        #     #   #  #   #  #       #    #   #  #    # #   #
+  #####   #    #  #    #  #  #####     #        ######   #    #  #  #       #    #  #    #    #     ####
+       #  #    #  #    #  #  #         #        #   #    ######  #  #       # ## #  ######    #         #
+ #     #  #    #   #  #   #  #         #        #    #   #    #  #  #       ##  ##  #    #    #    #    #
+  #####    ####     ##    #  ######    #        #     #  #    #  #  ######  #    #  #    #    #     ####
+
+
+		SOV_soviet_railways = { #NSB
 
 			picture = SOV_soviet_railways
 
@@ -8946,7 +9746,7 @@ ideas = {
 			}
 		}
 
-		SOV_soviet_railways_improved = {
+		SOV_soviet_railways_improved = { #NSB
 			name = SOV_soviet_railways
 
 			picture = SOV_soviet_railways
@@ -8976,6 +9776,16 @@ ideas = {
 				mobilization_speed = 0.02
 			}
 		}
+
+
+  #####
+ #     #   ####    ####   #####   #####    ####   #   #  ######  #    #  #####   ####   #####  #####    ####   #   #
+ #        #    #  #       #    #  #    #  #    #   # #   #       #   #     #    #         #    #    #  #    #   # #
+ #  ####  #    #   ####   #    #  #    #  #    #    #    #####   ####      #     ####     #    #    #  #    #    #
+ #     #  #    #       #  #####   #####   #    #    #    #       #  #      #         #    #    #####   #    #    #
+ #     #  #    #  #    #  #       #   #   #    #    #    #       #   #     #    #    #    #    #   #   #    #    #
+  #####    ####    ####   #       #    #   ####     #    ######  #    #    #     ####     #    #    #   ####     #
+
 
 		SOV_gosproyektstroy_1 = {
 
@@ -9016,7 +9826,7 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 } #USA
 				NOT = { has_country_flag = SOV_gosproyektstroy_level_3_flag }
 			}
 
@@ -9046,8 +9856,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 } #USA
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 } #CIV
 			}
 
 			cost = 100
@@ -9076,8 +9886,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 } #USA
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 } #MIL
 			}
 
 			cost = 100
@@ -9106,8 +9916,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 1 } #USA
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 } #DOCK
 			}
 
 			cost = 100
@@ -9135,7 +9945,7 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 } #ENG
 				NOT = { has_country_flag = SOV_gosproyektstroy_level_3_flag }
 			}
 
@@ -9166,8 +9976,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 } #ENG
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 } #CIV
 			}
 
 			cost = 100
@@ -9197,8 +10007,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 } #ENG
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 } #MIL
 			}
 
 			cost = 100
@@ -9228,8 +10038,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 2 } #ENG
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 } #DOCK
 			}
 
 			cost = 100
@@ -9258,7 +10068,7 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 } #GER
 				NOT = { has_country_flag = SOV_gosproyektstroy_level_3_flag }
 			}
 
@@ -9288,8 +10098,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 } #GER
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 } #CIV
 			}
 
 			cost = 100
@@ -9318,8 +10128,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 } #GER
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 } #MIL
 			}
 
 			cost = 100
@@ -9348,8 +10158,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 3 } #GER
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 } #DOCK
 			}
 
 			cost = 100
@@ -9377,7 +10187,7 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 } #JAP
 				NOT = { has_country_flag = SOV_gosproyektstroy_level_3_flag }
 			}
 
@@ -9407,8 +10217,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 } #JAP
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 1 } #CIV
 			}
 
 			cost = 100
@@ -9437,8 +10247,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 } #JAP
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 2 } #MIL
 			}
 
 			cost = 100
@@ -9467,8 +10277,8 @@ ideas = {
 			}
 
 			visible = {
-				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 }
-				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 }
+				has_country_flag = { flag = SOV_gosproyektstroy_level_2_flag value = 4 } #JAP
+				has_country_flag = { flag = SOV_gosproyektstroy_level_3_flag value = 3 } #DOCK
 			}
 
 			cost = 100
@@ -9485,5 +10295,4 @@ ideas = {
 			}
 		}
 
-}
 }
