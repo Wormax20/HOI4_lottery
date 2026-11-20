@@ -30,7 +30,7 @@ def negate(nodes):
     return [('NOT', '=', [('AND', '=', nodes)])]
 
 
-def routes(nodes, conditions=()):
+def routes(nodes, conditions=(), *, for_events=False):
     previous = []
     for key, _, val in nodes:
         if key in ('if', 'else_if', 'else'):
@@ -38,11 +38,13 @@ def routes(nodes, conditions=()):
                 previous = []
             condition = fields(val).get('limit', [])
             exclusions = [n for prior in previous for n in negate(prior)]
-            yield from routes([n for n in val if n[0] != 'limit'], list(conditions) + exclusions + condition)
+            yield from routes([n for n in val if n[0] != 'limit'], list(conditions) + exclusions + condition, for_events=for_events)
             previous.append(condition)
         elif key == 'hidden_effect':
-            yield from routes(val, conditions)
-        elif key.endswith('_scripted_effects'):
+            yield from routes(val, conditions, for_events=for_events)
+        elif for_events and key == 'country_event':
+            yield val, list(conditions)
+        elif not for_events and key.endswith('_scripted_effects'):
             yield key, list(conditions)
 
 
@@ -146,6 +148,8 @@ def build():
             previews[event] = f'hb_reward_{len(previews) + 1}'
         assert events[event]['options'] and all(events[event]['options']), event
         body = descriptions.event(events[event])
+        if event == 'KoKi_YJ.109':
+            body += '\\n' + loc['YJ_9_ideas_tt']
         for followup in FOLLOWUP_PREVIEWS.get(event, ()):
             assert followup in events and followup in events[event]['source'], (event, followup)
             body += '\\n\\n§Y后续事件：' + label(events[followup]['title']) + '§!\\n'
@@ -248,7 +252,14 @@ def build():
                 for weight, _, nodes in fields(data)['random_list']:
                     if weight == 'seed':
                         continue
-                    lines += ['', reward_entry(pool, weight, nodes, route_condition)]
+                    if any(key == 'if' for key, _, _ in nodes):
+                        modifiers = [node for node in nodes if node[0] == 'modifier']
+                        for event, branch in routes(nodes, for_events=True):
+                            reward = modifiers + [('country_event', '=', event)]
+                            lines += ['', '觸發條件：' + condition_text(branch),
+                                      reward_entry(pool, weight, reward, route_condition + branch)]
+                    else:
+                        lines += ['', reward_entry(pool, weight, nodes, route_condition)]
             else:
                 assert pool == 'CHI_YJ_1_scripted_effects'
                 for key, _, nodes in data:
@@ -274,7 +285,12 @@ def build():
         block(pp_source, 'KoKi_YJ_decisions_pp'), re.S))
     pp_random = re.search(r'set_variable_to_random = \{ var = YJ_rng min = (\d+) max = (\d+) \}', pp_source)
     pp_min, pp_max = map(int, pp_random.groups())
-    pp_lines = ['§YPP抽獎／基础概率与效果§!']
+    pp_period = fields(fields(decisions)['KoKi_YJ_decisions_pp'])['days_mission_timeout']
+    pp_lines = ['§YPP抽獎§!',
+                f'啟動連續抽獎後，每{pp_period}天開獎一次。',
+                '普通獎池每週隨機更新。',
+                '下列百分比為普通獎池各獎項的基礎機率。已開出的獎品會保留到領取。',
+                '「賭徒的代價」扣除2座民用工廠和2座軍用工廠。「工廠外流？」各扣5座；若還有其他玩家，其中一國會收到工廠。兩類工廠分開扣，先從控制地區扣除，不足的部分從地圖外扣。']
     for rid in pp_ids:
         event = events[f'KoKi_YJ_pp.{rid}']
         title = re.sub(r'^奖品\s*[:：]\s*', '', label(event['title']))
@@ -285,10 +301,15 @@ def build():
     put('DGL_HB_PP_BODY', '\\n'.join(pp_lines))
 
     generals = inventory()
+    lottery = fields(parse(ROOT / 'common/scripted_effects/DGL_jl_lottery_effects.txt'))
+    start = fields(lottery['DGL_jl_lottery_start_effect'])['if']
+    limit = fields(start)['limit']
+    draw_cap, = [int(value) for key, _, body in limit if key == 'check_variable'
+                 for variable, op, value in body if variable == 'KoKi_YJ_decisions_JL' and op == '<']
     counts = Counter(row['rarity'] for row in generals)
-    jl_lines = ['§Y將領抽獎／全部69位§!',
-                '每抽25指揮點數；每國上限50抽。同一國家抽中後從自己的獎池移除，不會重複抽到。',
-                '已抽：[?KoKi_YJ_decisions_JL|0]／50。§G绿色：已抽到§!；白色：未抽到。',
+    jl_lines = [f'§Y將領抽獎／全部{len(generals)}位§!',
+                f'每抽25指揮點數；每國上限{draw_cap}抽。同一國家抽中後從自己的獎池移除，不會重複抽到。',
+                f'已抽：[?KoKi_YJ_decisions_JL|0]／{draw_cap}。§G绿色：已抽到§!；白色：未抽到。',
                 '3星：初始非顧問且不能立即點滿指定三特質。4星：三軍部長／總司令，或可立即點滿指定三特質。5星：政治顧問／理論家。']
     slots = dict(political_advisor='政治顧問', theorist='理論家', army_chief='陸軍部長', navy_chief='海軍部長', air_chief='空軍部長', high_command='總司令')
     for rarity, heading in [('blue', '§B3星／藍光'), ('purple', '§O4星／紫光'), ('gold', '§Y5星／金光')]:
@@ -315,7 +336,9 @@ def build():
     resource_min, resource_max = map(int, resource_random.groups())
     amount = re.search(r'var = DGL_resource_draw_amount min = (\d+) max = (\d+)', resource_source)
     quantity = '～'.join(amount.groups())
-    resource_lines = ['§Y資源抽獎／基础概率与效果§!']
+    resource_lines = ['§Y資源抽獎§!',
+                      '資源獎池每天隨機更新。下列百分比是每日隨機更新時抽中各獎項的機率。',
+                      '領獎事件會先選定一個本國擁有並控制、且有鐵路連到首都的核心地區。沒有合適地區時，資源加在首都。']
     claims = re.split(r'limit = \{ ROOT = \{ check_variable = \{ DGL_resource_reward_id = (\d+) \} \} \}',
                       block(resource_source, 'DGL_resource_lottery_claim_effect'))
     resource_rewards = {}
