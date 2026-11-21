@@ -132,7 +132,7 @@ news_event = {
 		USA = { has_war_with = JAP }
 		has_global_flag = {
 			flag = YJ_USA_Asia_defence
-			days > 60
+			days > 30
 		}
 		NOT = { has_global_flag = KoKi_YJ_NEW_11_flag }
 	}
@@ -207,7 +207,7 @@ news_event = {
 			}
 			add_timed_idea = {
 				idea = YJ_JAP_The_Pacific_war
-				days = 120
+				days = 180
 			}
 		}
 		

@@ -1109,26 +1109,14 @@ PRC_YJ_1_scripted_effects = {
 ROM_YJ_scripted_effects = {
 	random_list = {
 		
-		20 = {
+		25 = {
 			modifier = {
 				has_idea = YJ_ROM_1_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ_ROM_event.101
 		}
-		20 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_ROM_2_ideas
-					NOT = {
-						has_idea = YJ_ROM_1_ideas
-					}
-				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_ROM_event.102
-		}
-		20 = {
+		25 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ROM_3_ideas
@@ -1140,7 +1128,7 @@ ROM_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ROM_event.103
 		}
-		20 = {
+		25 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ROM_4_ideas
@@ -1152,7 +1140,7 @@ ROM_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_ROM_event.104
 		}
-		20 = {
+		25 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_ROM_5_ideas

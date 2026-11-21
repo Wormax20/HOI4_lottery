@@ -493,6 +493,7 @@ GER_man_organization = {
 		OR = {
 			original_tag = GER
 			original_tag = ITA
+			original_tag = ROM
 			AND = {
 				original_tag = GRE
 				has_dlc = "Battle for the Bosporus"
@@ -507,6 +508,7 @@ GER_man_organization = {
 					NOT = { 
 						original_tag = GER 
 						original_tag = ITA
+						original_tag = ROM
 					} 
 				}
 			}
@@ -614,7 +616,7 @@ GER_man_organization = {
 		equipment_bonus = {
 			breakthrough = 0.05
 			soft_attack = 0.05
-			reliability = 0.05
+			reliability = -0.05
 		}
 
 		ai_will_do = {

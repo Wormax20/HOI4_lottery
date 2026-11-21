@@ -5,12 +5,47 @@ on_actions = {
 				limit = {
 					has_idea = YJ_ROM_1_ideas
 					NOT = { has_global_flag = Beta_ROM_1_on_flag }
+					date > 1938.12.1
+				}
+				add_tech_bonus = {
+					name = YJ_ROM_1_ideas
+					bonus = 1
+					uses = 2
+					category = industry
+				}
+				set_global_flag = Beta_ROM_1_on_flag
+			}
+			IF = {
+				limit = {
+					has_idea = YJ_ROM_5_ideas
+					NOT = { has_global_flag = Beta_ROM_2_on_flag }
+					date > 1938.12.1
+				}
+				add_tech_bonus = {
+					name = YJ_ROM_5_ideas
+					bonus = 1
+					uses = 2
+					category = artillery
+				}
+				add_tech_bonus = {
+					name = YJ_ROM_5_ideas
+					ahead_reduction = 2
+					bonus = 2
+					uses = 1
+					category = armor
+				}
+				set_global_flag = Beta_ROM_2_on_flag
+			}
+			IF = {
+				limit = {
+					has_idea = YJ_ROM_1_ideas
+					NOT = { has_global_flag = Beta_ROM_3_on_flag }
 					date > 1939.12.1
 				}
 				complete_special_project = {
 					project = sp:sp_land_super_heavy_railway_gun
 				}
-				set_global_flag = Beta_ROM_1_on_flag
+				set_global_flag = Beta_ROM_3_on_flag
 			}
 		}
 	}

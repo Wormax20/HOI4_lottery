@@ -180,6 +180,51 @@ ideas = {
 			}
 		}
 
+		YJ_fascism_drift = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			modifier = {
+				fascism_drift = 0.1
+			}
+		}
+
+		YJ_communism_drift = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			modifier = {
+				communism_drift = 0.1
+			}
+		}
+
+		YJ_democratic_drift = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			modifier = {
+				democratic_drift = 0.1
+			}
+		}
+
 		YJ_PRODUCTION_MINUS_25_IDEA = {
 			allowed = {
 				always = no

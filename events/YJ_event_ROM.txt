@@ -11,6 +11,12 @@ country_event = {
 		name = KoKi_YJ_ROM_event.101.a
 		add_ideas = YJ_ROM_1_ideas
 		add_research_slot = 1
+		add_tech_bonus = {
+			name = YJ_ROM_1_ideas
+			bonus = 0.5
+			uses = 2
+			category = industry
+		}
 		set_technology = {
 			fuel_silos = 1
 			fuel_refining = 1
@@ -91,6 +97,20 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_ROM_event.105.a
+		add_tech_bonus = {
+			name = YJ_ROM_5_ideas
+			bonus = 1
+			uses = 2
+			category = armor
+		}
+		add_tech_bonus = {
+			name = YJ_ROM_5_ideas
+			bonus = 1
+			uses = 2
+			category = artillery
+		}
+		complete_national_focus = ROM_look_to_the_past
+		complete_national_focus = ROM_learn_from_the_past
 		add_ideas = YJ_ROM_5_ideas
 		ai_chance = {
 			factor = 100
