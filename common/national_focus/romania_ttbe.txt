@@ -3407,6 +3407,7 @@ focus_tree = {
 		cost = 5
 
 		completion_reward = {
+			add_research_slot = 1
 			custom_effect_tooltip = ROM_restoration_of_order_tt
 		}
 		search_filters = { }
@@ -3450,6 +3451,12 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_tech_bonus = {
+				name = electronics
+				bonus = 1
+				uses = 2
+				category = electronics
+			}
 			set_cosmetic_tag = ROM_legionary_balkan_state
 			unlock_decision_category_tooltip = ROM_a_legionary_balkan_state_category
 		}
@@ -5619,18 +5626,7 @@ focus_tree = {
 				random_select_amount = 3
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					has_government = communism
-				}
-				add_ideas = ROM_agrarian_reform_ba
-			}
-			if = {
-				limit = {
-					has_government = democratic
-				}
-				add_political_power = 100
-			}
+			add_ideas = ROM_agrarian_reform_ba
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -5921,7 +5917,7 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = {
 				idea = ROM_erased_bourgeoisie_reserves
-				days = 240
+				days = 365
 			}
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
@@ -5949,7 +5945,7 @@ focus_tree = {
 		completion_reward = {
 			add_resource = {
 				type = steel
-				amount = 8
+				amount = 24
 				state = 79
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -7976,9 +7972,6 @@ focus_tree = {
 
 		available = {
 			is_subject = no
-			NOT = {
-				is_ally_with = ITA
-			}
 		}
 
 		ai_will_do = {
@@ -9291,8 +9284,9 @@ focus_tree = {
 				category = land_doctrine
 			}
 			add_tech_bonus = {
+				name = artillery
 				bonus = 1
-				uses = 2
+				uses = 1
 				category = artillery
 			}
 		}
@@ -9326,6 +9320,18 @@ focus_tree = {
 		}
 
 		completion_reward = {
+			add_tech_bonus = {
+				name = artillery
+				bonus = 1
+				uses = 2
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = armor
+				bonus = 1
+				uses = 2
+				category = armor
+			}
 			custom_effect_tooltip = ROM_unlock_diplo_cat_decisions_tt
 			custom_effect_tooltip = ROM_procure_axis_equipment_decisions_tt
 		}

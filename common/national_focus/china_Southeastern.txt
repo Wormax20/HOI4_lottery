@@ -119,7 +119,6 @@
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Gold_tt
-			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
 			add_to_variable = {
 				ChinaTaiwan_Factory_consumer_goods_expected_value = 0.05
 				tooltip = consumer_goods_expected_value_tt
@@ -128,11 +127,15 @@
 				ChinaTaiwan_Factory_consumer_goods_factor = 0.10
 				tooltip = consumer_goods_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_stability = 0.10
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				activate_mission = ChinaTaiwan_Economic_Collapse
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			every_controlled_state = {
 				add_building_construction = {
 					type = infrastructure
@@ -179,6 +182,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Declare_Martial_Law
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = war_economy
 		}
 	}
@@ -486,11 +490,12 @@
 		}
 		completion_reward = { 
 			custom_effect_tooltip = ChinaTaiwan_Factory_tt
-			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
 				ChinaTaiwan_Factory_production_speed_arms_factory_factor = 0.10
 				tooltip = production_speed_arms_factory_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
 				ChinaTaiwan_Army_army_attack_factor = 0.05
 				tooltip = army_attack_factor_tt
@@ -563,6 +568,7 @@
 				last_election = "1936.1.1"
 				election_frequency = 48
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = CHT_idea_Democratization_Wave
 		}
 	}
@@ -798,9 +804,10 @@
 				name = electronics_bonus
 				ahead_reduction = 2
 				bonus = 2
-				uses = 6
+				uses = 3
 				category = electronics
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = CHT_idea_Advanced_Experience_From_the_Future
 		}
 	}
@@ -904,6 +911,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Mobilization_to_Suppress_the_Rebellion
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = totaler_krieg_economy
 		}
 	}
@@ -927,6 +935,7 @@
 		}
 		completion_reward = { 
 			remove_ideas = CHT_The_Mainlands_Failure
+			custom_effect_tooltip = generic_skip_one_line_tt
 			524 = {
 				add_building_construction = {
 					type = bunker
@@ -1149,6 +1158,7 @@
 		completion_reward = { 
 			add_ideas = CHT_Strive_for
 			custom_effect_tooltip = CHT_Axis_support_cic_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_to_variable = { 
 				CHT_Axis_support_cic_amount = 1600
 				tooltip = add_cic_monthly_tt
@@ -1301,6 +1311,7 @@
 			send_embargo = PRC
 			send_embargo = SOV
 			custom_effect_tooltip = embargo_relation_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			PRC = {
 				send_embargo = ROOT
 			}
@@ -1412,10 +1423,11 @@
 			focus = CHT_focus_Enact_a_Trade_Embargo_Against_the_Communists
 		}
 		completion_reward = { 
-			add_political_power = -100
 			custom_effect_tooltip = TWN_delay_35_days_tt
-			custom_effect_tooltip = ChinaTaiwan_Gold_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ChinaTaiwan_Gold_tt
 			add_to_variable = {
 				ChinaTaiwan_Factory_consumer_goods_expected_value = 0.05
 				tooltip = consumer_goods_expected_value_tt
@@ -1424,6 +1436,8 @@
 				ChinaTaiwan_Factory_consumer_goods_factor = 0.10
 				tooltip = consumer_goods_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_political_power = -100
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				activate_mission = ChinaTaiwan_Economic_Collapse
@@ -1486,6 +1500,7 @@
 				ChinaTaiwan_Factory_industrial_capacity_dockyard = 0.05
 				tooltip = industrial_capacity_dockyard_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			1087 = {
 				add_building_construction = {
 					type = industrial_complex
@@ -1651,6 +1666,7 @@
 				ChinaTaiwan_Factory_production_speed_industrial_complex_factor = 0.10
 				tooltip = production_speed_industrial_complex_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			1091 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -1705,6 +1721,7 @@
 				ChinaTaiwan_Factory_production_speed_arms_factory_factor = 0.10
 				tooltip = production_speed_arms_factory_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			1091 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -1865,9 +1882,20 @@
 		}
 		completion_reward = { 
 			custom_effect_tooltip = TWN_delay_35_days_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Reset_tt
-			custom_effect_tooltip = ChinaTaiwan_Factory_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Gold_tt
+			add_to_variable = {
+				ChinaTaiwan_Factory_consumer_goods_expected_value = 0.05
+				tooltip = consumer_goods_expected_value_tt
+			}
+			add_to_variable = {
+				ChinaTaiwan_Factory_consumer_goods_factor = 0.10
+				tooltip = consumer_goods_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = ChinaTaiwan_Factory_tt
 			add_to_variable = {
 				ChinaTaiwan_Factory_production_factory_max_efficiency_factor = 0.10
 				tooltip = production_factory_max_efficiency_factor_tt
@@ -1884,24 +1912,18 @@
 				ChinaTaiwan_Factory_industrial_capacity_dockyard = 0.10
 				tooltip = industrial_capacity_dockyard_tt
 			}
-			add_to_variable = {
-				ChinaTaiwan_Factory_consumer_goods_expected_value = 0.05
-				tooltip = consumer_goods_expected_value_tt
-			}
-			add_to_variable = {
-				ChinaTaiwan_Factory_consumer_goods_factor = 0.10
-				tooltip = consumer_goods_factor_tt
-			}
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				activate_mission = ChinaTaiwan_Economic_Collapse
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = industry_bonus
       			bonus = 1.0
       			uses = 2
         		category = industry
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_research_slot = 1
 		}
 	}
@@ -2181,6 +2203,17 @@
 		available = {
 			is_ai = no
 		}
+		select_effect = {
+			if = {
+				limit = {
+					has_active_mission = ChinaTaiwan_Economic_Collapse
+				}
+				add_days_mission_timeout  = {
+					mission = ChinaTaiwan_Economic_Collapse
+					days = 35
+				}
+			}
+		}
 		relative_position_id = CHT_focus_china_Southeastern
 		prerequisite = { 
 			focus = CHT_focus_Urban_Planning
@@ -2189,8 +2222,10 @@
 			focus = CHT_focus_Develop_Rural_Areas
 		}
 		completion_reward = { 
-			remove_ideas = CHT_Finance
+			custom_effect_tooltip = TWN_delay_35_days_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Economic_Collapse_Over_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Factory_tt
 			add_to_variable = {
 				ChinaTaiwan_Factory_production_factory_max_efficiency_factor = 0.10
@@ -2220,6 +2255,8 @@
 				ChinaTaiwan_Factory_production_speed_dockyard_factor = 0.10
 				tooltip = production_speed_dockyard_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			remove_ideas = CHT_Finance
 			hidden_effect = {
 				remove_mission = ChinaTaiwan_Economic_Collapse
 				set_country_flag = ChinaTaiwan_Economic_Collapse_Over
@@ -2262,6 +2299,7 @@
 			set_technology = {
 				dispersed_industry = 1
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = CHT_A_Long_Road_Ahead
 		}
 	}
@@ -2541,7 +2579,9 @@
 		}
 		completion_reward = { 
 			add_research_slot = 1
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = CHT_Naval_Research_Institute
+			custom_effect_tooltip = generic_skip_one_line_tt
 			complete_special_project = sp:sp_naval_super_heavy_battleship
 		}
 	}
@@ -2601,6 +2641,7 @@
 				ChinaTaiwan_Army_supply_consumption_factor = -0.05
 				tooltip = supply_consumption_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			1087 = {
 				add_building_construction = {
 					type = landmark_Whampoa_Military_Academy
@@ -2891,6 +2932,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Air_Land_Integration
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
 				ChinaTaiwan_Army_army_attack_factor = 0.05
@@ -2963,6 +3005,7 @@
 				ChinaTaiwan_Navy_sortie_efficiency = 0.20
 				tooltip = sortie_efficiency_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			create_ship = {
 				type = ship_hull_carrier_1
 				equipment_variant = "蒋公级航空母舰"
@@ -3168,6 +3211,7 @@
 		}
 		completion_reward = { 
 			custom_effect_tooltip = CHI_expand_shipbuilding_plants_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			every_owned_state = {
 				limit = {
 					has_state_flag = CHI_naval_bases_reinforced_flag
@@ -3421,6 +3465,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Carrier_Fighter_Mass_Production_Program
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Navy_tt
 			add_to_variable = {
 				ChinaTaiwan_Navy_naval_damage_factor = 0.05
@@ -3465,6 +3510,7 @@
 		}
 		completion_reward = { 
 			add_ideas = CHT_Carrier_Torpedo_Bomber_Mass_Production_Program
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Navy_tt
 			add_to_variable = {
 				ChinaTaiwan_Navy_naval_damage_factor = 0.05
@@ -3512,6 +3558,7 @@
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Navy_tt
 			add_to_variable = {
 				ChinaTaiwan_Navy_naval_damage_factor = 0.05
@@ -3559,6 +3606,7 @@
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Navy_tt
 			add_to_variable = {
 				ChinaTaiwan_Navy_naval_damage_factor = 0.05
@@ -3703,6 +3751,7 @@
 		}
 		completion_reward = { 
 			custom_effect_tooltip = Unlock_ITA_PLMER
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_AirForce_tt
 			add_to_variable = {
 				ChinaTaiwan_AirForce_air_attack_factor = 0.05
@@ -3791,7 +3840,7 @@
 		}
 		completion_reward = { 
 			add_potential_special_forces_tree = yes
-			
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = ChinaTaiwan_Army_tt
 			add_to_variable = {
 				ChinaTaiwan_Army_army_attack_factor = 0.05
@@ -3848,6 +3897,7 @@
 					}
 				}
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_breakthrough_progress = {
 				specialization = specialization_land
 				value = 3
@@ -3933,6 +3983,7 @@
 				ChinaTaiwan_Army_supply_consumption_factor = -0.05
 				tooltip = supply_consumption_factor_tt
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = {
 					NOT = {

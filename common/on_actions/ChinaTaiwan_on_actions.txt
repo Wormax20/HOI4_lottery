@@ -29,6 +29,41 @@ on_actions = {
 				}
 				add_cic = var:CHT_Axis_support_cic_amount
 			}
+			if = {
+				limit = {
+					has_idea = CHT_idea_Advanced_Experience_From_the_Future
+					check_variable = { var = CHT_research_speed value = 1 compare = greater_than_or_equals }
+			    }
+				add_tech_bonus = {
+					name = CHT_idea_Advanced_Experience_From_the_Future
+					bonus = 1
+					uses = 1
+					category = armor
+					category = infantry_weapons
+					category = artillery
+					category = air_equipment
+					category = naval_equipment
+					category = motorized_equipment
+					category = support_tech
+					category = electronics
+					category = train_tech
+					category = industry
+					category = nuclear
+					category = rocketry
+				}
+				set_variable = {
+					CHT_research_speed = 0
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = CHT_idea_Advanced_Experience_From_the_Future
+					check_variable = { var = CHT_research_speed value = 1 compare = less_than }
+			    }
+				add_to_variable = {
+					CHT_research_speed = 1
+				}
+			}
 		}
 	}
 }
