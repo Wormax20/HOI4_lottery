@@ -425,7 +425,7 @@ ENG_vauxhall_organization = {
 	override_trait = {
         token = generic_mio_trait_overlapped_track_wheels
 		name = ENG_mio_trait_experimental_power_armor
-		icon = GFX_generic_mio_trait_icon_defense
+		icon = GFX_generic_mio_trait_icon_armor_value
 		special_trait_background = yes
 
 		position = { x=0 y=2 }
@@ -850,6 +850,41 @@ ENG_supermarine_organization = {
 			naval_strike_targetting = 0.1
 		}
 	}
+
+	add_trait = {
+
+ 		token = ENG_mio_Distributed_Workshops
+ 		name = ENG_mio_Distributed_Workshops
+ 		icon = GFX_generic_mio_department_icon_facilities
+ 		
+ 		special_trait_background = yes 
+
+ 		relative_position_id = generic_mio_trait_fabric_skin
+
+ 		any_parent = {	generic_mio_trait_fabric_skin generic_mio_trait_metal_skin }
+
+		visible = {
+			always = no
+		}
+
+		available = {
+			always = no
+		}
+
+ 		position = {
+ 			x = 1
+ 			y = 1
+ 		} 
+
+ 		limit_to_equipment_type = { 
+			
+		}
+
+ 		production_bonus = {
+ 			production_efficiency_cap_factor = 0.10
+			production_efficiency_gain_factor = -0.10
+ 		}
+ 	}
 
 	add_trait = {
 		token = ENG_mio_trait_elliptical_wings
