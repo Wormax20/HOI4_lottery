@@ -70,7 +70,7 @@ ideas = {
 		picture = ROM_royal_shield_idea
 		allowed = { always = no }
 		modifier = {
-			weekly_manpower = 5000
+			weekly_manpower = 7500
 			army_attack_factor = 0.10
 			army_attack_against_major_factor = 0.10
 			army_defence_against_major_factor = 0.10
@@ -1848,6 +1848,7 @@ ideas = {
 			modifier = {
 				planning_speed = -0.1
 				conscription_factor = 0.1
+				army_strength_factor = -0.05
 				army_core_defence_factor = 0.1
 			}
 		}
@@ -3312,6 +3313,11 @@ ideas = {
 			picture = ROM_resita
 			allowed = { original_TAG = ROM }
 			research_bonus = { artillery = 0.15 }
+			visible = {
+				NOT = {
+					has_idea = ROM_max_auschnitt
+				}
+			}
 			traits = { artillery_manufacturer }
 		}
 
@@ -3319,8 +3325,13 @@ ideas = {
 			name = ROM_resita
 			picture = ROM_resita
 			
-			allowed = { original_TAG = ROM }
-			available = { has_idea = ROM_max_auschnitt }
+			allowed = {
+				original_TAG = ROM
+				has_dlc = "To The Bitter End"
+			}
+			visible = {
+				has_idea = ROM_max_auschnitt
+			}
 			
 			cost = 100
 			
