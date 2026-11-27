@@ -1,0 +1,6 @@
+# 一體化關稅同盟成員的提示：抽到藍線時不顯示「德國將能通過外交手段征服我們」
+defined_text = {
+	name = GetDGLIntegrationWarning
+	text = { trigger = { NOT = { has_idea = YJ_GER_4_ideas } } localization_key = DGL_integration_warning_original }
+	text = { trigger = { always = yes } localization_key = DGL_empty_text }
+}

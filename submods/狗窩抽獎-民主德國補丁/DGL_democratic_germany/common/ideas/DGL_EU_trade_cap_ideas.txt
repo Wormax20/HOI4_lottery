@@ -1,0 +1,1655 @@
+# 自動產生（gen_trade_cap.py）：歐洲經濟一體化的陣營內貿易成本，依目標國分開，所有來源合計最多 -90%
+ideas = {
+	hidden_ideas = {
+		DGL_EU_tc_GER_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_GER_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_GER_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_GER_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_GER_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_GER_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_GER_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_GER_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_GER_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_GER_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_GER_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_GER_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_GER_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_GER_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_GER_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_GER_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_GER_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_GER_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = GER trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_FIN_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_FIN_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_FIN_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_FIN_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_FIN_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_FIN_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_FIN_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_FIN_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_FIN_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_FIN_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_FIN_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_FIN_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_FIN_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_FIN_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_FIN_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_FIN_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_FIN_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_FIN_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FIN trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_FRA_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_FRA_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_FRA_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_FRA_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_FRA_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_FRA_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_FRA_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_FRA_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_FRA_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_FRA_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_FRA_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_FRA_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_FRA_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_FRA_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_FRA_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_FRA_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_FRA_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_FRA_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = FRA trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_BEL_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_BEL_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_BEL_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_BEL_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_BEL_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_BEL_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_BEL_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_BEL_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_BEL_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_BEL_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_BEL_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_BEL_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_BEL_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_BEL_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_BEL_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_BEL_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_BEL_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_BEL_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = BEL trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_SWI_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_SWI_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_SWI_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_SWI_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_SWI_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_SWI_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_SWI_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_SWI_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_SWI_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_SWI_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_SWI_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_SWI_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_SWI_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_SWI_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_SWI_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_SWI_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_SWI_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_SWI_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SWI trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_ITA_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_ITA_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_ITA_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_ITA_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_ITA_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_ITA_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_ITA_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_ITA_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_ITA_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_ITA_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_ITA_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_ITA_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_ITA_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_ITA_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_ITA_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_ITA_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_ITA_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_ITA_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ITA trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_AUS_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_AUS_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_AUS_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_AUS_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_AUS_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_AUS_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_AUS_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_AUS_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_AUS_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_AUS_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_AUS_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_AUS_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_AUS_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_AUS_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_AUS_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_AUS_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_AUS_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_AUS_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = AUS trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_CZE_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_CZE_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_CZE_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_CZE_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_CZE_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_CZE_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_CZE_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_CZE_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_CZE_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_CZE_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_CZE_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_CZE_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_CZE_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_CZE_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_CZE_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_CZE_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_CZE_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_CZE_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = CZE trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_HUN_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_HUN_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_HUN_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_HUN_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_HUN_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_HUN_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_HUN_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_HUN_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_HUN_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_HUN_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_HUN_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_HUN_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_HUN_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_HUN_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_HUN_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_HUN_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_HUN_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_HUN_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = HUN trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_ROM_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_ROM_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_ROM_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_ROM_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_ROM_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_ROM_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_ROM_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_ROM_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_ROM_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_ROM_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_ROM_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_ROM_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_ROM_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_ROM_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_ROM_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_ROM_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_ROM_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_ROM_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = ROM trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_TUR_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_TUR_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_TUR_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_TUR_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_TUR_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_TUR_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_TUR_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_TUR_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_TUR_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_TUR_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_TUR_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_TUR_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_TUR_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_TUR_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_TUR_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_TUR_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_TUR_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_TUR_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = TUR trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_JAP_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_JAP_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_JAP_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_JAP_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_JAP_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_JAP_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_JAP_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_JAP_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_JAP_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_JAP_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_JAP_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_JAP_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_JAP_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_JAP_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_JAP_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_JAP_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_JAP_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_JAP_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = JAP trade_cost_for_target_factor = -0.90 }
+		}
+		DGL_EU_tc_SIA_1 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.05 }
+		}
+		DGL_EU_tc_SIA_2 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.10 }
+		}
+		DGL_EU_tc_SIA_3 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.15 }
+		}
+		DGL_EU_tc_SIA_4 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.20 }
+		}
+		DGL_EU_tc_SIA_5 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.25 }
+		}
+		DGL_EU_tc_SIA_6 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.30 }
+		}
+		DGL_EU_tc_SIA_7 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.35 }
+		}
+		DGL_EU_tc_SIA_8 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.40 }
+		}
+		DGL_EU_tc_SIA_9 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.45 }
+		}
+		DGL_EU_tc_SIA_10 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.50 }
+		}
+		DGL_EU_tc_SIA_11 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.55 }
+		}
+		DGL_EU_tc_SIA_12 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.60 }
+		}
+		DGL_EU_tc_SIA_13 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.65 }
+		}
+		DGL_EU_tc_SIA_14 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.70 }
+		}
+		DGL_EU_tc_SIA_15 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.75 }
+		}
+		DGL_EU_tc_SIA_16 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.80 }
+		}
+		DGL_EU_tc_SIA_17 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.85 }
+		}
+		DGL_EU_tc_SIA_18 = {
+			name = DGL_EU_trade_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = { tag = SIA trade_cost_for_target_factor = -0.90 }
+		}
+	}
+
+	country = {
+		# 顯示用：實際數值在隱藏的 DGL_EU_tc_* 民族精神裡
+		DGL_EU_trade_info = {
+			name = DGL_EU_trade_idea
+			picture = GER_german_trade
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = DGL_EU_trade_info_tt }
+		}
+	}
+}

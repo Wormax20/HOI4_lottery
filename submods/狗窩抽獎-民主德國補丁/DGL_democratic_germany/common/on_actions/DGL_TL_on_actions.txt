@@ -1,0 +1,17 @@
+on_actions = {
+	# 開局：所有國家依目前的貿易法案初始化
+	on_startup = {
+		effect = {
+			every_country = { DGL_TL_init = yes }
+		}
+	}
+	# 讀舊存檔或漏掉的國家：每週補上
+	on_weekly = {
+		effect = {
+			every_country = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = DGL_TL_modifier } } }
+				DGL_TL_init = yes
+			}
+		}
+	}
+}

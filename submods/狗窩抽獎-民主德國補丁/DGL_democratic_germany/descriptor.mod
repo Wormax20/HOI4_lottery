@@ -1,0 +1,9 @@
+version="1.0"
+tags={
+	"Gameplay"
+}
+dependencies={
+	"狗窩抽獎修復+平衡"
+}
+name="狗窩抽獎-民主德國補丁"
+supported_version="1.20.*"

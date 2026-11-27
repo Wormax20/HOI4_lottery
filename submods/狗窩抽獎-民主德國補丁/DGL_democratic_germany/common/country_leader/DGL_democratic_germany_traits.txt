@@ -1,0 +1,28 @@
+leader_traits = {
+	# 風神巴巴托斯 特質1：千风之神
+	DGL_venti_thousand_winds = {
+		random = no
+		sprite = 13
+		production_speed_buildings_factor = 0.1
+		political_power_factor = 0.1
+		industrial_capacity_factory = 0.05
+		production_factory_start_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.05
+		production_factory_max_efficiency_factor = 0.05
+		line_change_production_efficiency_factor = 0.05
+	}
+	# 風神巴巴托斯 特質2：风之翼
+	DGL_venti_wings_of_wind = {
+		random = no
+		sprite = 13
+		army_speed_factor = 0.1
+		planning_speed = 0.1
+		experience_loss_factor = -0.1
+		army_bonus_air_superiority_factor = 0.1
+		land_reinforce_rate = 0.01
+		supply_consumption_factor = -0.15
+		attrition = -0.1
+		no_supply_grace = 24
+		org_loss_when_moving = -0.1
+	}
+}

@@ -1,0 +1,131 @@
+add_namespace = DGL_mondstadt_trade
+
+# 蒙德版「提供貿易提案」：發給規則預設軸心國；接受的國家由原版 GER_german_trade_ns 的 on_add 獲得 1 座地圖外民用工廠（不設 GER_getting_offshore_civ_flag，所以開戰也不收回）
+# 以原版 wuw_GER_diplomacy.1 為基礎，接受後德國收到 DGL_mondstadt_trade.2（貿易民族精神、德國 +1 地圖外民工）
+country_event = {
+	id = DGL_mondstadt_trade.1
+	title = wuw_GER_diplomacy.1.t
+	desc = AAT_germany.1.desc
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = { # 接受
+		name = wuw_GER_diplomacy.1.a
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 24
+				}
+			}
+			modifier = {
+				factor = 2
+				industrial_complex < 15
+			}
+		}
+		effect_tooltip = {
+			ROOT = {
+				add_ideas = GER_german_trade_ns
+				add_opinion_modifier = {
+					target = FROM
+					modifier = GER_trading_partners
+				}
+			}
+		}
+		if = {
+			limit = {
+				original_tag = BEL
+				has_country_flag = GER_trading_proposal_flag
+				COG = { is_subject_of = BEL }
+			}
+			effect_tooltip = {
+				COG = {
+					add_ideas = GER_german_trade_ns
+					add_opinion_modifier = {
+						target = FROM
+						modifier = GER_trading_partners
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = war_will_cancel_deal_tt
+		FROM = {
+			country_event = { id = DGL_mondstadt_trade.2 hours = 5 random_hours = 5 }
+		}
+	}
+
+	option = { # 拒絕
+		name = wuw_GER_diplomacy.1.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 15
+				has_opinion = {
+					target = FROM
+					value < -29
+				}
+			}
+			modifier = {
+				add = 15
+				has_opinion = {
+					target = FROM
+					value < -49
+				}
+			}
+			modifier = {
+				add = 20
+				FROM = {
+					has_added_tension_amount > 15
+				}
+			}
+		}
+		FROM = {
+			country_event = { id = wuw_GER_diplomacy.3 hours = 5 random_hours = 5 }
+		}
+	}
+}
+
+# 對方接受（德國收到）：照原版 wuw_GER_diplomacy.2，但不給對方設 GER_getting_offshore_civ_flag
+# 原版 GER_german_trade_ns 在開戰被取消時，只有帶這個旗標的國家會被收回地圖外民工
+country_event = {
+	id = DGL_mondstadt_trade.2
+	title = wuw_GER_diplomacy.2.t
+	desc = wuw_GER_diplomacy.2.desc
+	picture = GFX_report_event_tank_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = wuw_GER_diplomacy.1.a
+		FROM = {
+			add_ideas = GER_german_trade_ns
+			add_opinion_modifier = {
+				target = PREV
+				modifier = GER_trading_partners
+			}
+		}
+		if = {
+			limit = {
+				FROM = {
+					original_tag = BEL
+					has_country_flag = GER_trading_proposal_flag
+				}
+				COG = { is_subject_of = BEL }
+			}
+			COG = {
+				add_ideas = GER_german_trade_ns
+				add_opinion_modifier = {
+					target = GER
+					modifier = GER_trading_partners
+				}
+			}
+		}
+		custom_effect_tooltip = DGL_mondstadt_trade_keep_civ_tt
+		hidden_effect = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+}

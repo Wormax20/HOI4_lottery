@@ -1,0 +1,56 @@
+# 歐洲一體化（藍線「歐洲聯盟」決議）：數值存在各成員國自己的變數裡，每週由 DGL_EU_refresh 從德國複製
+
+DGL_EU_political_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_political_support
+	political_power_factor = DGL_EU_pp
+	political_advisor_cost_factor = DGL_EU_cost
+	economy_cost_factor = DGL_EU_cost
+	trade_laws_cost_factor = DGL_EU_cost
+	mobilization_laws_cost_factor = DGL_EU_cost
+	# 德國以外的成員：消費品期望值 -5%，每年再 -5%（德國為 0）
+	consumer_goods_expected_value = DGL_EU_cg_ally
+}
+
+DGL_EU_economic_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+	production_speed_buildings_factor = DGL_EU_build
+	production_factory_max_efficiency_factor = DGL_EU_eco
+	production_factory_efficiency_gain_factor = DGL_EU_eco
+	production_factory_start_efficiency_factor = DGL_EU_eco
+	line_change_production_efficiency_factor = DGL_EU_eco
+	local_resources_factor = DGL_EU_eco
+	# 貿易法案的正面效果每年 +2% 由 DGL_TL_modifier 提供（DGL_EU_tl_step），法案介面直接顯示正確數值
+}
+
+DGL_EU_military_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_army_support
+	land_night_attack = DGL_EU_night
+	army_attack_factor = DGL_EU_atk2
+	army_defence_factor = DGL_EU_atk2
+	army_speed_factor = DGL_EU_speed
+	planning_speed = DGL_EU_plan
+	max_planning = DGL_EU_maxplan
+	experience_loss_factor = DGL_EU_exp
+	army_bonus_air_superiority_factor = DGL_EU_air
+	land_reinforce_rate = DGL_EU_reinf
+	supply_consumption_factor = DGL_EU_supply
+	org_loss_when_moving = DGL_EU_org
+	no_supply_grace = DGL_EU_grace
+}
+
+# 只加在德國：「风花节经济」法案的實際數值（法案本身只顯示文字，數值由這裡提供，含歐洲一體化的調整）
+DGL_windblume_modifier = {
+	enable = { always = yes }
+	# 不設 icon：不顯示在民族精神列，數值只在經濟法案介面顯示
+	consumer_goods_expected_value = DGL_WB_cg
+	production_speed_industrial_complex_factor = DGL_WB_civ
+	production_speed_arms_factory_factor = DGL_WB_arms
+	conversion_cost_civ_to_mil_factor = DGL_WB_conv
+	conversion_cost_mil_to_civ_factor = DGL_WB_conv
+	max_fuel_factor = DGL_WB_maxfuel
+	fuel_gain_factor = DGL_WB_fuel
+	factory_energy_consumption = DGL_WB_energy
+}

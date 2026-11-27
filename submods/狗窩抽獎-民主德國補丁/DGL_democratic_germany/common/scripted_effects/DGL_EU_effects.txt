@@ -1,0 +1,326 @@
+# 歐洲一體化（藍線「歐洲聯盟」解鎖的三個決議）：在德國範圍呼叫
+# 等級：決議完成時為 0，之後每 365 天 +1
+
+DGL_EU_remove_equip_ideas = {
+				if = { limit = { has_idea = DGL_EU_equip_1 } remove_ideas = DGL_EU_equip_1 }
+				if = { limit = { has_idea = DGL_EU_equip_2 } remove_ideas = DGL_EU_equip_2 }
+				if = { limit = { has_idea = DGL_EU_equip_3 } remove_ideas = DGL_EU_equip_3 }
+				if = { limit = { has_idea = DGL_EU_equip_4 } remove_ideas = DGL_EU_equip_4 }
+				if = { limit = { has_idea = DGL_EU_equip_5 } remove_ideas = DGL_EU_equip_5 }
+				if = { limit = { has_idea = DGL_EU_equip_6 } remove_ideas = DGL_EU_equip_6 }
+				if = { limit = { has_idea = DGL_EU_equip_7 } remove_ideas = DGL_EU_equip_7 }
+				if = { limit = { has_idea = DGL_EU_equip_8 } remove_ideas = DGL_EU_equip_8 }
+				if = { limit = { has_idea = DGL_EU_equip_9 } remove_ideas = DGL_EU_equip_9 }
+				if = { limit = { has_idea = DGL_EU_equip_10 } remove_ideas = DGL_EU_equip_10 }
+				if = { limit = { has_idea = DGL_EU_equip_11 } remove_ideas = DGL_EU_equip_11 }
+				if = { limit = { has_idea = DGL_EU_equip_12 } remove_ideas = DGL_EU_equip_12 }
+				if = { limit = { has_idea = DGL_EU_equip_13 } remove_ideas = DGL_EU_equip_13 }
+				if = { limit = { has_idea = DGL_EU_equip_14 } remove_ideas = DGL_EU_equip_14 }
+				if = { limit = { has_idea = DGL_EU_equip_15 } remove_ideas = DGL_EU_equip_15 }
+				if = { limit = { has_idea = DGL_EU_equip_16 } remove_ideas = DGL_EU_equip_16 }
+				if = { limit = { has_idea = DGL_EU_equip_17 } remove_ideas = DGL_EU_equip_17 }
+				if = { limit = { has_idea = DGL_EU_equip_18 } remove_ideas = DGL_EU_equip_18 }
+				if = { limit = { has_idea = DGL_EU_equip_19 } remove_ideas = DGL_EU_equip_19 }
+				if = { limit = { has_idea = DGL_EU_equip_20 } remove_ideas = DGL_EU_equip_20 }
+				if = { limit = { has_idea = DGL_EU_equip_21 } remove_ideas = DGL_EU_equip_21 }
+				if = { limit = { has_idea = DGL_EU_equip_22 } remove_ideas = DGL_EU_equip_22 }
+				if = { limit = { has_idea = DGL_EU_equip_23 } remove_ideas = DGL_EU_equip_23 }
+				if = { limit = { has_idea = DGL_EU_equip_24 } remove_ideas = DGL_EU_equip_24 }
+				if = { limit = { has_idea = DGL_EU_equip_25 } remove_ideas = DGL_EU_equip_25 }
+				if = { limit = { has_idea = DGL_EU_equip_26 } remove_ideas = DGL_EU_equip_26 }
+				if = { limit = { has_idea = DGL_EU_equip_27 } remove_ideas = DGL_EU_equip_27 }
+				if = { limit = { has_idea = DGL_EU_equip_28 } remove_ideas = DGL_EU_equip_28 }
+				if = { limit = { has_idea = DGL_EU_equip_29 } remove_ideas = DGL_EU_equip_29 }
+				if = { limit = { has_idea = DGL_EU_equip_30 } remove_ideas = DGL_EU_equip_30 }
+}
+
+DGL_EU_remove_trade_ideas = {
+				if = { limit = { has_idea = DGL_EU_trade_1 } remove_ideas = DGL_EU_trade_1 }
+				if = { limit = { has_idea = DGL_EU_trade_2 } remove_ideas = DGL_EU_trade_2 }
+				if = { limit = { has_idea = DGL_EU_trade_3 } remove_ideas = DGL_EU_trade_3 }
+				if = { limit = { has_idea = DGL_EU_trade_4 } remove_ideas = DGL_EU_trade_4 }
+				if = { limit = { has_idea = DGL_EU_trade_5 } remove_ideas = DGL_EU_trade_5 }
+				if = { limit = { has_idea = DGL_EU_trade_6 } remove_ideas = DGL_EU_trade_6 }
+				if = { limit = { has_idea = DGL_EU_trade_7 } remove_ideas = DGL_EU_trade_7 }
+				if = { limit = { has_idea = DGL_EU_trade_8 } remove_ideas = DGL_EU_trade_8 }
+				if = { limit = { has_idea = DGL_EU_trade_9 } remove_ideas = DGL_EU_trade_9 }
+				if = { limit = { has_idea = DGL_EU_trade_10 } remove_ideas = DGL_EU_trade_10 }
+}
+
+DGL_EU_refresh = {
+	# ---- 每年升級 ----
+	if = {
+		limit = { has_country_flag = DGL_EU_pol_on NOT = { has_country_flag = DGL_EU_pol_timer } }
+		add_to_variable = { DGL_EU_pol_lvl = 1 }
+		set_country_flag = { flag = DGL_EU_pol_timer days = 365 value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = DGL_EU_eco_on NOT = { has_country_flag = DGL_EU_eco_timer } }
+		add_to_variable = { DGL_EU_eco_lvl = 1 }
+		set_country_flag = { flag = DGL_EU_eco_timer days = 365 value = 1 }
+	}
+	if = {
+		limit = { has_country_flag = DGL_EU_mil_on NOT = { has_country_flag = DGL_EU_mil_timer } }
+		add_to_variable = { DGL_EU_mil_lvl = 1 }
+		set_country_flag = { flag = DGL_EU_mil_timer days = 365 value = 1 }
+	}
+
+	# ---- 在德國計算數值 ----
+	if = {
+		limit = { has_country_flag = DGL_EU_pol_on }
+		# 政治點數 +20%，每年 +10%
+		set_variable = { DGL_EU_pp = DGL_EU_pol_lvl }
+		multiply_variable = { DGL_EU_pp = 0.1 }
+		add_to_variable = { DGL_EU_pp = 0.2 }
+		# 顧問與法案花費 -20%，每年 -10%，最多 -60%（避免和民主之盾疊到 -100% 以下）
+		set_variable = { DGL_EU_cost = DGL_EU_pol_lvl }
+		multiply_variable = { DGL_EU_cost = -0.1 }
+		add_to_variable = { DGL_EU_cost = -0.2 }
+		clamp_variable = { var = DGL_EU_cost min = -0.6 }
+		# 德國以外成員的消費品期望值 -5%，每年再 -5%（最多 -50%，遊戲下限 10% 仍適用）
+		set_variable = { DGL_EU_cg_ally_src = DGL_EU_pol_lvl }
+		multiply_variable = { DGL_EU_cg_ally_src = -0.05 }
+		add_to_variable = { DGL_EU_cg_ally_src = -0.05 }
+		clamp_variable = { var = DGL_EU_cg_ally_src min = -0.5 }
+		# 风花节经济消費品 -20 個百分點，每年再 -10，最多 -50（法案本身 50%）
+		set_variable = { DGL_EU_wb_cg = DGL_EU_pol_lvl }
+		multiply_variable = { DGL_EU_wb_cg = -0.1 }
+		add_to_variable = { DGL_EU_wb_cg = -0.2 }
+		clamp_variable = { var = DGL_EU_wb_cg min = -0.5 }
+	}
+	else = { set_variable = { DGL_EU_wb_cg = 0 } }
+
+	if = {
+		limit = { has_country_flag = DGL_EU_eco_on }
+		# 四項生產效率、戰略資源獲取：+3%，每年再 +3%
+		set_variable = { DGL_EU_eco = DGL_EU_eco_lvl }
+		add_to_variable = { DGL_EU_eco = 1 }
+		multiply_variable = { DGL_EU_eco = 0.03 }
+		# 建造速度：+3%，每年再 +3%
+		set_variable = { DGL_EU_build_src = DGL_EU_eco }
+		# 貿易法案正面效果每年 +2%
+		set_variable = { DGL_EU_tl_step = DGL_EU_eco_lvl }
+		multiply_variable = { DGL_EU_tl_step = 0.02 }
+		# 陣營內貿易成本：-10%，每年再 -10%（最多 -90%）
+		set_variable = { DGL_EU_trade_lvl = DGL_EU_eco_lvl }
+		multiply_variable = { DGL_EU_trade_lvl = 1 }
+		add_to_variable = { DGL_EU_trade_lvl = 1 }
+		clamp_variable = { var = DGL_EU_trade_lvl max = 9 }
+		# 风花节经济：燃油獲取 -40% → +10%，每年 +10%；燃油容量 -25% → +10%，每年 +10%
+		set_variable = { DGL_EU_wb_fuel = DGL_EU_eco_lvl }
+		multiply_variable = { DGL_EU_wb_fuel = 0.1 }
+		add_to_variable = { DGL_EU_wb_fuel = 0.5 }
+		set_variable = { DGL_EU_wb_maxfuel = DGL_EU_eco_lvl }
+		multiply_variable = { DGL_EU_wb_maxfuel = 0.1 }
+		add_to_variable = { DGL_EU_wb_maxfuel = 0.35 }
+		# 风花节经济：軍民互轉花費 +30% → -20%，每年再 -10%，合計最多 -90%
+		set_variable = { DGL_EU_wb_conv = DGL_EU_eco_lvl }
+		multiply_variable = { DGL_EU_wb_conv = -0.1 }
+		add_to_variable = { DGL_EU_wb_conv = -0.5 }
+		clamp_variable = { var = DGL_EU_wb_conv min = -1.2 }
+	}
+	else = {
+		set_variable = { DGL_EU_wb_fuel = 0 }
+		set_variable = { DGL_EU_wb_maxfuel = 0 }
+		set_variable = { DGL_EU_wb_conv = 0 }
+	}
+
+	if = {
+		limit = { has_country_flag = DGL_EU_mil_on }
+		set_variable = { DGL_EU_atk = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_atk = 0.01 }
+		add_to_variable = { DGL_EU_atk = 0.01 }
+		# 陸軍攻擊、防禦：+1%，每年 +2%
+		set_variable = { DGL_EU_atk2 = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_atk2 = 0.02 }
+		add_to_variable = { DGL_EU_atk2 = 0.01 }
+		set_variable = { DGL_EU_night = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_night = 0.02 }
+		add_to_variable = { DGL_EU_night = 0.01 }
+		set_variable = { DGL_EU_speed = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_speed = 0.03 }
+		add_to_variable = { DGL_EU_speed = 0.05 }
+		set_variable = { DGL_EU_plan = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_plan = 0.02 }
+		add_to_variable = { DGL_EU_plan = 0.01 }
+		set_variable = { DGL_EU_maxplan = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_maxplan = 0.02 }
+		add_to_variable = { DGL_EU_maxplan = 0.01 }
+		set_variable = { DGL_EU_exp = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_exp = -0.02 }
+		add_to_variable = { DGL_EU_exp = -0.01 }
+		clamp_variable = { var = DGL_EU_exp min = -0.8 }
+		set_variable = { DGL_EU_air = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_air = 0.02 }
+		add_to_variable = { DGL_EU_air = 0.01 }
+		set_variable = { DGL_EU_reinf = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_reinf = 0.005 }
+		add_to_variable = { DGL_EU_reinf = 0.01 }
+		set_variable = { DGL_EU_supply = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_supply = -0.03 }
+		add_to_variable = { DGL_EU_supply = -0.05 }
+		clamp_variable = { var = DGL_EU_supply min = -0.8 }
+		set_variable = { DGL_EU_org = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_org = -0.03 }
+		add_to_variable = { DGL_EU_org = -0.05 }
+		clamp_variable = { var = DGL_EU_org min = -0.8 }
+		set_variable = { DGL_EU_grace = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_grace = 6 }
+		add_to_variable = { DGL_EU_grace = 6 }
+		# 风花节经济：軍用工廠建造 -30% → +10%，每年 +10%
+		set_variable = { DGL_EU_wb_arms = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_wb_arms = 0.1 }
+		add_to_variable = { DGL_EU_wb_arms = 0.4 }
+		# 全裝備造價：-1%，每年 -1%（最多 -30%）
+		set_variable = { DGL_EU_equip_lvl = DGL_EU_mil_lvl }
+		multiply_variable = { DGL_EU_equip_lvl = 1 }
+		add_to_variable = { DGL_EU_equip_lvl = 1 }
+		clamp_variable = { var = DGL_EU_equip_lvl max = 30 }
+	}
+	else = { set_variable = { DGL_EU_wb_arms = 0 } }
+
+	# ---- 风花节经济：法案基礎值 + 歐洲一體化調整，只加在德國 ----
+	if = {
+		limit = { has_idea = DGL_windblume_economy }
+		set_variable = { DGL_WB_cg = 0.5 }
+		add_to_variable = { DGL_WB_cg = DGL_EU_wb_cg }
+		set_variable = { DGL_WB_civ = 0.3 }
+		set_variable = { DGL_WB_arms = -0.3 }
+		add_to_variable = { DGL_WB_arms = DGL_EU_wb_arms }
+		set_variable = { DGL_WB_conv = 0.3 }
+		add_to_variable = { DGL_WB_conv = DGL_EU_wb_conv }
+		set_variable = { DGL_WB_maxfuel = -0.25 }
+		add_to_variable = { DGL_WB_maxfuel = DGL_EU_wb_maxfuel }
+		set_variable = { DGL_WB_fuel = -0.4 }
+		add_to_variable = { DGL_WB_fuel = DGL_EU_wb_fuel }
+		set_variable = { DGL_WB_energy = -0.3 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = DGL_windblume_modifier } } }
+			add_dynamic_modifier = { modifier = DGL_windblume_modifier }
+		}
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_windblume_modifier } }
+		remove_dynamic_modifier = { modifier = DGL_windblume_modifier }
+	}
+
+	# ---- 發給德國與所有陣營成員 ----
+	every_country = {
+		limit = {
+			OR = {
+				tag = GER
+				is_in_faction_with = GER
+			}
+		}
+		if = {
+			limit = { GER = { has_country_flag = DGL_EU_pol_on } }
+			set_variable = { DGL_EU_pp = GER.DGL_EU_pp }
+			set_variable = { DGL_EU_cost = GER.DGL_EU_cost }
+			set_variable = { DGL_EU_cg_ally = GER.DGL_EU_cg_ally_src }
+			if = { limit = { tag = GER } set_variable = { DGL_EU_cg_ally = 0 } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } } }
+				add_dynamic_modifier = { modifier = DGL_EU_political_modifier }
+			}
+		}
+		if = {
+			limit = { GER = { has_country_flag = DGL_EU_eco_on } }
+			set_variable = { DGL_EU_eco = GER.DGL_EU_eco }
+			set_variable = { DGL_EU_tl_step = GER.DGL_EU_tl_step }
+			set_variable = { DGL_EU_trade_lvl = GER.DGL_EU_trade_lvl }
+			set_variable = { DGL_EU_build = GER.DGL_EU_build_src }
+			DGL_TL_apply = yes
+
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } } }
+				add_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
+			}
+			# 陣營內貿易成本：依目標國分開計算，與其他來源合計最多 -90%（見 DGL_EU_trade_cap_effects.txt）
+			DGL_EU_remove_trade_ideas = yes
+			DGL_EU_apply_trade_cap = yes
+		}
+		if = {
+			limit = { GER = { has_country_flag = DGL_EU_mil_on } }
+			set_variable = { DGL_EU_atk = GER.DGL_EU_atk }
+			set_variable = { DGL_EU_atk2 = GER.DGL_EU_atk2 }
+			set_variable = { DGL_EU_night = GER.DGL_EU_night }
+			set_variable = { DGL_EU_speed = GER.DGL_EU_speed }
+			set_variable = { DGL_EU_plan = GER.DGL_EU_plan }
+			set_variable = { DGL_EU_maxplan = GER.DGL_EU_maxplan }
+			set_variable = { DGL_EU_exp = GER.DGL_EU_exp }
+			set_variable = { DGL_EU_air = GER.DGL_EU_air }
+			set_variable = { DGL_EU_reinf = GER.DGL_EU_reinf }
+			set_variable = { DGL_EU_supply = GER.DGL_EU_supply }
+			set_variable = { DGL_EU_org = GER.DGL_EU_org }
+			set_variable = { DGL_EU_grace = GER.DGL_EU_grace }
+			set_variable = { DGL_EU_equip_lvl = GER.DGL_EU_equip_lvl }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = DGL_EU_military_modifier } } }
+				add_dynamic_modifier = { modifier = DGL_EU_military_modifier }
+			}
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 1 } NOT = { has_idea = DGL_EU_equip_1 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_1 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 2 } NOT = { has_idea = DGL_EU_equip_2 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_2 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 3 } NOT = { has_idea = DGL_EU_equip_3 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_3 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 4 } NOT = { has_idea = DGL_EU_equip_4 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_4 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 5 } NOT = { has_idea = DGL_EU_equip_5 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_5 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 6 } NOT = { has_idea = DGL_EU_equip_6 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_6 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 7 } NOT = { has_idea = DGL_EU_equip_7 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_7 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 8 } NOT = { has_idea = DGL_EU_equip_8 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_8 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 9 } NOT = { has_idea = DGL_EU_equip_9 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_9 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 10 } NOT = { has_idea = DGL_EU_equip_10 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_10 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 11 } NOT = { has_idea = DGL_EU_equip_11 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_11 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 12 } NOT = { has_idea = DGL_EU_equip_12 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_12 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 13 } NOT = { has_idea = DGL_EU_equip_13 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_13 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 14 } NOT = { has_idea = DGL_EU_equip_14 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_14 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 15 } NOT = { has_idea = DGL_EU_equip_15 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_15 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 16 } NOT = { has_idea = DGL_EU_equip_16 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_16 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 17 } NOT = { has_idea = DGL_EU_equip_17 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_17 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 18 } NOT = { has_idea = DGL_EU_equip_18 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_18 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 19 } NOT = { has_idea = DGL_EU_equip_19 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_19 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 20 } NOT = { has_idea = DGL_EU_equip_20 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_20 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 21 } NOT = { has_idea = DGL_EU_equip_21 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_21 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 22 } NOT = { has_idea = DGL_EU_equip_22 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_22 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 23 } NOT = { has_idea = DGL_EU_equip_23 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_23 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 24 } NOT = { has_idea = DGL_EU_equip_24 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_24 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 25 } NOT = { has_idea = DGL_EU_equip_25 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_25 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 26 } NOT = { has_idea = DGL_EU_equip_26 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_26 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 27 } NOT = { has_idea = DGL_EU_equip_27 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_27 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 28 } NOT = { has_idea = DGL_EU_equip_28 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_28 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 29 } NOT = { has_idea = DGL_EU_equip_29 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_29 }
+			if = { limit = { check_variable = { DGL_EU_equip_lvl = 30 } NOT = { has_idea = DGL_EU_equip_30 } } DGL_EU_remove_equip_ideas = yes add_ideas = DGL_EU_equip_30 }
+		}
+		force_update_dynamic_modifier = yes
+	}
+
+	# ---- 不在陣營的國家移除 ----
+	every_country = {
+		limit = {
+			NOT = { tag = GER }
+			NOT = { is_in_faction_with = GER }
+			OR = {
+				has_dynamic_modifier = { modifier = DGL_EU_political_modifier }
+				has_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
+				has_dynamic_modifier = { modifier = DGL_EU_military_modifier }
+				has_idea = DGL_EU_trade_1
+				has_idea = DGL_EU_trade_2
+				has_idea = DGL_EU_trade_3
+				has_idea = DGL_EU_trade_4
+				has_idea = DGL_EU_trade_5
+				has_idea = DGL_EU_trade_6
+				has_idea = DGL_EU_trade_7
+				has_idea = DGL_EU_trade_8
+				has_idea = DGL_EU_trade_9
+				has_idea = DGL_EU_trade_10
+				has_idea = DGL_EU_trade_info
+				check_variable = { DGL_EU_tl_step > 0 }
+			}
+		}
+		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_political_modifier } }
+		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_economic_modifier } }
+		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_military_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_military_modifier } }
+		DGL_EU_remove_trade_ideas = yes
+		DGL_EU_remove_all_tc = yes
+		DGL_EU_remove_equip_ideas = yes
+		if = { limit = { check_variable = { DGL_EU_tl_step > 0 } } set_variable = { DGL_EU_tl_step = 0 } DGL_TL_apply = yes }
+	}
+}

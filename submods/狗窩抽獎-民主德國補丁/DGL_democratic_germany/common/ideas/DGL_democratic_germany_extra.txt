@@ -1,0 +1,282 @@
+ideas = {
+	country = {
+		# 擁抱自由主義：舒馬赫顧問（GER_staunch_socialist）的效果改為永久民族精神
+		DGL_GER_liberal_leanings_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				political_power_factor = 0.05
+				democratic_drift = 0.1
+				communism_acceptance = -25
+				fascism_acceptance = -25
+			}
+		}
+
+		# 追求保守價值觀：格德勒顧問（GER_price_commissioner）的效果改為永久民族精神
+		DGL_GER_conservative_values_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_german_trade
+
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.05
+				local_resources_factor = 0.05
+				trade_opinion_factor = 0.15
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		# 藍線兩個國策都點時，後點的那一個的「民主之盾」加成（先點的照原版升級民主之盾）
+		DGL_GER_shield_liberal_extra_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_the_shield_of_democracy
+
+			modifier = {
+				political_advisor_cost_factor = -0.25
+				trade_laws_cost_factor = -0.2
+				economy_cost_factor = -0.2
+			}
+		}
+
+		DGL_GER_shield_conservative_extra_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_the_shield_of_democracy
+
+			modifier = {
+				political_advisor_cost_factor = -0.1
+				high_command_cost_factor = -0.1
+				air_chief_cost_factor = -0.1
+				army_chief_cost_factor = -0.1
+				navy_chief_cost_factor = -0.1
+				mobilization_laws_cost_factor = -0.2
+			}
+		}
+
+		# 加強福利國家（藍線）：生產效率上限 +5%
+		DGL_GER_welfare_efficiency_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+
+		# 民主盾牌（藍線）：德國與盟友在核心領土作戰時的加成
+		DGL_GER_democratic_shield_combat_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_the_shield_of_democracy
+
+			modifier = {
+				army_core_defence_factor = 0.2
+				army_core_attack_factor = 0.1
+			}
+		}
+			# 專業技術知識共享（藍線）：所有可生產的裝備（含海軍船體、飛機機體、坦克底盤）造價 -5%
+		DGL_GER_pool_technical_know_how_all = {
+			name = GER_pool_technical_know_how
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			cancel = {
+				NOT = {
+					OR = {
+						is_in_faction_with = GER
+						original_tag = GER
+					}
+				}
+			}
+
+			equipment_bonus = {
+				amphibious_mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
+				anti_air_equipment = { build_cost_ic = -0.05 instant = yes }
+				anti_tank_equipment = { build_cost_ic = -0.05 instant = yes }
+				armored_car_equipment = { build_cost_ic = -0.05 instant = yes }
+				artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				rocket_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorized_rocket_equipment = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				self_propelled_super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				ballistic_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				convoy = { build_cost_ic = -0.05 instant = yes }
+				explosive_ammo_equipment = { build_cost_ic = -0.05 instant = yes }
+				floating_harbor_equipment = { build_cost_ic = -0.05 instant = yes }
+				guided_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				helicopter_equipment = { build_cost_ic = -0.05 instant = yes }
+				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+				strat_bomber_intercontinental_equipment = { build_cost_ic = -0.05 instant = yes }
+				mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
+				mothership_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorized_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorbike_equipment = { build_cost_ic = -0.05 instant = yes }
+				nuclear_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				small_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+				cv_small_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+				medium_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+				large_plane_airframe = { build_cost_ic = -0.05 instant = yes }
+				transport_plane_equipment = { build_cost_ic = -0.05 instant = yes }
+				railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
+				repair_ship_hull = { build_cost_ic = -0.05 instant = yes }
+				sam_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_carrier = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_cruiser = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_heavy = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_light = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_submarine = { build_cost_ic = -0.05 instant = yes }
+				armored_support_vehicle = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
+				support_equipment = { build_cost_ic = -0.05 instant = yes }
+				support_ship_hull = { build_cost_ic = -0.05 instant = yes }
+				light_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				modern_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				amphibious_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				land_cruiser_chassis = { build_cost_ic = -0.05 instant = yes }
+				train_equipment = { build_cost_ic = -0.05 instant = yes }
+			}
+		}
+
+		# 曼海姆計畫（藍線）：專項計畫速度 +15%
+		DGL_GER_mannheim_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_research_bonus
+
+			modifier = {
+				special_project_speed_factor = 0.15
+			}
+		}
+
+		# 中歐合作圈（藍線）：陣營成員研究速度 +5%
+		DGL_GER_cooperation_sphere_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_research_bonus
+
+			cancel = {
+				NOT = {
+					OR = {
+						original_tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		# 關稅同盟（藍線）：與原版「中歐關稅同盟成員」並存，出口資源再 +5%，合計 +10%
+		DGL_GER_customs_union_export_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = HUN_treaty_of_triannon
+
+			cancel = {
+				NOT = { has_idea = GER_mitteleuropa_customs_union_member }
+			}
+
+			modifier = {
+				min_export = 0.05
+			}
+		}
+
+		# 整合經濟（藍線）：原「一體化關稅同盟成員」的生產加成，全陣營獲得
+		DGL_GER_integrated_production_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			cancel = {
+				NOT = {
+					OR = {
+						original_tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+	}
+}

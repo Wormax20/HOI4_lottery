@@ -1,0 +1,10 @@
+# 貿易法案的正面效果（數值存在各國變數裡，由 DGL_TL_apply 計算）
+DGL_TL_modifier = {
+	enable = { always = yes }
+	# 不設 icon：不顯示在民族精神列，數值只在貿易法案介面顯示
+	industrial_capacity_factory = DGL_TL_fac
+	industrial_capacity_dockyard = DGL_TL_dock
+	production_speed_buildings_factor = DGL_TL_build
+	research_speed_factor = DGL_TL_res
+	faction_trade_opinion_factor = DGL_TL_fto
+}

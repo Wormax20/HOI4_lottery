@@ -1,0 +1,38 @@
+DGL_sync_german_research = {
+	every_country = {
+		if = {
+			limit = {
+				GER = { has_idea = YJ_GER_4_ideas }
+				OR = {
+					tag = GER
+					is_in_faction_with = GER
+				}
+			}
+			if = {
+				limit = { NOT = { is_in_tech_sharing_group = DGL_german_research } }
+				add_to_tech_sharing_group = DGL_german_research
+			}
+		}
+		else_if = {
+			limit = { is_in_tech_sharing_group = DGL_german_research }
+			remove_from_tech_sharing_group = DGL_german_research
+		}
+
+		# 民主德國的盟友加成：只發給德國以外的同陣營成員
+		if = {
+			limit = {
+				GER = { has_idea = YJ_GER_4_ideas }
+				NOT = { tag = GER }
+				is_in_faction_with = GER
+			}
+			if = {
+				limit = { NOT = { has_idea = YJ_GER_4_ally_ideas } }
+				add_ideas = YJ_GER_4_ally_ideas
+			}
+		}
+		else_if = {
+			limit = { has_idea = YJ_GER_4_ally_ideas }
+			remove_ideas = YJ_GER_4_ally_ideas
+		}
+	}
+}

@@ -1,0 +1,148 @@
+# 貿易法案的正面效果（工廠／船塢產出、建造速度、研究速度、陣營貿易好感）改由動態修正提供
+# 這樣法案介面就能顯示含歐洲經濟一體化（DGL_EU_tl_step）的正確數值
+
+DGL_TL_set_uncontrolled_exports = {
+	set_variable = { DGL_TL_base_fac = 0 }
+	set_variable = { DGL_TL_base_dock = 0 }
+	set_variable = { DGL_TL_base_build = 0 }
+	set_variable = { DGL_TL_base_res = 0 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_free_trade = {
+	set_variable = { DGL_TL_base_fac = 0.15 }
+	set_variable = { DGL_TL_base_dock = 0.15 }
+	set_variable = { DGL_TL_base_build = 0.15 }
+	set_variable = { DGL_TL_base_res = 0.1 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_export_focus = {
+	set_variable = { DGL_TL_base_fac = 0.1 }
+	set_variable = { DGL_TL_base_dock = 0.1 }
+	set_variable = { DGL_TL_base_build = 0.1 }
+	set_variable = { DGL_TL_base_res = 0.05 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_limited_exports = {
+	set_variable = { DGL_TL_base_fac = 0.05 }
+	set_variable = { DGL_TL_base_dock = 0.05 }
+	set_variable = { DGL_TL_base_build = 0.05 }
+	set_variable = { DGL_TL_base_res = 0.01 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_autarkic_economy = {
+	set_variable = { DGL_TL_base_fac = 0 }
+	set_variable = { DGL_TL_base_dock = 0 }
+	set_variable = { DGL_TL_base_build = 0.05 }
+	set_variable = { DGL_TL_base_res = 0.05 }
+	set_variable = { DGL_TL_base_fto = 0.25 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_autarkic_economy_improved = {
+	set_variable = { DGL_TL_base_fac = 0.05 }
+	set_variable = { DGL_TL_base_dock = 0.05 }
+	set_variable = { DGL_TL_base_build = 0.1 }
+	set_variable = { DGL_TL_base_res = 0.05 }
+	set_variable = { DGL_TL_base_fto = 0.5 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_closed_economy = {
+	set_variable = { DGL_TL_base_fac = 0 }
+	set_variable = { DGL_TL_base_dock = 0 }
+	set_variable = { DGL_TL_base_build = 0 }
+	set_variable = { DGL_TL_base_res = 0 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+DGL_TL_set_special_economic_zones = {
+	set_variable = { DGL_TL_base_fac = 0.2 }
+	set_variable = { DGL_TL_base_dock = 0.2 }
+	set_variable = { DGL_TL_base_build = 0.2 }
+	set_variable = { DGL_TL_base_res = 0 }
+	set_variable = { DGL_TL_base_fto = 0 }
+	DGL_TL_apply = yes
+}
+
+# 目前法案的實際數值 + 每個法案的顯示數值（基礎值 + 歐洲經濟一體化每年加強）
+DGL_TL_apply = {
+	set_variable = { DGL_TL_fac = DGL_TL_base_fac }
+	if = { limit = { check_variable = { DGL_TL_base_fac > 0 } } add_to_variable = { DGL_TL_fac = DGL_EU_tl_step } }
+	set_variable = { DGL_TL_dock = DGL_TL_base_dock }
+	if = { limit = { check_variable = { DGL_TL_base_dock > 0 } } add_to_variable = { DGL_TL_dock = DGL_EU_tl_step } }
+	set_variable = { DGL_TL_build = DGL_TL_base_build }
+	if = { limit = { check_variable = { DGL_TL_base_build > 0 } } add_to_variable = { DGL_TL_build = DGL_EU_tl_step } }
+	set_variable = { DGL_TL_res = DGL_TL_base_res }
+	if = { limit = { check_variable = { DGL_TL_base_res > 0 } } add_to_variable = { DGL_TL_res = DGL_EU_tl_step } }
+	set_variable = { DGL_TL_fto = DGL_TL_base_fto }
+	if = { limit = { check_variable = { DGL_TL_base_fto > 0 } } add_to_variable = { DGL_TL_fto = DGL_EU_tl_step } }
+	set_variable = { DGL_TLs_free_trade_fac = 0.15 }
+	add_to_variable = { DGL_TLs_free_trade_fac = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_free_trade_dock = 0.15 }
+	add_to_variable = { DGL_TLs_free_trade_dock = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_free_trade_build = 0.15 }
+	add_to_variable = { DGL_TLs_free_trade_build = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_free_trade_res = 0.1 }
+	add_to_variable = { DGL_TLs_free_trade_res = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_export_focus_fac = 0.1 }
+	add_to_variable = { DGL_TLs_export_focus_fac = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_export_focus_dock = 0.1 }
+	add_to_variable = { DGL_TLs_export_focus_dock = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_export_focus_build = 0.1 }
+	add_to_variable = { DGL_TLs_export_focus_build = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_export_focus_res = 0.05 }
+	add_to_variable = { DGL_TLs_export_focus_res = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_limited_exports_fac = 0.05 }
+	add_to_variable = { DGL_TLs_limited_exports_fac = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_limited_exports_dock = 0.05 }
+	add_to_variable = { DGL_TLs_limited_exports_dock = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_limited_exports_build = 0.05 }
+	add_to_variable = { DGL_TLs_limited_exports_build = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_limited_exports_res = 0.01 }
+	add_to_variable = { DGL_TLs_limited_exports_res = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_build = 0.05 }
+	add_to_variable = { DGL_TLs_autarkic_economy_build = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_res = 0.05 }
+	add_to_variable = { DGL_TLs_autarkic_economy_res = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_fto = 0.25 }
+	add_to_variable = { DGL_TLs_autarkic_economy_fto = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_improved_fac = 0.05 }
+	add_to_variable = { DGL_TLs_autarkic_economy_improved_fac = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_improved_dock = 0.05 }
+	add_to_variable = { DGL_TLs_autarkic_economy_improved_dock = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_improved_build = 0.1 }
+	add_to_variable = { DGL_TLs_autarkic_economy_improved_build = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_improved_res = 0.05 }
+	add_to_variable = { DGL_TLs_autarkic_economy_improved_res = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_autarkic_economy_improved_fto = 0.5 }
+	add_to_variable = { DGL_TLs_autarkic_economy_improved_fto = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_special_economic_zones_fac = 0.2 }
+	add_to_variable = { DGL_TLs_special_economic_zones_fac = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_special_economic_zones_dock = 0.2 }
+	add_to_variable = { DGL_TLs_special_economic_zones_dock = DGL_EU_tl_step }
+	set_variable = { DGL_TLs_special_economic_zones_build = 0.2 }
+	add_to_variable = { DGL_TLs_special_economic_zones_build = DGL_EU_tl_step }
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = DGL_TL_modifier } } } add_dynamic_modifier = { modifier = DGL_TL_modifier } }
+	force_update_dynamic_modifier = yes
+}
+
+# 依目前的貿易法案初始化（開局與讀檔時使用）
+DGL_TL_init = {
+	if = { limit = { has_idea = uncontrolled_exports } DGL_TL_set_uncontrolled_exports = yes }
+	else_if = { limit = { has_idea = free_trade } DGL_TL_set_free_trade = yes }
+	else_if = { limit = { has_idea = export_focus } DGL_TL_set_export_focus = yes }
+	else_if = { limit = { has_idea = limited_exports } DGL_TL_set_limited_exports = yes }
+	else_if = { limit = { has_idea = autarkic_economy } DGL_TL_set_autarkic_economy = yes }
+	else_if = { limit = { has_idea = autarkic_economy_improved } DGL_TL_set_autarkic_economy_improved = yes }
+	else_if = { limit = { has_idea = closed_economy } DGL_TL_set_closed_economy = yes }
+	else_if = { limit = { has_idea = special_economic_zones } DGL_TL_set_special_economic_zones = yes }
+}

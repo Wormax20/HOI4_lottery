@@ -1,0 +1,281 @@
+ideas = {
+	country = {
+		YJ_GER_1_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_acquire_tanks
+
+			modifier = {
+				army_speed_factor = 0.2
+				planning_decay_rate_factor = -0.1
+				planning_speed = 0.10
+				supply_node_range = 0.1
+				army_strength_factor = 0.1
+				factory_energy_consumption = -0.3
+				out_of_supply_factor = -0.1
+				org_loss_at_low_org_factor = -0.1
+				org_loss_when_moving = -0.1
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.10
+					soft_attack = 0.10
+					hard_attack = 0.10
+					reliability = 0.10
+					maximum_speed = 0.10
+					instant = yes
+				}
+			}
+			research_bonus = {
+				motorized_equipment = 0.30
+				armor = 0.30
+			}
+		}
+		YJ_GER_2_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_armor
+
+			modifier = {
+				training_time_army_factor = -0.3
+				army_armor_attack_factor = 0.10
+				mechanized_attack_factor = 0.10
+				army_infantry_defence_factor = 0.10
+				coordination_bonus = 0.1
+				army_strength_factor = 0.1
+				initiative_factor = 0.1
+				breakthrough_factor = 0.10
+			}
+		}
+		YJ_GER_3_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = GER_german_military
+
+			modifier = {
+				command_power_gain = 5
+				max_command_power = 5000
+				terrain_penalty_reduction = 0.1
+				army_attack_factor = 0.10
+				army_org_factor = 0.10
+				army_morale_factor = 0.10
+			}
+			targeted_modifier = {
+				tag = POL
+				attack_bonus_against = 1
+				defense_bonus_against = 1
+			}
+		}
+		YJ_GER_4_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = YJ_GER_dragon_freedom
+
+			# 民主德國：本身加成偏政治與合作，主要收益來自盟友
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.15
+				research_speed_factor = 0.15
+				research_sharing_per_country_bonus_factor = 0.3
+				license_production_speed = 0.5
+				faction_trade_opinion_factor = 0.5
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				custom_modifier_tooltip = YJ_GER_4_ideas_tt
+			}
+		}
+
+		# 君主主義情緒：蓋爾（君權法學家）＋赫爾梅斯（食品及農業大臣）兩位顧問的效果，加上威廉三世的穩定度 +5%
+		YJ_GER_4_monarchist_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = YJ_GER_monarchist_jean
+
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.10
+				weekly_casualties_war_support = 0.001
+				offensive_war_stability_factor = 0.05
+				defensive_war_stability_factor = 0.05
+				out_of_supply_factor = -0.1
+				monthly_population = 0.1
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		# 民主德國的盟友：德國擁有 YJ_GER_4_ideas 時，每週發給同陣營成員，離開陣營即移除
+		YJ_GER_4_ally_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_research_bonus
+
+			modifier = {
+				political_power_factor = 0.05
+				research_speed_factor = 0.05
+				research_sharing_per_country_bonus_factor = 0.15
+				license_production_speed = 0.25
+				faction_trade_opinion_factor = 0.25
+			}
+		}
+
+		YJ_GER_5_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = GER_german_trade
+
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				production_factory_max_efficiency_factor = 0.1
+				industrial_capacity_factory = 0.1
+				equipment_conversion_speed = 0.10
+				local_resources_factor = 0.2
+                justify_war_goal_time = -1
+				license_production_speed = 0.25
+				required_garrison_factor = -0.8
+			}
+		}
+
+		YJ_GER_6_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = GER_the_shield_of_democracy
+
+			modifier = {
+				army_attack_against_major_factor = 0.10
+				army_breakthrough_against_minor_factor = 0.10
+				land_night_attack = 0.10
+				production_speed_supply_node_factor = 1
+				production_speed_rail_way_factor = 1
+				stability_weekly = 0.002
+				war_support_weekly = 0.002
+			}
+		}
+
+		YJ_GER_01_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = GER_fan_prussian_militarism
+
+			modifier = {
+				custom_modifier_tooltip = YJ_GER_01_ideas_tt
+				neutrality_drift = 0.2
+				political_power_factor = 0.15
+				stability_weekly = 0.005
+				war_support_weekly = 0.005
+				combat_width_factor = -0.10
+			}
+		}
+
+		YJ_GER_02_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_spy_political
+
+			modifier = {
+				political_power_factor = 0.10
+				intel_from_operatives_factor = 0.10
+				intelligence_agency_defense = 0.15
+				operative_slot = 2
+				enemy_operative_capture_chance_factor = 0.1
+				operation_risk = -0.1
+				operation_cost = -0.1
+				operation_outcome = 0.10
+				civilian_intel_to_others = -10
+				army_intel_to_others =-10
+				navy_intel_to_others =-10
+				airforce_intel_to_others =-10
+			}
+		}
+	}
+}

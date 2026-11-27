@@ -1,0 +1,27 @@
+ideas = {
+	economy = {
+		law = yes
+
+		# 風花節經濟：抽到「巨龙与自由之歌」並完成「經濟增長優先」後取代民用經濟，不可更改
+		# 實際數值由德國身上的動態修正 DGL_windblume_modifier 提供（含歐洲一體化的調整），
+		# 這裡只放文字提示，讓法案介面直接顯示最終數值
+		DGL_windblume_economy = {
+
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = DGL_windblume_law_tt
+			}
+
+			allowed_to_remove = {
+				always = no
+			}
+
+			cancel_if_invalid = no
+		}
+	}
+}
