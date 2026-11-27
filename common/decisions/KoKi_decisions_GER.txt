@@ -10,6 +10,8 @@ KoKi_YJ_GER_decisions_categories = {
 		visible = {
 			original_tag = GER
 			has_idea = YJ_GER_6_ideas
+			# DGL 民主德國補丁：抽到藍線時移除「給隊友發總體戰」的決議
+			NOT = { has_idea = YJ_GER_4_ideas }
 		}
 		target_trigger = {
 			FROM = { is_in_faction_with = ROOT }

@@ -1217,6 +1217,9 @@ ideas = {
 			}
 			
 			cancel_if_invalid = no
+					on_add = {
+				DGL_TL_set_uncontrolled_exports = yes # DGL 民主德國補丁
+			}
 		}
 
 		free_trade = {
@@ -1249,11 +1252,9 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_free_trade_tt
 				min_export = 0.8
-				industrial_capacity_factory = 0.15
-				industrial_capacity_dockyard = 0.15
-				production_speed_buildings_factor = 0.15
-				research_speed_factor = 0.10
 				civilian_intel_to_others = 40.0
 				navy_intel_to_others = 20.0
 				cic_construction_boost_factor = 0.05
@@ -1303,6 +1304,8 @@ ideas = {
    			}
 
    			on_add = {
+				DGL_TL_set_free_trade = yes # DGL 民主德國補丁
+
 				if = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
@@ -1364,11 +1367,9 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_export_focus_tt
 				min_export = 0.5
-				industrial_capacity_factory = 0.1
-				industrial_capacity_dockyard = 0.1
-				production_speed_buildings_factor = 0.1
-				research_speed_factor = 0.05
 				civilian_intel_to_others = 20.0
 				navy_intel_to_others = 10.0
 				cic_construction_boost_factor = 0.1
@@ -1411,6 +1412,8 @@ ideas = {
    			}
 
    			on_add = {
+				DGL_TL_set_export_focus = yes # DGL 民主德國補丁
+
 				if = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
@@ -1495,11 +1498,9 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_limited_exports_tt
 				min_export = 0.25
-				industrial_capacity_factory = 0.05
-				industrial_capacity_dockyard = 0.05
-				production_speed_buildings_factor = 0.05
-				research_speed_factor = 0.01
 				civilian_intel_to_others = 10.0
 				navy_intel_to_others = 5
 				lend_lease_tension = 0.20
@@ -1569,6 +1570,8 @@ ideas = {
    			}
 
    			on_add = {
+				DGL_TL_set_limited_exports = yes # DGL 民主德國補丁
+
 				if = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
@@ -1614,13 +1617,12 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_autarkic_economy_tt
 				min_export = 0.15
 				#industrial_capacity_factory = 0.05
 				#industrial_capacity_dockyard = 0.05
-				production_speed_buildings_factor = 0.05
-				research_speed_factor = 0.05
 				lend_lease_tension = 0.20
-				faction_trade_opinion_factor = 0.25
 				#cic_construction_boost = -0.05
 			}
 
@@ -1640,6 +1642,9 @@ ideas = {
    					has_large_ally_not_pick_closed_economy = yes
    				}
    			}
+					on_add = {
+				DGL_TL_set_autarkic_economy = yes # DGL 民主德國補丁
+			}
 		}
 
 		autarkic_economy_improved = {
@@ -1657,13 +1662,10 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_autarkic_economy_improved_tt
 				min_export = 0.15
-				industrial_capacity_factory = 0.05
-				industrial_capacity_dockyard = 0.05
-				production_speed_buildings_factor = 0.1
-				research_speed_factor = 0.05
 				lend_lease_tension = 0.20
-				faction_trade_opinion_factor = 0.5
 				#cic_construction_boost = -0.05
 			}
 
@@ -1683,6 +1685,9 @@ ideas = {
    					has_large_ally_not_pick_closed_economy = yes
    				}
    			}
+					on_add = {
+				DGL_TL_set_autarkic_economy_improved = yes # DGL 民主德國補丁
+			}
 		}
 
 		closed_economy = {
@@ -1807,6 +1812,8 @@ ideas = {
    			}
 
    			on_add = {
+				DGL_TL_set_closed_economy = yes # DGL 民主德國補丁
+
 				if = {
 					limit = {
 						has_dlc = "Thunder at Our Gates"
@@ -1849,10 +1856,9 @@ ideas = {
 			}
 
 			modifier = {
+				# DGL 民主德國補丁：以下正面效果改由動態修正 DGL_TL_modifier 提供，顯示的數值含歐洲經濟一體化的加強
+				custom_modifier_tooltip = DGL_TL_special_economic_zones_tt
 				min_export = 0.9
-				industrial_capacity_factory = 0.2
-				industrial_capacity_dockyard = 0.2
-				production_speed_buildings_factor = 0.2
 				civilian_intel_to_others = 80
 				navy_intel_to_others = 30.0
 				resource_trade_cost_bonus_per_factory = 1
@@ -1860,6 +1866,9 @@ ideas = {
 
 			cancel_if_invalid = no
 
+					on_add = {
+				DGL_TL_set_special_economic_zones = yes # DGL 民主德國補丁
+			}
 		}
 	}
 }

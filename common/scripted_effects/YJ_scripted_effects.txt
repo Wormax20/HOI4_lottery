@@ -209,6 +209,7 @@ KoKi_YJ_TAG_decisions_0_scripted_effects = {
         	is_ai = no
     	}
     	hidden_effect = {
+
         	if = {
             	limit = {
                 	CZE = { is_ai = no }
@@ -367,6 +368,7 @@ GER_YJ_scripted_effects = {
 				OR = {
 					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
 					has_idea = YJ_GER_01_ideas
+					has_idea = YJ_GER_4_ideas
 				}
 				factor = 0
 			}
@@ -376,7 +378,10 @@ GER_YJ_scripted_effects = {
 			modifier = {
 				OR = {
 					has_idea = YJ_GER_4_ideas
+					has_idea = YJ_GER_01_ideas
 					date > 1937.1.1
+					# DGL：只有點完萊茵蘭才排除；正在點的話，抽到後萊茵蘭解除非軍事化，國策會被跳過、不給獎勵
+					has_completed_focus = GER_remilitarize_the_rhineland
 				}
 				factor = 0
 			}

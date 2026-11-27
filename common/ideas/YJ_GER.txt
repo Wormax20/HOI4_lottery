@@ -105,19 +105,71 @@ ideas = {
 
 			removal_cost = -1
 
-			picture = generic_research_bonus
+			picture = YJ_GER_dragon_freedom
 
+			# 民主德國：本身加成偏政治與合作，主要收益來自盟友
 			modifier = {
 				political_power_factor = 0.15
-				research_speed_factor = 0.3
-				special_project_speed_factor = 0.2
+				stability_factor = 0.15
+				research_speed_factor = 0.15
 				research_sharing_per_country_bonus_factor = 0.3
-				scientist_breakthrough_bonus_factor = 0.2
-				scientist_research_bonus_factor = 0.1
-				scientist_xp_gain_factor = 0.25
+				license_production_speed = 0.5
+				faction_trade_opinion_factor = 0.5
 				industrial_capacity_factory = 0.05
 				industrial_capacity_dockyard = 0.05
 				custom_modifier_tooltip = YJ_GER_4_ideas_tt
+			}
+		}
+
+		# 君主主義情緒：蓋爾（君權法學家）＋赫爾梅斯（食品及農業大臣）兩位顧問的效果，加上威廉三世的穩定度 +5%
+		YJ_GER_4_monarchist_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = YJ_GER_monarchist_jean
+
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.10
+				weekly_casualties_war_support = 0.001
+				offensive_war_stability_factor = 0.05
+				defensive_war_stability_factor = 0.05
+				out_of_supply_factor = -0.1
+				monthly_population = 0.1
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		# 民主德國的盟友：德國擁有 YJ_GER_4_ideas 時，每週發給同陣營成員，離開陣營即移除
+		YJ_GER_4_ally_ideas = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_research_bonus
+
+			modifier = {
+				political_power_factor = 0.05
+				research_speed_factor = 0.05
+				research_sharing_per_country_bonus_factor = 0.15
+				license_production_speed = 0.25
+				faction_trade_opinion_factor = 0.25
 			}
 		}
 
