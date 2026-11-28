@@ -1218,6 +1218,27 @@ KoKi_YJ_decisions_categories = {
 			base = 0
 		}
 	}
+	KoKi_FIX_convoy_decisions = {
+		icon = GFX_decision_generic_form_nation
+		allowed = {
+			is_ai = no
+		}
+		available = {
+			is_ai = no
+		}
+		visible = {
+			is_ai = no
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { 
+				type = convoy_1
+				amount = 1
+			}
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
 	
 	ITA_unlock_special_templates = {
 		icon = GFX_decision_generic_prepare_for_war

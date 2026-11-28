@@ -12533,7 +12533,11 @@ focus_tree = {
 			if = {
 				limit = {
 					FRA = {
-						has_government = fascism
+						OR = {
+							has_government = fascism
+							has_government = democratic
+							has_government = communism
+						}
 					}
 				}
 				hidden_effect = { add_ideas = SOV_targeted_bonus_against_FRA }
@@ -12545,7 +12549,10 @@ focus_tree = {
 			if = {
 				limit = {
 					GER = {
-						has_government = fascism
+						OR = {
+							has_government = fascism
+							has_government = democratic
+						}
 					}
 				}
 				hidden_effect = { add_ideas = SOV_targeted_bonus_against_GER }
@@ -12557,7 +12564,10 @@ focus_tree = {
 			if = {
 				limit = {
 					ITA = {
-						has_government = fascism
+						OR = {
+							has_government = fascism
+							has_government = democratic
+						}
 					}
 				}
 				hidden_effect = { add_ideas = SOV_targeted_bonus_against_ITA }

@@ -13,7 +13,7 @@ KoKi_YJ_USA_event.103.desc: "获得陆军与装备加成，并额外给予生产
 KoKi_YJ_USA_event.103.a: "好"
 
 KoKi_YJ_USA_event.104.title: "奖品: 大繁荣"
-KoKi_YJ_USA_event.104.desc: "移除大萧条并获得额外加成"
+KoKi_YJ_USA_event.104.desc: "移除大萧条并获得额外加成，立即获得1000经济产能，之后每月+100经济产能"
 KoKi_YJ_USA_event.104.a: "好"
 
 KoKi_YJ_USA_event.105.title: "奖品: 美英合作"
@@ -27,6 +27,7 @@ YJ_USA_3_ideas: "让美国再次伟大!!! "
 YJ_USA_3_ideas_tt: "[YJ_USA_3_ideas_txt]"
 YJ_USA_3_ideas_tooltip: "§Y两栖机械化§!:\n$STAT_COMMON_BUILD_COST_IC$§G-10%§!"
 YJ_USA_4_ideas: "大繁荣"
+YJ_USA_4_ideas_cic_amount_tt: "[?YJ_USA_4_ideas_cic_amount|Y0]每月经济产能。\n立即获得1000经济产能，之后每月+100经济产能\n"
 YJ_USA_5_ideas: "美英合作"
 YJ_USA_5_ideas_tt: "解锁沃克斯豪尔军工机构以及新特质点\n获得先进登陆艇\n获得3张超前10年机械化加成卡"
 YJ_USA_6_ideas: "殊途同归"
@@ -64,10 +65,6 @@ KoKi_YJ_GER_event.102.a: "好"
 KoKi_YJ_GER_event.103.title: "奖品: 毫无波澜"
 KoKi_YJ_GER_event.103.desc: "高额指挥点上限和增长"
 KoKi_YJ_GER_event.103.a: "好"
-
-KoKi_YJ_GER_event.104.title: "奖品: 德意志帝国研发"
-KoKi_YJ_GER_event.104.desc: "开局获得40坦克底盘\n1937.1月获得2次50%工业加成卡\n1938.1月获得2次100%火炮加成卡\n1939.1获得2次50%步兵武器加成卡\n1938.1获得44引擎以及44年以前其余飞机配件,还有40机体\n1941.1获得现代小型机身和二级机炮"
-KoKi_YJ_GER_event.104.a: "好"
 
 KoKi_YJ_GER_event.1011.title: "奖品: 神罗归来"
 KoKi_YJ_GER_event.1011.desc: "成立§R神圣罗马帝国§!\n维多利亚女皇上台\n获得高额政治buff"
@@ -172,6 +169,7 @@ ENG_returning_to_one_s_hometown: "回到我那可爱的故乡"
 ENG_returning_to_one_s_hometown_desc: "马克思与恩格斯，两位革命导师，皆是出身自德国，而如今德国已经被纳粹所统治，为了革命事业的继续，我们必须回到德国，回到那革命的起源地。"
 
 ENG_mio_Distributed_Workshops: "分散式工作坊"
+ENG_mio_Dedicated_Fighter_Program: "战斗机专项计划"
 
 ENG_wartime_industry: "战时工业"
 ENG_wartime_industry_desc: "战时工业"
@@ -282,6 +280,10 @@ KoKi_YJ_SOV_event.104.title: "奖品: 托派联合"
 KoKi_YJ_SOV_event.104.desc: "跳过左翼内战\n修改部分国策buff\n获得生产线与科研相关大幅加成"
 KoKi_YJ_SOV_event.104.a: "好"
 
+KoKi_YJ_SOV_event.105.title: "奖品: 西伯利亚大开发"
+KoKi_YJ_SOV_event.105.desc: "每半年在§C苏联完全控制的亚洲地区核心地块§!上建设大坝+四级基建并获得四个建筑格\n立即触发三次效果"
+KoKi_YJ_SOV_event.105.a: "好"
+
 
 
 YJ_SOV_1_ideas: "斯大林铁血统治"
@@ -295,6 +297,8 @@ YJ_SOV_6_ideas: "红场大阅兵"
 YJ_SOV_7_ideas: "世界人民反法西斯战争"
 YJ_SOV_7_ideas_tt: "§G每月给予苏联24个后备动员师，除非莫斯科地块并未§!§R完全控制。§!"
 YJ_SOV_3_ideas_event_tt: "§Y[KoKi_SOV_IDEAS]§!追加效果:"
+YJ_SOV_8_ideas: "西伯利亚大开发"
+YJ_SOV_8_ideas_tt: "每半年在§C苏联完全控制的亚洲地区核心地块§!上建设大坝+四级基建并获得四个建筑格"
 
 
 SOV_change_limited_exports: "限制国际贸易"
@@ -985,7 +989,7 @@ YJ_AST_5_ideas: "美澳合作"
 YJ_AST_6_ideas: "美澳合作"
 
 YJ_AST_ideas: "繁荣的钢铁业"
-YJ_AST_ideas_tt: "每月随机获得4/2/1钢铁"
+YJ_AST_ideas_tt: "每月随机获得6/4/2钢铁"
 
 
 

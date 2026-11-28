@@ -366,22 +366,18 @@ GER_YJ_scripted_effects = {
 		20 = {
 			modifier = {
 				OR = {
-					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
 					has_idea = YJ_GER_01_ideas
 					has_idea = YJ_GER_4_ideas
-					always = yes   #測試用
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_GER_event.1011
+			country_event = KoKi_YJ_GER_event.104
 		}
 		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_GER_4_ideas
 					has_idea = YJ_GER_01_ideas
-					date > 1937.1.1
-					# DGL：只有點完萊茵蘭才排除；正在點的話，抽到後萊茵蘭解除非軍事化，國策會被跳過、不給獎勵
 					has_completed_focus = GER_remilitarize_the_rhineland
 				}
 				factor = 0
@@ -390,21 +386,33 @@ GER_YJ_scripted_effects = {
 		}
 		20 = {
 			modifier = {
-				OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held }
+				OR = { 
+					has_idea = YJ_GER_1_ideas 
+					has_country_flag = DGL_LA_YJ_GER_1_held 
+					date < 1936.1.15
+				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.101
 		}
 		20 = {
 			modifier = {
-				OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held }
+				OR = { 
+					has_idea = YJ_GER_2_ideas 
+					has_country_flag = DGL_LA_YJ_GER_2_held 
+					date < 1936.1.15
+				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.102
 		}
 		20 = {
 			modifier = {
-				OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held }
+				OR = { 
+					has_idea = YJ_GER_3_ideas 
+					has_country_flag = DGL_LA_YJ_GER_3_held 
+					date < 1936.1.15
+				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.103
@@ -725,24 +733,6 @@ SOV_YJ_scripted_effects = {
 		20 = {
 			modifier = {
 				OR = {
-					NOT = {
-						OR = {
-							has_idea = YJ_SOV_1_ideas
-							has_idea = YJ_SOV_2_ideas
-							has_idea = YJ_SOV_4_ideas
-						}
-					}
-					has_dynamic_modifier = {
-						modifier = YJ_SOV_3_ideas
-					}
-				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_SOV_event.103
-		}
-		20 = {
-			modifier = {
-				OR = {
 					has_idea = YJ_SOV_1_ideas
 					has_idea = YJ_SOV_2_ideas
 					has_idea = YJ_SOV_4_ideas
@@ -761,15 +751,29 @@ SOV_YJ_scripted_effects = {
 							has_idea = YJ_SOV_4_ideas
 						}
 					}
-					NOT = {
-						has_dynamic_modifier = {
-							modifier = YJ_SOV_3_ideas
-						}
+					has_dynamic_modifier = {
+						modifier = YJ_SOV_3_ideas
 					}
 				}
 				factor = 0
 			}
-			YJ_TY_scripted_effects = yes
+			country_event = KoKi_YJ_SOV_event.103
+		}
+		20 = {
+			modifier = {
+				OR = {
+					NOT = {
+						OR = {
+							has_idea = YJ_SOV_1_ideas
+							has_idea = YJ_SOV_2_ideas
+							has_idea = YJ_SOV_4_ideas
+						}
+					}
+					has_idea = YJ_SOV_8_ideas
+				}
+				factor = 0
+			}
+			country_event = KoKi_YJ_SOV_event.105
 		}
 	}
 }
