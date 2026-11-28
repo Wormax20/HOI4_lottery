@@ -282,19 +282,19 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward48
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward49
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_2_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward50
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_3_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 

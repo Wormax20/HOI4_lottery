@@ -167,18 +167,6 @@ country_event = {
 			51 = { set_demilitarized_zone = no }
 			978 = { set_demilitarized_zone = no }
 
-			# 獲得全歐洲的核心（地圖上屬於歐洲大陸的所有州，不論目前由誰擁有）
-			custom_effect_tooltip = DGL_mondstadt_europe_cores_tt
-			hidden_effect = {
-				every_state = {
-					limit = {
-						is_on_continent = europe
-						NOT = { is_core_of = ROOT }
-					}
-					add_core_of = ROOT
-				}
-			}
-
 			# 重建自由選舉改為永久
 			add_ideas = GER_reestablish_free_elections
 

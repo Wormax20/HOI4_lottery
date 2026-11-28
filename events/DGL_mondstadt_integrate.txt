@@ -1,0 +1,16 @@
+add_namespace = DGL_mondstadt_integrate
+
+# 「整合欧洲」（藍線）：州成為核心時提醒
+country_event = {
+	id = DGL_mondstadt_integrate.1
+	title = DGL_mondstadt_integrate.1.t
+	desc = DGL_mondstadt_integrate.1.desc
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = DGL_mondstadt_integrate.1.a
+		ai_chance = { base = 100 }
+	}
+}

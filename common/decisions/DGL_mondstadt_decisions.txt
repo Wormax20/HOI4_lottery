@@ -57,7 +57,7 @@ DGL_mondstadt_category = {
 		}
 	}
 
-	# 歐洲聯盟（藍線）：歐洲政治一體化，效果每 365 天加強
+	# 歐洲聯盟（藍線）：歐洲政治一體化，效果每月加強
 	DGL_EU_political_integration = {
 		icon = GFX_decision_generic_political_discourse
 
@@ -78,7 +78,6 @@ DGL_mondstadt_category = {
 			hidden_effect = {
 				set_country_flag = DGL_EU_pol_on
 				set_variable = { DGL_EU_pol_lvl = 0 }
-				set_country_flag = { flag = DGL_EU_pol_timer days = 365 value = 1 }
 				DGL_EU_refresh = yes
 			}
 		}
@@ -87,7 +86,68 @@ DGL_mondstadt_category = {
 			factor = 1
 		}
 	}
-	# 歐洲聯盟（藍線）：歐洲經濟一體化，效果每 365 天加強
+	# 歐洲聯盟（藍線）：整合歐洲。完成歐洲政治一體化後解鎖；在地圖上選一個德國控制（擁有或佔領）、還不是核心的州，
+	# 花 150 政治點數，180 天後成為德國核心並跳事件提醒；期間失去控制就取消並退還政治點數。一次只能整合一個州
+	DGL_EU_integrate_europe = {
+		icon = GFX_decision_generic_nationalism
+
+		allowed = {
+			original_tag = GER
+		}
+
+		state_target = yes
+		on_map_mode = map_and_decisions_view
+		target_array = controlled_states
+
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				NOT = { is_core_of = ROOT }
+			}
+		}
+
+		visible = {
+			has_idea = YJ_GER_4_ideas
+			has_country_flag = DGL_EU_pol_on
+		}
+
+		# 一次只能整合一個州
+		available = {
+			NOT = { has_country_flag = DGL_EU_integrating }
+		}
+
+		cost = 150
+		days_remove = 180
+
+		cancel_trigger = {
+			FROM = {
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = DGL_EU_integrating
+		}
+
+		cancel_effect = {
+			clr_country_flag = DGL_EU_integrating
+			add_political_power = 150
+		}
+
+		remove_effect = {
+			clr_country_flag = DGL_EU_integrating
+			FROM = {
+				add_core_of = ROOT
+				save_global_event_target_as = DGL_EU_integrated_state
+			}
+			country_event = { id = DGL_mondstadt_integrate.1 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# 歐洲聯盟（藍線）：歐洲經濟一體化，效果每月加強
 	DGL_EU_economic_integration = {
 		icon = GFX_decision_generic_construction
 
@@ -108,7 +168,6 @@ DGL_mondstadt_category = {
 			hidden_effect = {
 				set_country_flag = DGL_EU_eco_on
 				set_variable = { DGL_EU_eco_lvl = 0 }
-				set_country_flag = { flag = DGL_EU_eco_timer days = 365 value = 1 }
 				DGL_EU_refresh = yes
 			}
 		}
@@ -117,7 +176,7 @@ DGL_mondstadt_category = {
 			factor = 1
 		}
 	}
-	# 歐洲聯盟（藍線）：歐洲軍事一體化，效果每 365 天加強
+	# 歐洲聯盟（藍線）：歐洲軍事一體化，效果每月加強
 	DGL_EU_military_integration = {
 		icon = GFX_decision_generic_army_support
 
@@ -143,7 +202,6 @@ DGL_mondstadt_category = {
 			hidden_effect = {
 				set_country_flag = DGL_EU_mil_on
 				set_variable = { DGL_EU_mil_lvl = 0 }
-				set_country_flag = { flag = DGL_EU_mil_timer days = 365 value = 1 }
 				DGL_EU_refresh = yes
 			}
 		}

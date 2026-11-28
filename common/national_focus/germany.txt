@@ -25734,8 +25734,8 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = GER_strengthen_the_welfare_state
-		# DGL 民主德國補丁：140 天（國策時間減半時 70 天）
-		cost = 20
+		# DGL 民主德國補丁：國策時間減半（主模組 FOCUS_POINT_DAYS = 3.5）時 35 天，原版速度 70 天
+		cost = 10
 		# DGL 民主德國補丁：抽到藍線時，1941/6/1 之後或與蘇聯開戰才能點
 		available = {
 			OR = {

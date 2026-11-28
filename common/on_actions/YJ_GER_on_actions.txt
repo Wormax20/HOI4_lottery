@@ -1,6 +1,31 @@
 on_actions = {
 	on_monthly_GER = {
 	    effect = {
+			# DGL 民主德國補丁：抽獎陸軍效果（藍線）與蘇聯交戰時每月成長
+			if = {
+				limit = { tag = GER has_idea = YJ_GER_4_ideas }
+				if = {
+					limit = { has_war_with = SOV has_country_flag = DGL_LA_war_started }
+					add_to_variable = { DGL_LA_months = 1 }
+				}
+				DGL_LA_refresh = yes
+			}
+			# DGL 民主德國補丁：歐洲一體化（藍線）每月升級一次，然後同步給陣營成員
+			if = {
+				limit = {
+					tag = GER
+					has_idea = YJ_GER_4_ideas
+					OR = {
+						has_country_flag = DGL_EU_pol_on
+						has_country_flag = DGL_EU_eco_on
+						has_country_flag = DGL_EU_mil_on
+					}
+				}
+				if = { limit = { has_country_flag = DGL_EU_pol_on } add_to_variable = { DGL_EU_pol_lvl = 1 } }
+				if = { limit = { has_country_flag = DGL_EU_eco_on } add_to_variable = { DGL_EU_eco_lvl = 1 } }
+				if = { limit = { has_country_flag = DGL_EU_mil_on } add_to_variable = { DGL_EU_mil_lvl = 1 } }
+				DGL_EU_refresh = yes
+			}
 			GER = { add_manpower = 150000 }
 			IF = {
 				limit = {
@@ -192,10 +217,15 @@ on_actions = {
 					}
 					add_ideas = DGL_GER_integrated_production_idea
 				}
-			}			# 歐洲一體化（藍線「歐洲聯盟」決議）：每年升級、同步給陣營成員
+			}			# 歐洲一體化（藍線「歐洲聯盟」決議）：每週同步給陣營成員（每月升級在 on_monthly_GER）
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				DGL_EU_refresh = yes
+			}
+			# 抽獎陸軍效果（藍線）：每週檢查是否與蘇聯開戰、持有的獎品是否變動
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				DGL_LA_refresh = yes
 			}
 			# 风花节经济不可更改：被其他事件或國策換掉時改回
 			if = {
