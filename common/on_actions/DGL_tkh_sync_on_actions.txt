@@ -1,0 +1,22 @@
+# 專業技術知識共享（藍線）：可見的民族精神只顯示說明，實際裝備造價加成在隱藏民族精神
+# 每天讓隱藏的跟著可見的增減（可見的被移除、取消或轉手時，隱藏的也會在一天內跟著移除）
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = DGL_GER_pool_technical_know_how_all
+					NOT = { has_idea = DGL_GER_pool_technical_know_how_all_hidden }
+				}
+				add_ideas = DGL_GER_pool_technical_know_how_all_hidden
+			}
+			else_if = {
+				limit = {
+					has_idea = DGL_GER_pool_technical_know_how_all_hidden
+					NOT = { has_idea = DGL_GER_pool_technical_know_how_all }
+				}
+				remove_ideas = DGL_GER_pool_technical_know_how_all_hidden
+			}
+		}
+	}
+}

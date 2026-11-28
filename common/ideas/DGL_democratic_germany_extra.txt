@@ -137,47 +137,9 @@ ideas = {
 				}
 			}
 
-			equipment_bonus = {
-				amphibious_mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
-				anti_air_equipment = { build_cost_ic = -0.05 instant = yes }
-				anti_tank_equipment = { build_cost_ic = -0.05 instant = yes }
-				armored_car_equipment = { build_cost_ic = -0.05 instant = yes }
-				artillery_equipment = { build_cost_ic = -0.05 instant = yes }
-				rocket_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
-				motorized_rocket_equipment = { build_cost_ic = -0.05 instant = yes }
-				super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
-				self_propelled_super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
-				ballistic_missile_equipment = { build_cost_ic = -0.05 instant = yes }
-				convoy = { build_cost_ic = -0.05 instant = yes }
-				explosive_ammo_equipment = { build_cost_ic = -0.05 instant = yes }
-				floating_harbor_equipment = { build_cost_ic = -0.05 instant = yes }
-				guided_missile_equipment = { build_cost_ic = -0.05 instant = yes }
-				helicopter_equipment = { build_cost_ic = -0.05 instant = yes }
-				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
-				mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
-				motorized_equipment = { build_cost_ic = -0.05 instant = yes }
-				motorbike_equipment = { build_cost_ic = -0.05 instant = yes }
-				nuclear_missile_equipment = { build_cost_ic = -0.05 instant = yes }
-				railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
-				repair_ship_hull = { build_cost_ic = -0.05 instant = yes }
-				sam_missile_equipment = { build_cost_ic = -0.05 instant = yes }
-				ship_hull_carrier = { build_cost_ic = -0.05 instant = yes }
-				ship_hull_cruiser = { build_cost_ic = -0.05 instant = yes }
-				ship_hull_heavy = { build_cost_ic = -0.05 instant = yes }
-				ship_hull_light = { build_cost_ic = -0.05 instant = yes }
-				ship_hull_submarine = { build_cost_ic = -0.05 instant = yes }
-				armored_support_vehicle = { build_cost_ic = -0.05 instant = yes }
-				super_heavy_railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
-				support_equipment = { build_cost_ic = -0.05 instant = yes }
-				support_ship_hull = { build_cost_ic = -0.05 instant = yes }
-				light_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				modern_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				super_heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				amphibious_tank_chassis = { build_cost_ic = -0.05 instant = yes }
-				land_cruiser_chassis = { build_cost_ic = -0.05 instant = yes }
-				train_equipment = { build_cost_ic = -0.05 instant = yes }
+			# 實際的裝備造價加成放在隱藏民族精神 DGL_GER_pool_technical_know_how_all_hidden（每日同步），這裡只顯示一行說明
+			modifier = {
+				custom_modifier_tooltip = DGL_GER_pool_technical_know_how_all_mod_tt
 			}
 		}
 
@@ -269,6 +231,63 @@ ideas = {
 			modifier = {
 				industrial_capacity_factory = 0.05
 				industrial_capacity_dockyard = 0.05
+			}
+		}
+	}
+
+	hidden_ideas = {
+		# 專業技術知識共享（藍線）的實際效果：除空軍裝備外所有裝備造價 -5%
+		# 由 on_actions/DGL_tkh_sync_on_actions.txt 跟著可見的 DGL_GER_pool_technical_know_how_all 增減
+		DGL_GER_pool_technical_know_how_all_hidden = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			equipment_bonus = {
+				amphibious_mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
+				anti_air_equipment = { build_cost_ic = -0.05 instant = yes }
+				anti_tank_equipment = { build_cost_ic = -0.05 instant = yes }
+				armored_car_equipment = { build_cost_ic = -0.05 instant = yes }
+				artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				rocket_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorized_rocket_equipment = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				self_propelled_super_heavy_artillery_equipment = { build_cost_ic = -0.05 instant = yes }
+				ballistic_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				convoy = { build_cost_ic = -0.05 instant = yes }
+				explosive_ammo_equipment = { build_cost_ic = -0.05 instant = yes }
+				floating_harbor_equipment = { build_cost_ic = -0.05 instant = yes }
+				guided_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				helicopter_equipment = { build_cost_ic = -0.05 instant = yes }
+				infantry_equipment = { build_cost_ic = -0.05 instant = yes }
+				mechanized_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorized_equipment = { build_cost_ic = -0.05 instant = yes }
+				motorbike_equipment = { build_cost_ic = -0.05 instant = yes }
+				nuclear_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
+				repair_ship_hull = { build_cost_ic = -0.05 instant = yes }
+				sam_missile_equipment = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_carrier = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_cruiser = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_heavy = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_light = { build_cost_ic = -0.05 instant = yes }
+				ship_hull_submarine = { build_cost_ic = -0.05 instant = yes }
+				armored_support_vehicle = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_railway_gun_equipment = { build_cost_ic = -0.05 instant = yes }
+				support_equipment = { build_cost_ic = -0.05 instant = yes }
+				support_ship_hull = { build_cost_ic = -0.05 instant = yes }
+				light_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				medium_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				modern_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				super_heavy_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				amphibious_tank_chassis = { build_cost_ic = -0.05 instant = yes }
+				land_cruiser_chassis = { build_cost_ic = -0.05 instant = yes }
+				train_equipment = { build_cost_ic = -0.05 instant = yes }
 			}
 		}
 	}
