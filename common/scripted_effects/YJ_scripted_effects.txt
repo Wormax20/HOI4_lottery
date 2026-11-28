@@ -369,6 +369,7 @@ GER_YJ_scripted_effects = {
 					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
 					has_idea = YJ_GER_01_ideas
 					has_idea = YJ_GER_4_ideas
+					always = yes   #測試用
 				}
 				factor = 0
 			}
@@ -698,14 +699,13 @@ FRA_YJ_scripted_effects = {
 
 SOV_YJ_scripted_effects = {
 	random_list = {
-		# DGL 至冬補丁：持有「冰之女皇的國度」(YJ_SOV_8_ideas) 時，與獎品 1、2、4 一樣互斥
+		
 		20 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_SOV_1_ideas
 					has_idea = YJ_SOV_2_ideas
 					has_idea = YJ_SOV_4_ideas
-					has_idea = YJ_SOV_8_ideas
 				}
 				factor = 0
 			}
@@ -717,7 +717,6 @@ SOV_YJ_scripted_effects = {
 					has_idea = YJ_SOV_1_ideas
 					has_idea = YJ_SOV_2_ideas
 					has_idea = YJ_SOV_4_ideas
-					has_idea = YJ_SOV_8_ideas
 				}
 				factor = 0
 			}
@@ -731,7 +730,6 @@ SOV_YJ_scripted_effects = {
 							has_idea = YJ_SOV_1_ideas
 							has_idea = YJ_SOV_2_ideas
 							has_idea = YJ_SOV_4_ideas
-							has_idea = YJ_SOV_8_ideas
 						}
 					}
 					has_dynamic_modifier = {
@@ -748,26 +746,10 @@ SOV_YJ_scripted_effects = {
 					has_idea = YJ_SOV_1_ideas
 					has_idea = YJ_SOV_2_ideas
 					has_idea = YJ_SOV_4_ideas
-					has_idea = YJ_SOV_8_ideas
 				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_SOV_event.104
-		}
-		# DGL 至冬補丁：獎品「冰之女皇的國度」（白線）。沒有載入至冬補丁時不會抽到
-		20 = {
-			modifier = {
-				OR = {
-					NOT = { has_global_flag = DGL_SNZ_patch_loaded }
-					has_idea = YJ_SOV_1_ideas
-					has_idea = YJ_SOV_2_ideas
-					has_idea = YJ_SOV_4_ideas
-					has_idea = YJ_SOV_8_ideas
-					has_global_flag = SOV_soviet_civil_war
-				}
-				factor = 0
-			}
-			country_event = DGL_snezhnaya.1
 		}
 		20 = {
 			modifier = {
@@ -777,7 +759,6 @@ SOV_YJ_scripted_effects = {
 							has_idea = YJ_SOV_1_ideas
 							has_idea = YJ_SOV_2_ideas
 							has_idea = YJ_SOV_4_ideas
-							has_idea = YJ_SOV_8_ideas
 						}
 					}
 					NOT = {
