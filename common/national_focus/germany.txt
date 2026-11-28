@@ -92,6 +92,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_prioritize_economic_growth
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_usa_reestablish_the_gold_standard
 
 		mutually_exclusive = { focus = GER_the_four_year_plan }
@@ -180,6 +181,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_currency_reforms
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_currency_reforms
 		prerequisite = { focus = GER_prioritize_economic_growth }
 
@@ -224,6 +226,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_lower_taxes
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_mex_privatisation
 		prerequisite = { focus = GER_currency_reforms }
 
@@ -277,6 +280,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_abolish_price_controls
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_ARG_anti_corruption_policies
 		prerequisite = { focus = GER_lower_taxes }
 
@@ -323,6 +327,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_increased_trade
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = GER_abolish_price_controls }
 
@@ -348,6 +353,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_housing_developments
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_low_cost_housing
 		prerequisite = { focus = GER_currency_reforms }
 
@@ -408,6 +414,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_workers_rights
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_workers
 		prerequisite = { focus = GER_housing_developments }
 
@@ -450,6 +457,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_industrial_expansion
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_modernize_industry
 		prerequisite = { focus = GER_housing_developments }
 		prerequisite = { focus = GER_lower_taxes }
@@ -555,6 +563,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_invest_in_vereinigte_stahlwerke
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_vereinigte_stahlwerke
 		prerequisite = { focus = GER_industrial_expansion }
 		prerequisite = { focus = GER_abolish_price_controls }
@@ -639,6 +648,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_agricultural_reforms
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_farmland
 		prerequisite = { focus = GER_industrial_expansion }
 		prerequisite = { focus = GER_workers_rights }
@@ -726,6 +736,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_urbanization
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_full_employment
 		prerequisite = { focus = GER_agricultural_reforms }
 
@@ -781,6 +792,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_wirtschaftswunder
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_wirtschaftswunder
 		prerequisite = { focus = GER_invest_in_vereinigte_stahlwerke }
 		prerequisite = { focus = GER_agricultural_reforms }
@@ -845,6 +857,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_mass_production
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_military_industry
 		prerequisite = { focus = GER_wirtschaftswunder }
 
@@ -900,6 +913,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_build_defense_industry
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_construct_mil_factory
 		prerequisite = { focus = GER_wirtschaftswunder }
 
@@ -956,6 +970,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_war_production
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_mass_production
 		prerequisite = { focus = GER_mass_production }
 		prerequisite = { focus = GER_build_defense_industry }
@@ -1028,6 +1043,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_construct_the_reichsautobahn
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_road_investment
 		prerequisite = { focus = GER_prioritize_economic_growth focus = GER_the_four_year_plan }
 
@@ -1195,6 +1211,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_build_the_rur_dam
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_hydroelectric_energy
 		prerequisite = { focus = GER_construct_the_reichsautobahn focus = GER_currency_reforms }
 
@@ -1251,6 +1268,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_trade_deal_with_sweden
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_befriend_sweden
 		prerequisite = { focus = GER_construct_the_reichsautobahn focus = GER_autarky_efforts }
 
@@ -1296,6 +1314,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_kdf_wagen_factories
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_kdf_wagen
 		prerequisite = { focus = GER_construct_the_reichsautobahn }
 
@@ -1398,6 +1417,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_the_reichsautobahn_south
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = GER_kdf_wagen_factories }
 
@@ -1511,6 +1531,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_the_reichsautobahn_east
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_construct_infrastructure
 		prerequisite = { focus = GER_kdf_wagen_factories }
 
@@ -1624,6 +1645,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_develop_heraeus_facilities
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_research
 		prerequisite = { focus = GER_kdf_wagen_factories }
 
@@ -2818,6 +2840,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_develop_modern_maneuver_warfare
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_army
 
 		x = 8
@@ -2874,6 +2897,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_fortify_the_vaterland
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_fortify_the_westwall
 		prerequisite = { focus = GER_develop_modern_maneuver_warfare }
 
@@ -2907,6 +2931,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_the_prussian_legacy
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_prussian_legacy
 		prerequisite = { focus = GER_develop_modern_maneuver_warfare }
 		mutually_exclusive = { focus = GER_adopt_new_panzer_doctrine }
@@ -2961,6 +2986,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_improve_motorized_troops
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_army_motorized
 		prerequisite = { focus = GER_the_prussian_legacy }
 
@@ -3049,6 +3075,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_lessons_of_the_great_war
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_little_entente
 		prerequisite = { focus = GER_the_prussian_legacy }
 
@@ -3100,6 +3127,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_artillery_bombardment
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_SWE_let_fly_all_guns
 		prerequisite = { focus = GER_lessons_of_the_great_war }
 		prerequisite = { focus = GER_improve_motorized_troops }
@@ -3231,6 +3259,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_stormtroopers
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_CHL_departemento_de_las_tropas_nacistas_de_asalto
 		prerequisite = { focus = GER_artillery_bombardment }
 
@@ -3323,6 +3352,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_all_terrain_military_motorcycle
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_motor_cycle
 		prerequisite = { focus = GER_the_prussian_legacy focus = GER_adopt_new_panzer_doctrine }
 
@@ -3411,6 +3441,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_salvage_captured_equipment
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_tank_assembly
 		prerequisite = { focus = GER_the_prussian_legacy focus = GER_adopt_new_panzer_doctrine }
 
@@ -3476,6 +3507,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_instill_auftragstaktik
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_axis_build_infantry
 		prerequisite = { focus = GER_the_prussian_legacy focus = GER_adopt_new_panzer_doctrine }
 
@@ -3539,6 +3571,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_establish_the_afrikakorps
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_afrikakorps
 		prerequisite = { focus = GER_instill_auftragstaktik }
 
@@ -3624,6 +3657,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_establish_the_skijager
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_gebirgsjager
 		prerequisite = { focus = GER_instill_auftragstaktik }
 
@@ -3670,6 +3704,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_panzergrenadier
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_mechanized
 		prerequisite = { focus = GER_instill_auftragstaktik }
 
@@ -3782,6 +3817,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_nationalize_ford_factories
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_truck
 		prerequisite = { focus = GER_panzergrenadier }
 
@@ -3900,6 +3936,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_kriegslokomotiven
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_kriegslokomotive
 		prerequisite = { focus = GER_panzergrenadier }
 
@@ -3981,6 +4018,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_improve_the_logistics_system
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_reinforcing_the_supply_network
 		mutually_exclusive = { focus = GER_defend_the_vaterland }
 		prerequisite = { focus = GER_panzergrenadier }
@@ -4011,6 +4049,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_defend_the_vaterland
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_defence
 		mutually_exclusive = { focus = GER_improve_the_logistics_system }
 		prerequisite = { focus = GER_panzergrenadier }
@@ -4172,6 +4211,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_uranverein
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_wonderweapons
 		prerequisite = { focus = GER_improve_the_logistics_system focus = GER_defend_the_vaterland }
 		x = 1
@@ -4252,6 +4292,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_adopt_new_panzer_doctrine
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = GFX_focus_generic_tank_assault
 		alternate_icon = GFX_focus_GER_adopt_new_panzer_doctrine_historical
@@ -4333,6 +4374,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_panzer_troops_school
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_army_tanks
 		prerequisite = { focus = GER_adopt_new_panzer_doctrine }
 
@@ -4374,6 +4416,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_advanced_panzer_research
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_army_tanks2
 		prerequisite = { focus = GER_adopt_new_panzer_doctrine }
 
@@ -4521,6 +4564,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_kummersdorfs_capacity
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_heavy_tank
 		prerequisite = { focus = GER_advanced_panzer_research }
 		prerequisite = { focus = GER_panzer_troops_school }
@@ -4664,6 +4708,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_combined_arms
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = GFX_focus_generic_tank_air_support
 		alternate_icon = GFX_focus_GER_combined_arms_historical
@@ -4702,6 +4747,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expanding_the_luftwaffe
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_airforce
 
 		x = 12
@@ -4831,6 +4877,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_aeronautical_research_institute
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_air_research_boost
 		prerequisite = { focus = GER_expanding_the_luftwaffe }
 
@@ -4920,6 +4967,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_dive_bombers
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = GFX_focus_generic_cas_aircraft
 		alternate_icon = GFX_focus_GER_sturzkampfbomber_historical
@@ -5064,6 +5112,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_tactical_bombers
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_air_bomber
 		prerequisite = { focus = GER_aeronautical_research_institute }
 		mutually_exclusive = { focus = GER_dive_bombers focus = GER_uralbomber_program }
@@ -5205,6 +5254,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_uralbomber_program
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_long_range_aircraft
 		prerequisite = { focus = GER_aeronautical_research_institute }
 		mutually_exclusive = { focus = GER_dive_bombers focus = GER_tactical_bombers }
@@ -5347,6 +5397,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_rocketry_innovations
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_rocketry
 		prerequisite = { focus = GER_dive_bombers focus = GER_tactical_bombers focus = GER_uralbomber_program }
 
@@ -5396,6 +5447,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_fallschirmjager
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_paratrooper
 		prerequisite = { focus = GER_expanding_the_luftwaffe }
 
@@ -5451,6 +5503,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_form_the_jagdwaffe
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_SOV_flying_clubs
 		prerequisite = { focus = GER_expanding_the_luftwaffe }
 
@@ -5563,6 +5616,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_reorganize_the_luftwaffe
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_build_airforce
 		prerequisite = { focus = GER_form_the_jagdwaffe }
 
@@ -5610,6 +5664,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_solve_the_logistical_bottlenecks
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_air_production
 		prerequisite = { focus = GER_reorganize_the_luftwaffe }
 
@@ -5643,6 +5698,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_experimental_rotorcrafts
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_early_helicopter
 		prerequisite = { focus = GER_form_the_jagdwaffe }
 
@@ -5697,6 +5753,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_develop_the_knickebein
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_radar
 		prerequisite = { focus = GER_form_the_jagdwaffe }
 
@@ -5760,6 +5817,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_defense_of_the_reich
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_CAS
 		prerequisite = { focus = GER_reorganize_the_luftwaffe focus = GER_develop_the_knickebein }
 
@@ -5783,6 +5841,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_construct_the_kammhuber_line
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_energy
 		prerequisite = { focus = GER_defense_of_the_reich }
 
@@ -5919,6 +5978,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_establish_night_fighter_squadrons
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_air_fighter2
 		prerequisite = { focus = GER_defense_of_the_reich }
 
@@ -5958,6 +6018,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_torpedobomber
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_air_naval_bomber
 		prerequisite = { focus = GER_develop_the_knickebein }
 
@@ -6046,6 +6107,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_establish_carrier_groups
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_navy_carrier
 		prerequisite = { focus = GER_torpedobomber }
 		prerequisite = { focus = GER_construct_aircraft_carriers }
@@ -6080,6 +6142,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_aerodynamic_research_institute
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_aircraft_production
 		prerequisite = { focus = GER_solve_the_logistical_bottlenecks focus = GER_construct_the_kammhuber_line focus = GER_establish_night_fighter_squadrons}
 		prerequisite = { focus = GER_rocketry_innovations }
@@ -6197,6 +6260,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_amerikabomber
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_amerikabomber
 		prerequisite = { focus = GER_aerodynamic_research_institute }
 
@@ -6283,6 +6347,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_strengthen_the_kriegsmarine
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_navy
 
 		x = 12
@@ -6320,6 +6385,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_plan_z
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_air_carrier
 		prerequisite = { focus = GER_strengthen_the_kriegsmarine }
 
@@ -6374,6 +6440,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_kriegsmarinewerft
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_POL_develop_polish_shipbuilding
 		prerequisite = { focus = GER_plan_z }
 
@@ -6685,6 +6752,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_construct_aircraft_carriers
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_graf_zeppelin
 		prerequisite = { focus = GER_expand_kriegsmarinewerft }
 
@@ -6900,6 +6968,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_grosskampfschiff_construction
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_navy_battleship2
 		prerequisite = { focus = GER_expand_kriegsmarinewerft }
 
@@ -7075,6 +7144,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_high_seas_fleet
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_high_seas_fleet
 		prerequisite = { focus = GER_expand_kriegsmarinewerft }
 
@@ -7148,6 +7218,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_re_establish_the_seekriegsleitung
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_build_navy
 		prerequisite = { focus = GER_strengthen_the_kriegsmarine }
 
@@ -7188,6 +7259,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_marinestosstrupp
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_amphibious_assault
 		prerequisite = { focus = GER_re_establish_the_seekriegsleitung }
 
@@ -7236,6 +7308,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_atlantic_naval_bases
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_atlantic_coast
 		prerequisite = { focus = GER_re_establish_the_seekriegsleitung }
 
@@ -7327,6 +7400,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_atlantic_naval_dominance
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_north_atlantic_fleet
 		prerequisite = { focus = GER_marinestosstrupp focus = GER_atlantic_naval_bases}
 
@@ -7461,6 +7535,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_trade_interdiction
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = GFX_focus_generic_trade_interdiction
 		alternate_icon = GFX_focus_GER_trade_interdiction_historical
@@ -7518,6 +7593,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_cruiser_warfare
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_cruiser2
 		prerequisite = { focus = GER_trade_interdiction }
 
@@ -7644,6 +7720,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_panzerschiff_raiders
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_panzerschiff
 		prerequisite = { focus = GER_cruiser_warfare }
 		mutually_exclusive = { focus = GER_u_boat_efforts }
@@ -7722,6 +7799,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_wolfpack_tactics
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_wolf_pack
 		prerequisite = { focus = GER_trade_interdiction }
 
@@ -7807,6 +7885,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_u_boat_efforts
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_navy_submarine
 		prerequisite = { focus = GER_wolfpack_tactics }
 		mutually_exclusive = { focus = GER_panzerschiff_raiders }
@@ -7914,6 +7993,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_unrestricted_convoy_raiding
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_navy_battleship
 		prerequisite = { focus = GER_panzerschiff_raiders focus = GER_u_boat_efforts }
 
@@ -7990,6 +8070,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_seeherrschaft
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_seeherrschaft
 		prerequisite = { focus = GER_high_seas_fleet }
 		prerequisite = { focus = GER_unrestricted_convoy_raiding }
@@ -8125,6 +8206,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_legion_condor
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_intervention_spain_nationalists
 		prerequisite = { focus = GER_remilitarize_the_rhineland focus = GER_oppose_hitler_ww focus = GER_oppose_hitler }
 
@@ -21155,6 +21237,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_oppose_hitler_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_ger_oppose_hitler
 
 		mutually_exclusive = { focus = GER_remilitarize_the_rhineland }
@@ -21282,6 +21365,7 @@ focus_tree = {
 	}
 	focus = {
 		id = GER_rally_the_nation
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
 		prerequisite = { focus = GER_oppose_hitler_ww }
 
@@ -21343,6 +21427,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_denazification_campaigns
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_anti_fascist_diplomacy
 		prerequisite = { focus = GER_rally_the_nation }
 
@@ -21385,6 +21470,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_rebuild_the_nation_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_construction2
 		prerequisite = { focus = GER_rally_the_nation }
 
@@ -21416,6 +21502,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_revitalize_the_nation
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_public_works
 		prerequisite = { focus = GER_denazification_campaigns focus = GER_rebuild_the_nation_ww }
 
@@ -21487,6 +21574,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_tend_to_the_future_of_germany
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_tend_to_the_future
 		prerequisite = { focus = GER_oppose_hitler_ww }
 
@@ -25296,6 +25384,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_monarchist_sentiment
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_monarchist_sentiment
 		prerequisite = { focus = GER_tend_to_the_future_of_germany }
 		mutually_exclusive = { focus = GER_start_the_proletarian_revolution }
@@ -25396,6 +25485,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_the_monarchy_compromise_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_monarchy_compromise
 		prerequisite = { focus = GER_monarchist_sentiment }
 		mutually_exclusive = { focus = GER_revive_the_kaiserreich_ww }
@@ -25437,6 +25527,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_re_establish_free_elections_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_support_democracy
 		prerequisite = { focus = GER_the_monarchy_compromise_ww }
 
@@ -25520,6 +25611,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_ban_political_uniforms
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_self_management
 		prerequisite = { focus = GER_re_establish_free_elections_ww }
 
@@ -25555,6 +25647,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_embrace_liberal_leanings
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_workers
 		prerequisite = { focus = GER_ban_political_uniforms }
 		# DGL 民主德國補丁：取消與「追求保守價值觀」的互斥；沒抽到藍線時仍只能二選一
@@ -25626,6 +25719,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_strive_for_conservative_values
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_limited_social_mobilization
 		prerequisite = { focus = GER_ban_political_uniforms }
 		# DGL 民主德國補丁：取消與「擁抱自由主義」的互斥；沒抽到藍線時仍只能二選一
@@ -25687,6 +25781,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_strengthen_the_welfare_state
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_welfare
 		prerequisite = { focus = GER_strive_for_conservative_values focus = GER_embrace_liberal_leanings }
 
@@ -25728,6 +25823,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_democratic_shield
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_ARG_defense_and_democracy
 		prerequisite = { focus = GER_strengthen_the_welfare_state }
 
@@ -25902,6 +25998,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_reverse_the_brain_drain_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_university_3
 		prerequisite = { focus = GER_re_establish_free_elections_ww }
 
@@ -25948,6 +26045,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_shared_rd_programs_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_tfv_generic_tech_sharing
 		prerequisite = { focus = GER_reverse_the_brain_drain_ww }
 
@@ -26004,6 +26102,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_pool_technical_know_how_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_scientific_exchange
 		prerequisite = { focus = GER_reverse_the_brain_drain_ww }
 
@@ -26263,6 +26362,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_offer_trade_proposal
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_positive_trade_relations
 		prerequisite = { focus = GER_re_ratify_the_locarno_treaty }
 
@@ -26489,6 +26589,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_request_the_return_of_french_held_colonies
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_concessions
 		prerequisite = { focus = GER_franco_germanic_pact }
 
@@ -27443,6 +27544,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_realpolitik
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = GFX_focus_GER_realpolitik
 
@@ -27509,6 +27611,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_mitteleuropa
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_mitteleuropa
 		prerequisite = { focus = GER_realpolitik }
 
@@ -27780,6 +27883,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_align_czechoslovakia
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_befriend_czechoslovakia
 		prerequisite = { focus = GER_the_austrian_question focus = GER_brothers_in_arms }
 		mutually_exclusive = { focus = GER_carve_up_czechoslovakia }
@@ -27825,6 +27929,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_sway_the_balkans
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_balkan_diplomacy
 		# DGL 民主德國補丁：藍線點完「瓜分捷克斯洛伐克」也可以點
 		prerequisite = { focus = GER_align_czechoslovakia focus = GER_carve_up_czechoslovakia }
@@ -27856,6 +27961,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_establish_a_customs_union
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_customs_union
 		# DGL 民主德國補丁：藍線點完「瓜分捷克斯洛伐克」也可以點
 		prerequisite = { focus = GER_align_czechoslovakia focus = GER_carve_up_czechoslovakia }
@@ -27905,6 +28011,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_integrated_economies
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_integrated_economies
 		prerequisite = { focus = GER_establish_a_customs_union }
 		prerequisite = { focus = GER_mitteleuropa_cooperation_sphere }
@@ -27989,6 +28096,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_european_confederation
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_european_confederation
 		prerequisite = { focus = GER_integrated_economies }
 
@@ -29238,6 +29346,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_mitteleuropa_cooperation_sphere
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_scientific_exchange
 		prerequisite = { focus = GER_carve_up_czechoslovakia focus = GER_align_czechoslovakia }
 
@@ -29292,6 +29401,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_trade_agreements
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = GER_mitteleuropa_cooperation_sphere }
 
@@ -29486,6 +29596,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_conquer_italy
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_attack_italy
 		prerequisite = { focus = GER_the_second_berlin_award focus = GER_trade_agreements }
 		mutually_exclusive = { focus = GER_align_italy focus = GER_prepare_italian_coup_ww }
@@ -29542,6 +29653,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_restore_the_holy_roman_empire
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_POL_habsburg
 		prerequisite = { focus = GER_conquer_italy focus = GER_prepare_italian_coup_ww }
 
@@ -29620,6 +29732,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_align_italy
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_befriend_italy
 		prerequisite = { focus = GER_trade_agreements }
 		mutually_exclusive = { focus = GER_conquer_italy focus = GER_prepare_italian_coup_ww }
@@ -29669,6 +29782,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_german_hegemony_in_the_middle_east
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 
 		icon = {
 			GFX_focus_GER_german_hegemony_in_the_middle_east_demcoratic = {
@@ -30019,6 +30133,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_safeguard_the_baltic_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_baltic_entente
 		prerequisite = { focus = GER_see_to_the_eastern_front_ww }
 		mutually_exclusive = { focus = GER_tributes_for_guarantees }
@@ -30210,6 +30325,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_tributes_for_guarantees
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_SOV_baltic_security
 		prerequisite = { focus = GER_see_to_the_eastern_front_ww }
 		mutually_exclusive = { focus = GER_safeguard_the_baltic_ww }
@@ -30383,6 +30499,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_danzig_for_guarantees_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_polish_deal
 
 		prerequisite = { focus = GER_see_to_the_eastern_front_ww }
@@ -30463,6 +30580,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_safeguard_poland
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_defence
 		prerequisite = { focus = GER_see_to_the_eastern_front_ww }
 		mutually_exclusive = { focus = GER_danzig_for_guarantees_ww }
@@ -30702,6 +30820,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_offer_military_production_support
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_license_production
 		prerequisite = { focus = GER_safeguard_the_baltic_ww focus = GER_tributes_for_guarantees focus = GER_danzig_for_guarantees_ww focus = GER_safeguard_poland }
 
@@ -31043,6 +31162,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_extend_mitteleuropas_bounderies
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_extend_mitteleuropa
 
 		prerequisite = { focus = GER_establish_a_customs_union }
@@ -31341,6 +31461,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_restore_the_brest_litovsk_borders
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_brest_litovsk_borders
 		prerequisite = { focus = GER_realpolitik }
 		mutually_exclusive = { focus = GER_see_to_the_eastern_front_ww }
@@ -31418,6 +31539,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_memel_ultimatum
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_political_pressure
 		prerequisite = { focus = GER_restore_the_brest_litovsk_borders }
 
@@ -31478,6 +31600,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_demand_lithuanian_integration
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_subjugation
 		prerequisite = { focus = GER_memel_ultimatum }
 
@@ -31561,6 +31684,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_restore_eastern_imperial_possessions
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_restore_eastern_imperial_possessions
 		prerequisite = { focus = GER_restore_the_brest_litovsk_borders }
 
@@ -31660,6 +31784,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_demand_further_polish_concessions
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_further_demands_for_polish_territory
 		prerequisite = { focus = GER_restore_eastern_imperial_possessions }
 
@@ -31754,6 +31879,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_incorporate_the_polish_rump_state
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_attack_poland
 		prerequisite = { focus = GER_demand_further_polish_concessions }
 		prerequisite = { focus = GER_establish_eastern_grand_duchies }
@@ -31897,6 +32023,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_subduing_the_baltic_states
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_subduing_the_baltic_states
 		prerequisite = { focus = GER_establish_eastern_grand_duchies }
 
@@ -32898,6 +33025,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_weltpolitik
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_weltpolitik
 		prerequisite = { focus = GER_monarchist_sentiment }
 
@@ -34191,6 +34319,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_the_second_naval_race
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_occupy_states_coastal
 		prerequisite = { focus = GER_weltpolitik }
 		mutually_exclusive = { focus = GER_accept_british_naval_dominance_ww }
@@ -34261,6 +34390,7 @@ focus_tree = {
 	}
 	focus = {
 		id = GER_rebuild_the_high_seas_fleet_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_refit_civilian_ships
 		prerequisite = { focus = GER_the_second_naval_race }
 
@@ -34324,6 +34454,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_break_anglo_french_colonial_hegemony_ww
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_ger_break_anglo_french_colonial_hegemony
 		prerequisite = { focus = GER_rebuild_the_high_seas_fleet_ww }
 
@@ -34468,6 +34599,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_asian_allies
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_major_alliance
 		prerequisite = { focus = GER_break_anglo_french_colonial_hegemony_ww }
 
@@ -34739,6 +34871,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_expand_african_reach
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_schutztruppe
 		prerequisite = { focus = GER_break_anglo_french_colonial_hegemony_ww }
 
@@ -34913,6 +35046,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_african_allies
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_africa_liberation
 		prerequisite = { focus = GER_expand_african_reach }
 
@@ -34958,6 +35092,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_realize_mittelafrika
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_GER_realize_mittelafrika
 		prerequisite = { focus = GER_expand_african_reach }
 
@@ -38343,6 +38478,7 @@ focus_tree = {
 
 	focus = {
 		id = GER_pool_technical_know_how
+		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = GER_shared_rd_programs }
 		available = {
