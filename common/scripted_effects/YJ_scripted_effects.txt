@@ -368,6 +368,7 @@ GER_YJ_scripted_effects = {
 				OR = {
 					has_idea = YJ_GER_01_ideas
 					has_idea = YJ_GER_4_ideas
+					always = yes   #測試用
 				}
 				factor = 0
 			}
@@ -707,6 +708,7 @@ FRA_YJ_scripted_effects = {
 
 SOV_YJ_scripted_effects = {
 	random_list = {
+		
 		20 = {
 			modifier = {
 				OR = {
@@ -761,11 +763,27 @@ SOV_YJ_scripted_effects = {
 		20 = {
 			modifier = {
 				OR = {
+					has_idea = YJ_SOV_1_ideas
+					has_idea = YJ_SOV_2_ideas
+					has_idea = YJ_SOV_4_ideas
+				}
+				factor = 0
+			}
+			country_event = KoKi_YJ_SOV_event.104
+		}
+		20 = {
+			modifier = {
+				OR = {
 					NOT = {
 						OR = {
 							has_idea = YJ_SOV_1_ideas
 							has_idea = YJ_SOV_2_ideas
 							has_idea = YJ_SOV_4_ideas
+						}
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = YJ_SOV_3_ideas
 						}
 					}
 					has_idea = YJ_SOV_8_ideas
