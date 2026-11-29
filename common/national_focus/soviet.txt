@@ -562,13 +562,21 @@ focus_tree = {
 					}
 				}
 			}
-
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = SOV_industrial_modernization
 				ahead_reduction = 2
 				bonus = 1.0
 				uses = 1
 				category = industry
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = SOV_industrial_modernization
+				ahead_reduction = 2
+				bonus = 1.0
+				uses = 1
+				category = electronics
 			}
 		}
 	}
@@ -12483,7 +12491,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SOV_seek_a_defense_pact_with_the_allies
-		cost = 10
+		cost = 1
 
 		ai_will_do = {
 			factor = 1
@@ -12495,16 +12503,6 @@ focus_tree = {
 		
 		available = {
 			NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-			any_collection_element = {
-				collection = game:all_majors
-				OR = {
-					tag = ENG
-					tag = FRA
-					tag = GER
-					tag = ITA
-				}
-				has_government = fascism
-			}
 			is_subject = no
 		}
 		
@@ -12551,6 +12549,7 @@ focus_tree = {
 					GER = {
 						OR = {
 							has_government = fascism
+							has_government = neutrality
 							has_government = democratic
 						}
 					}
@@ -12566,6 +12565,7 @@ focus_tree = {
 					ITA = {
 						OR = {
 							has_government = fascism
+							has_government = neutrality
 							has_government = democratic
 						}
 					}

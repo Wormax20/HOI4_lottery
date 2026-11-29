@@ -866,26 +866,18 @@ ENG_supermarine_organization = {
 		visible = {
 			FROM = {
 				original_tag = ENG
-				OR = {
-					has_idea = YJ_ENG_1_ideas
-					has_idea = YJ_ENG_10_ideas
-				}
 			}
 		}
 
 		available = {
 			FROM = {
 				original_tag = ENG
-				OR = {
-					has_idea = YJ_ENG_1_ideas
-					has_idea = YJ_ENG_10_ideas
-				}
 			}
 		}
 
  		position = {
  			x = 1
- 			y = 1
+ 			y = 2
  		} 
 
  		limit_to_equipment_type = { 
@@ -932,7 +924,7 @@ ENG_supermarine_organization = {
 
  		position = {
  			x = 1
- 			y = 2
+ 			y = 4
  		} 
 
  		production_bonus = {
@@ -949,7 +941,7 @@ ENG_supermarine_organization = {
 		position = { x=0 y=1 }
 		relative_position_id = generic_mio_trait_cantilever_wing_structure
 
-		any_parent = { generic_mio_trait_cantilever_wing_structure }
+		all_parents = { generic_mio_trait_cantilever_wing_structure }
 
 		equipment_bonus = {
 			air_defence = 0.15
