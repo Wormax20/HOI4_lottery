@@ -1,0 +1,456 @@
+ability = {
+	DGL_sam_CHI_force_attack = {
+		name = ABILITY_FORCE_ATTACK
+		desc = ABILITY_FORCE_ATTACK_DESC
+		icon = GFX_ability_chi_force_attack
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				OR = {
+					has_completed_focus = CHI_dare_to_die_corps
+					has_completed_focus = JAP_advance_one_hundred_million_fireballs
+					has_completed_focus = JAP_tennoheika_banzai
+					has_completed_focus = CHI_sea_dare_to_die_corps
+				}
+			}
+		}
+
+		cost = 0.22
+		duration = 168
+
+		unit_modifiers = {
+			offence = 0.25
+			breakthrough_factor = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.25
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_attacking = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.1
+					command_power > 1.0
+				}
+				check_variable = { num_units_offensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.45 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_CHI_force_attack_no_entrenchment_loss = {
+		name = ABILITY_FORCE_ATTACK
+		desc = ABILITY_FORCE_ATTACK_DESC
+		icon = GFX_ability_CHI_force_attack_no_entrenchment_loss
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			has_dlc = "No Compromise, No Surrender"
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				has_completed_focus = CHI_know_thy_enemy
+			}
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.1
+					command_power > 1.5
+				}
+				check_variable = { num_units_offensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.45 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+
+		cost = 0.44
+		duration = 168
+		unit_modifiers = {
+			dont_lose_dig_in_on_attack = 1
+			offence = 0.2
+			breakthrough_factor = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_attacking = 1.0
+		}
+	}
+
+	DGL_sam_PHI_last_stand = {
+		name = ABILITY_LAST_STAND
+		desc = ABILITY_LAST_STAND_DESC
+		icon = GFX_ability_last_stand
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				has_completed_focus = PHI_utang_na_loob
+			}
+		}
+
+		cost = 0.08
+		duration = 168
+
+		unit_modifiers = {
+			defence = 0.25
+			combat_entrenchment = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_defending = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.4
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_SWE_last_stand = {
+		name = ABILITY_LAST_STAND
+		desc = ABILITY_LAST_STAND_DESC
+		icon = GFX_ability_last_stand
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				has_completed_focus = SWE_winter_drill
+			}
+		}
+
+		cost = 0.08
+		duration = 168
+
+		unit_modifiers = {
+			defence = 0.2
+			combat_entrenchment = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_defending = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.4
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_force_attack = {
+		name = ABILITY_FORCE_ATTACK
+		desc = ABILITY_FORCE_ATTACK_DESC
+		icon = GFX_ability_force_attack
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				if = {
+					limit = {
+						has_dlc = "Waking the Tiger"
+					}
+					NOT = {
+						has_completed_focus = CHI_dare_to_die_corps
+						has_completed_focus = JAP_advance_one_hundred_million_fireballs
+						has_completed_focus = JAP_tennoheika_banzai
+						has_completed_focus = CHI_sea_dare_to_die_corps
+					}
+				}
+
+				if = {
+					limit = {
+						has_dlc = "No Compromise, No Surrender"
+					}
+					NOT = {
+						has_completed_focus = CHI_know_thy_enemy
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.1
+					command_power > 1.5
+				}
+				check_variable = { num_units_offensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_offensive_combat_status }
+				check_variable = { temp > 0.45 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+
+		cost = 0.44
+		duration = 168
+
+		unit_modifiers = {
+			offence = 0.2
+			breakthrough_factor = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_attacking = 1.0
+		}
+	}
+
+	DGL_sam_jap_even_better_last_stand = {
+		name = ABILITY_LAST_STAND
+		desc = ABILITY_LAST_STAND_DESC
+		icon = GFX_ability_jap_even_better_last_stand
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				OR = {
+					has_completed_focus = JAP_indoctrination_in_the_military_academy
+					has_completed_focus = JAP_issue_the_senjinkun_military_code
+				}
+			}
+		}
+
+		cost = 0.025
+		duration = 240
+
+		unit_modifiers = {
+			defence = 0.2
+			combat_entrenchment = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			cannot_retreat_while_defending = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.4
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_jap_last_stand = {
+		name = ABILITY_LAST_STAND
+		desc = ABILITY_LAST_STAND_DESC
+		icon = GFX_ability_jap_last_stand
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				OR = {
+					has_completed_focus = JAP_warrior_spirit
+					has_completed_focus = SPA_cultivate_fanaticism
+				}
+			}
+		}
+
+		cost = 0.025
+		duration = 168
+
+		unit_modifiers = {
+			defence = 0.2
+			combat_entrenchment = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			cannot_retreat_while_defending = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.4
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_last_stand = {
+		name = ABILITY_LAST_STAND
+		desc = ABILITY_LAST_STAND_DESC
+		icon = GFX_ability_last_stand
+
+		sound_effect = command_power_ability_offensive
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			is_leading_army_group = no
+			is_border_war = no
+			OWNER = {
+				NOT = {
+					has_completed_focus = JAP_warrior_spirit
+					has_completed_focus = SPA_cultivate_fanaticism
+					has_completed_focus = SWE_winter_drill
+					has_completed_focus = JAP_issue_the_senjinkun_military_code
+					has_completed_focus = JAP_indoctrination_in_the_military_academy
+					has_completed_focus = PHI_utang_na_loob
+				}
+			}
+		}
+
+		cost = 0.11
+		duration = 168
+
+		unit_modifiers = {
+			defence = 0.2
+			combat_entrenchment = 0.25
+			org_damage_multiplier = -1.0
+			str_damage_multiplier = 0.6
+			war_support_reduction_on_damage = 0.2
+			cannot_retreat_while_defending = 1.0
+		}
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					has_war_support > 0.4
+				}
+
+				check_variable = { num_units_defensive_combats > 6 }
+
+				set_temp_variable = { temp = avg_defensive_combat_status }
+				check_variable = { temp < 0.40 }
+				check_variable = { ai_random > temp }
+
+				add = 2
+			}
+		}
+	}
+
+	DGL_sam_makeshift_bridges = {
+		name = ABILITY_MAKESHIFT_BRIDGES
+		desc = ABILITY_MAKESHIFT_BRIDGES_DESC
+		icon = GFX_ability_makeshift_bridges
+
+		type = army_leader
+
+		allowed = {
+			OWNER = { has_idea_with_trait = Sam_traits }
+			has_ability = makeshift_bridges
+			is_border_war = no
+		}
+
+
+		unit_modifiers = {
+			river_crossing_factor = -0.4
+			river = {
+				attack = 0.2
+			}
+		}
+
+		cost = 0.2
+		duration = 168
+
+		ai_will_do = {
+			factor = -1
+			modifier = {
+				FROM = {
+					command_power > 2.0
+				}
+				check_variable = { num_units_crossing_river > 5 }
+
+				add = 2
+			}
+		}
+	}
+}

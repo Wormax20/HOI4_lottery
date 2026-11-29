@@ -324,11 +324,8 @@ country_event = {
 		name = DOG_exe_YJ_JL_event.1.a
 		create_corps_commander = {
 			name = "山姆"
-			portrait_path =  "gfx/leaders/DOG_exe/Sam.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
+			portrait_path = "gfx/leaders/DOG_exe/SAM.png"
+			traits = {
 				YJ_traits_1
 				old_guard
 				inflexible_strategist
@@ -348,6 +345,40 @@ country_event = {
 			defense_skill = 10
 			planning_skill = 3
 			logistics_skill = 4
+		}
+
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_country_flag = DGL_sam_advisor_unlocked } }
+				meta_effect = {
+					text = {
+						generate_character = {
+							token_base = DGL_sam
+							name = "山姆"
+							portraits = {
+								civilian = {
+									small = "GFX_idea_sam"
+								}
+							}
+							allowed_civil_war = {
+								is_ai = no
+							}
+							advisor = {
+								slot = theorist
+								idea_token = DGL_sam_advisor
+								cost = 150
+								traits = {
+									Sam_traits
+								}
+								ai_will_do = {
+									base = 1
+								}
+							}
+						}
+					}
+				}
+				set_country_flag = DGL_sam_advisor_unlocked
+			}
 		}
 
 		ai_chance = {
@@ -610,7 +641,7 @@ country_event = {
 							slot = theorist
 							idea_token = BLO
 							traits = {
-								blo_traits
+								Blo_traits
 							}
 							ai_will_do = {
 								base = 1
@@ -723,7 +754,7 @@ country_event = {
 				armor_officer
 				panzer_leader
 				naval_invader
-				amphibious
+				invader_ii
 				naval_liason
 				organizer
 				ranger
@@ -1512,7 +1543,7 @@ country_event = {
 				panzer_leader
 				naval_invader
 				armor_officer
-				amphibious
+				invader_ii
 				naval_liason
 				organizer
 				trait_engineer
@@ -1978,7 +2009,15 @@ country_event = {
 			allowed_civil_war = {
 				is_ai = no
 			}
-			traits = { bold seawolf gentlemanly navy_carrier blue_water_expert ironside flight_deck_manager  }
+			traits = {
+				bold
+				seawolf
+				gentlemanly
+				air_controller
+				blue_water_expert
+				ironside
+				flight_deck_manager
+			}
 			skill = 3
 			attack_skill = 2
 			defense_skill = 2

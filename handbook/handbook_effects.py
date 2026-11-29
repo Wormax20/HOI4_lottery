@@ -64,10 +64,12 @@ class Descriptions:
     def __init__(self):
         self.loc = localisation()
         self.ideas = definitions('ideas', ('ideas', 'country'))
+        self.economy_laws = definitions('ideas', ('ideas', 'economy'))
         self.dynamic = definitions('dynamic_modifiers')
         self.effects = definitions('scripted_effects')
         self.traits = definitions('country_leader', ('leader_traits',))
         self.characters = definitions('characters', ('characters',))
+        self.abilities = definitions('abilities', ('ability',))
         self.unit_traits = definitions('unit_leader', ('leader_traits',))
         self.unknown = Counter()
         self.missing_traits = set()
@@ -107,13 +109,13 @@ class Descriptions:
             return []
         flat = {'political_power_gain', 'command_power_gain', 'max_command_power', 'operative_slot',
                 'offmap_buildings', 'weekly_manpower', 'supply_node_range',
-                'army_org', 'max_dig_in',
+                'army_org', 'navy_org', 'naval_invasion_plan_cap', 'max_dig_in',
                 'experience_gain_army', 'experience_gain_navy', 'experience_gain_air',
                 'research_slots', 'max_army_group_size', 'max_commander_army_size', 'naval_invasion_prep_days',
                 'attack_skill', 'defense_skill', 'planning_skill', 'logistics_skill', 'fascism_acceptance', 'democratic_acceptance',
                 'nuclear_production', 'extra_marine_supply_grace', 'supply_grace',
                 'special_forces_cap_flat', 'special_forces_min', 'num_tech_sharing_groups',
-                'local_building_slots', 'local_factories', 'local_supplies', 'org_loss_when_moving',
+                'local_building_slots', 'local_factories', 'local_supplies',
                 'army_leader_start_level', 'army_leader_start_attack_level', 'army_leader_start_defense_level',
                 'army_leader_start_planning_level', 'army_leader_start_logistics_level',
                 'navy_leader_start_level', 'navy_leader_start_attack_level', 'navy_leader_start_defense_level',
@@ -135,7 +137,9 @@ class Descriptions:
                    'invasion_preparation': '登陆准备时间', 'max_army_group_size': '集团军上限', 'max_commander_army_size': '将领指挥上限',
                    'military_industrial_organization_funds_gain': '军工机构资金获取', 'naval_invasion_prep_days': '登陆准备天数',
                    'naval_invasion_prep_speed': '登陆准备速度', 'naval_range': '海军航程', 'navy_carrier_air_attack_factor': '舰载机攻击',
-                   'navy_carrier_air_targetting_factor': '舰载机索敌', 'non_core_manpower': '非核心人力',
+                   'extra_marine_supply_grace': self.label('MODIFIER_MARINE_EXTRA_SUPPLY_GRACE'),
+                   'navy_carrier_air_targetting_factor': self.label('MODIFIER_NAVAL_CARRIER_AIR_TARGETTING_FACTOR'),
+                   'non_core_manpower': '非核心人力',
                    'party_popularity_stability_factor': '执政党支持度带来的稳定度', 'promote_cost_factor': '晋升花费',
                    'request_lease_tension': '请求租借所需紧张度', 'ships_at_battle_start': '战斗开始时参战舰船',
                    'shore_bombardment_bonus': '岸炮支援加成', 'skill_bonus_factor': '将领技能加成',
@@ -143,7 +147,7 @@ class Descriptions:
                    'attack_skill_factor': '升级时攻击技能增长概率', 'defense_skill_factor': '升级时防御技能增长概率',
                    'planning_skill_factor': '升级时计划技能增长概率', 'logistics_skill_factor': '升级时后勤技能增长概率',
                    'attack': '攻击', 'defence': '防御', 'defense': '防御', 'movement': '移动速度',
-                   'amphibious_landing_penalty': '两栖登陆惩罚', 'operation_risk': '行动风险',
+                   'operation_risk': '行动风险',
                    'specialization_air_speed_factor': '航空专项研究速度', 'specialization_land_speed_factor': '陆战专项研究速度',
                    'specialization_naval_speed_factor': '海军专项研究速度', 'unit_cavalry_design_cost_factor': '骑兵编制设计花费',
                    'armor_value': '装甲厚度'}
@@ -155,7 +159,8 @@ class Descriptions:
         resolved = variables.get(val, val)
         if val not in variables and isinstance(val, str) and val in self.dynamic_variables and variables.get('_scope'):
             resolved = variables['_scope'] + '.' + val
-        return [aliases.get(key, self.label(label_key)) + '：§Y' + self.number(resolved, percent) + '§!']
+        unit = '小时' if key == 'extra_marine_supply_grace' else ''
+        return [aliases.get(key, self.label(label_key)) + '：§Y' + self.number(resolved, percent) + unit + '§!']
 
     def buffs(self, nodes, variables):
         lines = []
@@ -177,6 +182,9 @@ class Descriptions:
                 lines += [self.label(k) + '科研速度：§Y' + self.number(v, True) + '§!' for k, _, v in val]
             elif key == 'trait_xp_factor':
                 lines += ['特质经验／' + self.label(k) + '：' + self.number(v, True) for k, _, v in val]
+            elif key == 'enable_ability':
+                ability = self.abilities.get(val, [])
+                lines.append('解锁将领技能：' + self.label(field(ability, 'name', val)))
             elif key == 'unit_type':
                 lines.append('适用兵种：' + '、'.join(self.label(k) for k, _, _ in val))
             else:
@@ -188,6 +196,9 @@ class Descriptions:
 
     def idea(self, name, variables, dynamic=False):
         source = (self.dynamic if dynamic else self.ideas).get(name)
+        if source is None and name in self.economy_laws:
+            permanent = field(self.economy_laws[name], 'removal_cost') == '-1'
+            return ['改用经济法案：' + self.label(name) + ('（不可更改）' if permanent else '')]
         if source is None:
             self.unknown['idea:' + name] += 1
             return ['民族精神：' + self.label(name)]
@@ -198,7 +209,11 @@ class Descriptions:
         if source is None:
             self.missing_traits.add(name)
             return ['特质：' + self.label(name) + '（源文件未定义，无法读取加成）']
-        return ['特质：' + self.label(name)] + ['  ' + s for s in self.buffs(source, variables)]
+        lines = self.buffs(source, variables)
+        tooltip = field(source, 'custom_modifier_tooltip')
+        if tooltip == name + '_mechanics_tt':
+            lines.extend(self.loc[tooltip].split('\\n'))
+        return ['特质：' + self.label(name)] + ['  ' + s for s in lines]
 
     def character(self, nodes, variables, unit=False):
         stats = {'skill': '等级', 'attack_skill': '攻击', 'defense_skill': '防御',
@@ -241,12 +256,24 @@ class Descriptions:
                 parts.append(('拥有特质' if key == 'has_trait' else '拥有角色') + self.label(val))
             elif key == 'has_country_flag' and val == 'YJ_pp_29_target@ROOT':
                 parts.append('属于本次奖励指定的目标')
+            elif key == 'has_country_flag' and val in self.loc:
+                parts.append(self.label(val))
             elif key == 'any_controlled_state':
                 parts.append('任一控制地区：' + self.condition(val))
             elif key in ('tag', 'original_tag'):
                 parts.append('国家为' + self.label(val))
             elif key == 'exists':
                 parts.append('国家存在' if val in ('yes', 'no') else self.label(val) + '存在')
+            elif key == 'has_completed_focus':
+                parts.append('已完成国策「' + self.label(val) + '」')
+            elif key == 'has_active_mission':
+                parts.append('任务进行中：' + self.label(val))
+            elif key == 'has_dlc':
+                parts.append('已启用 ' + val)
+            elif key == 'is_on_continent':
+                parts.append('位于' + self.label(val))
+            elif key == 'is_fully_controlled_by' and val == 'ROOT':
+                parts.append('由本国完全控制')
             elif key == 'has_tech':
                 parts.append('已研究' + self.label(val))
             elif key == 'date':
@@ -369,10 +396,10 @@ class Descriptions:
             elif lower in ('add_trait', 'remove_trait'):
                 name = field(val, 'trait') if isinstance(val, list) else val
                 lines += self.trait(name, variables) if lower == 'add_trait' else ['移除特质：' + self.label(name)]
-            elif lower in ('every_state', 'every_core_state', 'every_owned_state', 'every_controlled_state', 'random_controlled_state', 'every_country', 'every_unit_leader'):
+            elif lower in ('every_state', 'every_core_state', 'every_owned_state', 'every_controlled_state', 'random_controlled_state', 'random_core_state', 'every_country', 'every_unit_leader'):
                 scopes = {'every_state': '所有地区', 'every_core_state': '所有核心地区', 'every_owned_state': '所有拥有地区',
                           'every_controlled_state': '所有控制地区', 'random_controlled_state': '随机控制地区',
-                          'every_country': '所有国家', 'every_unit_leader': '所有将领'}
+                          'random_core_state': '随机核心地区', 'every_country': '所有国家', 'every_unit_leader': '所有将领'}
                 condition = field(val, 'limit', [])
                 lines.append(scopes[lower] + ('（' + self.condition(condition) + '）' if condition else '') + '：')
                 lines += ['  ' + s for s in self.describe(val, variables, depth + 1)]
@@ -401,6 +428,18 @@ class Descriptions:
                         self.unknown['conditional_random_weight'] += 1
                     lines.append(f'随机分支（{weight / sum(w for w, _ in weighted) * 100:.2f}%）：')
                     lines += ['  ' + s for s in self.describe(branch, variables, depth + 1)]
+            elif lower == 'while_loop_effect':
+                limit = field(val, 'limit', [])
+                counter = field(limit, 'check_variable')
+                if counter and field(counter, 'compare') == 'less_than' and len(counter) == 2:
+                    lines.append('累计次数少于' + counter[0][2] + '时重复：')
+                else:
+                    lines.append('当' + self.condition(limit) + '时重复：')
+                lines += ['  ' + s for s in self.describe([n for n in val if n[0] != 'limit'], variables, depth + 1)]
+            elif lower == 'add_to_temp_variable':
+                for name, _, amount in val:
+                    label = '累计次数' if name == 'YJ_SOV_8_idea_Eevent' else self.label(name)
+                    lines.append(label + '：' + self.number(amount))
             elif lower == 'for_loop_effect':
                 lines.append('重复' + field(val, 'end') + '次：')
                 lines += ['  ' + s for s in self.describe([n for n in val if n[0] not in ('end', 'value', 'start')], variables, depth + 1)]
@@ -414,6 +453,23 @@ class Descriptions:
                 lines.append('招募：' + self.label(val))
             elif lower == 'set_state_category':
                 lines.append('地区类别：' + self.label(val))
+            elif lower == 'set_popularities':
+                shares = [self.label(party) + ' ' + amount + '%' for party, _, amount in val]
+                lines.append('政党支持率：' + '、'.join(shares))
+            elif lower in ('promote_character', 'retire_character'):
+                lines.append(('成为国家领导人：' if lower == 'promote_character' else '退役：') + self.label(val))
+            elif lower == 'remove_advisor_role':
+                character = self.label(field(val, 'character'))
+                slot = self.label(field(val, 'slot'))
+                lines.append('移除顾问职位：' + character + '（' + slot + '）')
+            elif lower == 'set_demilitarized_zone':
+                lines.append('设为非军事区' if val == 'yes' else '解除非军事区限制')
+            elif lower == 'add_named_threat':
+                lines.append('全球紧张度：' + self.number(field(val, 'threat')) + '%')
+            elif lower == 'add_ai_strategy' and field(val, 'type') == 'alliance':
+                lines.append('AI结盟意愿：对' + self.label(field(val, 'id')) + ' ' + self.number(field(val, 'value')))
+            elif lower == 'add_days_mission_timeout':
+                lines.append(self.label(field(val, 'mission')) + '的期限延长' + field(val, 'days') + '天')
             elif lower == 'set_politics':
                 lines.append('执政党：' + self.label(field(val, 'ruling_party')))
             elif lower == 'set_party_name':
@@ -444,6 +500,8 @@ class Descriptions:
                 lines.append(('加入' if lower.startswith('add') else '退出') + '科研共享：' + self.label(val))
             elif lower.startswith('mio:') or key == 'GER_victoria':
                 lines += [self.label(key.removeprefix('mio:')) + '：' + s for s in self.describe(val, variables, depth + 1)]
+            elif key == 'DGL_EU_refresh':
+                lines.append('重新计算欧洲一体化及风花节经济的当前加成。')
             elif key == 'YJ_ZY_scripted_effects_1':
                 lines.append('获得一次资源抽奖奖励（范围及概率见资源抽奖页）。')
             elif key in self.effects and depth < 16:

@@ -1109,6 +1109,50 @@ on_actions = {
 			}
 		}
 	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = DGL_sam_advisor_checked } }
+				set_country_flag = DGL_sam_advisor_checked
+				if = {
+					limit = { NOT = { has_country_flag = DGL_sam_advisor_unlocked } }
+					random_character = {
+						limit = {
+							is_army_leader = yes
+							has_trait = YJ_traits_29
+						}
+						set_portraits = {
+							civilian = { small = "GFX_idea_sam" }
+						}
+						add_advisor_role = {
+							advisor = {
+								slot = theorist
+								idea_token = DGL_sam_advisor
+								cost = 150
+								traits = {
+									Sam_traits
+								}
+								ai_will_do = {
+									base = 1
+								}
+							}
+						}
+						PREV = { set_country_flag = DGL_sam_advisor_unlocked }
+					}
+				}
+
+				if = {
+					limit = {
+						has_country_flag = DGL_jl_lottery_pending
+						check_variable = { DGL_jl_reward_id = 37 }
+					}
+					set_variable = { DGL_jl_rarity = 3 }
+				}
+			}
+		}
+	}
+
 	on_startup = {
 		effect = {
 			every_country = {

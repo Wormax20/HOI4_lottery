@@ -1,0 +1,67 @@
+guiTypes = {
+	containerWindowType = {
+		name = "DGL_leader_level_up"
+		position = { x = -412 y = -218 }
+		size = { width = 326 height = 142 }
+		orientation = LOWER_RIGHT
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tiled_window_small"
+		}
+		instantTextBoxType = {
+			name = "title"
+			position = { x = 16 y = 11 }
+			font = "hoi_18mbs"
+			text = "DGL_level_notice_title"
+			maxWidth = 260
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "dismiss"
+			position = { x = 289 y = 9 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+		}
+		instantTextBoxType = {
+			name = "leader"
+			position = { x = 16 y = 37 }
+			font = "hoi_18mbs"
+			text = "DGL_level_notice_leader"
+			maxWidth = 294
+			maxHeight = 42
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "combat_stats"
+			position = { x = 16 y = 84 }
+			font = "hoi_16mbs"
+			text = "DGL_level_notice_combat"
+			maxWidth = 140
+			maxHeight = 52
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "army_stats"
+			position = { x = 171 y = 84 }
+			font = "hoi_16mbs"
+			text = "DGL_level_notice_army"
+			maxWidth = 145
+			maxHeight = 52
+			multiline = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "navy_stats"
+			position = { x = 171 y = 84 }
+			font = "hoi_16mbs"
+			text = "DGL_level_notice_navy"
+			maxWidth = 145
+			maxHeight = 52
+			multiline = yes
+			alwaystransparent = yes
+		}
+	}
+}

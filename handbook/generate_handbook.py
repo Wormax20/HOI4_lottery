@@ -184,6 +184,8 @@ def build():
                 parts.append('不符合' + '（' + condition_text(val, ' 或 ') + '）')
             elif key in ('has_idea', 'has_dynamic_modifier'):
                 parts.append('已擁有「' + label(fields(val)['modifier'] if isinstance(val, list) else val) + '」')
+            elif key == 'has_completed_focus':
+                parts.append('已完成國策「' + descriptions.label(val) + '」')
             elif key == 'original_tag':
                 continue
             elif key == 'is_ai':

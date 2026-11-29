@@ -1,0 +1,17 @@
+scripted_gui = {
+	DGL_leader_level_up = {
+		context_type = player_context
+		window_name = "DGL_leader_level_up"
+		visible = { has_variable = DGL_level_days_left }
+		triggers = {
+			army_stats_visible = { check_variable = { DGL_level_naval^0 = 0 } }
+			navy_stats_visible = { check_variable = { DGL_level_naval^0 = 1 } }
+		}
+		effects = {
+			dismiss_click = {
+				DGL_dismiss_level_notice = yes
+			}
+		}
+		ai_enabled = { always = no }
+	}
+}

@@ -1,0 +1,17 @@
+DGL_dismiss_level_notice = {
+	if = {
+		limit = { check_variable = { DGL_level_leaders^num > 0 } }
+		remove_from_array = { array = DGL_level_leaders index = 0 }
+		remove_from_array = { array = DGL_level_skills index = 0 }
+		remove_from_array = { array = DGL_level_attacks index = 0 }
+		remove_from_array = { array = DGL_level_defenses index = 0 }
+		remove_from_array = { array = DGL_level_naval index = 0 }
+		remove_from_array = { array = DGL_level_specialty index = 0 }
+		remove_from_array = { array = DGL_level_support index = 0 }
+		if = {
+			limit = { check_variable = { DGL_level_leaders^num > 0 } }
+			set_variable = { DGL_level_days_left = 3 }
+		}
+		else = { clear_variable = DGL_level_days_left }
+	}
+}

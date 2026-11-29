@@ -270,31 +270,31 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward46
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_global_flag = KoKi_YJ_TAG_decisions_YJ_2 has_idea = YJ_GER_01_ideas has_idea = YJ_GER_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_01_ideas has_idea = YJ_GER_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward47
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas has_idea = YJ_GER_01_ideas date > 1937.1.1 has_completed_focus = GER_remilitarize_the_rhineland focus_progress = { focus = GER_remilitarize_the_rhineland progress > 0 } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas has_idea = YJ_GER_01_ideas has_completed_focus = GER_remilitarize_the_rhineland } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward48
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held date < 1936.1.15 } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward49
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held date < 1936.1.15 } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward50
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held date < 1936.1.15 } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
@@ -540,31 +540,31 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward91
-	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_2_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
-	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
-}
-
-defined_text = {
-	name = GetDGLHBReward92
 	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_3_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
-	name = GetDGLHBReward93
+	name = GetDGLHBReward92
 	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_4_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
-	name = GetDGLHBReward94
+	name = GetDGLHBReward93
 	text = { trigger = { original_tag = ROM is_ai = no NOT = { AND = { OR = { has_idea = YJ_ROM_5_ideas NOT = { has_idea = YJ_ROM_1_ideas } } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
-	name = GetDGLHBReward95
+	name = GetDGLHBReward94
 	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { has_idea = YJ_SIA_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
+}
+
+defined_text = {
+	name = GetDGLHBReward95
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
@@ -576,13 +576,13 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward97
-	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } has_idea = YJ_SIA_2_ideas has_idea = YJ_SIA_3_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } AND = { NOT = { has_idea = YJ_SIA_2_ideas } NOT = { has_idea = YJ_SIA_3_ideas } } has_idea = YJ_SIA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward98
-	text = { trigger = { original_tag = SIA is_ai = no NOT = { AND = { OR = { NOT = { has_idea = YJ_SIA_1_ideas } AND = { NOT = { has_idea = YJ_SIA_2_ideas } NOT = { has_idea = YJ_SIA_3_ideas } } has_idea = YJ_SIA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
@@ -612,7 +612,7 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward103
-	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } NOT = { has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = SOV is_ai = no NOT = { AND = { OR = { NOT = { OR = { has_idea = YJ_SOV_1_ideas has_idea = YJ_SOV_2_ideas has_idea = YJ_SOV_4_ideas } } NOT = { has_dynamic_modifier = { modifier = YJ_SOV_3_ideas } } has_idea = YJ_SOV_8_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
@@ -666,7 +666,7 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward112
-	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas has_country_flag = KoKi_YJ_TAG_decisions_YJ_2 } } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = USA is_ai = no NOT = { AND = { OR = { has_idea = YJ_USA_1_ideas has_idea = YJ_USA_4_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
@@ -1018,12 +1018,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetDGLHBGeneral37
-	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 37 } } } } } localization_key = DGL_HB_JL_37_OWNED }
-	text = { trigger = { always = yes } localization_key = DGL_HB_JL_37_AVAILABLE }
-}
-
-defined_text = {
 	name = GetDGLHBGeneral39
 	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 39 } } } } } localization_key = DGL_HB_JL_39_OWNED }
 	text = { trigger = { always = yes } localization_key = DGL_HB_JL_39_AVAILABLE }
@@ -1117,6 +1111,12 @@ defined_text = {
 	name = GetDGLHBGeneral36
 	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 36 } } } } } localization_key = DGL_HB_JL_36_OWNED }
 	text = { trigger = { always = yes } localization_key = DGL_HB_JL_36_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral37
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 37 } } } } } localization_key = DGL_HB_JL_37_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_37_AVAILABLE }
 }
 
 defined_text = {

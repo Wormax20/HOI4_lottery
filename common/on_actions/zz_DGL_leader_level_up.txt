@@ -1,0 +1,71 @@
+on_actions = {
+	on_unit_leader_level_up = {
+		effect = {
+			if = {
+				limit = { FROM = { has_idea_with_trait = Sam_traits } }
+				character = {
+					if = {
+						limit = {
+							OR = {
+								is_army_leader = yes
+								is_navy_leader = yes
+							}
+						}
+						random = {
+							chance = 75
+							add_defense = 1
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = { FROM = { is_ai = no } }
+				character = {
+					if = {
+						limit = {
+							OR = {
+								is_army_leader = yes
+								is_navy_leader = yes
+							}
+						}
+						add_to_array = { FROM.DGL_level_leaders = THIS }
+						add_to_array = { FROM.DGL_level_skills = skill_level }
+						add_to_array = { FROM.DGL_level_attacks = attack_level }
+						add_to_array = { FROM.DGL_level_defenses = defense_level }
+						if = {
+							limit = { is_army_leader = yes }
+							add_to_array = { FROM.DGL_level_naval = 0 }
+							add_to_array = { FROM.DGL_level_specialty = planning_level }
+							add_to_array = { FROM.DGL_level_support = logistics_level }
+						}
+						else = {
+							add_to_array = { FROM.DGL_level_naval = 1 }
+							add_to_array = { FROM.DGL_level_specialty = maneuvering_level }
+							add_to_array = { FROM.DGL_level_support = coordination_level }
+						}
+						FROM = {
+							if = {
+								limit = { check_variable = { DGL_level_leaders^num = 1 } }
+								set_variable = { DGL_level_days_left = 3 }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_variable = DGL_level_days_left }
+				subtract_from_variable = { DGL_level_days_left = 1 }
+				if = {
+					limit = { check_variable = { DGL_level_days_left = 0 } }
+					DGL_dismiss_level_notice = yes
+				}
+			}
+		}
+	}
+}
