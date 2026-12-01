@@ -1,0 +1,37 @@
+# DGL 民主德國補丁：德國專屬抽獎的陸軍數值（隨對蘇作戰成長），變數由 DGL_LA_refresh 計算
+# 不設 icon：不另外顯示在民族精神列，數值寫在獎品本身的說明（custom_modifier_tooltip）
+
+# 闪击战法：原本數值 x 比例（DGL_LA_n / 48）
+DGL_LA_GER_1_modifier = {
+	enable = { always = yes }
+	army_speed_factor = DGL_LA_g1_speed
+	planning_decay_rate_factor = DGL_LA_g1_neg
+	planning_speed = DGL_LA_g1_pos
+	supply_node_range = DGL_LA_g1_pos
+	army_strength_factor = DGL_LA_g1_pos
+	out_of_supply_factor = DGL_LA_g1_neg
+	org_loss_at_low_org_factor = DGL_LA_g1_neg
+	org_loss_when_moving = DGL_LA_g1_neg
+}
+
+# 竞争战法：原本數值 x 比例
+DGL_LA_GER_2_modifier = {
+	enable = { always = yes }
+	training_time_army_factor = DGL_LA_g2_train
+	army_armor_attack_factor = DGL_LA_p
+	mechanized_attack_factor = DGL_LA_p
+	army_infantry_defence_factor = DGL_LA_p
+	coordination_bonus = DGL_LA_p
+	army_strength_factor = DGL_LA_p
+	initiative_factor = DGL_LA_p
+	breakthrough_factor = DGL_LA_p
+}
+
+# 毫无波澜：會成長的部分（指揮點數與對波蘭加成固定在獎品上）
+DGL_LA_GER_3_modifier = {
+	enable = { always = yes }
+	terrain_penalty_reduction = DGL_LA_p
+	army_attack_factor = DGL_LA_p
+	army_org_factor = DGL_LA_p
+	army_morale_factor = DGL_LA_p
+}

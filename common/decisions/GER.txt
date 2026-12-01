@@ -13146,20 +13146,9 @@ GER_military_buildup = {
 
 		icon = generic_air
 
+		# DGL：無條件可以點（效果不變）
 		available = {
-			has_war = yes
-			AND = {
-				has_deployed_air_force_size = {
-					type = fighter
-					size < 750
-				}
-				has_equipment = {
-					small_plane_airframe < 250
-				}
-			}
-			NOT = {
-				has_idea = GER_jaegernotprogramm
-			}
+			always = yes
 		}
 
 		cost = 50
@@ -13186,19 +13175,7 @@ GER_military_buildup = {
 		}
 
 		visible = {
-			has_war = yes
-			AND = {
-				has_deployed_air_force_size = {
-					type = fighter
-					size < 750
-				}
-				has_equipment = {
-					small_plane_airframe < 250
-				}
-			}
-			NOT = {
-				has_idea = GER_jaegernotprogramm
-			}
+			always = yes
 		}
 
 		complete_effect = {

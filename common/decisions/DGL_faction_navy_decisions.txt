@@ -1,0 +1,385 @@
+# 陣營海軍援助：任何在陣營裡的國家都能對陣營裡的真人玩家隊友使用（不限國家、路線）
+# B：按船種整批送出；C：按比例送出整個海軍（含航艦，將領留在本國）
+# 免費、可重複使用，AI 不會使用
+DGL_faction_navy_category = {
+
+	# B：送出全部主力舰
+	DGL_fn_gift_all_capital = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			OR = {
+				has_navy_size = { size > 0 unit = battleship }
+				has_navy_size = { size > 0 unit = battle_cruiser }
+			}
+		}
+
+		cost = 0
+
+		complete_effect = {
+			set_temp_variable = { DGL_fn_guard = 0 }
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = battleship }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = battleship
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = battle_cruiser }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = battle_cruiser
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# B：送出全部航空母舰
+	DGL_fn_gift_all_carrier = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			OR = {
+				has_navy_size = { size > 0 unit = carrier }
+			}
+		}
+
+		cost = 0
+
+		complete_effect = {
+			set_temp_variable = { DGL_fn_guard = 0 }
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = carrier }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = carrier
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# B：送出全部巡洋舰
+	DGL_fn_gift_all_cruiser = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			OR = {
+				has_navy_size = { size > 0 unit = heavy_cruiser }
+				has_navy_size = { size > 0 unit = light_cruiser }
+			}
+		}
+
+		cost = 0
+
+		complete_effect = {
+			set_temp_variable = { DGL_fn_guard = 0 }
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = heavy_cruiser }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = heavy_cruiser
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = light_cruiser }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = light_cruiser
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# B：送出全部驱逐舰
+	DGL_fn_gift_all_destroyer = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			OR = {
+				has_navy_size = { size > 0 unit = destroyer }
+			}
+		}
+
+		cost = 0
+
+		complete_effect = {
+			set_temp_variable = { DGL_fn_guard = 0 }
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = destroyer }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = destroyer
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# B：送出全部潜艇
+	DGL_fn_gift_all_submarine = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			OR = {
+				has_navy_size = { size > 0 unit = submarine }
+			}
+		}
+
+		cost = 0
+
+		complete_effect = {
+			set_temp_variable = { DGL_fn_guard = 0 }
+			# 一艘一艘送到送完為止（上限 500 艘，避免卡住）
+			while_loop_effect = {
+				limit = {
+					has_navy_size = { size > 0 unit = submarine }
+					check_variable = { DGL_fn_guard < 500 }
+				}
+				transfer_ship = {
+					type = submarine
+					target = FROM
+				}
+				add_to_temp_variable = { DGL_fn_guard = 1 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# C：送出25%的海軍
+	DGL_fn_gift_navy_25 = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			has_navy_size = { size > 0 }
+		}
+
+		cost = 0
+
+		complete_effect = {
+			transfer_units_fraction = {
+				target = FROM
+				size = 0
+				navy_ratio = 0.25
+				army_ratio = 0
+				air_ratio = 0
+				stockpile_ratio = 0
+				# 海軍將領留在本國
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# C：送出50%的海軍
+	DGL_fn_gift_navy_50 = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			has_navy_size = { size > 0 }
+		}
+
+		cost = 0
+
+		complete_effect = {
+			transfer_units_fraction = {
+				target = FROM
+				size = 0
+				navy_ratio = 0.5
+				army_ratio = 0
+				air_ratio = 0
+				stockpile_ratio = 0
+				# 海軍將領留在本國
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# C：送出100%的海軍
+	DGL_fn_gift_navy_100 = {
+		icon = GFX_decision_generic_naval
+
+		visible = {
+			is_in_faction = yes
+		}
+
+		target_trigger = {
+			FROM = {
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				# 只能送給真人玩家
+				is_ai = no
+			}
+		}
+
+		available = {
+			has_navy_size = { size > 0 }
+		}
+
+		cost = 0
+
+		complete_effect = {
+			transfer_units_fraction = {
+				target = FROM
+				size = 0
+				navy_ratio = 1
+				army_ratio = 0
+				air_ratio = 0
+				stockpile_ratio = 0
+				# 海軍將領留在本國
+				keep_unit_leaders_trigger = { always = yes }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+}

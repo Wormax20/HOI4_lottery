@@ -547,7 +547,8 @@ DGL_EU_refresh = {
 
 	if = {
 		limit = { has_country_flag = DGL_EU_mil_on }
-		# 全裝備造價：-1%，每年再 -1.25%（每級 -0.125%，每 12 個月升 10 級；等級 = 無條件捨去(月數 × 10 ÷ 12) + 1，最多 229 級 = -29.5%）
+		# 飛機造價：-1%，每年再 -1.25%（每級 -0.125%，每 12 個月升 10 級；等級 = 無條件捨去(月數 × 10 ÷ 12) + 1，最多 229 級 = -29.5%）
+		# 其他裝備造價固定 -5%（寫在每一級的 DGL_EU_equip_N 裡）
 		set_variable = { DGL_EU_equip_lvl = DGL_EU_mil_lvl }
 		multiply_variable = { DGL_EU_equip_lvl = 10 }
 		divide_variable = { DGL_EU_equip_lvl = 12 }

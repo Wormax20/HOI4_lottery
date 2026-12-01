@@ -1,0 +1,16 @@
+# 陣營海軍援助：任何在陣營裡的國家都看得到
+DGL_faction_navy_category = {
+	icon = generic_naval
+
+	allowed = {
+		always = yes
+	}
+
+	visible = {
+		is_in_faction = yes
+	}
+
+	visible_when_empty = no
+
+	priority = 5
+}

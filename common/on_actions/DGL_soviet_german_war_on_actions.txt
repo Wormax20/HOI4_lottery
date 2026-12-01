@@ -60,6 +60,18 @@ on_actions = {
 						}
 					}
 				}
+				# 藍線德國：蘇德開戰當下就把德國專屬抽獎的陸軍數值升到 50%，不用等每週檢查
+				GER = {
+					if = {
+						limit = { has_idea = YJ_GER_4_ideas }
+						if = {
+							limit = { NOT = { has_country_flag = DGL_LA_war_started } }
+							set_country_flag = DGL_LA_war_started
+							set_variable = { DGL_LA_months = 0 }
+						}
+						DGL_LA_refresh = yes
+					}
+				}
 			}
 		}
 	}

@@ -8,9 +8,33 @@ country_event = {
 
 	is_triggered_only = yes
 
+	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
+	immediate = {
+		hidden_effect = {
+			# 藍線德國：直接換成隨對蘇作戰成長的版本（不用等每週檢查）
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				set_country_flag = DGL_LA_YJ_GER_1_held
+				clr_country_flag = DGL_LA_YJ_GER_1_set
+				DGL_LA_refresh = yes
+			}
+			else = {
+				add_ideas = YJ_GER_1_ideas
+			}
+		}
+	}
+
 	option = {
 		name = KoKi_YJ_GER_event.101.a
-		add_ideas = YJ_GER_1_ideas
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_1_held }
+			custom_effect_tooltip = DGL_LA_event_1_tt
+		}
+		else = {
+			effect_tooltip = {
+				add_ideas = YJ_GER_1_ideas
+			}
+		}
 		ai_chance = {
 			factor = 100
 		}
@@ -27,12 +51,41 @@ country_event = {
 
 	is_triggered_only = yes
 
-	option = {
-		set_technology = {
-			amphibious_mechanized_infantry = 1
+	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
+	immediate = {
+		hidden_effect = {
+			set_technology = {
+				amphibious_mechanized_infantry = 1
+			}
+			# 藍線德國：直接換成隨對蘇作戰成長的版本（不用等每週檢查）
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				set_country_flag = DGL_LA_YJ_GER_2_held
+				clr_country_flag = DGL_LA_YJ_GER_2_set
+				DGL_LA_refresh = yes
+			}
+			else = {
+				add_ideas = YJ_GER_2_ideas
+			}
 		}
+	}
+
+	option = {
 		name = KoKi_YJ_GER_event.102.a
-		add_ideas = YJ_GER_2_ideas
+		effect_tooltip = {
+			set_technology = {
+				amphibious_mechanized_infantry = 1
+			}
+		}
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_2_held }
+			custom_effect_tooltip = DGL_LA_event_2_tt
+		}
+		else = {
+			effect_tooltip = {
+				add_ideas = YJ_GER_2_ideas
+			}
+		}
 		ai_chance = {
 			factor = 100
 		}
@@ -49,13 +102,43 @@ country_event = {
 
 	is_triggered_only = yes
 
+	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
+	immediate = {
+		hidden_effect = {
+			# 藍線德國：直接換成隨對蘇作戰成長的版本（指揮點數與對波蘭加成抽到就有、不成長）
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				set_country_flag = DGL_LA_YJ_GER_3_held
+				clr_country_flag = DGL_LA_YJ_GER_3_set
+				DGL_LA_refresh = yes
+			}
+			else = {
+				add_ideas = YJ_GER_3_ideas
+			}
+			complete_national_focus = GER_improve_motorized_troops
+			complete_national_focus = GER_lessons_of_the_great_war
+			complete_national_focus = GER_panzer_troops_school
+			complete_national_focus = GER_advanced_panzer_research
+		}
+	}
+
 	option = {
 		name = KoKi_YJ_GER_event.103.a
-		add_ideas = YJ_GER_3_ideas
-		complete_national_focus = GER_improve_motorized_troops
-		complete_national_focus = GER_lessons_of_the_great_war
-		complete_national_focus = GER_panzer_troops_school
-		complete_national_focus = GER_advanced_panzer_research
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_3_held }
+			custom_effect_tooltip = DGL_LA_event_3_tt
+		}
+		else = {
+			effect_tooltip = {
+				add_ideas = YJ_GER_3_ideas
+			}
+		}
+		effect_tooltip = {
+			complete_national_focus = GER_improve_motorized_troops
+			complete_national_focus = GER_lessons_of_the_great_war
+			complete_national_focus = GER_panzer_troops_school
+			complete_national_focus = GER_advanced_panzer_research
+		}
 		ai_chance = {
 			factor = 100
 		}
