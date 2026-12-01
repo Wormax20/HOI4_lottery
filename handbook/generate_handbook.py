@@ -10,10 +10,9 @@ from opencc import OpenCC
 
 from test_industry_balance import parse, fields
 from generate_jl_lottery import block, value, inventory
-from handbook_effects import Descriptions
+from handbook_effects import Descriptions, localisation
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = 'DGL_handbook'
 CONVERTER = OpenCC('t2s')
 FOLLOWUP_PREVIEWS = {'KoKi_YJ_ENG_event.108': ('KoKi_YJ_ENG_event.109',)}
 
@@ -49,15 +48,7 @@ def routes(nodes, conditions=(), *, for_events=False):
 
 
 def localisations():
-    result = {}
-    for path in sorted((ROOT / 'localisation/simp_chinese').rglob('*.yml')):
-        if path.name.startswith(PREFIX):
-            continue
-        for line in path.read_text(encoding='utf-8-sig').splitlines():
-            match = re.match(r'\s*([^\s:#]+):\d*\s*"(.*)"\s*(?:#.*)?$', line)
-            if match:
-                result[match[1]] = match[2]
-    return result
+    return localisation((ROOT,))
 
 
 def clean(text):
@@ -147,9 +138,16 @@ def build():
         if event not in previews:
             previews[event] = f'hb_reward_{len(previews) + 1}'
         assert events[event]['options'] and all(events[event]['options']), event
+        if event == 'KoKi_YJ.112':
+            return loc['YJ_12_ideas_tt']
         body = descriptions.event(events[event])
         if event == 'KoKi_YJ.109':
             body += '\\n' + loc['YJ_9_ideas_tt']
+        if event == 'KoKi_YJ_GER_event.104':
+            body += '\\n\\n' + loc['DGL_mondstadt_handbook_notes']
+            body += '\\n\\n§H完成「欧洲联盟」后可启用的一体化决议§!'
+            for area in ('political', 'economic', 'military'):
+                body += '\\n' + loc[f'DGL_EU_{area}_integration_tt']
         for followup in FOLLOWUP_PREVIEWS.get(event, ()):
             assert followup in events and followup in events[event]['source'], (event, followup)
             body += '\\n\\n§Y后续事件：' + label(events[followup]['title']) + '§!\\n'
@@ -194,6 +192,8 @@ def build():
                 parts.append(f'[{key}.GetName]：' + condition_text(val))
             elif key == 'date':
                 parts.append('日期' + {'>': '晚於', '<': '早於', '=': '為'}[op] + val)
+            elif key == 'has_country_flag' and (award := re.fullmatch(r'DGL_LA_YJ_GER_([123])_held', val)):
+                parts.append('已获得动态民族精神「' + label(f'YJ_GER_{award[1]}_ideas') + '」')
             elif key in ('has_country_flag', 'has_global_flag'):
                 flag_labels = {'KoKi_YJ_TAG_decisions_YJ_2': '第二次國家抽獎完成', 'CHI_YJ_event_105_done': '已領取中國雙真人首獎'}
                 parts.append(('本國標記' if key == 'has_country_flag' else '全局標記') + '「' + flag_labels.get(val, val) + '」已設置')
@@ -274,9 +274,10 @@ def build():
     fallback = put('DGL_HB_COUNTRY_NONE', '§Y[Root.GetName]／國家抽獎§!\\n\\n目前的國家抽獎分派腳本沒有為本國設定獎池。模組簡介提及的製作中／特殊國家，不代表已接入國家抽獎。\\n\\n仍可查看通用、PP、將領與資源抽獎總覽。')
     defined('GetDGLHandbookCountry', country_choices + [([('always', '=', 'yes')], fallback)])
 
-    generic_lines = ['§Y通用抽獎／全部11項§!',
+    generic_rewards = fields(effects['YJ_TY_scripted_effects'])['random_list']
+    generic_lines = [f'§Y通用抽獎／全部{len(generic_rewards)}項§!',
                      '概率按当前可用奖池计算；已拥有及互斥项目不参与。']
-    for weight, _, nodes in fields(effects['YJ_TY_scripted_effects'])['random_list']:
+    for weight, _, nodes in generic_rewards:
         generic_lines += ['', reward_entry('YJ_TY_scripted_effects', weight, nodes, [])]
     put('DGL_HB_GENERIC_BODY', '\\n'.join(generic_lines))
 
@@ -361,7 +362,9 @@ def build():
 
     put('DGL_HB_INFO_BODY', highlight(read('info.txt')))
     put('DGL_HB_RULES_BODY', highlight(read('rule.txt')))
-    tags = sorted(set(re.findall(r'^\s*([A-Z0-9]{3})\s*=', '\n'.join(p.read_text(encoding='utf-8-sig') for p in (ROOT / 'common/country_tags').glob('*.txt')), re.M)))
+    tag_files = (ROOT / 'common/country_tags').glob('*.txt')
+    tag_source = '\n'.join(path.read_text(encoding='utf-8-sig') for path in tag_files)
+    tags = sorted(set(re.findall(r'^\s*([A-Z0-9]{3})\s*=', tag_source, re.M)) - {'YBK'})
     guide_loc = {}
     for tag in tags:
         guide_loc[f'DGL_HB_GUIDE_{tag}'] = f'§Y[Root.GetName]／本国攻略§!\\n\\n§g内容待添加§!\\n\\n国家代码：{tag}\\n\\n此处预留开局发展、国策顺序、科研生产、军队编制与抽奖搭配建议。'

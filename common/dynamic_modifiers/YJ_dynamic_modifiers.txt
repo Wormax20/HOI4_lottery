@@ -53,3 +53,11 @@ YJ_Africa_Nodevelop_ideas = {
 	local_building_slots_factor = -0.3
 	state_production_speed_buildings_factor = -0.3
 }
+
+YJ_12_ideas = {
+	enable = { always = yes }
+	icon = GFX_idea_springfield_armory
+	YJ_monthly_stockpile_interest = YJ_stockpile_rate
+	industrial_capacity_factory = YJ_stockpile_output
+	custom_modifier_tooltip = YJ_12_stockpile_scope_tt
+}

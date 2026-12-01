@@ -19,6 +19,13 @@ DGL_EU_political_modifier = {
 	consumer_goods_expected_value = DGL_EU_cg_ally
 }
 
+DGL_EU_procurement_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_production_bonus
+	DGL_EU_procurement_cost = DGL_EU_procurement_cost_pct
+	custom_modifier_tooltip = DGL_EU_other_equipment_tt
+}
+
 DGL_EU_economic_modifier = {
 	enable = { always = yes }
 	icon = GFX_idea_generic_production_bonus
@@ -29,7 +36,6 @@ DGL_EU_economic_modifier = {
 	production_factory_start_efficiency_factor = DGL_EU_eco
 	line_change_production_efficiency_factor = DGL_EU_eco
 	local_resources_factor = DGL_EU_eco
-	# 貿易法案的正面效果加成已取消（DGL_EU_tl_step 固定為 0）
 }
 
 # 只加在德國：「风花节经济」法案的實際數值（法案本身只顯示文字，數值由這裡提供，含歐洲一體化的調整）
@@ -44,4 +50,11 @@ DGL_windblume_modifier = {
 	max_fuel_factor = DGL_WB_maxfuel
 	fuel_gain_factor = DGL_WB_fuel
 	factory_energy_consumption = DGL_WB_energy
+}
+
+# 折扣數值由各國變數顯示，實際成本由逐對國家的外交修正套用。
+DGL_EU_common_market_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_GER_german_trade
+	custom_modifier_tooltip = DGL_EU_trade_info_tt
 }

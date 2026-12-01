@@ -274,35 +274,35 @@ KoKi_YJ_TAG_decisions_0_scripted_effects = {
 YJ_TY_scripted_effects = {
 	random_list = {
 		
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_1_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.101
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_2_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.102
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_3_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.103
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_4_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.104
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_10_ideas
@@ -312,35 +312,35 @@ YJ_TY_scripted_effects = {
 			}
 			country_event = KoKi_YJ.105
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_6_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.106
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_7_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.107
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_8_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.108
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_9_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.109
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				OR = {
 					has_idea = YJ_5_ideas
@@ -350,13 +350,76 @@ YJ_TY_scripted_effects = {
 			}
 			country_event = KoKi_YJ.110
 		}
-		9.09 = {
+		8.33 = {
 			modifier = {
 				has_idea = YJ_11_ideas
 				factor = 0
 			}
 			country_event = KoKi_YJ.111
 		}
+		8.33 = {
+			modifier = {
+				has_dynamic_modifier = { modifier = YJ_12_ideas }
+				factor = 0
+			}
+			country_event = KoKi_YJ.112
+		}
+	}
+}
+
+YJ_update_stockpile_rate = {
+	if = {
+		limit = { date < 1937.1.1 }
+		set_variable = { YJ_stockpile_output = -0.04 }
+	}
+	else_if = {
+		limit = { date < 1938.1.1 }
+		set_variable = { YJ_stockpile_output = -0.07 }
+	}
+	else_if = {
+		limit = { date < 1939.1.1 }
+		set_variable = { YJ_stockpile_output = -0.10 }
+	}
+	else_if = {
+		limit = { date < 1940.1.1 }
+		set_variable = { YJ_stockpile_output = -0.13 }
+	}
+	else_if = {
+		limit = { date < 1941.1.1 }
+		set_variable = { YJ_stockpile_output = -0.15 }
+	}
+	else = {
+		set_variable = { YJ_stockpile_output = -0.20 }
+	}
+	set_variable = { YJ_stockpile_rate = YJ_stockpile_output }
+	multiply_variable = { YJ_stockpile_rate = -1 }
+}
+
+YJ_pay_stockpile_interest = {
+	YJ_update_stockpile_rate = yes
+	force_update_dynamic_modifier = yes
+
+	# 只將當期利息對應的庫存暫存到無部隊的專用倉，保留原型號與生產國。
+	send_equipment_fraction = { target = YBK value = YJ_stockpile_rate }
+	YBK = {
+		set_equipment_fraction = 2
+		send_equipment_fraction = { target = PREV value = 1 }
+	}
+
+	# 運輸船不隨庫存比例轉移，未滿一艘的利息留到下個月。
+	set_temp_variable = { YJ_convoy_interest = num_equipment@convoy }
+	multiply_temp_variable = { YJ_convoy_interest = YJ_stockpile_rate }
+	add_to_temp_variable = { YJ_convoy_interest = YJ_convoy_interest_remainder }
+	set_variable = { YJ_convoy_interest_remainder = YJ_convoy_interest }
+	round_temp_variable = YJ_convoy_interest
+	if = {
+		limit = { check_variable = { YJ_convoy_interest > YJ_convoy_interest_remainder } }
+		subtract_from_temp_variable = { YJ_convoy_interest = 1 }
+	}
+	subtract_from_variable = { YJ_convoy_interest_remainder = YJ_convoy_interest }
+	if = {
+		limit = { check_variable = { YJ_convoy_interest > 0 } }
+		add_equipment_to_stockpile = { type = convoy_1 amount = YJ_convoy_interest }
 	}
 }
 

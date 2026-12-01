@@ -221,3 +221,22 @@ country_event = {
 	}
 
 }
+
+country_event = {
+	id = KoKi_YJ.112
+	title = KoKi_YJ.112.title
+	desc = KoKi_YJ.112.desc
+	picture = GFX_report_event_china_ledo_road
+
+	is_triggered_only = yes
+
+	option = {
+		name = KoKi_YJ.112.a
+		set_variable = { YJ_convoy_interest_remainder = 0 }
+		YJ_update_stockpile_rate = yes
+		add_dynamic_modifier = { modifier = YJ_12_ideas }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}

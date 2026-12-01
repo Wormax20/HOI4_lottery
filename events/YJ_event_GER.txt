@@ -15,7 +15,6 @@ country_event = {
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				set_country_flag = DGL_LA_YJ_GER_1_held
-				clr_country_flag = DGL_LA_YJ_GER_1_set
 				DGL_LA_refresh = yes
 			}
 			else = {
@@ -28,7 +27,7 @@ country_event = {
 		name = KoKi_YJ_GER_event.101.a
 		if = {
 			limit = { has_country_flag = DGL_LA_YJ_GER_1_held }
-			custom_effect_tooltip = DGL_LA_event_1_tt
+			custom_effect_tooltip = DGL_LA_award_1_tt
 		}
 		else = {
 			effect_tooltip = {
@@ -61,7 +60,6 @@ country_event = {
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				set_country_flag = DGL_LA_YJ_GER_2_held
-				clr_country_flag = DGL_LA_YJ_GER_2_set
 				DGL_LA_refresh = yes
 			}
 			else = {
@@ -79,7 +77,7 @@ country_event = {
 		}
 		if = {
 			limit = { has_country_flag = DGL_LA_YJ_GER_2_held }
-			custom_effect_tooltip = DGL_LA_event_2_tt
+			custom_effect_tooltip = DGL_LA_award_2_tt
 		}
 		else = {
 			effect_tooltip = {
@@ -109,7 +107,6 @@ country_event = {
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				set_country_flag = DGL_LA_YJ_GER_3_held
-				clr_country_flag = DGL_LA_YJ_GER_3_set
 				DGL_LA_refresh = yes
 			}
 			else = {
@@ -126,7 +123,7 @@ country_event = {
 		name = KoKi_YJ_GER_event.103.a
 		if = {
 			limit = { has_country_flag = DGL_LA_YJ_GER_3_held }
-			custom_effect_tooltip = DGL_LA_event_3_tt
+			custom_effect_tooltip = DGL_LA_award_3_tt
 		}
 		else = {
 			effect_tooltip = {
@@ -160,6 +157,7 @@ country_event = {
 
 		# 先加民族精神：國策「召集國民」的 bypass 以它判斷，必須在解鎖前就存在
 		add_ideas = YJ_GER_4_ideas
+		hidden_effect = { if = { limit = { tag = GER } DGL_LA_refresh = yes } }
 
 		# 民主德國：政體改為民主，跳過反希特勒內戰，直接接上自由選舉之後的民主國策
 		if = {

@@ -133,6 +133,32 @@ continuous_focus_palette = {
 	}
 
 	focus = {
+		id = continuous_focus_resource_extraction
+
+		icon = GFX_focus_generic_mining_industry
+
+		available = {
+		}
+
+		enable = {
+		}
+
+		modifier = {
+			local_resources_factor = 1.0
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		supports_ai_strategy = ai_focus_military_advancements
+
+		daily_cost = 1
+
+		available_if_capitulated = yes
+	}
+
+	focus = {
 		id = ETH_strengthen_the_black_lions
 
 		icon = GFX_focus_ETH_continuous_strengthen_the_black_lions

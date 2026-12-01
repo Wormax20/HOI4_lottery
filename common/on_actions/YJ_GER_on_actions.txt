@@ -218,24 +218,16 @@ on_actions = {
 					}
 					add_ideas = DGL_GER_integrated_production_idea
 				}
-			}			# 歐洲一體化（藍線「歐洲聯盟」決議）：每週同步給陣營成員（每月升級在 on_monthly_GER）
+			}
+			# 先補回藍線經濟法案，再同步陣營折扣與德國陸軍獎勵。
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
-				DGL_EU_refresh = yes
-			}
-			# 抽獎陸軍效果（藍線）：每週檢查是否與蘇聯開戰、持有的獎品是否變動
-			if = {
-				limit = { has_idea = YJ_GER_4_ideas }
-				DGL_LA_refresh = yes
-			}
-			# 风花节经济不可更改：被其他事件或國策換掉時改回
-			if = {
-				limit = {
-					has_idea = YJ_GER_4_ideas
-					NOT = { has_idea = DGL_windblume_economy }
+				if = {
+					limit = { NOT = { has_idea = DGL_windblume_economy } }
+					add_ideas = DGL_windblume_economy
 				}
-				add_ideas = DGL_windblume_economy
 				DGL_EU_refresh = yes
+				DGL_LA_refresh = yes
 			}
 		}
 	}

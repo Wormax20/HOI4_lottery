@@ -1,10 +1,11 @@
 """Generated-script checks; these do not execute HOI4 or award any prizes."""
 from copy import deepcopy
+from decimal import Decimal
 import re
 import unittest
 
 from generate_handbook import ROOT, build, event_data
-from handbook_effects import field, script
+from handbook_effects import field, localisation, script
 
 
 def matches(nodes, state):
@@ -46,6 +47,72 @@ def click(nodes, state):
 
 
 class HandbookDebugTests(unittest.TestCase):
+    def test_european_integration_decisions_in_german_reward_details(self):
+        text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        pages = re.findall(r'^ DGL_HB_DETAIL_(\d+):0 "§Y巨龙与自由之歌§!(.*)"$', text, re.M)
+        self.assertTrue(pages)
+        overrides = '\n'.join(path.read_text(encoding='utf-8-sig') for path in
+                              (ROOT / 'localisation/simp_chinese/replace').rglob('*.yml'))
+        for page_id, page in pages:
+            self.assertNotRegex(overrides, rf'(?m)^\s*DGL_HB_(?:DETAIL_{page_id}|LINE_detail_{page_id}_\d+):')
+            self.assertIn("按对苏交战月数更新已获得的陆军民族精神", page)
+            self.assertEqual(page.count("民主主义 100%"), 1)
+            self.assertIn("千风之神", page)
+            self.assertIn("海军船坞产出§G+3%", page)
+            self.assertIn("飞机造价§G-1%", page)
+            self.assertIn("最多§G-29.5%", page)
+            self.assertIn("其他装备造价§G-5%", page)
+            self.assertIn("与其他优惠合计最多§G90%", page)
+
+    def test_german_army_rewards_show_growth_and_fixed_bonuses(self):
+        loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        awards = localisation((ROOT,))
+        for reward, fixed in ((1, ("-30%", "+30%", "-10%")), (2, ()), (3, ("+5§", "+5000§", "+100%"))):
+            row = next(row for row in self.data["rows"] if row["event"] == f"KoKi_YJ_GER_event.10{reward}")
+            title = re.escape(row["title"])
+            detail = re.search(rf'^ DGL_HB_DETAIL_\d+:0 "§Y{title}§!(.*)"$', loc, re.M)[1]
+            blue = detail.split("否则", 1)[0]
+            self.assertIn("事件出现时立即获得", blue)
+            self.assertIn("拥有巨龙与自由之歌", blue)
+            self.assertNotIn("国家为德国", blue)
+            tooltip = re.sub(r'\$(\w+)\$', lambda m: awards[m[1]], awards[f'DGL_LA_award_{reward}_tt'])
+            for rate in ("0%", "50%", "1/12", "100%", "1/48", "25%", "300%"):
+                self.assertIn(rate, blue)
+                self.assertIn(rate, tooltip)
+            self.assertEqual("固定生效" in blue, bool(fixed))
+            for amount in fixed:
+                self.assertIn(amount, blue)
+                self.assertIn(amount, tooltip)
+        overview = re.search(r'^ DGL_HB_COUNTRY_GER:0 "(.*)"$', loc, re.M)[1]
+        self.assertNotIn("DGL_LA_", overview)
+        self.assertIn("1936.1.15", overview)
+
+    def test_stockpile_reward_shows_factory_cost_and_current_yearly_rates(self):
+        text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        panel = "\n".join(re.findall(r'^\s*DGL_HB_LINE_body_4_\d+:0 "(.*)"$', text, re.M))
+        row = next(row for row in self.data["rows"] if row["event"] == "KoKi_YJ.112")
+        heading = f'§Y{row["title"]}§!  [Root.GetDGLHBReward{row["id"]}]'
+        self.assertIn(heading, panel)
+        reward = panel.split(heading, 1)[1].split("当前概率", 1)[0]
+        self.assertIn("每月按仓库中的装备数量发放利息", reward)
+        self.assertIn("军用工厂产出降低相同比例", reward)
+
+        source = (ROOT / "common/scripted_effects/YJ_scripted_effects.txt").read_text(encoding="utf-8-sig")
+        branches = field(script(source), "YJ_update_stockpile_rate")
+        schedule = []
+        for key, _, branch in branches:
+            if key in ("if", "else_if", "else"):
+                last = key == "else"
+                if last:
+                    year = int(schedule[-1][0]) + 1
+                else:
+                    cutoff = field(field(branch, "limit"), "date")
+                    year = int(cutoff.split(".")[0]) - 1
+                output = Decimal(field(field(branch, "set_variable"), "YJ_stockpile_output"))
+                schedule.append((str(year), "起" if last else "", -100 * output))
+        displayed = re.findall(r"(\d{4})年(起?)：(\d+(?:\.\d+)?)%", reward)
+        self.assertEqual([(year, suffix, Decimal(rate)) for year, suffix, rate in displayed], schedule)
+
     @classmethod
     def setUpClass(cls):
         cls.files, cls.data = build()
@@ -77,7 +144,7 @@ class HandbookDebugTests(unittest.TestCase):
     def test_every_lottery_reward_has_one_debug_button(self):
         self.assertEqual(len(self.handlers), len(self.expected))
         self.assertEqual({rid for _, _, rid, _ in self.handlers}, set(self.expected))
-        self.assertEqual(sum(panel == "DGL_handbook_body_4" for panel, _, _, _ in self.handlers), 11)
+        self.assertEqual(sum(panel == "DGL_handbook_body_4" for panel, _, _, _ in self.handlers), 12)
         for panel, _, rid, _ in self.handlers:
             if rid.startswith("pp_"):
                 self.assertEqual(panel, "DGL_handbook_lottery_body_0")

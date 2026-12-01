@@ -834,6 +834,10 @@ on_actions = {
 
 	on_monthly = {
 		effect = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = YJ_12_ideas } }
+				YJ_pay_stockpile_interest = yes
+			}
 			IF = {
 				limit = {
 					has_idea = YJ_1_ideas
@@ -1112,6 +1116,14 @@ on_actions = {
 
 	on_daily = {
 		effect = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = YJ_12_ideas }
+					NOT = { has_variable = YJ_stockpile_rate }
+				}
+				YJ_update_stockpile_rate = yes
+				force_update_dynamic_modifier = yes
+			}
 			if = {
 				limit = { NOT = { has_country_flag = DGL_sam_advisor_checked } }
 				set_country_flag = DGL_sam_advisor_checked

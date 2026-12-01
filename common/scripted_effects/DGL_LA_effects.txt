@@ -1,152 +1,93 @@
-# DGL 民主德國補丁：德國專屬抽獎獎品的陸軍數值隨對蘇作戰成長（在德國範圍呼叫；每週 on_weekly_GER、每月 on_monthly_GER）
-# DGL_LA_months：與蘇聯交戰的月數；DGL_LA_n：版本 = 比例 x 48（0～144）
+# 民族精神及裝甲裝備的效果，每個國家分別計算。
+DGL_LA_apply_tier = {
+	if = {
+		limit = {
+			OR = { has_country_flag = DGL_LA_YJ_GER_1_held has_country_flag = DGL_LA_YJ_GER_2_held has_country_flag = DGL_LA_YJ_GER_3_held }
+			OR = {
+				NOT = { has_country_flag = DGL_LA_values_ready }
+				NOT = { check_variable = { DGL_LA_cached_level = DGL_LA_n } }
+				AND = { has_country_flag = DGL_LA_YJ_GER_1_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_1 } } }
+				AND = { has_country_flag = DGL_LA_YJ_GER_2_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_2 } } }
+				AND = { has_country_flag = DGL_LA_YJ_GER_3_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_3 } } }
+			}
+		}
+		set_variable = { DGL_LA_small = DGL_LA_n }
+		multiply_variable = { DGL_LA_small = 0.1 }
+		divide_variable = { DGL_LA_small = 48 }
+		set_variable = { DGL_LA_double = DGL_LA_small }
+		multiply_variable = { DGL_LA_double = 2 }
+		set_variable = { DGL_LA_negative = DGL_LA_small }
+		multiply_variable = { DGL_LA_negative = -1 }
+		set_variable = { DGL_LA_negative_triple = DGL_LA_small }
+		multiply_variable = { DGL_LA_negative_triple = -3 }
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_1_held }
+			DGL_LA_set_armor = yes
+			if = { limit = { NOT = { has_idea = DGL_LA_research } } add_ideas = DGL_LA_research }
+		}
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_3_held NOT = { has_relation_modifier = { target = POL modifier = DGL_LA_poland } } }
+			add_relation_modifier = { target = POL modifier = DGL_LA_poland }
+		}
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_1_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_1 } } }
+			add_dynamic_modifier = { modifier = DGL_LA_YJ_GER_1 }
+		}
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_2_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_2 } } }
+			add_dynamic_modifier = { modifier = DGL_LA_YJ_GER_2 }
+		}
+		if = {
+			limit = { has_country_flag = DGL_LA_YJ_GER_3_held NOT = { has_dynamic_modifier = { modifier = DGL_LA_YJ_GER_3 } } }
+			add_dynamic_modifier = { modifier = DGL_LA_YJ_GER_3 }
+		}
+		force_update_dynamic_modifier = yes
+		set_variable = { DGL_LA_cached_level = DGL_LA_n }
+		set_country_flag = DGL_LA_values_ready
+	}
+}
 
-DGL_LA_remove_YJ_GER_1 = {
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t0 } remove_ideas = DGL_LA_YJ_GER_1_t0 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t1 } remove_ideas = DGL_LA_YJ_GER_1_t1 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t2 } remove_ideas = DGL_LA_YJ_GER_1_t2 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t3 } remove_ideas = DGL_LA_YJ_GER_1_t3 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t4 } remove_ideas = DGL_LA_YJ_GER_1_t4 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t5 } remove_ideas = DGL_LA_YJ_GER_1_t5 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t6 } remove_ideas = DGL_LA_YJ_GER_1_t6 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t7 } remove_ideas = DGL_LA_YJ_GER_1_t7 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t8 } remove_ideas = DGL_LA_YJ_GER_1_t8 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t9 } remove_ideas = DGL_LA_YJ_GER_1_t9 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t10 } remove_ideas = DGL_LA_YJ_GER_1_t10 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t11 } remove_ideas = DGL_LA_YJ_GER_1_t11 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t12 } remove_ideas = DGL_LA_YJ_GER_1_t12 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t13 } remove_ideas = DGL_LA_YJ_GER_1_t13 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t14 } remove_ideas = DGL_LA_YJ_GER_1_t14 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t15 } remove_ideas = DGL_LA_YJ_GER_1_t15 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t16 } remove_ideas = DGL_LA_YJ_GER_1_t16 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t17 } remove_ideas = DGL_LA_YJ_GER_1_t17 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t18 } remove_ideas = DGL_LA_YJ_GER_1_t18 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t19 } remove_ideas = DGL_LA_YJ_GER_1_t19 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t20 } remove_ideas = DGL_LA_YJ_GER_1_t20 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t21 } remove_ideas = DGL_LA_YJ_GER_1_t21 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t22 } remove_ideas = DGL_LA_YJ_GER_1_t22 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t23 } remove_ideas = DGL_LA_YJ_GER_1_t23 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t24 } remove_ideas = DGL_LA_YJ_GER_1_t24 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t25 } remove_ideas = DGL_LA_YJ_GER_1_t25 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t26 } remove_ideas = DGL_LA_YJ_GER_1_t26 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t27 } remove_ideas = DGL_LA_YJ_GER_1_t27 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t28 } remove_ideas = DGL_LA_YJ_GER_1_t28 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t29 } remove_ideas = DGL_LA_YJ_GER_1_t29 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t30 } remove_ideas = DGL_LA_YJ_GER_1_t30 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t31 } remove_ideas = DGL_LA_YJ_GER_1_t31 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t32 } remove_ideas = DGL_LA_YJ_GER_1_t32 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t33 } remove_ideas = DGL_LA_YJ_GER_1_t33 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t34 } remove_ideas = DGL_LA_YJ_GER_1_t34 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t35 } remove_ideas = DGL_LA_YJ_GER_1_t35 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t36 } remove_ideas = DGL_LA_YJ_GER_1_t36 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t37 } remove_ideas = DGL_LA_YJ_GER_1_t37 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t38 } remove_ideas = DGL_LA_YJ_GER_1_t38 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t39 } remove_ideas = DGL_LA_YJ_GER_1_t39 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t40 } remove_ideas = DGL_LA_YJ_GER_1_t40 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t41 } remove_ideas = DGL_LA_YJ_GER_1_t41 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t42 } remove_ideas = DGL_LA_YJ_GER_1_t42 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t43 } remove_ideas = DGL_LA_YJ_GER_1_t43 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t44 } remove_ideas = DGL_LA_YJ_GER_1_t44 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t45 } remove_ideas = DGL_LA_YJ_GER_1_t45 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t46 } remove_ideas = DGL_LA_YJ_GER_1_t46 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t47 } remove_ideas = DGL_LA_YJ_GER_1_t47 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t48 } remove_ideas = DGL_LA_YJ_GER_1_t48 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t49 } remove_ideas = DGL_LA_YJ_GER_1_t49 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t50 } remove_ideas = DGL_LA_YJ_GER_1_t50 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t51 } remove_ideas = DGL_LA_YJ_GER_1_t51 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t52 } remove_ideas = DGL_LA_YJ_GER_1_t52 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t53 } remove_ideas = DGL_LA_YJ_GER_1_t53 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t54 } remove_ideas = DGL_LA_YJ_GER_1_t54 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t55 } remove_ideas = DGL_LA_YJ_GER_1_t55 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t56 } remove_ideas = DGL_LA_YJ_GER_1_t56 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t57 } remove_ideas = DGL_LA_YJ_GER_1_t57 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t58 } remove_ideas = DGL_LA_YJ_GER_1_t58 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t59 } remove_ideas = DGL_LA_YJ_GER_1_t59 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t60 } remove_ideas = DGL_LA_YJ_GER_1_t60 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t61 } remove_ideas = DGL_LA_YJ_GER_1_t61 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t62 } remove_ideas = DGL_LA_YJ_GER_1_t62 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t63 } remove_ideas = DGL_LA_YJ_GER_1_t63 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t64 } remove_ideas = DGL_LA_YJ_GER_1_t64 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t65 } remove_ideas = DGL_LA_YJ_GER_1_t65 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t66 } remove_ideas = DGL_LA_YJ_GER_1_t66 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t67 } remove_ideas = DGL_LA_YJ_GER_1_t67 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t68 } remove_ideas = DGL_LA_YJ_GER_1_t68 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t69 } remove_ideas = DGL_LA_YJ_GER_1_t69 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t70 } remove_ideas = DGL_LA_YJ_GER_1_t70 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t71 } remove_ideas = DGL_LA_YJ_GER_1_t71 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t72 } remove_ideas = DGL_LA_YJ_GER_1_t72 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t73 } remove_ideas = DGL_LA_YJ_GER_1_t73 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t74 } remove_ideas = DGL_LA_YJ_GER_1_t74 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t75 } remove_ideas = DGL_LA_YJ_GER_1_t75 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t76 } remove_ideas = DGL_LA_YJ_GER_1_t76 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t77 } remove_ideas = DGL_LA_YJ_GER_1_t77 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t78 } remove_ideas = DGL_LA_YJ_GER_1_t78 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t79 } remove_ideas = DGL_LA_YJ_GER_1_t79 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t80 } remove_ideas = DGL_LA_YJ_GER_1_t80 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t81 } remove_ideas = DGL_LA_YJ_GER_1_t81 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t82 } remove_ideas = DGL_LA_YJ_GER_1_t82 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t83 } remove_ideas = DGL_LA_YJ_GER_1_t83 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t84 } remove_ideas = DGL_LA_YJ_GER_1_t84 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t85 } remove_ideas = DGL_LA_YJ_GER_1_t85 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t86 } remove_ideas = DGL_LA_YJ_GER_1_t86 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t87 } remove_ideas = DGL_LA_YJ_GER_1_t87 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t88 } remove_ideas = DGL_LA_YJ_GER_1_t88 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t89 } remove_ideas = DGL_LA_YJ_GER_1_t89 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t90 } remove_ideas = DGL_LA_YJ_GER_1_t90 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t91 } remove_ideas = DGL_LA_YJ_GER_1_t91 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t92 } remove_ideas = DGL_LA_YJ_GER_1_t92 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t93 } remove_ideas = DGL_LA_YJ_GER_1_t93 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t94 } remove_ideas = DGL_LA_YJ_GER_1_t94 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t95 } remove_ideas = DGL_LA_YJ_GER_1_t95 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t96 } remove_ideas = DGL_LA_YJ_GER_1_t96 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t97 } remove_ideas = DGL_LA_YJ_GER_1_t97 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t98 } remove_ideas = DGL_LA_YJ_GER_1_t98 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t99 } remove_ideas = DGL_LA_YJ_GER_1_t99 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t100 } remove_ideas = DGL_LA_YJ_GER_1_t100 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t101 } remove_ideas = DGL_LA_YJ_GER_1_t101 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t102 } remove_ideas = DGL_LA_YJ_GER_1_t102 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t103 } remove_ideas = DGL_LA_YJ_GER_1_t103 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t104 } remove_ideas = DGL_LA_YJ_GER_1_t104 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t105 } remove_ideas = DGL_LA_YJ_GER_1_t105 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t106 } remove_ideas = DGL_LA_YJ_GER_1_t106 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t107 } remove_ideas = DGL_LA_YJ_GER_1_t107 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t108 } remove_ideas = DGL_LA_YJ_GER_1_t108 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t109 } remove_ideas = DGL_LA_YJ_GER_1_t109 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t110 } remove_ideas = DGL_LA_YJ_GER_1_t110 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t111 } remove_ideas = DGL_LA_YJ_GER_1_t111 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t112 } remove_ideas = DGL_LA_YJ_GER_1_t112 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t113 } remove_ideas = DGL_LA_YJ_GER_1_t113 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t114 } remove_ideas = DGL_LA_YJ_GER_1_t114 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t115 } remove_ideas = DGL_LA_YJ_GER_1_t115 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t116 } remove_ideas = DGL_LA_YJ_GER_1_t116 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t117 } remove_ideas = DGL_LA_YJ_GER_1_t117 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t118 } remove_ideas = DGL_LA_YJ_GER_1_t118 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t119 } remove_ideas = DGL_LA_YJ_GER_1_t119 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t120 } remove_ideas = DGL_LA_YJ_GER_1_t120 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t121 } remove_ideas = DGL_LA_YJ_GER_1_t121 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t122 } remove_ideas = DGL_LA_YJ_GER_1_t122 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t123 } remove_ideas = DGL_LA_YJ_GER_1_t123 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t124 } remove_ideas = DGL_LA_YJ_GER_1_t124 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t125 } remove_ideas = DGL_LA_YJ_GER_1_t125 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t126 } remove_ideas = DGL_LA_YJ_GER_1_t126 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t127 } remove_ideas = DGL_LA_YJ_GER_1_t127 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t128 } remove_ideas = DGL_LA_YJ_GER_1_t128 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t129 } remove_ideas = DGL_LA_YJ_GER_1_t129 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t130 } remove_ideas = DGL_LA_YJ_GER_1_t130 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t131 } remove_ideas = DGL_LA_YJ_GER_1_t131 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t132 } remove_ideas = DGL_LA_YJ_GER_1_t132 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t133 } remove_ideas = DGL_LA_YJ_GER_1_t133 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t134 } remove_ideas = DGL_LA_YJ_GER_1_t134 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t135 } remove_ideas = DGL_LA_YJ_GER_1_t135 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t136 } remove_ideas = DGL_LA_YJ_GER_1_t136 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t137 } remove_ideas = DGL_LA_YJ_GER_1_t137 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t138 } remove_ideas = DGL_LA_YJ_GER_1_t138 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t139 } remove_ideas = DGL_LA_YJ_GER_1_t139 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t140 } remove_ideas = DGL_LA_YJ_GER_1_t140 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t141 } remove_ideas = DGL_LA_YJ_GER_1_t141 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t142 } remove_ideas = DGL_LA_YJ_GER_1_t142 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t143 } remove_ideas = DGL_LA_YJ_GER_1_t143 }
-	if = { limit = { has_idea = DGL_LA_YJ_GER_1_t144 } remove_ideas = DGL_LA_YJ_GER_1_t144 }
+# 裝甲的殺傷、可靠性與速度依等級套用差額。固定造價折扣由獎品另外提供。
+DGL_LA_set_armor = {
+	DGL_LA_set_armor_units = yes
+	if = {
+		limit = { NOT = { check_variable = { DGL_LA_armor_applied = DGL_LA_armor_units } } }
+		set_temp_variable = { DGL_LA_armor_delta = DGL_LA_armor_units }
+		subtract_from_temp_variable = { DGL_LA_armor_delta = DGL_LA_armor_applied }
+		divide_temp_variable = { DGL_LA_armor_delta = 10000 }
+		meta_effect = {
+			text = {
+				add_equipment_bonus = {
+					name = DGL_LA_YJ_GER_1
+					bonus = { armor = {
+						soft_attack = [VALUE]
+						hard_attack = [VALUE]
+						reliability = [VALUE]
+						maximum_speed = [VALUE]
+						instant = yes
+					} }
+				}
+			}
+			VALUE = "[?DGL_LA_armor_delta|4]"
+		}
+		set_variable = { DGL_LA_armor_applied = DGL_LA_armor_units }
+	}
+	set_variable = { DGL_LA_armor_bonus = DGL_LA_armor_applied }
+	divide_variable = { DGL_LA_armor_bonus = 10000 }
+}
+
+# PREV 是發生內戰的原國家，本國取得分裂當時的陸軍獎品。
+DGL_LA_inherit_rewards = {
+	if = {
+		limit = { PREV = { has_country_flag = DGL_LA_war_started } }
+		set_country_flag = DGL_LA_war_started
+		set_variable = { DGL_LA_months = PREV.DGL_LA_months }
+	}
+	set_variable = { DGL_LA_n = PREV.DGL_LA_cached_level }
+	if = { limit = { PREV = { has_country_flag = DGL_LA_YJ_GER_1_held } } set_country_flag = DGL_LA_YJ_GER_1_held }
+	if = { limit = { PREV = { has_country_flag = DGL_LA_YJ_GER_2_held } } set_country_flag = DGL_LA_YJ_GER_2_held }
+	if = { limit = { PREV = { has_country_flag = DGL_LA_YJ_GER_3_held } } set_country_flag = DGL_LA_YJ_GER_3_held }
+	DGL_LA_apply_tier = yes
 }
 
 DGL_LA_refresh = {
@@ -171,224 +112,20 @@ DGL_LA_refresh = {
 		clamp_variable = { var = DGL_LA_n max = 144 }
 	}
 	else = { set_variable = { DGL_LA_n = 0 } }
-	# ---- YJ_GER_1_ideas ----
 	if = {
 		limit = { has_idea = YJ_GER_1_ideas }
 		remove_ideas = YJ_GER_1_ideas
 		set_country_flag = DGL_LA_YJ_GER_1_held
-		clr_country_flag = DGL_LA_YJ_GER_1_set
 	}
-	if = {
-		limit = {
-			has_country_flag = DGL_LA_YJ_GER_1_held
-			OR = { NOT = { has_country_flag = DGL_LA_YJ_GER_1_set } NOT = { check_variable = { DGL_LA_YJ_GER_1_applied = DGL_LA_n } } }
-		}
-		DGL_LA_remove_YJ_GER_1 = yes
-		if = { limit = { check_variable = { DGL_LA_n = 0 } } add_ideas = DGL_LA_YJ_GER_1_t0 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 1 } } add_ideas = DGL_LA_YJ_GER_1_t1 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 2 } } add_ideas = DGL_LA_YJ_GER_1_t2 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 3 } } add_ideas = DGL_LA_YJ_GER_1_t3 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 4 } } add_ideas = DGL_LA_YJ_GER_1_t4 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 5 } } add_ideas = DGL_LA_YJ_GER_1_t5 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 6 } } add_ideas = DGL_LA_YJ_GER_1_t6 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 7 } } add_ideas = DGL_LA_YJ_GER_1_t7 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 8 } } add_ideas = DGL_LA_YJ_GER_1_t8 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 9 } } add_ideas = DGL_LA_YJ_GER_1_t9 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 10 } } add_ideas = DGL_LA_YJ_GER_1_t10 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 11 } } add_ideas = DGL_LA_YJ_GER_1_t11 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 12 } } add_ideas = DGL_LA_YJ_GER_1_t12 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 13 } } add_ideas = DGL_LA_YJ_GER_1_t13 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 14 } } add_ideas = DGL_LA_YJ_GER_1_t14 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 15 } } add_ideas = DGL_LA_YJ_GER_1_t15 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 16 } } add_ideas = DGL_LA_YJ_GER_1_t16 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 17 } } add_ideas = DGL_LA_YJ_GER_1_t17 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 18 } } add_ideas = DGL_LA_YJ_GER_1_t18 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 19 } } add_ideas = DGL_LA_YJ_GER_1_t19 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 20 } } add_ideas = DGL_LA_YJ_GER_1_t20 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 21 } } add_ideas = DGL_LA_YJ_GER_1_t21 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 22 } } add_ideas = DGL_LA_YJ_GER_1_t22 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 23 } } add_ideas = DGL_LA_YJ_GER_1_t23 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 24 } } add_ideas = DGL_LA_YJ_GER_1_t24 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 25 } } add_ideas = DGL_LA_YJ_GER_1_t25 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 26 } } add_ideas = DGL_LA_YJ_GER_1_t26 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 27 } } add_ideas = DGL_LA_YJ_GER_1_t27 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 28 } } add_ideas = DGL_LA_YJ_GER_1_t28 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 29 } } add_ideas = DGL_LA_YJ_GER_1_t29 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 30 } } add_ideas = DGL_LA_YJ_GER_1_t30 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 31 } } add_ideas = DGL_LA_YJ_GER_1_t31 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 32 } } add_ideas = DGL_LA_YJ_GER_1_t32 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 33 } } add_ideas = DGL_LA_YJ_GER_1_t33 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 34 } } add_ideas = DGL_LA_YJ_GER_1_t34 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 35 } } add_ideas = DGL_LA_YJ_GER_1_t35 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 36 } } add_ideas = DGL_LA_YJ_GER_1_t36 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 37 } } add_ideas = DGL_LA_YJ_GER_1_t37 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 38 } } add_ideas = DGL_LA_YJ_GER_1_t38 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 39 } } add_ideas = DGL_LA_YJ_GER_1_t39 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 40 } } add_ideas = DGL_LA_YJ_GER_1_t40 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 41 } } add_ideas = DGL_LA_YJ_GER_1_t41 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 42 } } add_ideas = DGL_LA_YJ_GER_1_t42 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 43 } } add_ideas = DGL_LA_YJ_GER_1_t43 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 44 } } add_ideas = DGL_LA_YJ_GER_1_t44 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 45 } } add_ideas = DGL_LA_YJ_GER_1_t45 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 46 } } add_ideas = DGL_LA_YJ_GER_1_t46 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 47 } } add_ideas = DGL_LA_YJ_GER_1_t47 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 48 } } add_ideas = DGL_LA_YJ_GER_1_t48 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 49 } } add_ideas = DGL_LA_YJ_GER_1_t49 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 50 } } add_ideas = DGL_LA_YJ_GER_1_t50 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 51 } } add_ideas = DGL_LA_YJ_GER_1_t51 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 52 } } add_ideas = DGL_LA_YJ_GER_1_t52 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 53 } } add_ideas = DGL_LA_YJ_GER_1_t53 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 54 } } add_ideas = DGL_LA_YJ_GER_1_t54 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 55 } } add_ideas = DGL_LA_YJ_GER_1_t55 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 56 } } add_ideas = DGL_LA_YJ_GER_1_t56 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 57 } } add_ideas = DGL_LA_YJ_GER_1_t57 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 58 } } add_ideas = DGL_LA_YJ_GER_1_t58 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 59 } } add_ideas = DGL_LA_YJ_GER_1_t59 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 60 } } add_ideas = DGL_LA_YJ_GER_1_t60 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 61 } } add_ideas = DGL_LA_YJ_GER_1_t61 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 62 } } add_ideas = DGL_LA_YJ_GER_1_t62 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 63 } } add_ideas = DGL_LA_YJ_GER_1_t63 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 64 } } add_ideas = DGL_LA_YJ_GER_1_t64 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 65 } } add_ideas = DGL_LA_YJ_GER_1_t65 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 66 } } add_ideas = DGL_LA_YJ_GER_1_t66 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 67 } } add_ideas = DGL_LA_YJ_GER_1_t67 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 68 } } add_ideas = DGL_LA_YJ_GER_1_t68 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 69 } } add_ideas = DGL_LA_YJ_GER_1_t69 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 70 } } add_ideas = DGL_LA_YJ_GER_1_t70 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 71 } } add_ideas = DGL_LA_YJ_GER_1_t71 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 72 } } add_ideas = DGL_LA_YJ_GER_1_t72 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 73 } } add_ideas = DGL_LA_YJ_GER_1_t73 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 74 } } add_ideas = DGL_LA_YJ_GER_1_t74 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 75 } } add_ideas = DGL_LA_YJ_GER_1_t75 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 76 } } add_ideas = DGL_LA_YJ_GER_1_t76 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 77 } } add_ideas = DGL_LA_YJ_GER_1_t77 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 78 } } add_ideas = DGL_LA_YJ_GER_1_t78 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 79 } } add_ideas = DGL_LA_YJ_GER_1_t79 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 80 } } add_ideas = DGL_LA_YJ_GER_1_t80 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 81 } } add_ideas = DGL_LA_YJ_GER_1_t81 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 82 } } add_ideas = DGL_LA_YJ_GER_1_t82 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 83 } } add_ideas = DGL_LA_YJ_GER_1_t83 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 84 } } add_ideas = DGL_LA_YJ_GER_1_t84 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 85 } } add_ideas = DGL_LA_YJ_GER_1_t85 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 86 } } add_ideas = DGL_LA_YJ_GER_1_t86 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 87 } } add_ideas = DGL_LA_YJ_GER_1_t87 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 88 } } add_ideas = DGL_LA_YJ_GER_1_t88 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 89 } } add_ideas = DGL_LA_YJ_GER_1_t89 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 90 } } add_ideas = DGL_LA_YJ_GER_1_t90 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 91 } } add_ideas = DGL_LA_YJ_GER_1_t91 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 92 } } add_ideas = DGL_LA_YJ_GER_1_t92 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 93 } } add_ideas = DGL_LA_YJ_GER_1_t93 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 94 } } add_ideas = DGL_LA_YJ_GER_1_t94 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 95 } } add_ideas = DGL_LA_YJ_GER_1_t95 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 96 } } add_ideas = DGL_LA_YJ_GER_1_t96 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 97 } } add_ideas = DGL_LA_YJ_GER_1_t97 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 98 } } add_ideas = DGL_LA_YJ_GER_1_t98 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 99 } } add_ideas = DGL_LA_YJ_GER_1_t99 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 100 } } add_ideas = DGL_LA_YJ_GER_1_t100 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 101 } } add_ideas = DGL_LA_YJ_GER_1_t101 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 102 } } add_ideas = DGL_LA_YJ_GER_1_t102 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 103 } } add_ideas = DGL_LA_YJ_GER_1_t103 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 104 } } add_ideas = DGL_LA_YJ_GER_1_t104 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 105 } } add_ideas = DGL_LA_YJ_GER_1_t105 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 106 } } add_ideas = DGL_LA_YJ_GER_1_t106 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 107 } } add_ideas = DGL_LA_YJ_GER_1_t107 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 108 } } add_ideas = DGL_LA_YJ_GER_1_t108 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 109 } } add_ideas = DGL_LA_YJ_GER_1_t109 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 110 } } add_ideas = DGL_LA_YJ_GER_1_t110 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 111 } } add_ideas = DGL_LA_YJ_GER_1_t111 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 112 } } add_ideas = DGL_LA_YJ_GER_1_t112 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 113 } } add_ideas = DGL_LA_YJ_GER_1_t113 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 114 } } add_ideas = DGL_LA_YJ_GER_1_t114 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 115 } } add_ideas = DGL_LA_YJ_GER_1_t115 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 116 } } add_ideas = DGL_LA_YJ_GER_1_t116 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 117 } } add_ideas = DGL_LA_YJ_GER_1_t117 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 118 } } add_ideas = DGL_LA_YJ_GER_1_t118 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 119 } } add_ideas = DGL_LA_YJ_GER_1_t119 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 120 } } add_ideas = DGL_LA_YJ_GER_1_t120 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 121 } } add_ideas = DGL_LA_YJ_GER_1_t121 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 122 } } add_ideas = DGL_LA_YJ_GER_1_t122 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 123 } } add_ideas = DGL_LA_YJ_GER_1_t123 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 124 } } add_ideas = DGL_LA_YJ_GER_1_t124 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 125 } } add_ideas = DGL_LA_YJ_GER_1_t125 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 126 } } add_ideas = DGL_LA_YJ_GER_1_t126 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 127 } } add_ideas = DGL_LA_YJ_GER_1_t127 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 128 } } add_ideas = DGL_LA_YJ_GER_1_t128 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 129 } } add_ideas = DGL_LA_YJ_GER_1_t129 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 130 } } add_ideas = DGL_LA_YJ_GER_1_t130 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 131 } } add_ideas = DGL_LA_YJ_GER_1_t131 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 132 } } add_ideas = DGL_LA_YJ_GER_1_t132 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 133 } } add_ideas = DGL_LA_YJ_GER_1_t133 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 134 } } add_ideas = DGL_LA_YJ_GER_1_t134 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 135 } } add_ideas = DGL_LA_YJ_GER_1_t135 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 136 } } add_ideas = DGL_LA_YJ_GER_1_t136 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 137 } } add_ideas = DGL_LA_YJ_GER_1_t137 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 138 } } add_ideas = DGL_LA_YJ_GER_1_t138 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 139 } } add_ideas = DGL_LA_YJ_GER_1_t139 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 140 } } add_ideas = DGL_LA_YJ_GER_1_t140 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 141 } } add_ideas = DGL_LA_YJ_GER_1_t141 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 142 } } add_ideas = DGL_LA_YJ_GER_1_t142 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 143 } } add_ideas = DGL_LA_YJ_GER_1_t143 }
-		else_if = { limit = { check_variable = { DGL_LA_n = 144 } } add_ideas = DGL_LA_YJ_GER_1_t144 }
-		set_variable = { DGL_LA_YJ_GER_1_applied = DGL_LA_n }
-		set_country_flag = DGL_LA_YJ_GER_1_set
-	}
-	# 闪击战法的陸軍數值：動態精神 DGL_LA_GER_1_modifier（不顯示圖示，數值寫在獎品說明）
-	# 原本數值：陸軍師速度 +20%，其餘 ±10%；乘上比例 DGL_LA_n / 48
-	if = {
-		limit = { has_country_flag = DGL_LA_YJ_GER_1_held }
-		set_variable = { DGL_LA_g1_pos = DGL_LA_n }
-		multiply_variable = { DGL_LA_g1_pos = 0.1 }
-		divide_variable = { DGL_LA_g1_pos = 48 }
-		set_variable = { DGL_LA_g1_speed = DGL_LA_g1_pos }
-		multiply_variable = { DGL_LA_g1_speed = 2 }
-		set_variable = { DGL_LA_g1_neg = DGL_LA_g1_pos }
-		multiply_variable = { DGL_LA_g1_neg = -1 }
-		if = {
-			limit = { NOT = { has_dynamic_modifier = { modifier = DGL_LA_GER_1_modifier } } }
-			add_dynamic_modifier = { modifier = DGL_LA_GER_1_modifier }
-		}
-		force_update_dynamic_modifier = yes
-	}
-	# 竞争战法、毫无波澜共用：原本 10% 的數值 x 比例（DGL_LA_n / 48）
-	set_variable = { DGL_LA_p = DGL_LA_n }
-	multiply_variable = { DGL_LA_p = 0.1 }
-	divide_variable = { DGL_LA_p = 48 }
-	# ---- YJ_GER_2_ideas（竞争战法）：換成固定獎品 DGL_LA_YJ_GER_2，數值在動態精神 ----
 	if = {
 		limit = { has_idea = YJ_GER_2_ideas }
 		remove_ideas = YJ_GER_2_ideas
 		set_country_flag = DGL_LA_YJ_GER_2_held
 	}
 	if = {
-		limit = { has_country_flag = DGL_LA_YJ_GER_2_held }
-		if = {
-			limit = { NOT = { has_idea = DGL_LA_YJ_GER_2 } }
-			add_ideas = DGL_LA_YJ_GER_2
-		}
-		# 陸軍師訓練時間原本 -30%
-		set_variable = { DGL_LA_g2_train = DGL_LA_p }
-		multiply_variable = { DGL_LA_g2_train = -3 }
-		if = {
-			limit = { NOT = { has_dynamic_modifier = { modifier = DGL_LA_GER_2_modifier } } }
-			add_dynamic_modifier = { modifier = DGL_LA_GER_2_modifier }
-		}
-	}
-	# ---- YJ_GER_3_ideas（毫无波澜）：換成固定獎品 DGL_LA_YJ_GER_3，會成長的數值在動態精神 ----
-	if = {
 		limit = { has_idea = YJ_GER_3_ideas }
 		remove_ideas = YJ_GER_3_ideas
 		set_country_flag = DGL_LA_YJ_GER_3_held
 	}
-	if = {
-		limit = { has_country_flag = DGL_LA_YJ_GER_3_held }
-		if = {
-			limit = { NOT = { has_idea = DGL_LA_YJ_GER_3 } }
-			add_ideas = DGL_LA_YJ_GER_3
-		}
-		if = {
-			limit = { NOT = { has_dynamic_modifier = { modifier = DGL_LA_GER_3_modifier } } }
-			add_dynamic_modifier = { modifier = DGL_LA_GER_3_modifier }
-		}
-	}
-	force_update_dynamic_modifier = yes
+	DGL_LA_apply_tier = yes
 }

@@ -1,0 +1,28 @@
+on_actions = {
+	# ROOT 是攻方，FROM 是守方；德國內戰繼承獎品，對蘇開戰立即更新倍率。
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = { original_tag = GER FROM = { original_tag = GER } }
+				if = {
+					limit = { has_country_flag = DGL_LA_values_ready FROM = { NOT = { has_country_flag = DGL_LA_values_ready } } }
+					ROOT = { FROM = { DGL_LA_inherit_rewards = yes } }
+				}
+				else_if = {
+					limit = { NOT = { has_country_flag = DGL_LA_values_ready } FROM = { has_country_flag = DGL_LA_values_ready } }
+					FROM = { ROOT = { DGL_LA_inherit_rewards = yes } }
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						AND = { tag = GER FROM = { tag = SOV } }
+						AND = { tag = SOV FROM = { tag = GER } }
+					}
+					GER = { has_idea = YJ_GER_4_ideas }
+				}
+				GER = { DGL_LA_refresh = yes }
+			}
+		}
+	}
+}

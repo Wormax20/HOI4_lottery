@@ -1,478 +1,93 @@
 # 歐洲一體化（藍線「歐洲聯盟」解鎖的三個決議）：在德國範圍呼叫
 # 等級：決議完成時為 0，之後每月 +1（在 on_monthly_GER 加，見 YJ_GER_on_actions.txt）
 
-DGL_EU_remove_equip_ideas = {
-				if = { limit = { has_idea = DGL_EU_equip_1 } remove_ideas = DGL_EU_equip_1 }
-				if = { limit = { has_idea = DGL_EU_equip_1_show } remove_ideas = DGL_EU_equip_1_show }
-				if = { limit = { has_idea = DGL_EU_equip_2 } remove_ideas = DGL_EU_equip_2 }
-				if = { limit = { has_idea = DGL_EU_equip_2_show } remove_ideas = DGL_EU_equip_2_show }
-				if = { limit = { has_idea = DGL_EU_equip_3 } remove_ideas = DGL_EU_equip_3 }
-				if = { limit = { has_idea = DGL_EU_equip_3_show } remove_ideas = DGL_EU_equip_3_show }
-				if = { limit = { has_idea = DGL_EU_equip_4 } remove_ideas = DGL_EU_equip_4 }
-				if = { limit = { has_idea = DGL_EU_equip_4_show } remove_ideas = DGL_EU_equip_4_show }
-				if = { limit = { has_idea = DGL_EU_equip_5 } remove_ideas = DGL_EU_equip_5 }
-				if = { limit = { has_idea = DGL_EU_equip_5_show } remove_ideas = DGL_EU_equip_5_show }
-				if = { limit = { has_idea = DGL_EU_equip_6 } remove_ideas = DGL_EU_equip_6 }
-				if = { limit = { has_idea = DGL_EU_equip_6_show } remove_ideas = DGL_EU_equip_6_show }
-				if = { limit = { has_idea = DGL_EU_equip_7 } remove_ideas = DGL_EU_equip_7 }
-				if = { limit = { has_idea = DGL_EU_equip_7_show } remove_ideas = DGL_EU_equip_7_show }
-				if = { limit = { has_idea = DGL_EU_equip_8 } remove_ideas = DGL_EU_equip_8 }
-				if = { limit = { has_idea = DGL_EU_equip_8_show } remove_ideas = DGL_EU_equip_8_show }
-				if = { limit = { has_idea = DGL_EU_equip_9 } remove_ideas = DGL_EU_equip_9 }
-				if = { limit = { has_idea = DGL_EU_equip_9_show } remove_ideas = DGL_EU_equip_9_show }
-				if = { limit = { has_idea = DGL_EU_equip_10 } remove_ideas = DGL_EU_equip_10 }
-				if = { limit = { has_idea = DGL_EU_equip_10_show } remove_ideas = DGL_EU_equip_10_show }
-				if = { limit = { has_idea = DGL_EU_equip_11 } remove_ideas = DGL_EU_equip_11 }
-				if = { limit = { has_idea = DGL_EU_equip_11_show } remove_ideas = DGL_EU_equip_11_show }
-				if = { limit = { has_idea = DGL_EU_equip_12 } remove_ideas = DGL_EU_equip_12 }
-				if = { limit = { has_idea = DGL_EU_equip_12_show } remove_ideas = DGL_EU_equip_12_show }
-				if = { limit = { has_idea = DGL_EU_equip_13 } remove_ideas = DGL_EU_equip_13 }
-				if = { limit = { has_idea = DGL_EU_equip_13_show } remove_ideas = DGL_EU_equip_13_show }
-				if = { limit = { has_idea = DGL_EU_equip_14 } remove_ideas = DGL_EU_equip_14 }
-				if = { limit = { has_idea = DGL_EU_equip_14_show } remove_ideas = DGL_EU_equip_14_show }
-				if = { limit = { has_idea = DGL_EU_equip_15 } remove_ideas = DGL_EU_equip_15 }
-				if = { limit = { has_idea = DGL_EU_equip_15_show } remove_ideas = DGL_EU_equip_15_show }
-				if = { limit = { has_idea = DGL_EU_equip_16 } remove_ideas = DGL_EU_equip_16 }
-				if = { limit = { has_idea = DGL_EU_equip_16_show } remove_ideas = DGL_EU_equip_16_show }
-				if = { limit = { has_idea = DGL_EU_equip_17 } remove_ideas = DGL_EU_equip_17 }
-				if = { limit = { has_idea = DGL_EU_equip_17_show } remove_ideas = DGL_EU_equip_17_show }
-				if = { limit = { has_idea = DGL_EU_equip_18 } remove_ideas = DGL_EU_equip_18 }
-				if = { limit = { has_idea = DGL_EU_equip_18_show } remove_ideas = DGL_EU_equip_18_show }
-				if = { limit = { has_idea = DGL_EU_equip_19 } remove_ideas = DGL_EU_equip_19 }
-				if = { limit = { has_idea = DGL_EU_equip_19_show } remove_ideas = DGL_EU_equip_19_show }
-				if = { limit = { has_idea = DGL_EU_equip_20 } remove_ideas = DGL_EU_equip_20 }
-				if = { limit = { has_idea = DGL_EU_equip_20_show } remove_ideas = DGL_EU_equip_20_show }
-				if = { limit = { has_idea = DGL_EU_equip_21 } remove_ideas = DGL_EU_equip_21 }
-				if = { limit = { has_idea = DGL_EU_equip_21_show } remove_ideas = DGL_EU_equip_21_show }
-				if = { limit = { has_idea = DGL_EU_equip_22 } remove_ideas = DGL_EU_equip_22 }
-				if = { limit = { has_idea = DGL_EU_equip_22_show } remove_ideas = DGL_EU_equip_22_show }
-				if = { limit = { has_idea = DGL_EU_equip_23 } remove_ideas = DGL_EU_equip_23 }
-				if = { limit = { has_idea = DGL_EU_equip_23_show } remove_ideas = DGL_EU_equip_23_show }
-				if = { limit = { has_idea = DGL_EU_equip_24 } remove_ideas = DGL_EU_equip_24 }
-				if = { limit = { has_idea = DGL_EU_equip_24_show } remove_ideas = DGL_EU_equip_24_show }
-				if = { limit = { has_idea = DGL_EU_equip_25 } remove_ideas = DGL_EU_equip_25 }
-				if = { limit = { has_idea = DGL_EU_equip_25_show } remove_ideas = DGL_EU_equip_25_show }
-				if = { limit = { has_idea = DGL_EU_equip_26 } remove_ideas = DGL_EU_equip_26 }
-				if = { limit = { has_idea = DGL_EU_equip_26_show } remove_ideas = DGL_EU_equip_26_show }
-				if = { limit = { has_idea = DGL_EU_equip_27 } remove_ideas = DGL_EU_equip_27 }
-				if = { limit = { has_idea = DGL_EU_equip_27_show } remove_ideas = DGL_EU_equip_27_show }
-				if = { limit = { has_idea = DGL_EU_equip_28 } remove_ideas = DGL_EU_equip_28 }
-				if = { limit = { has_idea = DGL_EU_equip_28_show } remove_ideas = DGL_EU_equip_28_show }
-				if = { limit = { has_idea = DGL_EU_equip_29 } remove_ideas = DGL_EU_equip_29 }
-				if = { limit = { has_idea = DGL_EU_equip_29_show } remove_ideas = DGL_EU_equip_29_show }
-				if = { limit = { has_idea = DGL_EU_equip_30 } remove_ideas = DGL_EU_equip_30 }
-				if = { limit = { has_idea = DGL_EU_equip_30_show } remove_ideas = DGL_EU_equip_30_show }
-				if = { limit = { has_idea = DGL_EU_equip_31 } remove_ideas = DGL_EU_equip_31 }
-				if = { limit = { has_idea = DGL_EU_equip_31_show } remove_ideas = DGL_EU_equip_31_show }
-				if = { limit = { has_idea = DGL_EU_equip_32 } remove_ideas = DGL_EU_equip_32 }
-				if = { limit = { has_idea = DGL_EU_equip_32_show } remove_ideas = DGL_EU_equip_32_show }
-				if = { limit = { has_idea = DGL_EU_equip_33 } remove_ideas = DGL_EU_equip_33 }
-				if = { limit = { has_idea = DGL_EU_equip_33_show } remove_ideas = DGL_EU_equip_33_show }
-				if = { limit = { has_idea = DGL_EU_equip_34 } remove_ideas = DGL_EU_equip_34 }
-				if = { limit = { has_idea = DGL_EU_equip_34_show } remove_ideas = DGL_EU_equip_34_show }
-				if = { limit = { has_idea = DGL_EU_equip_35 } remove_ideas = DGL_EU_equip_35 }
-				if = { limit = { has_idea = DGL_EU_equip_35_show } remove_ideas = DGL_EU_equip_35_show }
-				if = { limit = { has_idea = DGL_EU_equip_36 } remove_ideas = DGL_EU_equip_36 }
-				if = { limit = { has_idea = DGL_EU_equip_36_show } remove_ideas = DGL_EU_equip_36_show }
-				if = { limit = { has_idea = DGL_EU_equip_37 } remove_ideas = DGL_EU_equip_37 }
-				if = { limit = { has_idea = DGL_EU_equip_37_show } remove_ideas = DGL_EU_equip_37_show }
-				if = { limit = { has_idea = DGL_EU_equip_38 } remove_ideas = DGL_EU_equip_38 }
-				if = { limit = { has_idea = DGL_EU_equip_38_show } remove_ideas = DGL_EU_equip_38_show }
-				if = { limit = { has_idea = DGL_EU_equip_39 } remove_ideas = DGL_EU_equip_39 }
-				if = { limit = { has_idea = DGL_EU_equip_39_show } remove_ideas = DGL_EU_equip_39_show }
-				if = { limit = { has_idea = DGL_EU_equip_40 } remove_ideas = DGL_EU_equip_40 }
-				if = { limit = { has_idea = DGL_EU_equip_40_show } remove_ideas = DGL_EU_equip_40_show }
-				if = { limit = { has_idea = DGL_EU_equip_41 } remove_ideas = DGL_EU_equip_41 }
-				if = { limit = { has_idea = DGL_EU_equip_41_show } remove_ideas = DGL_EU_equip_41_show }
-				if = { limit = { has_idea = DGL_EU_equip_42 } remove_ideas = DGL_EU_equip_42 }
-				if = { limit = { has_idea = DGL_EU_equip_42_show } remove_ideas = DGL_EU_equip_42_show }
-				if = { limit = { has_idea = DGL_EU_equip_43 } remove_ideas = DGL_EU_equip_43 }
-				if = { limit = { has_idea = DGL_EU_equip_43_show } remove_ideas = DGL_EU_equip_43_show }
-				if = { limit = { has_idea = DGL_EU_equip_44 } remove_ideas = DGL_EU_equip_44 }
-				if = { limit = { has_idea = DGL_EU_equip_44_show } remove_ideas = DGL_EU_equip_44_show }
-				if = { limit = { has_idea = DGL_EU_equip_45 } remove_ideas = DGL_EU_equip_45 }
-				if = { limit = { has_idea = DGL_EU_equip_45_show } remove_ideas = DGL_EU_equip_45_show }
-				if = { limit = { has_idea = DGL_EU_equip_46 } remove_ideas = DGL_EU_equip_46 }
-				if = { limit = { has_idea = DGL_EU_equip_46_show } remove_ideas = DGL_EU_equip_46_show }
-				if = { limit = { has_idea = DGL_EU_equip_47 } remove_ideas = DGL_EU_equip_47 }
-				if = { limit = { has_idea = DGL_EU_equip_47_show } remove_ideas = DGL_EU_equip_47_show }
-				if = { limit = { has_idea = DGL_EU_equip_48 } remove_ideas = DGL_EU_equip_48 }
-				if = { limit = { has_idea = DGL_EU_equip_48_show } remove_ideas = DGL_EU_equip_48_show }
-				if = { limit = { has_idea = DGL_EU_equip_49 } remove_ideas = DGL_EU_equip_49 }
-				if = { limit = { has_idea = DGL_EU_equip_49_show } remove_ideas = DGL_EU_equip_49_show }
-				if = { limit = { has_idea = DGL_EU_equip_50 } remove_ideas = DGL_EU_equip_50 }
-				if = { limit = { has_idea = DGL_EU_equip_50_show } remove_ideas = DGL_EU_equip_50_show }
-				if = { limit = { has_idea = DGL_EU_equip_51 } remove_ideas = DGL_EU_equip_51 }
-				if = { limit = { has_idea = DGL_EU_equip_51_show } remove_ideas = DGL_EU_equip_51_show }
-				if = { limit = { has_idea = DGL_EU_equip_52 } remove_ideas = DGL_EU_equip_52 }
-				if = { limit = { has_idea = DGL_EU_equip_52_show } remove_ideas = DGL_EU_equip_52_show }
-				if = { limit = { has_idea = DGL_EU_equip_53 } remove_ideas = DGL_EU_equip_53 }
-				if = { limit = { has_idea = DGL_EU_equip_53_show } remove_ideas = DGL_EU_equip_53_show }
-				if = { limit = { has_idea = DGL_EU_equip_54 } remove_ideas = DGL_EU_equip_54 }
-				if = { limit = { has_idea = DGL_EU_equip_54_show } remove_ideas = DGL_EU_equip_54_show }
-				if = { limit = { has_idea = DGL_EU_equip_55 } remove_ideas = DGL_EU_equip_55 }
-				if = { limit = { has_idea = DGL_EU_equip_55_show } remove_ideas = DGL_EU_equip_55_show }
-				if = { limit = { has_idea = DGL_EU_equip_56 } remove_ideas = DGL_EU_equip_56 }
-				if = { limit = { has_idea = DGL_EU_equip_56_show } remove_ideas = DGL_EU_equip_56_show }
-				if = { limit = { has_idea = DGL_EU_equip_57 } remove_ideas = DGL_EU_equip_57 }
-				if = { limit = { has_idea = DGL_EU_equip_57_show } remove_ideas = DGL_EU_equip_57_show }
-				if = { limit = { has_idea = DGL_EU_equip_58 } remove_ideas = DGL_EU_equip_58 }
-				if = { limit = { has_idea = DGL_EU_equip_58_show } remove_ideas = DGL_EU_equip_58_show }
-				if = { limit = { has_idea = DGL_EU_equip_59 } remove_ideas = DGL_EU_equip_59 }
-				if = { limit = { has_idea = DGL_EU_equip_59_show } remove_ideas = DGL_EU_equip_59_show }
-				if = { limit = { has_idea = DGL_EU_equip_60 } remove_ideas = DGL_EU_equip_60 }
-				if = { limit = { has_idea = DGL_EU_equip_60_show } remove_ideas = DGL_EU_equip_60_show }
-				if = { limit = { has_idea = DGL_EU_equip_61 } remove_ideas = DGL_EU_equip_61 }
-				if = { limit = { has_idea = DGL_EU_equip_61_show } remove_ideas = DGL_EU_equip_61_show }
-				if = { limit = { has_idea = DGL_EU_equip_62 } remove_ideas = DGL_EU_equip_62 }
-				if = { limit = { has_idea = DGL_EU_equip_62_show } remove_ideas = DGL_EU_equip_62_show }
-				if = { limit = { has_idea = DGL_EU_equip_63 } remove_ideas = DGL_EU_equip_63 }
-				if = { limit = { has_idea = DGL_EU_equip_63_show } remove_ideas = DGL_EU_equip_63_show }
-				if = { limit = { has_idea = DGL_EU_equip_64 } remove_ideas = DGL_EU_equip_64 }
-				if = { limit = { has_idea = DGL_EU_equip_64_show } remove_ideas = DGL_EU_equip_64_show }
-				if = { limit = { has_idea = DGL_EU_equip_65 } remove_ideas = DGL_EU_equip_65 }
-				if = { limit = { has_idea = DGL_EU_equip_65_show } remove_ideas = DGL_EU_equip_65_show }
-				if = { limit = { has_idea = DGL_EU_equip_66 } remove_ideas = DGL_EU_equip_66 }
-				if = { limit = { has_idea = DGL_EU_equip_66_show } remove_ideas = DGL_EU_equip_66_show }
-				if = { limit = { has_idea = DGL_EU_equip_67 } remove_ideas = DGL_EU_equip_67 }
-				if = { limit = { has_idea = DGL_EU_equip_67_show } remove_ideas = DGL_EU_equip_67_show }
-				if = { limit = { has_idea = DGL_EU_equip_68 } remove_ideas = DGL_EU_equip_68 }
-				if = { limit = { has_idea = DGL_EU_equip_68_show } remove_ideas = DGL_EU_equip_68_show }
-				if = { limit = { has_idea = DGL_EU_equip_69 } remove_ideas = DGL_EU_equip_69 }
-				if = { limit = { has_idea = DGL_EU_equip_69_show } remove_ideas = DGL_EU_equip_69_show }
-				if = { limit = { has_idea = DGL_EU_equip_70 } remove_ideas = DGL_EU_equip_70 }
-				if = { limit = { has_idea = DGL_EU_equip_70_show } remove_ideas = DGL_EU_equip_70_show }
-				if = { limit = { has_idea = DGL_EU_equip_71 } remove_ideas = DGL_EU_equip_71 }
-				if = { limit = { has_idea = DGL_EU_equip_71_show } remove_ideas = DGL_EU_equip_71_show }
-				if = { limit = { has_idea = DGL_EU_equip_72 } remove_ideas = DGL_EU_equip_72 }
-				if = { limit = { has_idea = DGL_EU_equip_72_show } remove_ideas = DGL_EU_equip_72_show }
-				if = { limit = { has_idea = DGL_EU_equip_73 } remove_ideas = DGL_EU_equip_73 }
-				if = { limit = { has_idea = DGL_EU_equip_73_show } remove_ideas = DGL_EU_equip_73_show }
-				if = { limit = { has_idea = DGL_EU_equip_74 } remove_ideas = DGL_EU_equip_74 }
-				if = { limit = { has_idea = DGL_EU_equip_74_show } remove_ideas = DGL_EU_equip_74_show }
-				if = { limit = { has_idea = DGL_EU_equip_75 } remove_ideas = DGL_EU_equip_75 }
-				if = { limit = { has_idea = DGL_EU_equip_75_show } remove_ideas = DGL_EU_equip_75_show }
-				if = { limit = { has_idea = DGL_EU_equip_76 } remove_ideas = DGL_EU_equip_76 }
-				if = { limit = { has_idea = DGL_EU_equip_76_show } remove_ideas = DGL_EU_equip_76_show }
-				if = { limit = { has_idea = DGL_EU_equip_77 } remove_ideas = DGL_EU_equip_77 }
-				if = { limit = { has_idea = DGL_EU_equip_77_show } remove_ideas = DGL_EU_equip_77_show }
-				if = { limit = { has_idea = DGL_EU_equip_78 } remove_ideas = DGL_EU_equip_78 }
-				if = { limit = { has_idea = DGL_EU_equip_78_show } remove_ideas = DGL_EU_equip_78_show }
-				if = { limit = { has_idea = DGL_EU_equip_79 } remove_ideas = DGL_EU_equip_79 }
-				if = { limit = { has_idea = DGL_EU_equip_79_show } remove_ideas = DGL_EU_equip_79_show }
-				if = { limit = { has_idea = DGL_EU_equip_80 } remove_ideas = DGL_EU_equip_80 }
-				if = { limit = { has_idea = DGL_EU_equip_80_show } remove_ideas = DGL_EU_equip_80_show }
-				if = { limit = { has_idea = DGL_EU_equip_81 } remove_ideas = DGL_EU_equip_81 }
-				if = { limit = { has_idea = DGL_EU_equip_81_show } remove_ideas = DGL_EU_equip_81_show }
-				if = { limit = { has_idea = DGL_EU_equip_82 } remove_ideas = DGL_EU_equip_82 }
-				if = { limit = { has_idea = DGL_EU_equip_82_show } remove_ideas = DGL_EU_equip_82_show }
-				if = { limit = { has_idea = DGL_EU_equip_83 } remove_ideas = DGL_EU_equip_83 }
-				if = { limit = { has_idea = DGL_EU_equip_83_show } remove_ideas = DGL_EU_equip_83_show }
-				if = { limit = { has_idea = DGL_EU_equip_84 } remove_ideas = DGL_EU_equip_84 }
-				if = { limit = { has_idea = DGL_EU_equip_84_show } remove_ideas = DGL_EU_equip_84_show }
-				if = { limit = { has_idea = DGL_EU_equip_85 } remove_ideas = DGL_EU_equip_85 }
-				if = { limit = { has_idea = DGL_EU_equip_85_show } remove_ideas = DGL_EU_equip_85_show }
-				if = { limit = { has_idea = DGL_EU_equip_86 } remove_ideas = DGL_EU_equip_86 }
-				if = { limit = { has_idea = DGL_EU_equip_86_show } remove_ideas = DGL_EU_equip_86_show }
-				if = { limit = { has_idea = DGL_EU_equip_87 } remove_ideas = DGL_EU_equip_87 }
-				if = { limit = { has_idea = DGL_EU_equip_87_show } remove_ideas = DGL_EU_equip_87_show }
-				if = { limit = { has_idea = DGL_EU_equip_88 } remove_ideas = DGL_EU_equip_88 }
-				if = { limit = { has_idea = DGL_EU_equip_88_show } remove_ideas = DGL_EU_equip_88_show }
-				if = { limit = { has_idea = DGL_EU_equip_89 } remove_ideas = DGL_EU_equip_89 }
-				if = { limit = { has_idea = DGL_EU_equip_89_show } remove_ideas = DGL_EU_equip_89_show }
-				if = { limit = { has_idea = DGL_EU_equip_90 } remove_ideas = DGL_EU_equip_90 }
-				if = { limit = { has_idea = DGL_EU_equip_90_show } remove_ideas = DGL_EU_equip_90_show }
-				if = { limit = { has_idea = DGL_EU_equip_91 } remove_ideas = DGL_EU_equip_91 }
-				if = { limit = { has_idea = DGL_EU_equip_91_show } remove_ideas = DGL_EU_equip_91_show }
-				if = { limit = { has_idea = DGL_EU_equip_92 } remove_ideas = DGL_EU_equip_92 }
-				if = { limit = { has_idea = DGL_EU_equip_92_show } remove_ideas = DGL_EU_equip_92_show }
-				if = { limit = { has_idea = DGL_EU_equip_93 } remove_ideas = DGL_EU_equip_93 }
-				if = { limit = { has_idea = DGL_EU_equip_93_show } remove_ideas = DGL_EU_equip_93_show }
-				if = { limit = { has_idea = DGL_EU_equip_94 } remove_ideas = DGL_EU_equip_94 }
-				if = { limit = { has_idea = DGL_EU_equip_94_show } remove_ideas = DGL_EU_equip_94_show }
-				if = { limit = { has_idea = DGL_EU_equip_95 } remove_ideas = DGL_EU_equip_95 }
-				if = { limit = { has_idea = DGL_EU_equip_95_show } remove_ideas = DGL_EU_equip_95_show }
-				if = { limit = { has_idea = DGL_EU_equip_96 } remove_ideas = DGL_EU_equip_96 }
-				if = { limit = { has_idea = DGL_EU_equip_96_show } remove_ideas = DGL_EU_equip_96_show }
-				if = { limit = { has_idea = DGL_EU_equip_97 } remove_ideas = DGL_EU_equip_97 }
-				if = { limit = { has_idea = DGL_EU_equip_97_show } remove_ideas = DGL_EU_equip_97_show }
-				if = { limit = { has_idea = DGL_EU_equip_98 } remove_ideas = DGL_EU_equip_98 }
-				if = { limit = { has_idea = DGL_EU_equip_98_show } remove_ideas = DGL_EU_equip_98_show }
-				if = { limit = { has_idea = DGL_EU_equip_99 } remove_ideas = DGL_EU_equip_99 }
-				if = { limit = { has_idea = DGL_EU_equip_99_show } remove_ideas = DGL_EU_equip_99_show }
-				if = { limit = { has_idea = DGL_EU_equip_100 } remove_ideas = DGL_EU_equip_100 }
-				if = { limit = { has_idea = DGL_EU_equip_100_show } remove_ideas = DGL_EU_equip_100_show }
-				if = { limit = { has_idea = DGL_EU_equip_101 } remove_ideas = DGL_EU_equip_101 }
-				if = { limit = { has_idea = DGL_EU_equip_101_show } remove_ideas = DGL_EU_equip_101_show }
-				if = { limit = { has_idea = DGL_EU_equip_102 } remove_ideas = DGL_EU_equip_102 }
-				if = { limit = { has_idea = DGL_EU_equip_102_show } remove_ideas = DGL_EU_equip_102_show }
-				if = { limit = { has_idea = DGL_EU_equip_103 } remove_ideas = DGL_EU_equip_103 }
-				if = { limit = { has_idea = DGL_EU_equip_103_show } remove_ideas = DGL_EU_equip_103_show }
-				if = { limit = { has_idea = DGL_EU_equip_104 } remove_ideas = DGL_EU_equip_104 }
-				if = { limit = { has_idea = DGL_EU_equip_104_show } remove_ideas = DGL_EU_equip_104_show }
-				if = { limit = { has_idea = DGL_EU_equip_105 } remove_ideas = DGL_EU_equip_105 }
-				if = { limit = { has_idea = DGL_EU_equip_105_show } remove_ideas = DGL_EU_equip_105_show }
-				if = { limit = { has_idea = DGL_EU_equip_106 } remove_ideas = DGL_EU_equip_106 }
-				if = { limit = { has_idea = DGL_EU_equip_106_show } remove_ideas = DGL_EU_equip_106_show }
-				if = { limit = { has_idea = DGL_EU_equip_107 } remove_ideas = DGL_EU_equip_107 }
-				if = { limit = { has_idea = DGL_EU_equip_107_show } remove_ideas = DGL_EU_equip_107_show }
-				if = { limit = { has_idea = DGL_EU_equip_108 } remove_ideas = DGL_EU_equip_108 }
-				if = { limit = { has_idea = DGL_EU_equip_108_show } remove_ideas = DGL_EU_equip_108_show }
-				if = { limit = { has_idea = DGL_EU_equip_109 } remove_ideas = DGL_EU_equip_109 }
-				if = { limit = { has_idea = DGL_EU_equip_109_show } remove_ideas = DGL_EU_equip_109_show }
-				if = { limit = { has_idea = DGL_EU_equip_110 } remove_ideas = DGL_EU_equip_110 }
-				if = { limit = { has_idea = DGL_EU_equip_110_show } remove_ideas = DGL_EU_equip_110_show }
-				if = { limit = { has_idea = DGL_EU_equip_111 } remove_ideas = DGL_EU_equip_111 }
-				if = { limit = { has_idea = DGL_EU_equip_111_show } remove_ideas = DGL_EU_equip_111_show }
-				if = { limit = { has_idea = DGL_EU_equip_112 } remove_ideas = DGL_EU_equip_112 }
-				if = { limit = { has_idea = DGL_EU_equip_112_show } remove_ideas = DGL_EU_equip_112_show }
-				if = { limit = { has_idea = DGL_EU_equip_113 } remove_ideas = DGL_EU_equip_113 }
-				if = { limit = { has_idea = DGL_EU_equip_113_show } remove_ideas = DGL_EU_equip_113_show }
-				if = { limit = { has_idea = DGL_EU_equip_114 } remove_ideas = DGL_EU_equip_114 }
-				if = { limit = { has_idea = DGL_EU_equip_114_show } remove_ideas = DGL_EU_equip_114_show }
-				if = { limit = { has_idea = DGL_EU_equip_115 } remove_ideas = DGL_EU_equip_115 }
-				if = { limit = { has_idea = DGL_EU_equip_115_show } remove_ideas = DGL_EU_equip_115_show }
-				if = { limit = { has_idea = DGL_EU_equip_116 } remove_ideas = DGL_EU_equip_116 }
-				if = { limit = { has_idea = DGL_EU_equip_116_show } remove_ideas = DGL_EU_equip_116_show }
-				if = { limit = { has_idea = DGL_EU_equip_117 } remove_ideas = DGL_EU_equip_117 }
-				if = { limit = { has_idea = DGL_EU_equip_117_show } remove_ideas = DGL_EU_equip_117_show }
-				if = { limit = { has_idea = DGL_EU_equip_118 } remove_ideas = DGL_EU_equip_118 }
-				if = { limit = { has_idea = DGL_EU_equip_118_show } remove_ideas = DGL_EU_equip_118_show }
-				if = { limit = { has_idea = DGL_EU_equip_119 } remove_ideas = DGL_EU_equip_119 }
-				if = { limit = { has_idea = DGL_EU_equip_119_show } remove_ideas = DGL_EU_equip_119_show }
-				if = { limit = { has_idea = DGL_EU_equip_120 } remove_ideas = DGL_EU_equip_120 }
-				if = { limit = { has_idea = DGL_EU_equip_120_show } remove_ideas = DGL_EU_equip_120_show }
-				if = { limit = { has_idea = DGL_EU_equip_121 } remove_ideas = DGL_EU_equip_121 }
-				if = { limit = { has_idea = DGL_EU_equip_121_show } remove_ideas = DGL_EU_equip_121_show }
-				if = { limit = { has_idea = DGL_EU_equip_122 } remove_ideas = DGL_EU_equip_122 }
-				if = { limit = { has_idea = DGL_EU_equip_122_show } remove_ideas = DGL_EU_equip_122_show }
-				if = { limit = { has_idea = DGL_EU_equip_123 } remove_ideas = DGL_EU_equip_123 }
-				if = { limit = { has_idea = DGL_EU_equip_123_show } remove_ideas = DGL_EU_equip_123_show }
-				if = { limit = { has_idea = DGL_EU_equip_124 } remove_ideas = DGL_EU_equip_124 }
-				if = { limit = { has_idea = DGL_EU_equip_124_show } remove_ideas = DGL_EU_equip_124_show }
-				if = { limit = { has_idea = DGL_EU_equip_125 } remove_ideas = DGL_EU_equip_125 }
-				if = { limit = { has_idea = DGL_EU_equip_125_show } remove_ideas = DGL_EU_equip_125_show }
-				if = { limit = { has_idea = DGL_EU_equip_126 } remove_ideas = DGL_EU_equip_126 }
-				if = { limit = { has_idea = DGL_EU_equip_126_show } remove_ideas = DGL_EU_equip_126_show }
-				if = { limit = { has_idea = DGL_EU_equip_127 } remove_ideas = DGL_EU_equip_127 }
-				if = { limit = { has_idea = DGL_EU_equip_127_show } remove_ideas = DGL_EU_equip_127_show }
-				if = { limit = { has_idea = DGL_EU_equip_128 } remove_ideas = DGL_EU_equip_128 }
-				if = { limit = { has_idea = DGL_EU_equip_128_show } remove_ideas = DGL_EU_equip_128_show }
-				if = { limit = { has_idea = DGL_EU_equip_129 } remove_ideas = DGL_EU_equip_129 }
-				if = { limit = { has_idea = DGL_EU_equip_129_show } remove_ideas = DGL_EU_equip_129_show }
-				if = { limit = { has_idea = DGL_EU_equip_130 } remove_ideas = DGL_EU_equip_130 }
-				if = { limit = { has_idea = DGL_EU_equip_130_show } remove_ideas = DGL_EU_equip_130_show }
-				if = { limit = { has_idea = DGL_EU_equip_131 } remove_ideas = DGL_EU_equip_131 }
-				if = { limit = { has_idea = DGL_EU_equip_131_show } remove_ideas = DGL_EU_equip_131_show }
-				if = { limit = { has_idea = DGL_EU_equip_132 } remove_ideas = DGL_EU_equip_132 }
-				if = { limit = { has_idea = DGL_EU_equip_132_show } remove_ideas = DGL_EU_equip_132_show }
-				if = { limit = { has_idea = DGL_EU_equip_133 } remove_ideas = DGL_EU_equip_133 }
-				if = { limit = { has_idea = DGL_EU_equip_133_show } remove_ideas = DGL_EU_equip_133_show }
-				if = { limit = { has_idea = DGL_EU_equip_134 } remove_ideas = DGL_EU_equip_134 }
-				if = { limit = { has_idea = DGL_EU_equip_134_show } remove_ideas = DGL_EU_equip_134_show }
-				if = { limit = { has_idea = DGL_EU_equip_135 } remove_ideas = DGL_EU_equip_135 }
-				if = { limit = { has_idea = DGL_EU_equip_135_show } remove_ideas = DGL_EU_equip_135_show }
-				if = { limit = { has_idea = DGL_EU_equip_136 } remove_ideas = DGL_EU_equip_136 }
-				if = { limit = { has_idea = DGL_EU_equip_136_show } remove_ideas = DGL_EU_equip_136_show }
-				if = { limit = { has_idea = DGL_EU_equip_137 } remove_ideas = DGL_EU_equip_137 }
-				if = { limit = { has_idea = DGL_EU_equip_137_show } remove_ideas = DGL_EU_equip_137_show }
-				if = { limit = { has_idea = DGL_EU_equip_138 } remove_ideas = DGL_EU_equip_138 }
-				if = { limit = { has_idea = DGL_EU_equip_138_show } remove_ideas = DGL_EU_equip_138_show }
-				if = { limit = { has_idea = DGL_EU_equip_139 } remove_ideas = DGL_EU_equip_139 }
-				if = { limit = { has_idea = DGL_EU_equip_139_show } remove_ideas = DGL_EU_equip_139_show }
-				if = { limit = { has_idea = DGL_EU_equip_140 } remove_ideas = DGL_EU_equip_140 }
-				if = { limit = { has_idea = DGL_EU_equip_140_show } remove_ideas = DGL_EU_equip_140_show }
-				if = { limit = { has_idea = DGL_EU_equip_141 } remove_ideas = DGL_EU_equip_141 }
-				if = { limit = { has_idea = DGL_EU_equip_141_show } remove_ideas = DGL_EU_equip_141_show }
-				if = { limit = { has_idea = DGL_EU_equip_142 } remove_ideas = DGL_EU_equip_142 }
-				if = { limit = { has_idea = DGL_EU_equip_142_show } remove_ideas = DGL_EU_equip_142_show }
-				if = { limit = { has_idea = DGL_EU_equip_143 } remove_ideas = DGL_EU_equip_143 }
-				if = { limit = { has_idea = DGL_EU_equip_143_show } remove_ideas = DGL_EU_equip_143_show }
-				if = { limit = { has_idea = DGL_EU_equip_144 } remove_ideas = DGL_EU_equip_144 }
-				if = { limit = { has_idea = DGL_EU_equip_144_show } remove_ideas = DGL_EU_equip_144_show }
-				if = { limit = { has_idea = DGL_EU_equip_145 } remove_ideas = DGL_EU_equip_145 }
-				if = { limit = { has_idea = DGL_EU_equip_145_show } remove_ideas = DGL_EU_equip_145_show }
-				if = { limit = { has_idea = DGL_EU_equip_146 } remove_ideas = DGL_EU_equip_146 }
-				if = { limit = { has_idea = DGL_EU_equip_146_show } remove_ideas = DGL_EU_equip_146_show }
-				if = { limit = { has_idea = DGL_EU_equip_147 } remove_ideas = DGL_EU_equip_147 }
-				if = { limit = { has_idea = DGL_EU_equip_147_show } remove_ideas = DGL_EU_equip_147_show }
-				if = { limit = { has_idea = DGL_EU_equip_148 } remove_ideas = DGL_EU_equip_148 }
-				if = { limit = { has_idea = DGL_EU_equip_148_show } remove_ideas = DGL_EU_equip_148_show }
-				if = { limit = { has_idea = DGL_EU_equip_149 } remove_ideas = DGL_EU_equip_149 }
-				if = { limit = { has_idea = DGL_EU_equip_149_show } remove_ideas = DGL_EU_equip_149_show }
-				if = { limit = { has_idea = DGL_EU_equip_150 } remove_ideas = DGL_EU_equip_150 }
-				if = { limit = { has_idea = DGL_EU_equip_150_show } remove_ideas = DGL_EU_equip_150_show }
-				if = { limit = { has_idea = DGL_EU_equip_151 } remove_ideas = DGL_EU_equip_151 }
-				if = { limit = { has_idea = DGL_EU_equip_151_show } remove_ideas = DGL_EU_equip_151_show }
-				if = { limit = { has_idea = DGL_EU_equip_152 } remove_ideas = DGL_EU_equip_152 }
-				if = { limit = { has_idea = DGL_EU_equip_152_show } remove_ideas = DGL_EU_equip_152_show }
-				if = { limit = { has_idea = DGL_EU_equip_153 } remove_ideas = DGL_EU_equip_153 }
-				if = { limit = { has_idea = DGL_EU_equip_153_show } remove_ideas = DGL_EU_equip_153_show }
-				if = { limit = { has_idea = DGL_EU_equip_154 } remove_ideas = DGL_EU_equip_154 }
-				if = { limit = { has_idea = DGL_EU_equip_154_show } remove_ideas = DGL_EU_equip_154_show }
-				if = { limit = { has_idea = DGL_EU_equip_155 } remove_ideas = DGL_EU_equip_155 }
-				if = { limit = { has_idea = DGL_EU_equip_155_show } remove_ideas = DGL_EU_equip_155_show }
-				if = { limit = { has_idea = DGL_EU_equip_156 } remove_ideas = DGL_EU_equip_156 }
-				if = { limit = { has_idea = DGL_EU_equip_156_show } remove_ideas = DGL_EU_equip_156_show }
-				if = { limit = { has_idea = DGL_EU_equip_157 } remove_ideas = DGL_EU_equip_157 }
-				if = { limit = { has_idea = DGL_EU_equip_157_show } remove_ideas = DGL_EU_equip_157_show }
-				if = { limit = { has_idea = DGL_EU_equip_158 } remove_ideas = DGL_EU_equip_158 }
-				if = { limit = { has_idea = DGL_EU_equip_158_show } remove_ideas = DGL_EU_equip_158_show }
-				if = { limit = { has_idea = DGL_EU_equip_159 } remove_ideas = DGL_EU_equip_159 }
-				if = { limit = { has_idea = DGL_EU_equip_159_show } remove_ideas = DGL_EU_equip_159_show }
-				if = { limit = { has_idea = DGL_EU_equip_160 } remove_ideas = DGL_EU_equip_160 }
-				if = { limit = { has_idea = DGL_EU_equip_160_show } remove_ideas = DGL_EU_equip_160_show }
-				if = { limit = { has_idea = DGL_EU_equip_161 } remove_ideas = DGL_EU_equip_161 }
-				if = { limit = { has_idea = DGL_EU_equip_161_show } remove_ideas = DGL_EU_equip_161_show }
-				if = { limit = { has_idea = DGL_EU_equip_162 } remove_ideas = DGL_EU_equip_162 }
-				if = { limit = { has_idea = DGL_EU_equip_162_show } remove_ideas = DGL_EU_equip_162_show }
-				if = { limit = { has_idea = DGL_EU_equip_163 } remove_ideas = DGL_EU_equip_163 }
-				if = { limit = { has_idea = DGL_EU_equip_163_show } remove_ideas = DGL_EU_equip_163_show }
-				if = { limit = { has_idea = DGL_EU_equip_164 } remove_ideas = DGL_EU_equip_164 }
-				if = { limit = { has_idea = DGL_EU_equip_164_show } remove_ideas = DGL_EU_equip_164_show }
-				if = { limit = { has_idea = DGL_EU_equip_165 } remove_ideas = DGL_EU_equip_165 }
-				if = { limit = { has_idea = DGL_EU_equip_165_show } remove_ideas = DGL_EU_equip_165_show }
-				if = { limit = { has_idea = DGL_EU_equip_166 } remove_ideas = DGL_EU_equip_166 }
-				if = { limit = { has_idea = DGL_EU_equip_166_show } remove_ideas = DGL_EU_equip_166_show }
-				if = { limit = { has_idea = DGL_EU_equip_167 } remove_ideas = DGL_EU_equip_167 }
-				if = { limit = { has_idea = DGL_EU_equip_167_show } remove_ideas = DGL_EU_equip_167_show }
-				if = { limit = { has_idea = DGL_EU_equip_168 } remove_ideas = DGL_EU_equip_168 }
-				if = { limit = { has_idea = DGL_EU_equip_168_show } remove_ideas = DGL_EU_equip_168_show }
-				if = { limit = { has_idea = DGL_EU_equip_169 } remove_ideas = DGL_EU_equip_169 }
-				if = { limit = { has_idea = DGL_EU_equip_169_show } remove_ideas = DGL_EU_equip_169_show }
-				if = { limit = { has_idea = DGL_EU_equip_170 } remove_ideas = DGL_EU_equip_170 }
-				if = { limit = { has_idea = DGL_EU_equip_170_show } remove_ideas = DGL_EU_equip_170_show }
-				if = { limit = { has_idea = DGL_EU_equip_171 } remove_ideas = DGL_EU_equip_171 }
-				if = { limit = { has_idea = DGL_EU_equip_171_show } remove_ideas = DGL_EU_equip_171_show }
-				if = { limit = { has_idea = DGL_EU_equip_172 } remove_ideas = DGL_EU_equip_172 }
-				if = { limit = { has_idea = DGL_EU_equip_172_show } remove_ideas = DGL_EU_equip_172_show }
-				if = { limit = { has_idea = DGL_EU_equip_173 } remove_ideas = DGL_EU_equip_173 }
-				if = { limit = { has_idea = DGL_EU_equip_173_show } remove_ideas = DGL_EU_equip_173_show }
-				if = { limit = { has_idea = DGL_EU_equip_174 } remove_ideas = DGL_EU_equip_174 }
-				if = { limit = { has_idea = DGL_EU_equip_174_show } remove_ideas = DGL_EU_equip_174_show }
-				if = { limit = { has_idea = DGL_EU_equip_175 } remove_ideas = DGL_EU_equip_175 }
-				if = { limit = { has_idea = DGL_EU_equip_175_show } remove_ideas = DGL_EU_equip_175_show }
-				if = { limit = { has_idea = DGL_EU_equip_176 } remove_ideas = DGL_EU_equip_176 }
-				if = { limit = { has_idea = DGL_EU_equip_176_show } remove_ideas = DGL_EU_equip_176_show }
-				if = { limit = { has_idea = DGL_EU_equip_177 } remove_ideas = DGL_EU_equip_177 }
-				if = { limit = { has_idea = DGL_EU_equip_177_show } remove_ideas = DGL_EU_equip_177_show }
-				if = { limit = { has_idea = DGL_EU_equip_178 } remove_ideas = DGL_EU_equip_178 }
-				if = { limit = { has_idea = DGL_EU_equip_178_show } remove_ideas = DGL_EU_equip_178_show }
-				if = { limit = { has_idea = DGL_EU_equip_179 } remove_ideas = DGL_EU_equip_179 }
-				if = { limit = { has_idea = DGL_EU_equip_179_show } remove_ideas = DGL_EU_equip_179_show }
-				if = { limit = { has_idea = DGL_EU_equip_180 } remove_ideas = DGL_EU_equip_180 }
-				if = { limit = { has_idea = DGL_EU_equip_180_show } remove_ideas = DGL_EU_equip_180_show }
-				if = { limit = { has_idea = DGL_EU_equip_181 } remove_ideas = DGL_EU_equip_181 }
-				if = { limit = { has_idea = DGL_EU_equip_181_show } remove_ideas = DGL_EU_equip_181_show }
-				if = { limit = { has_idea = DGL_EU_equip_182 } remove_ideas = DGL_EU_equip_182 }
-				if = { limit = { has_idea = DGL_EU_equip_182_show } remove_ideas = DGL_EU_equip_182_show }
-				if = { limit = { has_idea = DGL_EU_equip_183 } remove_ideas = DGL_EU_equip_183 }
-				if = { limit = { has_idea = DGL_EU_equip_183_show } remove_ideas = DGL_EU_equip_183_show }
-				if = { limit = { has_idea = DGL_EU_equip_184 } remove_ideas = DGL_EU_equip_184 }
-				if = { limit = { has_idea = DGL_EU_equip_184_show } remove_ideas = DGL_EU_equip_184_show }
-				if = { limit = { has_idea = DGL_EU_equip_185 } remove_ideas = DGL_EU_equip_185 }
-				if = { limit = { has_idea = DGL_EU_equip_185_show } remove_ideas = DGL_EU_equip_185_show }
-				if = { limit = { has_idea = DGL_EU_equip_186 } remove_ideas = DGL_EU_equip_186 }
-				if = { limit = { has_idea = DGL_EU_equip_186_show } remove_ideas = DGL_EU_equip_186_show }
-				if = { limit = { has_idea = DGL_EU_equip_187 } remove_ideas = DGL_EU_equip_187 }
-				if = { limit = { has_idea = DGL_EU_equip_187_show } remove_ideas = DGL_EU_equip_187_show }
-				if = { limit = { has_idea = DGL_EU_equip_188 } remove_ideas = DGL_EU_equip_188 }
-				if = { limit = { has_idea = DGL_EU_equip_188_show } remove_ideas = DGL_EU_equip_188_show }
-				if = { limit = { has_idea = DGL_EU_equip_189 } remove_ideas = DGL_EU_equip_189 }
-				if = { limit = { has_idea = DGL_EU_equip_189_show } remove_ideas = DGL_EU_equip_189_show }
-				if = { limit = { has_idea = DGL_EU_equip_190 } remove_ideas = DGL_EU_equip_190 }
-				if = { limit = { has_idea = DGL_EU_equip_190_show } remove_ideas = DGL_EU_equip_190_show }
-				if = { limit = { has_idea = DGL_EU_equip_191 } remove_ideas = DGL_EU_equip_191 }
-				if = { limit = { has_idea = DGL_EU_equip_191_show } remove_ideas = DGL_EU_equip_191_show }
-				if = { limit = { has_idea = DGL_EU_equip_192 } remove_ideas = DGL_EU_equip_192 }
-				if = { limit = { has_idea = DGL_EU_equip_192_show } remove_ideas = DGL_EU_equip_192_show }
-				if = { limit = { has_idea = DGL_EU_equip_193 } remove_ideas = DGL_EU_equip_193 }
-				if = { limit = { has_idea = DGL_EU_equip_193_show } remove_ideas = DGL_EU_equip_193_show }
-				if = { limit = { has_idea = DGL_EU_equip_194 } remove_ideas = DGL_EU_equip_194 }
-				if = { limit = { has_idea = DGL_EU_equip_194_show } remove_ideas = DGL_EU_equip_194_show }
-				if = { limit = { has_idea = DGL_EU_equip_195 } remove_ideas = DGL_EU_equip_195 }
-				if = { limit = { has_idea = DGL_EU_equip_195_show } remove_ideas = DGL_EU_equip_195_show }
-				if = { limit = { has_idea = DGL_EU_equip_196 } remove_ideas = DGL_EU_equip_196 }
-				if = { limit = { has_idea = DGL_EU_equip_196_show } remove_ideas = DGL_EU_equip_196_show }
-				if = { limit = { has_idea = DGL_EU_equip_197 } remove_ideas = DGL_EU_equip_197 }
-				if = { limit = { has_idea = DGL_EU_equip_197_show } remove_ideas = DGL_EU_equip_197_show }
-				if = { limit = { has_idea = DGL_EU_equip_198 } remove_ideas = DGL_EU_equip_198 }
-				if = { limit = { has_idea = DGL_EU_equip_198_show } remove_ideas = DGL_EU_equip_198_show }
-				if = { limit = { has_idea = DGL_EU_equip_199 } remove_ideas = DGL_EU_equip_199 }
-				if = { limit = { has_idea = DGL_EU_equip_199_show } remove_ideas = DGL_EU_equip_199_show }
-				if = { limit = { has_idea = DGL_EU_equip_200 } remove_ideas = DGL_EU_equip_200 }
-				if = { limit = { has_idea = DGL_EU_equip_200_show } remove_ideas = DGL_EU_equip_200_show }
-				if = { limit = { has_idea = DGL_EU_equip_201 } remove_ideas = DGL_EU_equip_201 }
-				if = { limit = { has_idea = DGL_EU_equip_201_show } remove_ideas = DGL_EU_equip_201_show }
-				if = { limit = { has_idea = DGL_EU_equip_202 } remove_ideas = DGL_EU_equip_202 }
-				if = { limit = { has_idea = DGL_EU_equip_202_show } remove_ideas = DGL_EU_equip_202_show }
-				if = { limit = { has_idea = DGL_EU_equip_203 } remove_ideas = DGL_EU_equip_203 }
-				if = { limit = { has_idea = DGL_EU_equip_203_show } remove_ideas = DGL_EU_equip_203_show }
-				if = { limit = { has_idea = DGL_EU_equip_204 } remove_ideas = DGL_EU_equip_204 }
-				if = { limit = { has_idea = DGL_EU_equip_204_show } remove_ideas = DGL_EU_equip_204_show }
-				if = { limit = { has_idea = DGL_EU_equip_205 } remove_ideas = DGL_EU_equip_205 }
-				if = { limit = { has_idea = DGL_EU_equip_205_show } remove_ideas = DGL_EU_equip_205_show }
-				if = { limit = { has_idea = DGL_EU_equip_206 } remove_ideas = DGL_EU_equip_206 }
-				if = { limit = { has_idea = DGL_EU_equip_206_show } remove_ideas = DGL_EU_equip_206_show }
-				if = { limit = { has_idea = DGL_EU_equip_207 } remove_ideas = DGL_EU_equip_207 }
-				if = { limit = { has_idea = DGL_EU_equip_207_show } remove_ideas = DGL_EU_equip_207_show }
-				if = { limit = { has_idea = DGL_EU_equip_208 } remove_ideas = DGL_EU_equip_208 }
-				if = { limit = { has_idea = DGL_EU_equip_208_show } remove_ideas = DGL_EU_equip_208_show }
-				if = { limit = { has_idea = DGL_EU_equip_209 } remove_ideas = DGL_EU_equip_209 }
-				if = { limit = { has_idea = DGL_EU_equip_209_show } remove_ideas = DGL_EU_equip_209_show }
-				if = { limit = { has_idea = DGL_EU_equip_210 } remove_ideas = DGL_EU_equip_210 }
-				if = { limit = { has_idea = DGL_EU_equip_210_show } remove_ideas = DGL_EU_equip_210_show }
-				if = { limit = { has_idea = DGL_EU_equip_211 } remove_ideas = DGL_EU_equip_211 }
-				if = { limit = { has_idea = DGL_EU_equip_211_show } remove_ideas = DGL_EU_equip_211_show }
-				if = { limit = { has_idea = DGL_EU_equip_212 } remove_ideas = DGL_EU_equip_212 }
-				if = { limit = { has_idea = DGL_EU_equip_212_show } remove_ideas = DGL_EU_equip_212_show }
-				if = { limit = { has_idea = DGL_EU_equip_213 } remove_ideas = DGL_EU_equip_213 }
-				if = { limit = { has_idea = DGL_EU_equip_213_show } remove_ideas = DGL_EU_equip_213_show }
-				if = { limit = { has_idea = DGL_EU_equip_214 } remove_ideas = DGL_EU_equip_214 }
-				if = { limit = { has_idea = DGL_EU_equip_214_show } remove_ideas = DGL_EU_equip_214_show }
-				if = { limit = { has_idea = DGL_EU_equip_215 } remove_ideas = DGL_EU_equip_215 }
-				if = { limit = { has_idea = DGL_EU_equip_215_show } remove_ideas = DGL_EU_equip_215_show }
-				if = { limit = { has_idea = DGL_EU_equip_216 } remove_ideas = DGL_EU_equip_216 }
-				if = { limit = { has_idea = DGL_EU_equip_216_show } remove_ideas = DGL_EU_equip_216_show }
-				if = { limit = { has_idea = DGL_EU_equip_217 } remove_ideas = DGL_EU_equip_217 }
-				if = { limit = { has_idea = DGL_EU_equip_217_show } remove_ideas = DGL_EU_equip_217_show }
-				if = { limit = { has_idea = DGL_EU_equip_218 } remove_ideas = DGL_EU_equip_218 }
-				if = { limit = { has_idea = DGL_EU_equip_218_show } remove_ideas = DGL_EU_equip_218_show }
-				if = { limit = { has_idea = DGL_EU_equip_219 } remove_ideas = DGL_EU_equip_219 }
-				if = { limit = { has_idea = DGL_EU_equip_219_show } remove_ideas = DGL_EU_equip_219_show }
-				if = { limit = { has_idea = DGL_EU_equip_220 } remove_ideas = DGL_EU_equip_220 }
-				if = { limit = { has_idea = DGL_EU_equip_220_show } remove_ideas = DGL_EU_equip_220_show }
-				if = { limit = { has_idea = DGL_EU_equip_221 } remove_ideas = DGL_EU_equip_221 }
-				if = { limit = { has_idea = DGL_EU_equip_221_show } remove_ideas = DGL_EU_equip_221_show }
-				if = { limit = { has_idea = DGL_EU_equip_222 } remove_ideas = DGL_EU_equip_222 }
-				if = { limit = { has_idea = DGL_EU_equip_222_show } remove_ideas = DGL_EU_equip_222_show }
-				if = { limit = { has_idea = DGL_EU_equip_223 } remove_ideas = DGL_EU_equip_223 }
-				if = { limit = { has_idea = DGL_EU_equip_223_show } remove_ideas = DGL_EU_equip_223_show }
-				if = { limit = { has_idea = DGL_EU_equip_224 } remove_ideas = DGL_EU_equip_224 }
-				if = { limit = { has_idea = DGL_EU_equip_224_show } remove_ideas = DGL_EU_equip_224_show }
-				if = { limit = { has_idea = DGL_EU_equip_225 } remove_ideas = DGL_EU_equip_225 }
-				if = { limit = { has_idea = DGL_EU_equip_225_show } remove_ideas = DGL_EU_equip_225_show }
-				if = { limit = { has_idea = DGL_EU_equip_226 } remove_ideas = DGL_EU_equip_226 }
-				if = { limit = { has_idea = DGL_EU_equip_226_show } remove_ideas = DGL_EU_equip_226_show }
-				if = { limit = { has_idea = DGL_EU_equip_227 } remove_ideas = DGL_EU_equip_227 }
-				if = { limit = { has_idea = DGL_EU_equip_227_show } remove_ideas = DGL_EU_equip_227_show }
-				if = { limit = { has_idea = DGL_EU_equip_228 } remove_ideas = DGL_EU_equip_228 }
-				if = { limit = { has_idea = DGL_EU_equip_228_show } remove_ideas = DGL_EU_equip_228_show }
-				if = { limit = { has_idea = DGL_EU_equip_229 } remove_ideas = DGL_EU_equip_229 }
-				if = { limit = { has_idea = DGL_EU_equip_229_show } remove_ideas = DGL_EU_equip_229_show }
+# 採購折扣以 0.125 個百分點為一單位。引擎把裝備加成累加到現有型號，
+# 所以只套用與前次折扣的差額。退出陣營時把目標設為零，即可還原原價。
+DGL_EU_sync_procurement_cost = {
+	set_temp_variable = { dgl_eu_delta = DGL_EU_procurement_eighths }
+	subtract_from_temp_variable = { dgl_eu_delta = dgl_eu_target }
+	if = {
+		limit = { NOT = { check_variable = { dgl_eu_delta = 0 } } }
+
+		# 非飛機裝備的固定折扣只在開始或結束參與時調整。
+		if = {
+			limit = { check_variable = { dgl_eu_target = 0 } }
+			add_equipment_bonus = {
+				name = DGL_EU_procurement_modifier
+				bonus = { DGL_EU_other_equipment = { instant = yes build_cost_ic = 0.05 } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { DGL_EU_procurement_eighths = 0 } }
+			add_equipment_bonus = {
+				name = DGL_EU_procurement_modifier
+				bonus = { DGL_EU_other_equipment = { instant = yes build_cost_ic = -0.05 } }
+			}
+		}
+		# 分段組成造價倍率，避免國家變數的小數精度截斷 0.00125。
+		set_temp_variable = { dgl_eu_tens = dgl_eu_delta }
+		if = {
+			limit = { check_variable = { dgl_eu_delta < 0 } }
+			multiply_temp_variable = { dgl_eu_tens = -1 }
+		}
+		set_temp_variable = { dgl_eu_fraction = dgl_eu_tens }
+		modulo_temp_variable = { var = dgl_eu_fraction value = 8 }
+		subtract_from_temp_variable = { dgl_eu_tens = dgl_eu_fraction }
+		divide_temp_variable = { dgl_eu_tens = 8 }
+		multiply_temp_variable = { dgl_eu_fraction = 125 }
+		set_temp_variable = { dgl_eu_units = dgl_eu_tens }
+		modulo_temp_variable = { var = dgl_eu_units value = 10 }
+		subtract_from_temp_variable = { dgl_eu_tens = dgl_eu_units }
+		divide_temp_variable = { dgl_eu_tens = 10 }
+
+		if = {
+			limit = { check_variable = { dgl_eu_delta < 0 } }
+			meta_effect = {
+				text = {
+					add_equipment_bonus = {
+						name = DGL_EU_procurement_modifier
+						bonus = { DGL_EU_procurement_equipment = { instant = yes build_cost_ic = [RATE] } }
+					}
+				}
+				RATE = "-0.[?dgl_eu_tens|0][?dgl_eu_units|0][?dgl_eu_fraction|0]"
+			}
+		}
+		else = {
+			meta_effect = {
+				text = {
+					add_equipment_bonus = {
+						name = DGL_EU_procurement_modifier
+						bonus = { DGL_EU_procurement_equipment = { instant = yes build_cost_ic = [RATE] } }
+					}
+				}
+				RATE = "0.[?dgl_eu_tens|0][?dgl_eu_units|0][?dgl_eu_fraction|0]"
+			}
+		}
+		set_variable = { DGL_EU_procurement_eighths = dgl_eu_target }
+	}
 }
 
-DGL_EU_remove_trade_ideas = {
-				if = { limit = { has_idea = DGL_EU_trade_1 } remove_ideas = DGL_EU_trade_1 }
-				if = { limit = { has_idea = DGL_EU_trade_2 } remove_ideas = DGL_EU_trade_2 }
-				if = { limit = { has_idea = DGL_EU_trade_3 } remove_ideas = DGL_EU_trade_3 }
-				if = { limit = { has_idea = DGL_EU_trade_4 } remove_ideas = DGL_EU_trade_4 }
-				if = { limit = { has_idea = DGL_EU_trade_5 } remove_ideas = DGL_EU_trade_5 }
-				if = { limit = { has_idea = DGL_EU_trade_6 } remove_ideas = DGL_EU_trade_6 }
-				if = { limit = { has_idea = DGL_EU_trade_7 } remove_ideas = DGL_EU_trade_7 }
-				if = { limit = { has_idea = DGL_EU_trade_8 } remove_ideas = DGL_EU_trade_8 }
-				if = { limit = { has_idea = DGL_EU_trade_9 } remove_ideas = DGL_EU_trade_9 }
-				if = { limit = { has_idea = DGL_EU_trade_10 } remove_ideas = DGL_EU_trade_10 }
+DGL_EU_apply_equip_level = {
+	set_temp_variable = { dgl_eu_target = DGL_EU_equip_lvl }
+	add_to_temp_variable = { dgl_eu_target = 7 }
+	DGL_EU_sync_procurement_cost = yes
+	set_variable = { DGL_EU_procurement_cost_pct = dgl_eu_target }
+	multiply_variable = { DGL_EU_procurement_cost_pct = -0.125 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = DGL_EU_procurement_modifier } } }
+		add_dynamic_modifier = { modifier = DGL_EU_procurement_modifier }
+	}
+}
+
+DGL_EU_remove_procurement = {
+	set_temp_variable = { dgl_eu_target = 0 }
+	DGL_EU_sync_procurement_cost = yes
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_EU_procurement_modifier } }
+		remove_dynamic_modifier = { modifier = DGL_EU_procurement_modifier }
+	}
+	clear_variable = DGL_EU_procurement_eighths
+	clear_variable = DGL_EU_procurement_cost_pct
 }
 
 DGL_EU_refresh = {
@@ -514,8 +129,6 @@ DGL_EU_refresh = {
 		add_to_variable = { DGL_EU_eco = 0.03 }
 		# 建造速度：+3%，每年合計再 +3%
 		set_variable = { DGL_EU_build_src = DGL_EU_eco }
-		# 貿易法案正面效果：已取消（保持 0）
-		set_variable = { DGL_EU_tl_step = 0 }
 		# 陣營內貿易成本（百分比）：-10%，每月再 -10%/12（四捨五入到 1%，最多 -90%）
 		set_variable = { DGL_EU_trade_lvl = DGL_EU_eco_lvl }
 		multiply_variable = { DGL_EU_trade_lvl = 10 }
@@ -548,7 +161,7 @@ DGL_EU_refresh = {
 	if = {
 		limit = { has_country_flag = DGL_EU_mil_on }
 		# 飛機造價：-1%，每年再 -1.25%（每級 -0.125%，每 12 個月升 10 級；等級 = 無條件捨去(月數 × 10 ÷ 12) + 1，最多 229 級 = -29.5%）
-		# 其他裝備造價固定 -5%（寫在每一級的 DGL_EU_equip_N 裡）
+		# 其他裝備造價固定 -5%。
 		set_variable = { DGL_EU_equip_lvl = DGL_EU_mil_lvl }
 		multiply_variable = { DGL_EU_equip_lvl = 10 }
 		divide_variable = { DGL_EU_equip_lvl = 12 }
@@ -612,265 +225,20 @@ DGL_EU_refresh = {
 		if = {
 			limit = { GER = { has_country_flag = DGL_EU_eco_on } }
 			set_variable = { DGL_EU_eco = GER.DGL_EU_eco }
-			set_variable = { DGL_EU_tl_step = GER.DGL_EU_tl_step }
 			set_variable = { DGL_EU_trade_lvl = GER.DGL_EU_trade_lvl }
 			set_variable = { DGL_EU_build = GER.DGL_EU_build_src }
-			DGL_TL_apply = yes
 
 			if = {
 				limit = { NOT = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } } }
 				add_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
 			}
 			# 陣營內貿易成本：依目標國分開計算，與其他來源合計最多 -90%（見 DGL_EU_trade_cap_effects.txt）
-			DGL_EU_remove_trade_ideas = yes
 			DGL_EU_apply_trade_cap = yes
 		}
 		if = {
 			limit = { GER = { has_country_flag = DGL_EU_mil_on } }
 			set_variable = { DGL_EU_equip_lvl = GER.DGL_EU_equip_lvl }
-			# 「联合采购」民族精神：只在等級變動時更換
-			if = {
-				# 舊存檔沒有顯示用的 _show 民族精神：沒有旗標時強制重新套用一次
-				limit = {
-					OR = {
-						NOT = { check_variable = { DGL_EU_equip_applied = DGL_EU_equip_lvl } }
-						NOT = { has_country_flag = DGL_EU_equip_show_v1 }
-					}
-				}
-				set_country_flag = DGL_EU_equip_show_v1
-				DGL_EU_remove_equip_ideas = yes
-				if = { limit = { check_variable = { DGL_EU_equip_lvl = 1 } } add_ideas = { DGL_EU_equip_1 DGL_EU_equip_1_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 2 } } add_ideas = { DGL_EU_equip_2 DGL_EU_equip_2_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 3 } } add_ideas = { DGL_EU_equip_3 DGL_EU_equip_3_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 4 } } add_ideas = { DGL_EU_equip_4 DGL_EU_equip_4_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 5 } } add_ideas = { DGL_EU_equip_5 DGL_EU_equip_5_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 6 } } add_ideas = { DGL_EU_equip_6 DGL_EU_equip_6_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 7 } } add_ideas = { DGL_EU_equip_7 DGL_EU_equip_7_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 8 } } add_ideas = { DGL_EU_equip_8 DGL_EU_equip_8_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 9 } } add_ideas = { DGL_EU_equip_9 DGL_EU_equip_9_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 10 } } add_ideas = { DGL_EU_equip_10 DGL_EU_equip_10_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 11 } } add_ideas = { DGL_EU_equip_11 DGL_EU_equip_11_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 12 } } add_ideas = { DGL_EU_equip_12 DGL_EU_equip_12_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 13 } } add_ideas = { DGL_EU_equip_13 DGL_EU_equip_13_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 14 } } add_ideas = { DGL_EU_equip_14 DGL_EU_equip_14_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 15 } } add_ideas = { DGL_EU_equip_15 DGL_EU_equip_15_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 16 } } add_ideas = { DGL_EU_equip_16 DGL_EU_equip_16_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 17 } } add_ideas = { DGL_EU_equip_17 DGL_EU_equip_17_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 18 } } add_ideas = { DGL_EU_equip_18 DGL_EU_equip_18_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 19 } } add_ideas = { DGL_EU_equip_19 DGL_EU_equip_19_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 20 } } add_ideas = { DGL_EU_equip_20 DGL_EU_equip_20_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 21 } } add_ideas = { DGL_EU_equip_21 DGL_EU_equip_21_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 22 } } add_ideas = { DGL_EU_equip_22 DGL_EU_equip_22_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 23 } } add_ideas = { DGL_EU_equip_23 DGL_EU_equip_23_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 24 } } add_ideas = { DGL_EU_equip_24 DGL_EU_equip_24_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 25 } } add_ideas = { DGL_EU_equip_25 DGL_EU_equip_25_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 26 } } add_ideas = { DGL_EU_equip_26 DGL_EU_equip_26_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 27 } } add_ideas = { DGL_EU_equip_27 DGL_EU_equip_27_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 28 } } add_ideas = { DGL_EU_equip_28 DGL_EU_equip_28_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 29 } } add_ideas = { DGL_EU_equip_29 DGL_EU_equip_29_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 30 } } add_ideas = { DGL_EU_equip_30 DGL_EU_equip_30_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 31 } } add_ideas = { DGL_EU_equip_31 DGL_EU_equip_31_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 32 } } add_ideas = { DGL_EU_equip_32 DGL_EU_equip_32_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 33 } } add_ideas = { DGL_EU_equip_33 DGL_EU_equip_33_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 34 } } add_ideas = { DGL_EU_equip_34 DGL_EU_equip_34_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 35 } } add_ideas = { DGL_EU_equip_35 DGL_EU_equip_35_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 36 } } add_ideas = { DGL_EU_equip_36 DGL_EU_equip_36_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 37 } } add_ideas = { DGL_EU_equip_37 DGL_EU_equip_37_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 38 } } add_ideas = { DGL_EU_equip_38 DGL_EU_equip_38_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 39 } } add_ideas = { DGL_EU_equip_39 DGL_EU_equip_39_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 40 } } add_ideas = { DGL_EU_equip_40 DGL_EU_equip_40_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 41 } } add_ideas = { DGL_EU_equip_41 DGL_EU_equip_41_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 42 } } add_ideas = { DGL_EU_equip_42 DGL_EU_equip_42_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 43 } } add_ideas = { DGL_EU_equip_43 DGL_EU_equip_43_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 44 } } add_ideas = { DGL_EU_equip_44 DGL_EU_equip_44_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 45 } } add_ideas = { DGL_EU_equip_45 DGL_EU_equip_45_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 46 } } add_ideas = { DGL_EU_equip_46 DGL_EU_equip_46_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 47 } } add_ideas = { DGL_EU_equip_47 DGL_EU_equip_47_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 48 } } add_ideas = { DGL_EU_equip_48 DGL_EU_equip_48_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 49 } } add_ideas = { DGL_EU_equip_49 DGL_EU_equip_49_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 50 } } add_ideas = { DGL_EU_equip_50 DGL_EU_equip_50_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 51 } } add_ideas = { DGL_EU_equip_51 DGL_EU_equip_51_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 52 } } add_ideas = { DGL_EU_equip_52 DGL_EU_equip_52_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 53 } } add_ideas = { DGL_EU_equip_53 DGL_EU_equip_53_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 54 } } add_ideas = { DGL_EU_equip_54 DGL_EU_equip_54_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 55 } } add_ideas = { DGL_EU_equip_55 DGL_EU_equip_55_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 56 } } add_ideas = { DGL_EU_equip_56 DGL_EU_equip_56_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 57 } } add_ideas = { DGL_EU_equip_57 DGL_EU_equip_57_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 58 } } add_ideas = { DGL_EU_equip_58 DGL_EU_equip_58_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 59 } } add_ideas = { DGL_EU_equip_59 DGL_EU_equip_59_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 60 } } add_ideas = { DGL_EU_equip_60 DGL_EU_equip_60_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 61 } } add_ideas = { DGL_EU_equip_61 DGL_EU_equip_61_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 62 } } add_ideas = { DGL_EU_equip_62 DGL_EU_equip_62_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 63 } } add_ideas = { DGL_EU_equip_63 DGL_EU_equip_63_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 64 } } add_ideas = { DGL_EU_equip_64 DGL_EU_equip_64_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 65 } } add_ideas = { DGL_EU_equip_65 DGL_EU_equip_65_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 66 } } add_ideas = { DGL_EU_equip_66 DGL_EU_equip_66_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 67 } } add_ideas = { DGL_EU_equip_67 DGL_EU_equip_67_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 68 } } add_ideas = { DGL_EU_equip_68 DGL_EU_equip_68_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 69 } } add_ideas = { DGL_EU_equip_69 DGL_EU_equip_69_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 70 } } add_ideas = { DGL_EU_equip_70 DGL_EU_equip_70_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 71 } } add_ideas = { DGL_EU_equip_71 DGL_EU_equip_71_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 72 } } add_ideas = { DGL_EU_equip_72 DGL_EU_equip_72_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 73 } } add_ideas = { DGL_EU_equip_73 DGL_EU_equip_73_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 74 } } add_ideas = { DGL_EU_equip_74 DGL_EU_equip_74_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 75 } } add_ideas = { DGL_EU_equip_75 DGL_EU_equip_75_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 76 } } add_ideas = { DGL_EU_equip_76 DGL_EU_equip_76_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 77 } } add_ideas = { DGL_EU_equip_77 DGL_EU_equip_77_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 78 } } add_ideas = { DGL_EU_equip_78 DGL_EU_equip_78_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 79 } } add_ideas = { DGL_EU_equip_79 DGL_EU_equip_79_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 80 } } add_ideas = { DGL_EU_equip_80 DGL_EU_equip_80_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 81 } } add_ideas = { DGL_EU_equip_81 DGL_EU_equip_81_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 82 } } add_ideas = { DGL_EU_equip_82 DGL_EU_equip_82_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 83 } } add_ideas = { DGL_EU_equip_83 DGL_EU_equip_83_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 84 } } add_ideas = { DGL_EU_equip_84 DGL_EU_equip_84_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 85 } } add_ideas = { DGL_EU_equip_85 DGL_EU_equip_85_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 86 } } add_ideas = { DGL_EU_equip_86 DGL_EU_equip_86_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 87 } } add_ideas = { DGL_EU_equip_87 DGL_EU_equip_87_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 88 } } add_ideas = { DGL_EU_equip_88 DGL_EU_equip_88_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 89 } } add_ideas = { DGL_EU_equip_89 DGL_EU_equip_89_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 90 } } add_ideas = { DGL_EU_equip_90 DGL_EU_equip_90_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 91 } } add_ideas = { DGL_EU_equip_91 DGL_EU_equip_91_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 92 } } add_ideas = { DGL_EU_equip_92 DGL_EU_equip_92_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 93 } } add_ideas = { DGL_EU_equip_93 DGL_EU_equip_93_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 94 } } add_ideas = { DGL_EU_equip_94 DGL_EU_equip_94_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 95 } } add_ideas = { DGL_EU_equip_95 DGL_EU_equip_95_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 96 } } add_ideas = { DGL_EU_equip_96 DGL_EU_equip_96_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 97 } } add_ideas = { DGL_EU_equip_97 DGL_EU_equip_97_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 98 } } add_ideas = { DGL_EU_equip_98 DGL_EU_equip_98_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 99 } } add_ideas = { DGL_EU_equip_99 DGL_EU_equip_99_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 100 } } add_ideas = { DGL_EU_equip_100 DGL_EU_equip_100_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 101 } } add_ideas = { DGL_EU_equip_101 DGL_EU_equip_101_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 102 } } add_ideas = { DGL_EU_equip_102 DGL_EU_equip_102_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 103 } } add_ideas = { DGL_EU_equip_103 DGL_EU_equip_103_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 104 } } add_ideas = { DGL_EU_equip_104 DGL_EU_equip_104_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 105 } } add_ideas = { DGL_EU_equip_105 DGL_EU_equip_105_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 106 } } add_ideas = { DGL_EU_equip_106 DGL_EU_equip_106_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 107 } } add_ideas = { DGL_EU_equip_107 DGL_EU_equip_107_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 108 } } add_ideas = { DGL_EU_equip_108 DGL_EU_equip_108_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 109 } } add_ideas = { DGL_EU_equip_109 DGL_EU_equip_109_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 110 } } add_ideas = { DGL_EU_equip_110 DGL_EU_equip_110_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 111 } } add_ideas = { DGL_EU_equip_111 DGL_EU_equip_111_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 112 } } add_ideas = { DGL_EU_equip_112 DGL_EU_equip_112_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 113 } } add_ideas = { DGL_EU_equip_113 DGL_EU_equip_113_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 114 } } add_ideas = { DGL_EU_equip_114 DGL_EU_equip_114_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 115 } } add_ideas = { DGL_EU_equip_115 DGL_EU_equip_115_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 116 } } add_ideas = { DGL_EU_equip_116 DGL_EU_equip_116_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 117 } } add_ideas = { DGL_EU_equip_117 DGL_EU_equip_117_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 118 } } add_ideas = { DGL_EU_equip_118 DGL_EU_equip_118_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 119 } } add_ideas = { DGL_EU_equip_119 DGL_EU_equip_119_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 120 } } add_ideas = { DGL_EU_equip_120 DGL_EU_equip_120_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 121 } } add_ideas = { DGL_EU_equip_121 DGL_EU_equip_121_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 122 } } add_ideas = { DGL_EU_equip_122 DGL_EU_equip_122_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 123 } } add_ideas = { DGL_EU_equip_123 DGL_EU_equip_123_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 124 } } add_ideas = { DGL_EU_equip_124 DGL_EU_equip_124_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 125 } } add_ideas = { DGL_EU_equip_125 DGL_EU_equip_125_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 126 } } add_ideas = { DGL_EU_equip_126 DGL_EU_equip_126_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 127 } } add_ideas = { DGL_EU_equip_127 DGL_EU_equip_127_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 128 } } add_ideas = { DGL_EU_equip_128 DGL_EU_equip_128_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 129 } } add_ideas = { DGL_EU_equip_129 DGL_EU_equip_129_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 130 } } add_ideas = { DGL_EU_equip_130 DGL_EU_equip_130_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 131 } } add_ideas = { DGL_EU_equip_131 DGL_EU_equip_131_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 132 } } add_ideas = { DGL_EU_equip_132 DGL_EU_equip_132_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 133 } } add_ideas = { DGL_EU_equip_133 DGL_EU_equip_133_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 134 } } add_ideas = { DGL_EU_equip_134 DGL_EU_equip_134_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 135 } } add_ideas = { DGL_EU_equip_135 DGL_EU_equip_135_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 136 } } add_ideas = { DGL_EU_equip_136 DGL_EU_equip_136_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 137 } } add_ideas = { DGL_EU_equip_137 DGL_EU_equip_137_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 138 } } add_ideas = { DGL_EU_equip_138 DGL_EU_equip_138_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 139 } } add_ideas = { DGL_EU_equip_139 DGL_EU_equip_139_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 140 } } add_ideas = { DGL_EU_equip_140 DGL_EU_equip_140_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 141 } } add_ideas = { DGL_EU_equip_141 DGL_EU_equip_141_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 142 } } add_ideas = { DGL_EU_equip_142 DGL_EU_equip_142_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 143 } } add_ideas = { DGL_EU_equip_143 DGL_EU_equip_143_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 144 } } add_ideas = { DGL_EU_equip_144 DGL_EU_equip_144_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 145 } } add_ideas = { DGL_EU_equip_145 DGL_EU_equip_145_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 146 } } add_ideas = { DGL_EU_equip_146 DGL_EU_equip_146_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 147 } } add_ideas = { DGL_EU_equip_147 DGL_EU_equip_147_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 148 } } add_ideas = { DGL_EU_equip_148 DGL_EU_equip_148_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 149 } } add_ideas = { DGL_EU_equip_149 DGL_EU_equip_149_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 150 } } add_ideas = { DGL_EU_equip_150 DGL_EU_equip_150_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 151 } } add_ideas = { DGL_EU_equip_151 DGL_EU_equip_151_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 152 } } add_ideas = { DGL_EU_equip_152 DGL_EU_equip_152_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 153 } } add_ideas = { DGL_EU_equip_153 DGL_EU_equip_153_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 154 } } add_ideas = { DGL_EU_equip_154 DGL_EU_equip_154_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 155 } } add_ideas = { DGL_EU_equip_155 DGL_EU_equip_155_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 156 } } add_ideas = { DGL_EU_equip_156 DGL_EU_equip_156_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 157 } } add_ideas = { DGL_EU_equip_157 DGL_EU_equip_157_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 158 } } add_ideas = { DGL_EU_equip_158 DGL_EU_equip_158_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 159 } } add_ideas = { DGL_EU_equip_159 DGL_EU_equip_159_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 160 } } add_ideas = { DGL_EU_equip_160 DGL_EU_equip_160_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 161 } } add_ideas = { DGL_EU_equip_161 DGL_EU_equip_161_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 162 } } add_ideas = { DGL_EU_equip_162 DGL_EU_equip_162_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 163 } } add_ideas = { DGL_EU_equip_163 DGL_EU_equip_163_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 164 } } add_ideas = { DGL_EU_equip_164 DGL_EU_equip_164_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 165 } } add_ideas = { DGL_EU_equip_165 DGL_EU_equip_165_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 166 } } add_ideas = { DGL_EU_equip_166 DGL_EU_equip_166_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 167 } } add_ideas = { DGL_EU_equip_167 DGL_EU_equip_167_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 168 } } add_ideas = { DGL_EU_equip_168 DGL_EU_equip_168_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 169 } } add_ideas = { DGL_EU_equip_169 DGL_EU_equip_169_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 170 } } add_ideas = { DGL_EU_equip_170 DGL_EU_equip_170_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 171 } } add_ideas = { DGL_EU_equip_171 DGL_EU_equip_171_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 172 } } add_ideas = { DGL_EU_equip_172 DGL_EU_equip_172_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 173 } } add_ideas = { DGL_EU_equip_173 DGL_EU_equip_173_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 174 } } add_ideas = { DGL_EU_equip_174 DGL_EU_equip_174_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 175 } } add_ideas = { DGL_EU_equip_175 DGL_EU_equip_175_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 176 } } add_ideas = { DGL_EU_equip_176 DGL_EU_equip_176_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 177 } } add_ideas = { DGL_EU_equip_177 DGL_EU_equip_177_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 178 } } add_ideas = { DGL_EU_equip_178 DGL_EU_equip_178_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 179 } } add_ideas = { DGL_EU_equip_179 DGL_EU_equip_179_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 180 } } add_ideas = { DGL_EU_equip_180 DGL_EU_equip_180_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 181 } } add_ideas = { DGL_EU_equip_181 DGL_EU_equip_181_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 182 } } add_ideas = { DGL_EU_equip_182 DGL_EU_equip_182_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 183 } } add_ideas = { DGL_EU_equip_183 DGL_EU_equip_183_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 184 } } add_ideas = { DGL_EU_equip_184 DGL_EU_equip_184_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 185 } } add_ideas = { DGL_EU_equip_185 DGL_EU_equip_185_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 186 } } add_ideas = { DGL_EU_equip_186 DGL_EU_equip_186_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 187 } } add_ideas = { DGL_EU_equip_187 DGL_EU_equip_187_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 188 } } add_ideas = { DGL_EU_equip_188 DGL_EU_equip_188_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 189 } } add_ideas = { DGL_EU_equip_189 DGL_EU_equip_189_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 190 } } add_ideas = { DGL_EU_equip_190 DGL_EU_equip_190_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 191 } } add_ideas = { DGL_EU_equip_191 DGL_EU_equip_191_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 192 } } add_ideas = { DGL_EU_equip_192 DGL_EU_equip_192_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 193 } } add_ideas = { DGL_EU_equip_193 DGL_EU_equip_193_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 194 } } add_ideas = { DGL_EU_equip_194 DGL_EU_equip_194_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 195 } } add_ideas = { DGL_EU_equip_195 DGL_EU_equip_195_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 196 } } add_ideas = { DGL_EU_equip_196 DGL_EU_equip_196_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 197 } } add_ideas = { DGL_EU_equip_197 DGL_EU_equip_197_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 198 } } add_ideas = { DGL_EU_equip_198 DGL_EU_equip_198_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 199 } } add_ideas = { DGL_EU_equip_199 DGL_EU_equip_199_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 200 } } add_ideas = { DGL_EU_equip_200 DGL_EU_equip_200_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 201 } } add_ideas = { DGL_EU_equip_201 DGL_EU_equip_201_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 202 } } add_ideas = { DGL_EU_equip_202 DGL_EU_equip_202_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 203 } } add_ideas = { DGL_EU_equip_203 DGL_EU_equip_203_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 204 } } add_ideas = { DGL_EU_equip_204 DGL_EU_equip_204_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 205 } } add_ideas = { DGL_EU_equip_205 DGL_EU_equip_205_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 206 } } add_ideas = { DGL_EU_equip_206 DGL_EU_equip_206_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 207 } } add_ideas = { DGL_EU_equip_207 DGL_EU_equip_207_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 208 } } add_ideas = { DGL_EU_equip_208 DGL_EU_equip_208_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 209 } } add_ideas = { DGL_EU_equip_209 DGL_EU_equip_209_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 210 } } add_ideas = { DGL_EU_equip_210 DGL_EU_equip_210_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 211 } } add_ideas = { DGL_EU_equip_211 DGL_EU_equip_211_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 212 } } add_ideas = { DGL_EU_equip_212 DGL_EU_equip_212_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 213 } } add_ideas = { DGL_EU_equip_213 DGL_EU_equip_213_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 214 } } add_ideas = { DGL_EU_equip_214 DGL_EU_equip_214_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 215 } } add_ideas = { DGL_EU_equip_215 DGL_EU_equip_215_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 216 } } add_ideas = { DGL_EU_equip_216 DGL_EU_equip_216_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 217 } } add_ideas = { DGL_EU_equip_217 DGL_EU_equip_217_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 218 } } add_ideas = { DGL_EU_equip_218 DGL_EU_equip_218_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 219 } } add_ideas = { DGL_EU_equip_219 DGL_EU_equip_219_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 220 } } add_ideas = { DGL_EU_equip_220 DGL_EU_equip_220_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 221 } } add_ideas = { DGL_EU_equip_221 DGL_EU_equip_221_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 222 } } add_ideas = { DGL_EU_equip_222 DGL_EU_equip_222_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 223 } } add_ideas = { DGL_EU_equip_223 DGL_EU_equip_223_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 224 } } add_ideas = { DGL_EU_equip_224 DGL_EU_equip_224_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 225 } } add_ideas = { DGL_EU_equip_225 DGL_EU_equip_225_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 226 } } add_ideas = { DGL_EU_equip_226 DGL_EU_equip_226_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 227 } } add_ideas = { DGL_EU_equip_227 DGL_EU_equip_227_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 228 } } add_ideas = { DGL_EU_equip_228 DGL_EU_equip_228_show } }
-				else_if = { limit = { check_variable = { DGL_EU_equip_lvl = 229 } } add_ideas = { DGL_EU_equip_229 DGL_EU_equip_229_show } }
-				set_variable = { DGL_EU_equip_applied = DGL_EU_equip_lvl }
-				set_country_flag = DGL_EU_equip_on
-			}
+			DGL_EU_apply_equip_level = yes
 		}
 		force_update_dynamic_modifier = yes
 	}
@@ -883,28 +251,15 @@ DGL_EU_refresh = {
 			OR = {
 				has_dynamic_modifier = { modifier = DGL_EU_political_modifier }
 				has_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
-				has_country_flag = DGL_EU_equip_on
-				has_idea = DGL_EU_trade_1
-				has_idea = DGL_EU_trade_2
-				has_idea = DGL_EU_trade_3
-				has_idea = DGL_EU_trade_4
-				has_idea = DGL_EU_trade_5
-				has_idea = DGL_EU_trade_6
-				has_idea = DGL_EU_trade_7
-				has_idea = DGL_EU_trade_8
-				has_idea = DGL_EU_trade_9
-				has_idea = DGL_EU_trade_10
-				has_idea = DGL_EU_trade_info
-				check_variable = { DGL_EU_tl_step > 0 }
+				has_dynamic_modifier = { modifier = DGL_EU_procurement_modifier }
+				check_variable = { DGL_EU_procurement_eighths > 0 }
+				has_dynamic_modifier = { modifier = DGL_EU_common_market_modifier }
 			}
 		}
 		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_political_modifier } }
 		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_economic_modifier } }
-		DGL_EU_remove_trade_ideas = yes
+
 		DGL_EU_remove_all_tc = yes
-		DGL_EU_remove_equip_ideas = yes
-		clr_country_flag = DGL_EU_equip_on
-		set_variable = { DGL_EU_equip_applied = 0 }
-		if = { limit = { check_variable = { DGL_EU_tl_step > 0 } } set_variable = { DGL_EU_tl_step = 0 } DGL_TL_apply = yes }
+		DGL_EU_remove_procurement = yes
 	}
 }

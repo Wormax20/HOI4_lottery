@@ -49,10 +49,12 @@ def definitions(folder, wrappers=()):
     return result
 
 
-def localisation():
+def localisation(bases=(GAME, ROOT)):
     result = {}
-    for base in (GAME, ROOT):
-        for path in sorted((base / 'localisation/simp_chinese').rglob('*.yml')):
+    for base in bases:
+        folder = base / 'localisation/simp_chinese'
+        paths = sorted(folder.rglob('*.yml'), key=lambda p: ('replace' in p.relative_to(folder).parts[:-1], p))
+        for path in paths:
             if path.name.startswith('DGL_handbook'):
                 continue
             for key, text in re.findall(r'^\s*([^\s:#]+):\d*\s*"(.*)"\s*(?:#.*)?$', read(path), re.M):
@@ -64,6 +66,7 @@ class Descriptions:
     def __init__(self):
         self.loc = localisation()
         self.ideas = definitions('ideas', ('ideas', 'country'))
+        self.hidden_ideas = definitions('ideas', ('ideas', 'hidden_ideas'))
         self.economy_laws = definitions('ideas', ('ideas', 'economy'))
         self.dynamic = definitions('dynamic_modifiers')
         self.effects = definitions('scripted_effects')
@@ -285,12 +288,24 @@ class Descriptions:
     def event(self, event):
         nodes = script(event['source'])
         options = [v for k, _, v in nodes if k == 'option']
+        immediate = field(nodes, 'immediate')
+        if immediate and len(options) == 1 and 'effect_tooltip' in event['source'] and self.only_tooltips(options[0]):
+            return '\\n'.join(['事件出现时立即获得：', *self.describe(immediate)])
         lines = []
         for option in options:
             if len(options) > 1:
                 lines.append('§H选项：' + self.label(field(option, 'name')) + '（择一）§!')
             lines += self.describe(option)
         return '\\n'.join(lines) or '无直接奖励。'
+
+    def only_tooltips(self, nodes):
+        for key, _, value in nodes:
+            if key in ('if', 'else_if', 'else'):
+                if not self.only_tooltips(value):
+                    return False
+            elif key not in ('name', 'ai_chance', 'trigger', 'limit', 'effect_tooltip', 'custom_effect_tooltip'):
+                return False
+        return True
 
     def describe(self, nodes, variables=None, depth=0):
         variables = dict(variables or {})
@@ -502,6 +517,26 @@ class Descriptions:
                 lines += [self.label(key.removeprefix('mio:')) + '：' + s for s in self.describe(val, variables, depth + 1)]
             elif key == 'DGL_EU_refresh':
                 lines.append('重新计算欧洲一体化及风花节经济的当前加成。')
+            elif key == 'DGL_LA_refresh':
+                award = re.fullmatch(r'DGL_LA_YJ_GER_([123])_held', field(nodes, 'set_country_flag', ''))
+                if award:
+                    reward = award[1]
+                    lines.append(self.label(f'DGL_LA_award_{reward}_desc'))
+                    lines.append('成长效果以下方普通民族精神的数值为基准。')
+                    lines.extend(self.loc['DGL_LA_growth_tt'].split('\\n'))
+                    spirit = self.dynamic[f'DGL_LA_YJ_GER_{reward}']
+                    fixed = [node for node in spirit if node[0] not in self.buff_metadata
+                             and isinstance(node[2], str) and re.fullmatch(r'-?\d+(?:\.\d+)?', node[2])]
+                    if reward == '1':
+                        fixed += [node for node in self.hidden_ideas['DGL_LA_research']
+                                  if node[0] in ('research_bonus', 'equipment_bonus')]
+                    elif reward == '3':
+                        fixed += [node for node in self.ideas['YJ_GER_3_ideas'] if node[0] == 'targeted_modifier']
+                    if fixed:
+                        lines.append('以下加成从获得时起固定生效：')
+                        lines.extend('  ' + text for text in self.buffs(fixed, variables))
+                else:
+                    lines.append('按对苏交战月数更新已获得的陆军民族精神。')
             elif key == 'YJ_ZY_scripted_effects_1':
                 lines.append('获得一次资源抽奖奖励（范围及概率见资源抽奖页）。')
             elif key in self.effects and depth < 16:
