@@ -2671,7 +2671,8 @@ ideas = {
 
 			modifier = {
 				weekly_manpower = 1000
-				army_attack_factor = 0.15
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
 			}
 		}
 
@@ -3275,7 +3276,7 @@ ideas = {
 			}
 
 			cancel = {
-				NOT = { is_in_faction_with = SOV }
+				
 			}
 
 			targeted_modifier = {
@@ -3286,6 +3287,24 @@ ideas = {
 			}
 			modifier = {
 				consumer_goods_factor = -0.10
+			}
+			equipment_bonus = {
+				amphibious_mechanized_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				mechanized_equipment = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				fighter = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				cas = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
 			}
 		}
 
@@ -10294,5 +10313,5 @@ ideas = {
 				industrial_capacity_dockyard = 0.05
 			}
 		}
-
+	}
 }
