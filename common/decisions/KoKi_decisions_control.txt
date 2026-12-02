@@ -712,15 +712,16 @@ KoKi_YJ_decisions_categories = {
 		visible = {
 			has_idea = YJ_HUN_1_ideas
 			original_tag = HUN
-			FROM = {
-				is_in_faction_with = ROOT
-			}
+			date > 1938.1.1
 		}
 		cost = 50
 		days_remove = 0
 		target_trigger = {
 			FROM = {
 				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = YJ_HUN_1_ideas_FROM
+				}
 			}
 		}
 		complete_effect = {
@@ -935,12 +936,17 @@ KoKi_YJ_decisions_categories = {
 			FROM = { NOT = { has_idea = YJ_FIN_5_ideas } }
 		}
 		visible = {
+			date > 1938.1.1
+			has_idea = YJ_FIN_1_ideas
 			original_tag = FIN
 		}
 		target_trigger = {
 			FROM = {
 				is_ai = no
 				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = YJ_FIN_5_ideas
+				}
 			}
 		}
 		cost = 50
@@ -970,15 +976,18 @@ KoKi_YJ_decisions_categories = {
 		available = {
 			date > 1938.1.1
 			has_idea = YJ_ENG_5_ideas
-			FROM = { NOT = { has_idea = deterrence } }
 		}
 		visible = {
+			date > 1938.1.1
 			original_tag = ENG
 		}
 		target_trigger = {
 			FROM = {
 				is_ai = no
 				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = deterrence
+				}
 			}
 		}
 		cost = 100
@@ -1016,9 +1025,9 @@ KoKi_YJ_decisions_categories = {
 		available = {
 			date > 1938.1.1
 			has_idea = YJ_ROM_3_ideas
-			FROM = { NOT = { has_idea = YJ_ROM_03_ideas } }
 		}
 		visible = {
+			date > 1938.1.1
 			original_tag = ROM
 			has_idea = YJ_ROM_3_ideas
 		}
@@ -1026,6 +1035,9 @@ KoKi_YJ_decisions_categories = {
 			FROM = {
 				is_ai = no
 				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = YJ_ROM_03_ideas
+				}
 			}
 		}
 		cost = 150
@@ -1112,9 +1124,9 @@ KoKi_YJ_decisions_categories = {
 		available = {
 			date > 1938.1.1
 			has_idea = YJ_ROM_4_ideas
-			FROM = { NOT = { has_idea = YJ_ROM_04_ideas } }
 		}
 		visible = {
+			date > 1938.1.1
 			original_tag = ROM
 			has_idea = YJ_ROM_4_ideas
 		}
@@ -1122,6 +1134,9 @@ KoKi_YJ_decisions_categories = {
 			FROM = {
 				is_ai = no
 				is_in_faction_with = ROOT
+				NOT = {
+					has_idea = YJ_ROM_04_ideas
+				}
 			}
 		}
 		cost = 150

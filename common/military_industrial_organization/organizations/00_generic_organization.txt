@@ -8901,3 +8901,298 @@ generic_train_organization = {
 		}
 	}
 }
+
+generic_YJ_light_tank_organization = {
+	icon = GFX_idea_generic_tank_manufacturer_3
+
+	available = {
+		FROM = {
+			has_country_flag = YJ_light_tank_MIO_ON
+		}
+	}
+
+	visible = {
+		always = yes
+	}
+
+	equipment_type = { mio_cat_eq_all_light_tank }
+	research_categories = { mio_cat_eq_all_light_tank }
+
+	tree_header_text = {
+		text = mio_header_engine_and_suspension
+		x = 1
+	}
+
+	tree_header_text = {
+		text = mio_header_armor_and_armaments
+		x = 7
+	}
+
+	initial_trait = {
+		name = generic_mio_initial_trait_fast_tanks_designer
+
+		equipment_bonus = {
+			armor_value = -0.10
+			defense = -0.05
+			ap_attack = 0.05
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_improved_boogies
+		name = generic_mio_trait_improved_boogies
+		icon = GFX_generic_mio_department_icon_tank_general_engine
+
+		position = { x=1 y=0 }
+
+		equipment_bonus = {
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_engine_optimization
+		name = generic_mio_engine_optimization
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+
+		position = { x=-1 y=1 }
+		relative_position_id = generic_mio_trait_improved_boogies
+
+		all_parents = { generic_mio_trait_improved_boogies }
+
+		equipment_bonus = {
+			maximum_speed = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_high_explosive_shells
+		name = generic_mio_trait_high_explosive_shells
+		icon = GFX_generic_mio_department_icon_tank_general_weapons
+
+		position = { x=-1 y=3 }
+		relative_position_id = generic_mio_trait_improved_boogies
+
+		all_parents = { generic_mio_engine_optimization }
+		
+		equipment_bonus = {
+			soft_attack = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_reduced_fuel_usage
+		name = generic_mio_reduced_fuel_usage
+		icon = GFX_generic_mio_trait_icon_fuel_consumption
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_trait_improved_boogies
+
+		all_parents = { generic_mio_trait_improved_boogies }
+
+		equipment_bonus = {
+			fuel_consumption = -0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_improved_ventilation
+		name = generic_mio_improved_ventilation
+		icon = GFX_generic_mio_trait_icon_defense
+
+		position = { x=1 y=1 }
+		relative_position_id = generic_mio_engine_optimization
+
+		all_parents = { generic_mio_engine_optimization generic_mio_reduced_fuel_usage }
+
+		equipment_bonus = {
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_improved_tracks_and_suspension
+		name = generic_mio_improved_tracks_and_suspension
+		icon = GFX_generic_mio_trait_icon_breakthrough
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_improved_ventilation
+
+		all_parents = { generic_mio_improved_ventilation }
+
+		mutually_exclusive = { generic_mio_trait_turret_sights }
+
+		equipment_bonus = {
+			breakthrough = 0.10
+			reliability = 0.10
+			maximum_speed = 0.05
+		}
+	}
+	
+	trait = {
+		token = generic_mio_trait_adaptable_chassis
+		name = generic_mio_trait_adaptable_chassis
+		icon = GFX_generic_mio_department_icon_tank_general_technology
+		
+		position = { x=1 y=2 }
+		relative_position_id = generic_mio_trait_improved_boogies
+		
+		all_parents = { generic_mio_reduced_fuel_usage }
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_simplified_turret_design
+		name = generic_mio_trait_simplified_turret_design
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		position = { x=1 y=3 }
+		relative_position_id = generic_mio_trait_improved_boogies
+
+		all_parents = { generic_mio_trait_adaptable_chassis }
+		
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_light_tank_specialization
+		name = generic_mio_trait_light_tank_specialization
+		icon = GFX_generic_mio_department_icon_tank_light_tank_production
+		
+		position = { x=3 y=3 }
+		relative_position_id = generic_mio_trait_improved_boogies
+		
+		all_parents = { generic_mio_trait_adaptable_chassis generic_mio_trait_armor_steel_working }
+
+		production_bonus = {
+			production_cost_factor = -0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_sloping_armor
+		name = generic_mio_sloping_armor
+		icon = GFX_generic_mio_trait_icon_defense
+
+		position = { x=5 y=0 }
+		relative_position_id = generic_mio_trait_improved_boogies
+
+		equipment_bonus = {
+			defense = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_dual_engine_redundancy
+		name = generic_mio_trait_dual_engine_redundancy
+		icon = GFX_generic_mio_trait_icon_reliability
+
+		position = { x=7 y=0 }
+		relative_position_id = generic_mio_trait_improved_boogies
+		
+		equipment_bonus = {
+			reliability = 0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_all_round_cupola
+		name = generic_mio_trait_all_round_cupola
+		icon = GFX_generic_mio_trait_icon_breakthrough
+
+		position = { x=0 y=1 }
+		relative_position_id = generic_mio_trait_dual_engine_redundancy
+
+		all_parents = { generic_mio_trait_dual_engine_redundancy }
+		
+		equipment_bonus = {
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_specialist_shells
+		name = generic_mio_trait_specialist_shells
+		icon = GFX_generic_mio_trait_icon_hard_attack
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_trait_dual_engine_redundancy
+
+		all_parents = { generic_mio_trait_all_round_cupola }
+		
+		equipment_bonus = {
+			hard_attack = 0.05
+			ap_attack = 0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_lighter_materials_assault_guns
+		name = generic_mio_lighter_materials_assault_guns
+		icon = GFX_generic_mio_trait_icon_resources
+
+		position = { x = 0 y = 1 }
+		relative_position_id = generic_mio_sloping_armor
+
+		all_parents = { generic_mio_sloping_armor }
+		
+		production_bonus = {
+			production_resource_need_factor = -0.10
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_armor_steel_working
+		name = generic_mio_trait_armor_steel_working
+		icon = GFX_generic_mio_trait_icon_production_capacity
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_sloping_armor
+
+		all_parents = { generic_mio_lighter_materials_assault_guns }
+		
+		production_bonus = {
+			production_capacity_factor = 0.05
+		}
+	}
+
+	trait = {
+		token = generic_mio_trait_assault_gun_improved_tracks
+		name = generic_mio_trait_assault_gun_improved_tracks
+		icon = GFX_generic_mio_department_icon_tank_general_engine
+
+		position = { x = 1 y = 3 }
+		relative_position_id = generic_mio_sloping_armor
+
+		all_parents = { generic_mio_lighter_materials_assault_guns generic_mio_trait_all_round_cupola }
+		
+		equipment_bonus = {
+			maximum_speed = 0.05
+		}
+	}
+	
+	trait = {
+		token = generic_mio_trait_turret_sights
+		name = generic_mio_trait_turret_sights
+		icon = GFX_generic_mio_trait_icon_breakthrough
+		
+		position = { x=1 y=4 }
+		relative_position_id = generic_mio_sloping_armor
+
+		all_parents = { generic_mio_trait_assault_gun_improved_tracks }
+
+		mutually_exclusive = { generic_mio_improved_tracks_and_suspension }
+
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+	}
+	
+}
