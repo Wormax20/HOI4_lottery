@@ -1,0 +1,101 @@
+DGL_cuf_category = {
+	DGL_cuf_idle = {
+		icon = generic_tank
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 90
+		timeout_effect = {
+			DGL_cuf_advance = yes
+		}
+	}
+
+	DGL_cuf_sleep = {
+		icon = generic_tank
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 90
+		timeout_effect = {
+			DGL_cuf_advance = yes
+		}
+	}
+
+	DGL_cuf_graft = {
+		icon = generic_tank
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 90
+		timeout_effect = {
+			DGL_cuf_advance = yes
+		}
+	}
+
+	DGL_cuf_serious = {
+		icon = generic_tank
+		activation = { always = no }
+		available = { always = no }
+		days_mission_timeout = 30
+		timeout_effect = {
+			DGL_cuf_advance = yes
+		}
+	}
+
+	DGL_cuf_speed_up = {
+		icon = generic_tank
+		custom_cost_trigger = {
+			set_temp_variable = { DGL_cuf_remaining_cost = 5000 }
+			DGL_cuf_can_pay = yes
+		}
+		custom_cost_text = DGL_cuf_tank_cost
+		available = {
+			OR = {
+				has_active_mission = DGL_cuf_idle
+				has_active_mission = DGL_cuf_sleep
+				has_active_mission = DGL_cuf_graft
+				has_active_mission = DGL_cuf_serious
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = DGL_cuf_speed_tt
+			hidden_effect = {
+				set_temp_variable = { DGL_cuf_remaining_cost = 5000 }
+				if = {
+					limit = { DGL_cuf_can_pay = yes }
+					DGL_cuf_pay_tanks = yes
+					if = {
+						limit = { check_variable = { DGL_cuf_remaining_cost = 0 } }
+						DGL_cuf_shorten = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	DGL_cuf_upgrade_mio = {
+		icon = generic_tank
+		visible = { DGL_cuf_can_upgrade_mio = yes }
+		custom_cost_trigger = {
+			set_temp_variable = { DGL_cuf_remaining_cost = 1000 }
+			DGL_cuf_can_pay = yes
+		}
+		custom_cost_text = DGL_cuf_mio_cost
+		complete_effect = {
+			custom_effect_tooltip = DGL_cuf_upgrade_mio_tt
+			hidden_effect = {
+				set_temp_variable = { DGL_cuf_remaining_cost = 1000 }
+				if = {
+					limit = {
+						DGL_cuf_can_upgrade_mio = yes
+						DGL_cuf_can_pay = yes
+					}
+					DGL_cuf_pay_tanks = yes
+					if = {
+						limit = { check_variable = { DGL_cuf_remaining_cost = 0 } }
+						mio:generic_YJ_light_tank_organization = { add_mio_size = 1 }
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

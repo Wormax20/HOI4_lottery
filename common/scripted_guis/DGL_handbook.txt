@@ -469,7 +469,6 @@ scripted_gui = {
 			debug_event_123_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ.109 } } }
 			debug_event_124_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ.110 } } }
 			debug_event_125_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ.111 } } }
-			debug_event_126_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ.112 } } }
 		}
 		triggers = {
 			debug_event_115_visible = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
@@ -494,8 +493,6 @@ scripted_gui = {
 			debug_event_124_click_enabled = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
 			debug_event_125_visible = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
 			debug_event_125_click_enabled = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
-			debug_event_126_visible = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
-			debug_event_126_click_enabled = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 4 } check_variable = { DGL_handbook_detail = 0 } }
 		}
 	}
 	DGL_handbook_lottery_body_0 = {

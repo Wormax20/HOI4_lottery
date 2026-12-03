@@ -1,0 +1,272 @@
+DGL_cuf_start = {
+	if = {
+		limit = { NOT = { has_variable = DGL_cuf_phase } }
+		set_country_flag = YJ_light_tank_MIO_ON
+		set_variable = { DGL_cuf_phase = 1 }
+		add_ideas = DGL_cuf_idle_effect
+		activate_mission = DGL_cuf_idle
+		DGL_cuf_clear_armor = yes
+	}
+}
+
+DGL_cuf_advance = {
+	if = {
+		limit = { check_variable = { DGL_cuf_phase = 1 } }
+		remove_ideas = DGL_cuf_idle_effect
+		set_variable = { DGL_cuf_phase = 2 }
+		add_ideas = DGL_cuf_sleep_effect
+		activate_mission = DGL_cuf_sleep
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 2 } }
+		remove_ideas = DGL_cuf_sleep_effect
+		set_variable = { DGL_cuf_phase = 3 }
+		add_ideas = DGL_cuf_graft_effect
+		activate_mission = DGL_cuf_graft
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 3 } }
+		remove_ideas = DGL_cuf_graft_effect
+		set_variable = { DGL_cuf_phase = 4 }
+		add_ideas = DGL_cuf_serious_effect
+		activate_mission = DGL_cuf_serious
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 4 } }
+		remove_ideas = DGL_cuf_serious_effect
+		set_variable = { DGL_cuf_phase = 1 }
+		add_ideas = DGL_cuf_idle_effect
+		activate_mission = DGL_cuf_idle
+	}
+}
+
+DGL_cuf_stop = {
+	if = {
+		limit = { check_variable = { DGL_cuf_phase = 1 } }
+		remove_mission = DGL_cuf_idle
+		remove_ideas = DGL_cuf_idle_effect
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 2 } }
+		remove_mission = DGL_cuf_sleep
+		remove_ideas = DGL_cuf_sleep_effect
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 3 } }
+		remove_mission = DGL_cuf_graft
+		remove_ideas = DGL_cuf_graft_effect
+	}
+	else_if = {
+		limit = { check_variable = { DGL_cuf_phase = 4 } }
+		remove_mission = DGL_cuf_serious
+		remove_ideas = DGL_cuf_serious_effect
+	}
+	clear_variable = DGL_cuf_phase
+	clear_variable = DGL_cuf_coin_offset
+	clr_country_flag = DGL_cuf_coin_returning
+}
+
+DGL_cuf_touch_portrait = {
+	if = {
+		limit = { has_variable = DGL_cuf_phase }
+		if = {
+			limit = { check_variable = { DGL_cuf_coin_offset = -324 } }
+			clear_variable = DGL_cuf_coin_offset
+			set_country_flag = { flag = DGL_cuf_coin_returning days = 1 }
+			scoped_sound_effect = DGL_cuf_victory
+		}
+		else = {
+			clr_country_flag = DGL_cuf_coin_returning
+			subtract_from_variable = { DGL_cuf_coin_offset = 36 }
+			random_list = {
+				1 = { scoped_sound_effect = DGL_cuf_light }
+				1 = { scoped_sound_effect = DGL_cuf_heavy }
+			}
+		}
+	}
+}
+
+DGL_cuf_shorten = {
+	if = {
+		limit = { has_active_mission = DGL_cuf_idle }
+		if = {
+			limit = { check_variable = { days_mission_timeout@DGL_cuf_idle > 10 } }
+			add_days_mission_timeout = { mission = DGL_cuf_idle days = -10 }
+		}
+		else = {
+			remove_mission = DGL_cuf_idle
+			DGL_cuf_advance = yes
+		}
+	}
+	else_if = {
+		limit = { has_active_mission = DGL_cuf_sleep }
+		if = {
+			limit = { check_variable = { days_mission_timeout@DGL_cuf_sleep > 10 } }
+			add_days_mission_timeout = { mission = DGL_cuf_sleep days = -10 }
+		}
+		else = {
+			remove_mission = DGL_cuf_sleep
+			DGL_cuf_advance = yes
+		}
+	}
+	else_if = {
+		limit = { has_active_mission = DGL_cuf_graft }
+		if = {
+			limit = { check_variable = { days_mission_timeout@DGL_cuf_graft > 10 } }
+			add_days_mission_timeout = { mission = DGL_cuf_graft days = -10 }
+		}
+		else = {
+			remove_mission = DGL_cuf_graft
+			DGL_cuf_advance = yes
+		}
+	}
+	else_if = {
+		limit = { has_active_mission = DGL_cuf_serious }
+		if = {
+			limit = { check_variable = { days_mission_timeout@DGL_cuf_serious > 10 } }
+			add_days_mission_timeout = { mission = DGL_cuf_serious days = -10 }
+		}
+		else = {
+			remove_mission = DGL_cuf_serious
+			DGL_cuf_advance = yes
+		}
+	}
+}
+
+# 按庫存原型扣除，不指定生產國或設計名稱，可混用繳付。
+DGL_cuf_pay_tanks = {
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_aa_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_aa_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_artillery_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_artillery_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_destroyer_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_destroyer_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_amphibious_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_amphibious_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@light_tank_flame_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = light_tank_flame_chassis amount = DGL_cuf_take }
+	}
+	set_temp_variable = { DGL_cuf_take = num_equipment@amphibious_tank_chassis }
+	DGL_cuf_payment_amount = yes
+	if = {
+		limit = { check_variable = { DGL_cuf_take < 0 } }
+		add_equipment_to_stockpile = { type = amphibious_tank_chassis amount = DGL_cuf_take }
+	}
+}
+
+DGL_cuf_payment_amount = {
+	clamp_temp_variable = { var = DGL_cuf_take min = 0 max = DGL_cuf_remaining_cost }
+	subtract_from_temp_variable = { DGL_cuf_remaining_cost = DGL_cuf_take }
+	multiply_temp_variable = { DGL_cuf_take = -1 }
+}
+
+DGL_cuf_clear_armor = {
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_aa_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_aa_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_aa_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_artillery_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_artillery_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_artillery_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_destroyer_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_destroyer_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_amphibious_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_amphibious_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_amphibious_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@medium_tank_flame_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@medium_tank_flame_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = medium_tank_flame_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_aa_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_aa_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_aa_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_artillery_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_artillery_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_artillery_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_destroyer_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_destroyer_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_destroyer_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_amphibious_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_amphibious_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = DGL_cuf_take }
+	}
+	if = {
+		limit = { check_variable = { num_equipment@heavy_tank_flame_chassis > 0 } }
+		set_temp_variable = { DGL_cuf_take = num_equipment@heavy_tank_flame_chassis }
+		multiply_temp_variable = { DGL_cuf_take = -1 }
+		add_equipment_to_stockpile = { type = heavy_tank_flame_chassis amount = DGL_cuf_take }
+	}
+}
+
+DGL_cuf_daily = {
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 5 producer = GER variant_name = "Panzer I Ausf. A" }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = light_tank_equipment_1 amount = 5 producer = GER }
+	}
+	DGL_cuf_clear_armor = yes
+}

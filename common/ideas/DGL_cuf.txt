@@ -1,0 +1,43 @@
+ideas = {
+	hidden_ideas = {
+		DGL_cuf_idle_effect = {
+			modifier = {
+				max_command_power = -50
+				command_power_gain_mult = -0.25
+				production_speed_buildings_factor = -0.10
+				local_resources_factor = -0.10
+			}
+			equipment_bonus = {
+				DGL_cuf_light_tanks = { build_cost_ic = -0.15 instant = yes }
+			}
+		}
+		DGL_cuf_sleep_effect = {
+			modifier = {
+				army_attack_factor = -0.10
+				army_defence_factor = -0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = -0.10
+				industrial_capacity_factory = -0.10
+			}
+		}
+		DGL_cuf_graft_effect = {
+			modifier = {
+				political_power_gain = 0.10
+				min_export = -1
+				consumer_goods_factor = -0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+		DGL_cuf_serious_effect = {
+			research_bonus = { cat_light_armor = 1 }
+			equipment_bonus = {
+				DGL_cuf_light_tanks = {
+					soft_attack = 0.10
+					hard_attack = 0.10
+					breakthrough = 0.10
+					instant = yes
+				}
+			}
+		}
+	}
+}

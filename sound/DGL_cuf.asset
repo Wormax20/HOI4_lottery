@@ -1,0 +1,44 @@
+# 賽飛兒日文戰鬥語音：https://honkai-star-rail.fandom.com/wiki/Cipher/Voice-Overs/Japanese
+category = {
+	name = "UI"
+	soundeffects = { DGL_cuf_light DGL_cuf_heavy DGL_cuf_victory }
+}
+
+sound = {
+	name = "DGL_cuf_light"
+	file = "DGL_cuf/light.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_cuf_light"
+	sounds = { sound = "DGL_cuf_light" }
+	loop = no
+	is3d = no
+	volume = 1
+}
+
+sound = {
+	name = "DGL_cuf_heavy"
+	file = "DGL_cuf/heavy.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_cuf_heavy"
+	sounds = { sound = "DGL_cuf_heavy" }
+	loop = no
+	is3d = no
+	volume = 1
+}
+
+sound = {
+	name = "DGL_cuf_victory"
+	file = "DGL_cuf/victory.wav"
+	always_load = yes
+}
+soundeffect = {
+	name = "DGL_cuf_victory"
+	sounds = { sound = "DGL_cuf_victory" }
+	loop = no
+	is3d = no
+	volume = 1
+}

@@ -1,0 +1,24 @@
+# 賽飛兒表情由 Floofins（@trwrteatime）繪製。第 10、14、11、4 張。
+# https://www.hoyolab.com/article/39253345
+spriteTypes = {
+	spriteType = {
+		name = "GFX_DGL_cuf_modes"
+		texturefile = "gfx/interface/decisions/DGL_cuf_modes.dds"
+		noOfFrames = 4
+	}
+	# 金幣與歸位動畫取自提供的賽飛兒金幣截圖。
+	spriteType = {
+		name = "GFX_DGL_cuf_coin"
+		texturefile = "gfx/interface/decisions/DGL_cuf_coin.dds"
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_DGL_cuf_coin_return"
+		texturefile = "gfx/interface/decisions/DGL_cuf_coin_return.dds"
+		noOfFrames = 8
+		animation_rate_fps = 12
+		looping = no
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+	}
+}

@@ -1,0 +1,29 @@
+guiTypes = {
+	containerWindowType = {
+		name = "DGL_cuf_panel"
+		size = { width = 100% height = 110 }
+		buttonType = {
+			name = "portrait"
+			position = { x = 12 y = 4 }
+			quadTextureSprite = "GFX_DGL_cuf_modes"
+		}
+		containerWindowType = {
+			name = "coin_origin"
+			orientation = UPPER_RIGHT
+			position = { x = -54 y = 33 }
+			size = { width = 44 height = 44 }
+			clipping = no
+			iconType = {
+				name = "coin"
+				spriteType = "GFX_DGL_cuf_coin"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "coin_return"
+				position = { x = -360 y = 0 }
+				spriteType = "GFX_DGL_cuf_coin_return"
+				alwaystransparent = yes
+			}
+		}
+	}
+}

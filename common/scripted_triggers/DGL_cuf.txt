@@ -1,0 +1,16 @@
+DGL_cuf_can_pay = {
+	set_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_aa_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_artillery_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_destroyer_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_amphibious_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@light_tank_flame_chassis }
+	add_to_temp_variable = { DGL_cuf_stock = num_equipment@amphibious_tank_chassis }
+	check_variable = { var = DGL_cuf_stock value = DGL_cuf_remaining_cost compare = greater_than_or_equals }
+}
+
+DGL_cuf_can_upgrade_mio = {
+	has_dlc = "Arms Against Tyranny"
+	has_idea_with_trait = CUF_traits
+	mio:generic_YJ_light_tank_organization = { is_mio_available = yes }
+}

@@ -720,7 +720,6 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		set_country_flag = YJ_light_tank_MIO_ON
 		meta_effect = {
 			text = {
 				generate_character = {
@@ -760,10 +759,14 @@ country_event = {
 						idea_token = CUF
 						traits = { CUF_traits }
 						ai_will_do = { base = 1 }
+						on_add = { DGL_cuf_start = yes }
 						on_remove = {
-							if = {
-								limit = { has_character = [TAG]_CUF }
-								retire_character = [TAG]_CUF
+							DGL_cuf_stop = yes
+							[TAG] = {
+								if = {
+									limit = { has_character = [TAG]_CUF }
+									retire_character = [TAG]_CUF
+								}
 							}
 						}
 					}

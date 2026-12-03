@@ -778,12 +778,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetDGLHBReward126
-	text = { trigger = { NOT = { AND = { has_dynamic_modifier = { modifier = YJ_12_ideas } } } } localization_key = DGL_HB_ELIGIBLE }
-	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
-}
-
-defined_text = {
 	name = GetDGLHBGeneral2
 	text = { trigger = { OR = { has_country_flag = KoKi_YJ_JL_event_2_flag AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 2 } } } } } localization_key = DGL_HB_JL_2_OWNED }
 	text = { trigger = { always = yes } localization_key = DGL_HB_JL_2_AVAILABLE }

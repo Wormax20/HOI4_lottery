@@ -1,0 +1,17 @@
+scripted_gui = {
+	DGL_cuf_panel = {
+		context_type = decision_category
+		window_name = "DGL_cuf_panel"
+		properties = {
+			portrait = { frame = DGL_cuf_phase }
+			coin = { x = DGL_cuf_coin_offset }
+		}
+		triggers = {
+			coin_visible = { NOT = { has_country_flag = DGL_cuf_coin_returning } }
+			coin_return_visible = { has_country_flag = DGL_cuf_coin_returning }
+		}
+		effects = {
+			portrait_click = { DGL_cuf_touch_portrait = yes }
+		}
+	}
+}
