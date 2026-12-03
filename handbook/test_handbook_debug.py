@@ -63,6 +63,31 @@ class HandbookDebugTests(unittest.TestCase):
             self.assertIn("最多§G-29.5%", page)
             self.assertIn("其他装备造价§G-5%", page)
             self.assertIn("与其他优惠合计最多§G90%", page)
+            self.assertIn("否则，若已加入科研共享组织「德意志联合研究团」", page)
+            self.assertIn("退出科研共享：德意志联合研究团", page)
+            self.assertIn("否则，若拥有与民主德国合作", page)
+            self.assertNotIn("DGL_german_research", page)
+
+    def test_page_47_rows_fit_the_scrollable_content(self):
+        roots = field(script(self.files["interface/DGL_handbook.gui"]), "guiTypes")
+        content, = (nodes for kind, _, nodes in roots if kind == "containerWindowType"
+                    and field(nodes, "name") == "DGL_handbook_detail_47_content")
+        rows = [nodes for kind, _, nodes in content if kind == "instantTextBoxType"]
+        self.assertTrue(rows)
+        loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        text = dict(re.findall(r'^ (DGL_HB_LINE_detail_47_\d+):0 "(.*)"$', loc, re.M))
+        wrapped = {"政治顾问、军事参谋": 3, "军用工厂建造速度改为": 2}
+        bottom = 0
+        for row in rows:
+            y = int(field(field(row, "position"), "y"))
+            self.assertGreaterEqual(y, bottom, field(row, "name"))
+            height = int(field(row, "maxHeight"))
+            for phrase in tuple(wrapped):
+                if phrase in text[field(row, "text")]:
+                    self.assertGreaterEqual(height, 24 * wrapped.pop(phrase))
+            bottom = y + height
+        self.assertFalse(wrapped)
+        self.assertLessEqual(bottom, int(field(field(content, "size"), "height")))
 
     def test_german_army_rewards_show_growth_and_fixed_bonuses(self):
         loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]

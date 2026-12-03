@@ -2,36 +2,27 @@ YJ_most_factory = {
     set_variable = { global.max_civ = 0 }
 
     every_country = {
-        limit = { is_ai = no }
-        set_variable = { YJ_bread_civilian_factories = num_of_controlled_factories }
-        subtract_from_variable = { YJ_bread_civilian_factories = num_of_military_factories }
-        subtract_from_variable = { YJ_bread_civilian_factories = num_of_naval_factories }
-        add_to_variable = { YJ_bread_civilian_factories = modifier@industrial_factory_donations }
-        clr_country_flag = YJ_candidate_civ
         clr_country_flag = YJ_most_factory_country
-
-        clr_country_flag = YJ_sec_candidate_civ
         clr_country_flag = YJ_sec_factory_country
     }
 
     every_country = {
         limit = { is_ai = no }
+        set_variable = { YJ_bread_civilian_factories = num_of_controlled_factories }
+        subtract_from_variable = { YJ_bread_civilian_factories = num_of_military_factories }
+        subtract_from_variable = { YJ_bread_civilian_factories = num_of_naval_factories }
+        add_to_variable = { YJ_bread_civilian_factories = modifier@industrial_factory_donations }
         if = {
             limit = { check_variable = { YJ_bread_civilian_factories > global.max_civ } }
             set_variable = { global.max_civ = YJ_bread_civilian_factories }
         }
     }
 
-    every_country = {
+    random_country = {
         limit = {
             is_ai = no
             check_variable = { YJ_bread_civilian_factories = global.max_civ }
         }
-        set_country_flag = YJ_candidate_civ
-    }
-
-    random_country = {
-        limit = { has_country_flag = YJ_candidate_civ }
         set_country_flag = YJ_most_factory_country
         if = {
             limit = {
@@ -57,17 +48,12 @@ YJ_most_factory = {
         }
     }
 
-    every_country = {
+    random_country = {
         limit = {
             is_ai = no
             NOT = { has_country_flag = YJ_most_factory_country }
             check_variable = { YJ_bread_civilian_factories = global.sec_max_civ }
         }
-        set_country_flag = YJ_sec_candidate_civ
-    }
-
-    random_country = {
-        limit = { has_country_flag = YJ_sec_candidate_civ }
         set_country_flag = YJ_sec_factory_country
         if = {
             limit = {

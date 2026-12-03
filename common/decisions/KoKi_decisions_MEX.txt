@@ -4,10 +4,8 @@ KoKi_YJ_MEX_decisions_categories = {
 		allowed = {
 			always = yes
 		}
-		available = {
-			date > 1938.1.1
-		}
 		visible = {
+			date > 1938.1.1
 			has_war_with = GER
 			OR = {
 				is_in_faction_with = USA
@@ -45,7 +43,7 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_1 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
 			has_war_with = GER
@@ -60,6 +58,7 @@ KoKi_YJ_MEX_decisions_categories = {
 			command_power > 49
 		}
 		visible = {
+			date > 1938.1.1
 			has_idea = YJ_MEX_1_ideas
 			original_tag = MEX
 			FROM = {
@@ -196,7 +195,7 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_2 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
 			has_war_with = ITA
@@ -211,6 +210,7 @@ KoKi_YJ_MEX_decisions_categories = {
 			command_power > 49
 		}
 		visible = {
+			date > 1938.1.1
 			has_idea = YJ_MEX_1_ideas
 			original_tag = MEX
 			FROM = {
@@ -347,7 +347,7 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_3 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
 			has_war_with = FRA
@@ -362,6 +362,7 @@ KoKi_YJ_MEX_decisions_categories = {
 			command_power > 49
 		}
 		visible = {
+			date > 1938.1.1
 			has_idea = YJ_MEX_1_ideas
 			original_tag = MEX
 			FROM = {
@@ -498,9 +499,10 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_4 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
+			date > 1938.1.1
 			has_war_with = BEL
 			OR = {
 				is_in_faction_with = USA
@@ -649,7 +651,7 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_5 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
 			has_war_with = JAP
@@ -664,6 +666,7 @@ KoKi_YJ_MEX_decisions_categories = {
 			command_power > 49
 		}
 		visible = {
+			date > 1938.1.1
 			has_idea = YJ_MEX_1_ideas
 			original_tag = MEX
 			FROM = {
@@ -801,7 +804,7 @@ KoKi_YJ_MEX_decisions_categories = {
 	KoKi_YJ_MEX_decisions_categories_6 = {
 		icon = GFX_decision_hol_draw_up_staff_plans
 		allowed = {
-			date > 1938.1.1
+			always = yes
 		}
 		available = {
 			has_war_with = TUR
@@ -816,6 +819,7 @@ KoKi_YJ_MEX_decisions_categories = {
 			command_power > 49
 		}
 		visible = {
+			date > 1938.1.1
 			has_idea = YJ_MEX_1_ideas
 			original_tag = MEX
 			FROM = {

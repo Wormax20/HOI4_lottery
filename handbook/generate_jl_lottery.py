@@ -63,8 +63,12 @@ def inventory():
             reward_id = number + 32 if event_id.startswith('DOG_') else number - (number > 20)
             if event_id == 'KoKi_YJ_JL_event.20':
                 continue
-            commander = block(event, 'create_corps_commander') or block(event, 'create_navy_leader')
-            character = commander or block(event, 'generate_character')
+            army = block(event, 'create_corps_commander')
+            navy = block(event, 'create_navy_leader')
+            character = army or navy or block(event, 'generate_character')
+            army = army or block(character, 'corps_commander')
+            navy = navy or block(character, 'navy_leader')
+            commander = army or navy
             traits = set(block(commander, 'traits').split())
             slots = set(re.findall(r'\bslot\s*=\s*(\w+)', event))
             needs = {'combined_arms_expert', 'expert_improviser', 'adaptable'} - traits
@@ -75,14 +79,15 @@ def inventory():
                 and ('adaptable' not in needs or len(traits & terrain) >= 2)
             )
             free_slots = int(float(value(commander, 'skill') or 0) * .5) - len(traits & assignable)
-            triple = bool(block(event, 'create_corps_commander')) and prerequisites and free_slots >= len(needs)
+            triple = bool(army) and prerequisites and free_slots >= len(needs)
             if slots & {'political_advisor', 'theorist'} or reward_id == 59:
                 rarity = 'gold'
             elif slots & {'army_chief', 'navy_chief', 'air_chief', 'high_command'} or triple:
                 rarity = 'purple'
             else:
                 rarity = 'blue'
-            portrait = value(character, 'portrait_path') or sprites.get(value(character, 'small'))
+            large = value(block(block(character, 'portraits'), 'navy' if navy else 'army'), 'large')
+            portrait = value(character, 'portrait_path') or sprites.get(large, large) or sprites.get(value(character, 'small'))
             if not portrait or not (ROOT / portrait).is_file():
                 raise ValueError(f'Missing portrait for {event_id}: {portrait}')
             rows.append(dict(id=reward_id, event=event_id, name=value(character, 'name'),

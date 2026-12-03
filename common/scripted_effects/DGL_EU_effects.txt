@@ -248,18 +248,31 @@ DGL_EU_refresh = {
 		limit = {
 			NOT = { tag = GER }
 			NOT = { is_in_faction_with = GER }
+		}
+		DGL_EU_remove_member_bonuses = yes
+	}
+}
+
+DGL_EU_remove_member_bonuses = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } }
+		remove_dynamic_modifier = { modifier = DGL_EU_political_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } }
+		remove_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_EU_common_market_modifier } }
+		DGL_EU_remove_all_tc = yes
+	}
+	if = {
+		limit = {
 			OR = {
-				has_dynamic_modifier = { modifier = DGL_EU_political_modifier }
-				has_dynamic_modifier = { modifier = DGL_EU_economic_modifier }
 				has_dynamic_modifier = { modifier = DGL_EU_procurement_modifier }
 				check_variable = { DGL_EU_procurement_eighths > 0 }
-				has_dynamic_modifier = { modifier = DGL_EU_common_market_modifier }
 			}
 		}
-		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_political_modifier } }
-		if = { limit = { has_dynamic_modifier = { modifier = DGL_EU_economic_modifier } } remove_dynamic_modifier = { modifier = DGL_EU_economic_modifier } }
-
-		DGL_EU_remove_all_tc = yes
 		DGL_EU_remove_procurement = yes
 	}
 }

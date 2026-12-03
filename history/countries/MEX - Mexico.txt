@@ -153,7 +153,10 @@ IF = {
 		MEX_cedillo_tension_2
 	}
 
-    set_convoys = 1000
+	add_equipment_to_stockpile = {
+		type = convoy_1
+		amount = 955
+	}
 	add_stability = 0.3
 	add_war_support = 0.3
 }

@@ -1020,7 +1020,7 @@ on_actions = {
 		}
 	}
 
-	on_weekly = {
+	on_monthly = {
 		effect = {
 			set_variable_to_random = { var = YJ_rng min = 1 max = 27 }
 			round_variable = YJ_rng
@@ -1054,7 +1054,18 @@ on_actions = {
 
 	on_weekly = {
 		effect = {
-			YJ_most_factory = yes
+			# 每國都會進入週事件，全體玩家的排名每七天只結算一次。
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = global.YJ_bread_next_ranking_day }
+						NOT = { check_variable = { global.num_days < global.YJ_bread_next_ranking_day } }
+					}
+				}
+				set_variable = { global.YJ_bread_next_ranking_day = global.num_days }
+				add_to_variable = { global.YJ_bread_next_ranking_day = 7 }
+				YJ_most_factory = yes
+			}
 			if = {
 				limit = {
 					has_country_flag = YJ_bread_flag

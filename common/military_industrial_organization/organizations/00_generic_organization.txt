@@ -8905,8 +8905,10 @@ generic_train_organization = {
 generic_YJ_light_tank_organization = {
 	icon = GFX_idea_generic_tank_manufacturer_3
 
+	allowed = { always = yes }
+
 	available = {
-		FROM = {
+		owner = {
 			has_country_flag = YJ_light_tank_MIO_ON
 		}
 	}

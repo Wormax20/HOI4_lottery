@@ -1,4 +1,14 @@
 on_actions = {
+	on_leave_faction = {
+		effect = {
+			if = {
+				limit = { tag = GER }
+				every_other_country = { DGL_EU_remove_member_bonuses = yes }
+			}
+			else = { DGL_EU_remove_member_bonuses = yes }
+		}
+	}
+
 	on_monthly_GER = {
 	    effect = {
 			# DGL 民主德國補丁：抽獎陸軍效果（藍線）與蘇聯交戰時每月成長

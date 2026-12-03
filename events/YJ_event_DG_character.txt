@@ -10,33 +10,37 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "DOG.EXE"
-			portrait_path =  "gfx/leaders/DOG_exe/DOG.png"
-
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_DOG
+					name = "DOG.EXE"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/DOG.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							brilliant_strategist
+							armor_officer
+							ranger
+							YJ_traits_1
+							YJ_traits_35
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+						}
+						skill = 7
+						attack_skill = 7
+						defense_skill = 5
+						planning_skill = 5
+						logistics_skill = 6
+					}
+				}
 			}
-
-			traits={
-				brilliant_strategist
-				armor_officer
-				ranger
-				YJ_traits_1
-				YJ_traits_35
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-			}
-			skill = 7
-			attack_skill = 7
-			defense_skill = 5
-			planning_skill = 5
-			logistics_skill = 6
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -97,31 +101,37 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "惡狼"
-			portrait_path =  "gfx/leaders/DOG_exe/Wolf.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_WOLF
+					name = "惡狼"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Wolf.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_1
+							YJ_traits_33
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 6
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_1
-				YJ_traits_33
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 6
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -171,32 +181,38 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "鯊皇"
-			portrait_path = "gfx/leaders/DOG_exe/SHA.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_SHA
+					name = "鯊皇"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/SHA.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_10
+							YJ_traits_1
+							YJ_traits_32
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_10
-				YJ_traits_1
-				YJ_traits_32
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -246,30 +262,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "AK·馮·哈布斯堡"
-			portrait_path =  "gfx/leaders/DOG_exe/AK.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_AK
+					name = "AK·馮·哈布斯堡"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/AK.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_40
+							armor_officer
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							commando
+							urban_assault_specialist
+							ranger
+							YJ_traits_2
+						}
+						skill = 3
+						attack_skill = 1
+						defense_skill = 1
+						planning_skill = 1
+						logistics_skill = 1
+					}
+				}
 			}
-			traits={
-				YJ_traits_40
-				armor_officer
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				commando
-				urban_assault_specialist
-				ranger
-				YJ_traits_2
-			}
-			skill = 3
-			attack_skill = 1
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 1
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -398,28 +420,34 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "卡爾"
-			portrait_path = "gfx/leaders/DOG_exe/Karl.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_2
-				politically_connected
-				infantry_officer
-				cavalry_officer
-				trickster
-				organizer
-				ranger
-				YJ_traits_37
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_KARL
+					name = "卡爾"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Karl.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							politically_connected
+							infantry_officer
+							cavalry_officer
+							trickster
+							organizer
+							ranger
+							YJ_traits_37
 
+						}
+						skill = 3
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
 			}
-			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -439,31 +467,37 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "歡樂主義理論家 奧村"
-			portrait_path = "gfx/leaders/DOG_exe/Ao.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				harsh_leader
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_36
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_AO
+					name = "歡樂主義理論家 奧村"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Ao.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							harsh_leader
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_36
 
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 3
+						planning_skill = 4
+						logistics_skill = 2
+					}
+				}
 			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 3
-			planning_skill = 4
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -483,28 +517,34 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "柚子（蘇聯大佬）"
-			portrait_path =  "gfx/leaders/DOG_exe/Yuzu.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_2
-				infantry_officer
-				cavalry_officer
-				trickster
-				organizer
-				ranger
-				YJ_traits_12
-				YJ_traits_30
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_YUZU
+					name = "柚子（蘇聯大佬）"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Yuzu.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							infantry_officer
+							cavalry_officer
+							trickster
+							organizer
+							ranger
+							YJ_traits_12
+							YJ_traits_30
 
+						}
+						skill = 3
+						attack_skill = 3
+						defense_skill = 3
+						planning_skill = 1
+						logistics_skill = 3
+					}
+				}
 			}
-			skill = 3
-			attack_skill = 3
-			defense_skill = 3
-			planning_skill = 1
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -524,32 +564,38 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "大莫老師"
-			portrait_path = "gfx/leaders/DOG_exe/Mosley.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				militias_officer
-				infantry_officer
-				inflexible_strategist
-				harsh_leader
-				cavalry_officer
-				organizer
-				ranger
-				YJ_traits_37
-				CHI_dubious_loyalty
-				PRC_survivor_of_the_long_march
-				YJ_traits_45
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_MOSLEY
+					name = "大莫老師"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Mosley.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							militias_officer
+							infantry_officer
+							inflexible_strategist
+							harsh_leader
+							cavalry_officer
+							organizer
+							ranger
+							YJ_traits_37
+							CHI_dubious_loyalty
+							PRC_survivor_of_the_long_march
+							YJ_traits_45
 
+						}
+						skill = 5
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			skill = 5
-			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -598,29 +644,35 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "Bloxychan"
-			portrait_path =  "gfx/leaders/DOG_exe/Bloxy.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_2
-				infantry_officer
-				scavenger
-				infantry_leader
-				cavalry_officer
-				trickster
-				organizer
-				ranger
-				YJ_traits_31
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_BLOXY
+					name = "Bloxychan"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Bloxy.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							infantry_officer
+							scavenger
+							infantry_leader
+							cavalry_officer
+							trickster
+							organizer
+							ranger
+							YJ_traits_31
 
+						}
+						skill = 4
+						attack_skill = 3
+						defense_skill = 3
+						planning_skill = 1
+						logistics_skill = 3
+					}
+				}
 			}
-			skill = 4
-			attack_skill = 3
-			defense_skill = 3
-			planning_skill = 1
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -669,62 +721,55 @@ country_event = {
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
 		set_country_flag = YJ_light_tank_MIO_ON
-		create_corps_commander = {
-			name = "醋飯"
-			portrait_path =  "gfx/leaders/DOG_exe/Cuf.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				YJ_traits_14
-				YJ_traits_42
-				YJ_traits_39
-				brilliant_strategist
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_16
-			}
-			skill = 6
-			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 4
-			logistics_skill = 7
-		}
-		hidden_effect = {
-			meta_effect = {
-				text = {
-					generate_character = {
-						token_base = CUF
-						name="醋飯"
-						portraits = {
-							civilian = {
-								small="GFX_idea_cuf"
-							}
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_CUF
+					name = "醋飯"
+					portraits = {
+						army = { large = "gfx/leaders/DOG_exe/CUF.png" }
+						civilian = { small = "GFX_idea_cuf" }
+					}
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits = {
+							YJ_traits_1
+							YJ_traits_14
+							YJ_traits_42
+							YJ_traits_39
+							brilliant_strategist
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_16
 						}
-						allowed_civil_war = {
-							is_ai = no
-						}
-						advisor={
-							cost = 150
-							slot = theorist
-							idea_token = CUF
-							traits = {
-								CUF_traits
-							}
-							ai_will_do = {
-								base = 1
+						skill = 6
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 4
+						logistics_skill = 7
+					}
+					advisor = {
+						cost = 150
+						slot = theorist
+						idea_token = CUF
+						traits = { CUF_traits }
+						ai_will_do = { base = 1 }
+						on_remove = {
+							if = {
+								limit = { has_character = [TAG]_CUF }
+								retire_character = [TAG]_CUF
 							}
 						}
 					}
 				}
 			}
+			TAG = "[This.GetTag]"
 		}
 		ai_chance = {
 			factor = 100
@@ -743,29 +788,35 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "kimjstyki"
-			portrait_path = "gfx/leaders/DOG_exe/Kim.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				trickster
-				armor_officer
-				panzer_leader
-				naval_invader
-				invader_ii
-				naval_liason
-				organizer
-				ranger
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_KIM
+					name = "kimjstyki"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Kim.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							trickster
+							armor_officer
+							panzer_leader
+							naval_invader
+							invader_ii
+							naval_liason
+							organizer
+							ranger
 
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 5
+						planning_skill = 4
+						logistics_skill = 4
+					}
+				}
 			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 5
-			planning_skill = 4
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -813,29 +864,35 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "藍葉Lanye"
-			portrait_path =  "gfx/leaders/DOG_exe/Lan.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_LAN
+					name = "藍葉Lanye"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Lan.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 6
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 6
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -885,30 +942,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "巧克力冰淇淋"
-			portrait_path =  "gfx/leaders/DOG_exe/Chol.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_CHOL
+					name = "巧克力冰淇淋"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Chol.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_38
+							ranger
+						}
+						skill = 6
+						attack_skill = 4
+						defense_skill = 5
+						planning_skill = 6
+						logistics_skill = 5
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_38
-				ranger
-			}
-			skill = 6
-			attack_skill = 4
-			defense_skill = 5
-			planning_skill = 6
-			logistics_skill = 5
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -957,30 +1020,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "黑天"
-			portrait_path = "gfx/leaders/DOG_exe/Sky.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				YJ_traits_12
-				YJ_traits_41
-				armor_officer
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_SKY
+					name = "黑天"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Sky.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							YJ_traits_12
+							YJ_traits_41
+							armor_officer
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
 
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 5
+						planning_skill = 4
+						logistics_skill = 4
+					}
+				}
 			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 5
-			planning_skill = 4
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -1030,18 +1099,24 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_navy_leader = {
-			name = "TmDu"
-			portrait_path = "gfx/leaders/DOG_exe/Tmdu.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_TMDU
+					name = "TmDu"
+					portraits = { navy = { large = "gfx/leaders/DOG_exe/Tmdu.png" } }
+					allowed_civil_war = { is_ai = no }
+					navy_leader = {
+						traits = { navy_career_officer chief_engineer seawolf gentlemanly fleet_protector blockade_runner  bold superior_tactician ironside spotter naval_lineage air_controller}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 4
+						maneuvering_skill = 5
+						coordination_skill = 4
+					}
+				}
 			}
-			traits = { navy_career_officer chief_engineer seawolf gentlemanly fleet_protector blockade_runner  bold superior_tactician ironside spotter naval_lineage air_controller}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 4
-			maneuvering_skill = 5
-			coordination_skill = 4
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -1089,27 +1164,33 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "A"
-			portrait_path =  "gfx/leaders/DOG_exe/A.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_2
-				YJ_traits_21
-				trait_reckless
-				trait_engineer
-				trickster
-				organizer
-				ranger
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_A
+					name = "A"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/A.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							YJ_traits_21
+							trait_reckless
+							trait_engineer
+							trickster
+							organizer
+							ranger
 
+						}
+						skill = 3
+						attack_skill = 1
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
 			}
-			skill = 3
-			attack_skill = 1
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -1159,30 +1240,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "百鬼組"
-			portrait_path = "gfx/leaders/DOG_exe/Nakiri.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_NAKIRI
+					name = "百鬼組"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Nakiri.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							trait_cautious
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_1
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				trait_cautious
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_1
-			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1202,27 +1289,33 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "橘"
-			portrait_path =  "gfx/leaders/DOG_exe/Ju.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_JU
+					name = "橘"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Ju.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							trickster
+							armor_officer
+							panzer_leader
+							trait_engineer
+							guerilla_fighter
+							organizer
+							ranger
+						}
+						skill = 3
+						attack_skill = 3
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
 			}
-			traits={
-				YJ_traits_2
-				trickster
-				armor_officer
-				panzer_leader
-				trait_engineer
-				guerilla_fighter
-				organizer
-				ranger
-			}
-			skill = 3
-			attack_skill = 3
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1242,30 +1335,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "神圣的猫猫"
-			portrait_path = "gfx/leaders/DOG_exe/Cat.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_CAT
+					name = "神圣的猫猫"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Cat.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_1
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_1
-			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1285,26 +1384,32 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "蛋餅"
-			portrait_path = "gfx/leaders/DOG_exe/Dan.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_DAN
+					name = "蛋餅"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Dan.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							trait_reckless
+							career_officer
+							armor_officer
+							trickster
+							organizer
+							ranger
+						}
+						skill = 3
+						attack_skill = 2
+						defense_skill = 2
+						planning_skill = 3
+						logistics_skill = 3
+					}
+				}
 			}
-			traits={
-				YJ_traits_2
-				trait_reckless
-				career_officer
-				armor_officer
-				trickster
-				organizer
-				ranger
-			}
-			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1324,26 +1429,32 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "PapasGatitos"
-			portrait_path = "gfx/leaders/DOG_exe/Pap.png"
-			allowed_civil_war = {
-				is_ai = no
-			}
-			traits={
-				YJ_traits_1
-				career_officer
-				armor_officer
-				trickster
-				organizer
-				ranger
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_PAP
+					name = "PapasGatitos"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Pap.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							career_officer
+							armor_officer
+							trickster
+							organizer
+							ranger
 
+						}
+						skill = 5
+						attack_skill = 5
+						defense_skill = 3
+						planning_skill = 4
+						logistics_skill = 5
+					}
+				}
 			}
-			skill = 5
-			attack_skill = 5
-			defense_skill = 3
-			planning_skill = 4
-			logistics_skill = 5
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -1393,34 +1504,40 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "番茄"
-			portrait_path = "gfx/leaders/DOG_exe/Tom.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_TOM
+					name = "番茄"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Tom.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							harsh_leader
+							brilliant_strategist
+							career_officer
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_7
+							YJ_traits_10
+						}
+						skill = 6
+						attack_skill = 7
+						defense_skill = 4
+						planning_skill = 4
+						logistics_skill = 2
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				harsh_leader
-				brilliant_strategist
-				career_officer
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_7
-				YJ_traits_10
-			}
-			skill = 6
-			attack_skill = 7
-			defense_skill = 4
-			planning_skill = 4
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1452,31 +1569,37 @@ country_event = {
 		set_technology = {
 			armored_car_at_upgrade = 0.1
 		}
-		create_corps_commander = {
-			name = "Arganham"
-			portrait_path = "gfx/leaders/DOG_exe/Arg.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_ARG
+					name = "Arganham"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Arg.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits = {
+							YJ_traits_1
+							YJ_traits_33
+							YJ_traits_43
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill =6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits = {
-				YJ_traits_1
-				YJ_traits_33
-				YJ_traits_43
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill =6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -1533,28 +1656,34 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "麥安捏"
-			portrait_path = "gfx/leaders/DOG_exe/Man.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_MAN
+					name = "麥安捏"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Man.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							panzer_leader
+							naval_invader
+							armor_officer
+							invader_ii
+							naval_liason
+							organizer
+							trait_engineer
+							YJ_traits_37
+						}
+						skill = 3
+						attack_skill = 3
+						defense_skill = 3
+						planning_skill = 1
+						logistics_skill = 2
+					}
+				}
 			}
-			traits={
-				YJ_traits_2
-				panzer_leader
-				naval_invader
-				armor_officer
-				invader_ii
-				naval_liason
-				organizer
-				trait_engineer
-				YJ_traits_37
-			}
-			skill = 3
-			attack_skill = 3
-			defense_skill = 3
-			planning_skill = 1
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 
 		hidden_effect = {
@@ -1604,30 +1733,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "死劍"
-			portrait_path = "gfx/leaders/DOG_exe/SJ.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_SJ
+					name = "死劍"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/SJ.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 6
+						planning_skill = 4
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 6
-			planning_skill = 4
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1647,30 +1782,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "浪漫古士"
-			portrait_path = "gfx/leaders/DOG_exe/Lgs.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_LGS
+					name = "浪漫古士"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Lgs.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_2
+							trait_reckless
+							brilliant_strategist
+							career_officer
+							YJ_traits_16
+							YJ_traits_23
+							YJ_traits_42
+							infantry_officer
+							trickster
+							organizer
+							ranger
+						}
+						skill = 3
+						attack_skill = 3
+						defense_skill = 1
+						planning_skill = 1
+						logistics_skill = 2
+					}
+				}
 			}
-			traits={
-				YJ_traits_2
-				trait_reckless
-				brilliant_strategist
-				career_officer
-				YJ_traits_16
-				YJ_traits_23
-				YJ_traits_42
-				infantry_officer
-				trickster
-				organizer
-				ranger
-			}
-			skill = 3
-			attack_skill = 3
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -1731,30 +1872,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "steve"
-			portrait_path = "gfx/leaders/DOG_exe/Ste.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_STE
+					name = "steve"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Ste.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 5
+						planning_skill = 4
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 5
-			planning_skill = 4
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1774,29 +1921,35 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "阿強"
-			portrait_path = "gfx/leaders/DOG_exe/aqg.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_AQG
+					name = "阿強"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/aqg.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							brilliant_strategist
+							trait_cautious
+							armor_officer
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_1
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				brilliant_strategist
-				trait_cautious
-				armor_officer
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_1
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1816,30 +1969,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "邁耶"
-			portrait_path = "gfx/leaders/DOG_exe/Grl.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_GRL
+					name = "邁耶"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Grl.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 4
+						logistics_skill = 5
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 4
-			logistics_skill = 5
+			TAG = "[This.GetTag]"
 		}
 
 		ai_chance = {
@@ -1859,31 +2018,37 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "拜登"
-			portrait_path = "gfx/leaders/DOG_exe/Bai.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_BAI
+					name = "拜登"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Bai.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_33
+						}
+						skill = 6
+						attack_skill = 6
+						defense_skill = 4
+						planning_skill = 5
+						logistics_skill = 2
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_33
-			}
-			skill = 6
-			attack_skill = 6
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -1931,32 +2096,38 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "韓"
-			portrait_path = "gfx/leaders/DOG_exe/Han.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_HAN
+					name = "韓"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Han.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+							YJ_traits_44
+							YJ_traits_7
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 4
+						planning_skill = 4
+						logistics_skill = 5
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-				YJ_traits_44
-				YJ_traits_7
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 4
-			planning_skill = 4
-			logistics_skill = 5
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -2004,26 +2175,32 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_navy_leader = {
-			name = "勘規"
-			portrait_path = "gfx/leaders/DOG_exe/Kag.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_KAG
+					name = "勘規"
+					portraits = { navy = { large = "gfx/leaders/DOG_exe/Kag.png" } }
+					allowed_civil_war = { is_ai = no }
+					navy_leader = {
+						traits = {
+							bold
+							seawolf
+							gentlemanly
+							air_controller
+							blue_water_expert
+							ironside
+							flight_deck_manager
+						}
+						skill = 3
+						attack_skill = 2
+						defense_skill = 2
+						maneuvering_skill = 3
+						coordination_skill = 2
+					}
+				}
 			}
-			traits = {
-				bold
-				seawolf
-				gentlemanly
-				air_controller
-				blue_water_expert
-				ironside
-				flight_deck_manager
-			}
-			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			maneuvering_skill = 3
-			coordination_skill = 2
+			TAG = "[This.GetTag]"
 		}
 	}
 }
@@ -2039,30 +2216,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "EmPtY"
-			portrait_path = "gfx/leaders/DOG_exe/Empty.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_EMPTY
+					name = "EmPtY"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Empty.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							YJ_traits_33
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 4
+						defense_skill = 4
+						planning_skill = 6
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				YJ_traits_33
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 4
-			defense_skill = 4
-			planning_skill = 6
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -2107,30 +2290,36 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "Moxiaoju"
-			portrait_path = "gfx/leaders/DOG_exe/Moxiaoju.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_MOXIAOJU
+					name = "Moxiaoju"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Moxiaoju.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							brilliant_strategist
+							armor_officer
+							commando
+							urban_assault_specialist
+							panzer_leader
+							cavalry_leader
+							infantry_leader
+							trickster
+							organizer
+							ranger
+						}
+						skill = 6
+						attack_skill = 5
+						defense_skill = 5
+						planning_skill = 5
+						logistics_skill = 4
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				brilliant_strategist
-				armor_officer
-				commando
-				urban_assault_specialist
-				panzer_leader
-				cavalry_leader
-				infantry_leader
-				trickster
-				organizer
-				ranger
-			}
-			skill = 6
-			attack_skill = 5
-			defense_skill = 5
-			planning_skill = 5
-			logistics_skill = 4
+			TAG = "[This.GetTag]"
 		}
 		hidden_effect = {
 			meta_effect = {
@@ -2175,25 +2364,31 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "西瓜eeeee"
-			portrait_path = "gfx/leaders/DOG_exe/Suika.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_SUIKA
+					name = "西瓜eeeee"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Suika.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits= {
+							YJ_traits_2
+							career_officer
+							infantry_officer
+							trickster
+							organizer
+							ranger
+						}
+						skill = 3
+						attack_skill = 2
+						defense_skill = 1
+						planning_skill = 2
+						logistics_skill = 2
+					}
+				}
 			}
-			traits= {
-				YJ_traits_2
-				career_officer
-				infantry_officer
-				trickster
-				organizer
-				ranger
-			}
-			skill = 3
-			attack_skill = 2
-			defense_skill = 1
-			planning_skill = 2
-			logistics_skill = 2
+			TAG = "[This.GetTag]"
 		}
 	}
 }
@@ -2209,28 +2404,34 @@ country_event = {
 
 	option = {
 		name = DOG_exe_YJ_JL_event.1.a
-		create_corps_commander = {
-			name = "菈米露亞"
-			portrait_path = "gfx/leaders/DOG_exe/Lami.png"
-			allowed_civil_war = {
-				is_ai = no
+		meta_effect = {
+			text = {
+				generate_character = {
+					token_base = [TAG]_DGL_JL_LAMI
+					name = "菈米露亞"
+					portraits = { army = { large = "gfx/leaders/DOG_exe/Lami.png" } }
+					allowed_civil_war = { is_ai = no }
+					corps_commander = {
+						traits={
+							YJ_traits_1
+							YJ_traits_2
+							trait_reckless
+							career_officer
+							YJ_traits_16
+							infantry_officer
+							trickster
+							organizer
+							ranger
+						}
+						skill = 3
+						attack_skill = 2
+						defense_skill = 1
+						planning_skill = 1
+						logistics_skill = 3
+					}
+				}
 			}
-			traits={
-				YJ_traits_1
-				YJ_traits_2
-				trait_reckless
-				career_officer
-				YJ_traits_16
-				infantry_officer
-				trickster
-				organizer
-				ranger
-			}
-			skill = 3
-			attack_skill = 2
-			defense_skill = 1
-			planning_skill = 1
-			logistics_skill = 3
+			TAG = "[This.GetTag]"
 		}
 	}
 }

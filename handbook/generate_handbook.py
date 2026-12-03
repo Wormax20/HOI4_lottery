@@ -449,7 +449,9 @@ def build():
             key = put(f'DGL_HB_LINE_{name}_{i}', line)
             measured = re.sub(r'\[[^\]]+\]', '国家名称或当前状态文字', clean(line))
             units = sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in measured)
-            height = 24 * max(1, math.ceil(units / (56 if debug_action else 78))) + 8
+            # 百分號等西文字元比半形空格寬，行末也要留出一個全形字的換行空間。
+            units_per_line = (width - 20) // 11
+            height = 24 * max(1, math.ceil(units / units_per_line)) + 8
             if debug_action:
                 height = max(42, height)
             if body.startswith('[Root.GetDGLHandbookGuide]'):

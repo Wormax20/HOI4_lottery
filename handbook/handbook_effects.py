@@ -221,10 +221,12 @@ class Descriptions:
     def character(self, nodes, variables, unit=False):
         stats = {'skill': '等级', 'attack_skill': '攻击', 'defense_skill': '防御',
                  'planning_skill': '计划', 'logistics_skill': '后勤', 'maneuvering_skill': '机动', 'coordination_skill': '协调'}
-        lines = ['获得将领：' + self.label(field(nodes, 'name', '将领'))] if unit else []
-        if unit:
-            lines.append('／'.join(label + str(field(nodes, key)) for key, label in stats.items() if field(nodes, key) is not None))
-            for trait, _, _ in field(nodes, 'traits', []):
+        commander = nodes if unit else field(nodes, 'corps_commander') or field(nodes, 'navy_leader')
+        lines = []
+        if commander is not None:
+            lines.append('获得将领：' + self.label(field(nodes, 'name', '将领')))
+            lines.append('／'.join(label + str(field(commander, key)) for key, label in stats.items() if field(commander, key) is not None))
+            for trait, _, _ in field(commander, 'traits', []):
                 lines += self.trait(trait, variables, True)
         for key, _, val in nodes:
             if key in ('advisor', 'country_leader'):
@@ -254,7 +256,7 @@ class Descriptions:
             elif key == 'is_in_faction_with':
                 parts.append('与' + self.label(val) + '同阵营')
             elif key == 'is_in_tech_sharing_group':
-                parts.append('已加入' + self.label(val) + '科研共享')
+                parts.append('已加入科研共享组织「' + self.label(val + '_name' if val + '_name' in self.loc else val) + '」')
             elif key in ('has_trait', 'has_character'):
                 parts.append(('拥有特质' if key == 'has_trait' else '拥有角色') + self.label(val))
             elif key == 'has_country_flag' and val == 'YJ_pp_29_target@ROOT':
@@ -340,6 +342,8 @@ class Descriptions:
                         lines += self.idea(idea, variables)
                         skip_else = True
                         continue
+            if lower == 'set_country_flag' and val == 'YJ_light_tank_MIO_ON':
+                lines.append('解锁军工机构：' + self.label('generic_YJ_light_tank_organization'))
             if lower in skip:
                 continue
             if lower in ('set_variable', 'add_to_variable'):
@@ -353,9 +357,12 @@ class Descriptions:
             elif lower in ('if', 'else_if', 'else'):
                 body = self.describe([n for n in val if n[0] != 'limit'], variables, depth + 1)
                 if body:
-                    lines.append(('否则' if lower == 'else' else '若' + self.condition(field(val, 'limit', []))) + '：')
+                    prefix = {'if': '若', 'else_if': '否则，若', 'else': '否则'}[lower]
+                    lines.append(prefix + self.condition(field(val, 'limit', [])) + '：')
                     lines += ['  ' + s for s in body]
-            elif lower in ('hidden_effect', 'effect', 'text', 'meta_effect'):
+            elif lower == 'meta_effect':
+                lines += self.describe(field(val, 'text', []), variables, depth + 1)
+            elif lower in ('hidden_effect', 'effect', 'text'):
                 lines += self.describe(val, variables, depth + 1)
             elif lower in ('add_ideas', 'remove_ideas'):
                 for name in ([k for k, _, _ in val] if isinstance(val, list) else [val]):
@@ -512,7 +519,7 @@ class Descriptions:
             elif lower == 'remove_dynamic_modifier':
                 lines.append('移除动态修正：' + self.label(field(val, 'modifier') if isinstance(val, list) else val))
             elif lower in ('add_to_tech_sharing_group', 'remove_from_tech_sharing_group'):
-                lines.append(('加入' if lower.startswith('add') else '退出') + '科研共享：' + self.label(val))
+                lines.append(('加入' if lower.startswith('add') else '退出') + '科研共享：' + self.label(val + '_name' if val + '_name' in self.loc else val))
             elif lower.startswith('mio:') or key == 'GER_victoria':
                 lines += [self.label(key.removeprefix('mio:')) + '：' + s for s in self.describe(val, variables, depth + 1)]
             elif key == 'DGL_EU_refresh':
