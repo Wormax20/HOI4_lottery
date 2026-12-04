@@ -47,26 +47,18 @@ def click(nodes, state):
 
 
 class HandbookDebugTests(unittest.TestCase):
-    def test_european_integration_decisions_in_german_reward_details(self):
+    def test_german_pool_offers_imperial_research(self):
+        german = [row for row in self.data["rows"] if row["pool"] == "GER_YJ_scripted_effects"]
+        self.assertEqual([row["event"] for row in german],
+                         [f"KoKi_YJ_GER_event.{i}" for i in (1011, 105, 101, 102, 103)])
+        self.assertEqual({row["weight"] for row in german}, {"20"})
         text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
-        pages = re.findall(r'^ DGL_HB_DETAIL_(\d+):0 "§Y巨龙与自由之歌§!(.*)"$', text, re.M)
-        self.assertTrue(pages)
-        overrides = '\n'.join(path.read_text(encoding='utf-8-sig') for path in
-                              (ROOT / 'localisation/simp_chinese/replace').rglob('*.yml'))
-        for page_id, page in pages:
-            self.assertNotRegex(overrides, rf'(?m)^\s*DGL_HB_(?:DETAIL_{page_id}|LINE_detail_{page_id}_\d+):')
-            self.assertIn("按对苏交战月数更新已获得的陆军民族精神", page)
-            self.assertEqual(page.count("民主主义 100%"), 1)
-            self.assertIn("千风之神", page)
-            self.assertIn("海军船坞产出§G+3%", page)
-            self.assertIn("飞机造价§G-1%", page)
-            self.assertIn("最多§G-29.5%", page)
-            self.assertIn("其他装备造价§G-5%", page)
-            self.assertIn("与其他优惠合计最多§G90%", page)
-            self.assertIn("否则，若已加入科研共享组织「德意志联合研究团」", page)
-            self.assertIn("退出科研共享：德意志联合研究团", page)
-            self.assertIn("否则，若拥有与民主德国合作", page)
-            self.assertNotIn("DGL_german_research", page)
+        page, = re.findall(r'^ DGL_HB_DETAIL_\d+:0 "§Y德意志帝国研发§!(.*)"$', text, re.M)
+        for reward in ("科研速度：§Y+30%", "科研槽：§Y+1", "加入科研共享：德意志联合研究团",
+                       "改进型中型坦克", "2次100%步兵武器科研加成"):
+            self.assertIn(reward, page)
+        self.assertNotIn("民主主义 100%", page)
+        self.assertNotIn("与民主德国合作", page)
 
     def test_page_47_rows_fit_the_scrollable_content(self):
         roots = field(script(self.files["interface/DGL_handbook.gui"]), "guiTypes")
@@ -76,7 +68,7 @@ class HandbookDebugTests(unittest.TestCase):
         self.assertTrue(rows)
         loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
         text = dict(re.findall(r'^ (DGL_HB_LINE_detail_47_\d+):0 "(.*)"$', loc, re.M))
-        wrapped = {"政治顾问、军事参谋": 3, "军用工厂建造速度改为": 2}
+        wrapped = {"国家为德国 或 与德国同阵营": 2}
         bottom = 0
         for row in rows:
             y = int(field(field(row, "position"), "y"))
@@ -110,7 +102,8 @@ class HandbookDebugTests(unittest.TestCase):
                 self.assertIn(amount, tooltip)
         overview = re.search(r'^ DGL_HB_COUNTRY_GER:0 "(.*)"$', loc, re.M)[1]
         self.assertNotIn("DGL_LA_", overview)
-        self.assertIn("1936.1.15", overview)
+        self.assertNotIn("1936.1.15", overview)
+        self.assertIn("日期晚于1937.1.1", overview)
 
     def test_stockpile_reward_shows_factory_cost_and_current_yearly_rates(self):
         text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]

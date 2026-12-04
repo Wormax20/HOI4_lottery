@@ -5,7 +5,7 @@ technology_sharing_group = {
 	picture = GFX_technology_sharing_default
 	research_sharing_per_country_bonus = 0.25
 	available = {
-		GER = { has_idea = YJ_GER_4_ideas }
+		GER = { OR = { has_idea = YJ_GER_imperial_research has_idea = YJ_GER_4_ideas } }
 		OR = {
 			tag = GER
 			is_in_faction_with = GER

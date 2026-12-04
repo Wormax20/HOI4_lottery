@@ -1417,7 +1417,7 @@ scripted_gui = {
 		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 46 } }
 		dynamic_lists = { detail_46_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_46_content" } }
 		effects = {
-			debug_event_46_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 46 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ_GER_event.104 } } }
+			debug_event_46_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 46 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ_GER_event.1011 } } }
 		}
 		triggers = {
 			debug_event_46_visible = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 46 } }
@@ -1433,7 +1433,7 @@ scripted_gui = {
 		visible = { is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 47 } }
 		dynamic_lists = { detail_47_list = { array = DGL_handbook_content change_scope = no entry_container = "DGL_handbook_detail_47_content" } }
 		effects = {
-			debug_event_47_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 47 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ_GER_event.104 } } }
+			debug_event_47_click = { if = { limit = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 47 } } add_to_variable = { DGL_handbook_revision = 1 } country_event = { id = KoKi_YJ_GER_event.105 } } }
 		}
 		triggers = {
 			debug_event_47_visible = { is_debug = yes is_ai = no NOT = { has_country_flag = DGL_handbook_closed } check_variable = { DGL_handbook_page = 3 } original_tag = GER check_variable = { DGL_handbook_detail = 47 } }

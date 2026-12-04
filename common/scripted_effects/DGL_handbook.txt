@@ -219,15 +219,15 @@ DGL_handbook_refresh_effect = {
 	}
 	set_variable = { DGL_handbook_total = 0 }
 	set_variable = { DGL_handbook_chance_46 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_01_ideas has_idea = YJ_GER_4_ideas } } } } set_variable = { DGL_handbook_chance_46 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_global_flag = KoKi_YJ_TAG_decisions_YJ_2 has_idea = YJ_GER_01_ideas } } } } set_variable = { DGL_handbook_chance_46 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_47 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_4_ideas has_idea = YJ_GER_01_ideas has_completed_focus = GER_remilitarize_the_rhineland } } } } set_variable = { DGL_handbook_chance_47 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_imperial_research date > 1937.1.1 } } } } set_variable = { DGL_handbook_chance_47 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_48 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held date < 1936.1.15 } } } } set_variable = { DGL_handbook_chance_48 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held } } } } set_variable = { DGL_handbook_chance_48 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_49 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held date < 1936.1.15 } } } } set_variable = { DGL_handbook_chance_49 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held } } } } set_variable = { DGL_handbook_chance_49 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	set_variable = { DGL_handbook_chance_50 = 0 }
-	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held date < 1936.1.15 } } } } set_variable = { DGL_handbook_chance_50 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
+	if = { limit = { original_tag = GER is_ai = no NOT = { AND = { OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held } } } } set_variable = { DGL_handbook_chance_50 = 20 } add_to_variable = { DGL_handbook_total = 20 } }
 	if = { limit = { check_variable = { DGL_handbook_total > 0 } }
 		multiply_variable = { DGL_handbook_chance_46 = 100 }
 		divide_variable = { DGL_handbook_chance_46 = DGL_handbook_total }

@@ -428,53 +428,40 @@ GER_YJ_scripted_effects = {
 		20 = {
 			modifier = {
 				OR = {
+					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
 					has_idea = YJ_GER_01_ideas
-					has_idea = YJ_GER_4_ideas
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_GER_event.104
+			country_event = KoKi_YJ_GER_event.1011
 		}
 		20 = {
 			modifier = {
 				OR = {
-					has_idea = YJ_GER_4_ideas
-					has_idea = YJ_GER_01_ideas
-					has_completed_focus = GER_remilitarize_the_rhineland
+					has_idea = YJ_GER_imperial_research
+					date > 1937.1.1
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_GER_event.104
+			country_event = KoKi_YJ_GER_event.105
 		}
 		20 = {
 			modifier = {
-				OR = { 
-					has_idea = YJ_GER_1_ideas 
-					has_country_flag = DGL_LA_YJ_GER_1_held 
-					date < 1936.1.15
-				}
+				OR = { has_idea = YJ_GER_1_ideas has_country_flag = DGL_LA_YJ_GER_1_held }
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.101
 		}
 		20 = {
 			modifier = {
-				OR = { 
-					has_idea = YJ_GER_2_ideas 
-					has_country_flag = DGL_LA_YJ_GER_2_held 
-					date < 1936.1.15
-				}
+				OR = { has_idea = YJ_GER_2_ideas has_country_flag = DGL_LA_YJ_GER_2_held }
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.102
 		}
 		20 = {
 			modifier = {
-				OR = { 
-					has_idea = YJ_GER_3_ideas 
-					has_country_flag = DGL_LA_YJ_GER_3_held 
-					date < 1936.1.15
-				}
+				OR = { has_idea = YJ_GER_3_ideas has_country_flag = DGL_LA_YJ_GER_3_held }
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.103

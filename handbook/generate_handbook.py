@@ -143,6 +143,8 @@ def build():
         body = descriptions.event(events[event])
         if event == 'KoKi_YJ.109':
             body += '\\n' + loc['YJ_9_ideas_tt']
+        if event == 'KoKi_YJ_GER_event.105':
+            body += '\\n\\n' + loc['YJ_GER_imperial_research_tt']
         if event == 'KoKi_YJ_GER_event.104':
             body += '\\n\\n' + loc['DGL_mondstadt_handbook_notes']
             body += '\\n\\n§H完成「欧洲联盟」后可启用的一体化决议§!'
@@ -188,6 +190,8 @@ def build():
                 continue
             elif key == 'is_ai':
                 parts.append('由AI控制' if val == 'yes' else '由真人控制')
+            elif key == 'always':
+                parts.append('始終成立' if val == 'yes' else '永不成立')
             elif re.fullmatch('[A-Z]{3}', key):
                 parts.append(f'[{key}.GetName]：' + condition_text(val))
             elif key == 'date':
@@ -360,8 +364,8 @@ def build():
         lower = upper
     put('DGL_HB_RESOURCE_BODY', '\\n'.join(resource_lines))
 
-    put('DGL_HB_INFO_BODY', highlight(read('info.txt')))
-    put('DGL_HB_RULES_BODY', highlight(read('rule.txt')))
+    put('DGL_HB_INFO_BODY', highlight(read('docs/info.txt')))
+    put('DGL_HB_RULES_BODY', highlight(read('docs/rule.txt')))
     tag_files = (ROOT / 'common/country_tags').glob('*.txt')
     tag_source = '\n'.join(path.read_text(encoding='utf-8-sig') for path in tag_files)
     tags = sorted(set(re.findall(r'^\s*([A-Z0-9]{3})\s*=', tag_source, re.M)) - {'YBK'})

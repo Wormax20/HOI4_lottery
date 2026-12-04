@@ -15,21 +15,25 @@ ideas = {
 			modifier = {
 				army_attack_factor = -0.10
 				army_defence_factor = -0.10
-				production_speed_industrial_complex_factor = 0.10
-				production_speed_arms_factory_factor = -0.10
-				industrial_capacity_factory = -0.10
+				production_speed_industrial_complex_factor = 0.20
+				production_speed_arms_factory_factor = -0.30
+				industrial_capacity_factory = -0.30
 			}
 		}
 		DGL_cuf_graft_effect = {
 			modifier = {
 				political_power_gain = 0.10
-				min_export = -1
 				consumer_goods_factor = -0.10
+				resource_trade_cost_bonus_per_factory = 40
+				trade_opinion_factor = 1
 				production_speed_buildings_factor = 0.10
 			}
 		}
 		DGL_cuf_serious_effect = {
 			research_bonus = { cat_light_armor = 1 }
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
 			equipment_bonus = {
 				DGL_cuf_light_tanks = {
 					soft_attack = 0.10
