@@ -1136,14 +1136,11 @@ USA_north_american_aviation_organization = {
 		position = { x=0 y=1 }
 		relative_position_id = generic_mio_trait_advanced_production_techniques
 
-		any_parent = { generic_mio_trait_advanced_production_techniques }
+		all_parents = { generic_mio_trait_advanced_production_techniques }
 
 		limit_to_equipment_type = { mio_cat_eq_all_small_plane }
 
 		available = {
-			FROM = {
-				is_in_faction_with = ENG
-			}
 		}
 
 		visible = {
@@ -1159,6 +1156,40 @@ USA_north_american_aviation_organization = {
 		equipment_bonus = {
 			air_agility = 0.05
 			maximum_speed = 0.05
+		}
+	}
+
+	add_trait = {
+		token = USA_mio_Recruit_Exiled_British_Technicians
+		name = USA_mio_Recruit_Exiled_British_Technicians
+		icon = GFX_generic_mio_department_icon_plane_fighter_conversion
+		special_trait_background = yes
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_trait_advanced_production_techniques
+
+		all_parents = { generic_mio_trait_advanced_production_techniques }
+
+		limit_to_equipment_type = { mio_cat_eq_all_small_plane }
+
+		available = {
+			ENG = {
+				has_idea = YJ_ENG_11_ideas
+			}
+		}
+
+		visible = {
+			FROM = { 
+				original_tag = USA 
+			}
+		}
+
+		equipment_bonus = {
+			air_defence = 0.10
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.10
 		}
 	}
 
