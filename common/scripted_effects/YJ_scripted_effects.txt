@@ -423,8 +423,15 @@ YJ_pay_stockpile_interest = {
 }
 
 GER_YJ_scripted_effects = {
+	# 第一抽固定抽到藍德（巨龍與自由之歌），之後照常走獎池
+	if = {
+		limit = { NOT = { has_country_flag = DGL_GER_first_draw_done } }
+		set_country_flag = DGL_GER_first_draw_done
+		country_event = KoKi_YJ_GER_event.104
+	}
+	else = {
 	random_list = {
-		
+
 		20 = {
 			modifier = {
 				OR = {
@@ -466,6 +473,7 @@ GER_YJ_scripted_effects = {
 			}
 			country_event = KoKi_YJ_GER_event.103
 		}
+	}
 	}
 }
 
