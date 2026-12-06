@@ -23313,26 +23313,7 @@ focus = {
         }
 
         available = {
-            BRM = {
-                is_in_faction_with = ROOT
-                controls_state = 995
-                controls_state = 640
-                controls_state = 998
-            }
-
-            CHI = {
-                any_enemy_country = {
-                    is_major = yes
-                    NOT = {
-                        original_tag = BRM
-                        is_in_faction_with = RAJ
-                        original_tag = RAJ
-                    }
-                }
-                exists = yes
-                is_subject = no
-                NOT = { has_idea = idea_RAJ_allied_equipment_support }
-            }
+            
         }
 
         bypass = {
@@ -23349,6 +23330,7 @@ focus = {
             CHI = {
                 add_ideas = idea_RAJ_allied_equipment_support
             }
+            add_ideas = idea_RAJ_allied_equipment_support
         }
     }
 

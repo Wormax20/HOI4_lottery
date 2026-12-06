@@ -980,6 +980,7 @@ KoKi_YJ_decisions_categories = {
 		visible = {
 			date > 1938.1.1
 			original_tag = ENG
+			has_idea = YJ_ENG_5_ideas
 		}
 		target_trigger = {
 			FROM = {
@@ -1545,6 +1546,7 @@ KoKi_YJ_decisions_categories = {
 			complete_national_focus = GER_the_swiss_gold
 			annex_country = {
 				target = POL
+				transfer_troops = yes
 			}
 			55 = {
 				add_resource = {
@@ -1569,18 +1571,23 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = HOL
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = INS
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = BEL
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = COG
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = LUX
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1591,6 +1598,7 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = ROM
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1601,6 +1609,7 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = SWI
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1611,12 +1620,15 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = FRA
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = SYR
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = LEB
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1624,9 +1636,13 @@ KoKi_YJ_decisions_categories = {
 					HUN = {
 						is_ai = yes
 					}
+					CZE = {
+						is_ai = yes
+					}
 				}
 				annex_country = {
 					target = HUN
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1674,6 +1690,7 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = YUG
+				transfer_troops = yes
 			}
 			159 = {
 				add_resource = {
@@ -1695,15 +1712,19 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = ALB
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = BUL
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = GRE
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = TUR
+					transfer_troops = yes
 				}
 			}
 		}
@@ -1745,18 +1766,23 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = BUL
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = GRE
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = ALB
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = IRQ
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = SAU
+				transfer_troops = yes
 			}
 			transfer_state = 803
 			transfer_state = 106
@@ -1800,6 +1826,7 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = POR
+				transfer_troops = yes
 			}
 			if = {
 				limit = {
@@ -1808,6 +1835,7 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = SIA
+					transfer_troops = yes
 				}
 			}
 			if = {
@@ -1818,6 +1846,7 @@ KoKi_YJ_decisions_categories = {
 				JAP = {
 					annex_country = {
 						target = SIA
+						transfer_troops = yes
 					}
 				}
 			}
@@ -1924,15 +1953,19 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = SWE
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = NOR
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = DEN
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = ICE
+				transfer_troops = yes
 			}
 			917 = {
 				add_resource = {
@@ -1985,15 +2018,19 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = LIT
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = LAT
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = EST
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = TAN
+				transfer_troops = yes
 			}
 			if = {
 				limit = {
@@ -2003,9 +2040,11 @@ KoKi_YJ_decisions_categories = {
 				}
 				annex_country = {
 					target = PER
+					transfer_troops = yes
 				}
 				annex_country = {
 					target = AFG
+					transfer_troops = yes
 				}
 			}
 		}
@@ -2047,15 +2086,19 @@ KoKi_YJ_decisions_categories = {
 		complete_effect = {
 			annex_country = {
 				target = PER
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = AFG
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = NEP
+				transfer_troops = yes
 			}
 			annex_country = {
 				target = BHU
+				transfer_troops = yes
 			}
 		}
 		ai_will_do = { factor = 0 }
@@ -2120,6 +2163,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = VEN
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2129,6 +2173,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = COL
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2138,6 +2183,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = ECU
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2147,6 +2193,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = PRU
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2156,6 +2203,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = BOL
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2165,6 +2213,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = PAR
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2174,6 +2223,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = CHL
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2183,6 +2233,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = ARG
+				transfer_troops = yes
 			}
 			every_state = {
 				limit = {
@@ -2192,6 +2243,7 @@ KoKi_YJ_decisions_categories = {
 			}
 			annex_country = {
 				target = URG
+				transfer_troops = yes
 			}
 			121 = {
 				add_resource = {

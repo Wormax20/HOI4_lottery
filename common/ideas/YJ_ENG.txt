@@ -18,8 +18,8 @@ ideas = {
 				custom_modifier_tooltip = YJ_ENG_1_ideas_tt
 				conscription = 0.05
 				global_building_slots = 10
-				political_power_factor = 0.20
-				political_power_gain =  0.20
+				political_power_factor = 0.25
+				political_power_gain =  0.25
 				stability_weekly = 0.002
 				war_support_weekly = 0.002
 				democratic_drift = 10
@@ -68,18 +68,26 @@ ideas = {
 			modifier = {
 				custom_modifier_tooltip = YJ_ENG_2_ideas_tt
 				political_power_factor = 0.10
-				army_attack_factor = 0.1
-				army_defence_factor = 0.1
-				air_cas_efficiency = 0.1
-				air_range_factor = 0.1
+				research_speed_factor = 0.10
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				air_range_factor = 0.10
 			}
 			research_bonus = {
 				artillery = 0.30
 			}
 			equipment_bonus = {
-				armor = {
-					build_cost_ic = -0.10
+				small_plane_airframe = {
 					instant = yes
+					air_range = 0.10
+				}
+				small_plane_cas_airframe = {
+					instant = yes
+					air_range = 0.10
+				}
+				cv_small_plane_airframe = {
+					instant = yes
+					air_range = 0.10
 				}
 			}
 		}
@@ -136,6 +144,7 @@ ideas = {
 
 			modifier = {
 				custom_modifier_tooltip = YJ_ENG_5_ideas_tt
+				political_power_factor = 0.10
 				production_speed_infrastructure_factor = 0.2
 				production_speed_arms_factory_factor = 0.2
 	            production_speed_dockyard_factor = 0.2
@@ -159,27 +168,31 @@ ideas = {
 			picture = raj_rifle_factory_ishapore
 
 			modifier = {
+				conscription = 0.10
 				army_defence_factor = 0.20
 				land_reinforce_rate = 0.05
 				supply_consumption_factor = -0.2
 				command_power_gain = 1
 				max_command_power = 300
 				air_range_factor = 0.10
-				ground_attack_factor = 0.10
+				air_cas_efficiency = 0.10
 				air_cas_present_factor = 0.10
 			}
 			equipment_bonus = {
 				infantry_equipment = {
-					build_cost_ic = -0.10
 					instant = yes
+					build_cost_ic = -0.10
+					reliability = 0.10
 				}
 				support_equipment = {
-					build_cost_ic = -0.10
 					instant = yes
+					build_cost_ic = -0.10
+					reliability = 0.10
 				}
-				armor = {
-					build_cost_ic = -0.10
+				cas = {
 					instant = yes
+					air_ground_attack = 0.10
+					air_defence = 0.10
 				}
 			}
 		}
@@ -215,16 +228,16 @@ ideas = {
 			}
 			equipment_bonus = {
 				ship_hull_light = {
-					build_cost_ic = -0.15
 					instant = yes
+					build_cost_ic = -0.15
 				}
 				ship_hull_cruiser = {
-					build_cost_ic = -0.15
 					instant = yes
+					build_cost_ic = -0.15
 				}
 				ship_hull_heavy = {
-					build_cost_ic = -0.15
 					instant = yes
+					build_cost_ic = -0.15
 				}
 				ship_hull_carrier = {
 					instant = yes
