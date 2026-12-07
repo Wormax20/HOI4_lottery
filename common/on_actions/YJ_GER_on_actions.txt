@@ -147,7 +147,7 @@ on_actions = {
 					name = DGL_MONDSTADT_democratic_party
 				}
 			}
-			# 民主盾牌（藍線）已改成「荣耀归于帝国军队」的效果、只給德國；這裡只清掉舊存檔留在盟友身上的舊版加成
+			# 舊存檔：清掉盟友身上舊版民主盾牌（核心作戰）加成
 			every_other_country = {
 				limit = {
 					has_idea = DGL_GER_democratic_shield_combat_idea
@@ -157,7 +157,33 @@ on_actions = {
 					}
 				}
 				remove_ideas = DGL_GER_democratic_shield_combat_idea
-			}			# 舊版專業技術知識共享（藍線前已完成國策的存檔）：換成藍線版
+			}
+			# 民主之盾（藍線）：盟友獲得「荣耀归于帝国军队」同等效果，每週同步；離開陣營或德國不再符合時移除
+			if = {
+				limit = {
+					has_idea = YJ_GER_4_ideas
+					has_completed_focus = GER_democratic_shield
+				}
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						NOT = { has_idea = DGL_GER_democratic_shield_ally_idea }
+					}
+					add_ideas = DGL_GER_democratic_shield_ally_idea
+				}
+			}
+			every_other_country = {
+				limit = {
+					has_idea = DGL_GER_democratic_shield_ally_idea
+					OR = {
+						NOT = { is_in_faction_with = ROOT }
+						ROOT = { NOT = { has_idea = YJ_GER_4_ideas } }
+						ROOT = { NOT = { has_completed_focus = GER_democratic_shield } }
+					}
+				}
+				remove_ideas = DGL_GER_democratic_shield_ally_idea
+			}
+			# 舊版專業技術知識共享（藍線前已完成國策的存檔）：換成藍線版
 			if = {
 				limit = {
 					has_idea = YJ_GER_4_ideas

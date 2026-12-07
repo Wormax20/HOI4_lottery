@@ -1,8 +1,23 @@
 add_namespace = KoKi_YJ_GER_event
 country_event = {
 	id = KoKi_YJ_GER_event.101
-	title = KoKi_YJ_GER_event.101.title
-	desc = KoKi_YJ_GER_event.101.desc
+	# 藍線（巨龍與自由之歌）改成空軍版本
+	title = {
+		text = DGL_bl_GER_event.101.title
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	title = {
+		text = KoKi_YJ_GER_event.101.title
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
+	desc = {
+		text = DGL_bl_GER_event.101.desc
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	desc = {
+		text = KoKi_YJ_GER_event.101.desc
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
 
 	picture = GFX_report_event_china_ledo_road
 
@@ -11,14 +26,28 @@ country_event = {
 	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
 	immediate = {
 		hidden_effect = {
-			add_ideas = YJ_GER_1_ideas
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				add_ideas = DGL_GER_bl_tomorrow_idea
+			}
+			else = {
+				add_ideas = YJ_GER_1_ideas
+			}
 		}
 	}
 
 	option = {
 		name = KoKi_YJ_GER_event.101.a
-		effect_tooltip = {
-			add_ideas = YJ_GER_1_ideas
+		if = {
+			limit = { has_idea = YJ_GER_4_ideas }
+			effect_tooltip = {
+				add_ideas = DGL_GER_bl_tomorrow_idea
+			}
+		}
+		else = {
+			effect_tooltip = {
+				add_ideas = YJ_GER_1_ideas
+			}
 		}
 		ai_chance = {
 			factor = 100
@@ -29,8 +58,23 @@ country_event = {
 
 country_event = {
 	id = KoKi_YJ_GER_event.102
-	title = KoKi_YJ_GER_event.102.title
-	desc = KoKi_YJ_GER_event.102.desc
+	# 藍線（巨龍與自由之歌）改成空軍版本
+	title = {
+		text = DGL_bl_GER_event.102.title
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	title = {
+		text = KoKi_YJ_GER_event.102.title
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
+	desc = {
+		text = DGL_bl_GER_event.102.desc
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	desc = {
+		text = KoKi_YJ_GER_event.102.desc
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
 
 	picture = GFX_report_event_china_ledo_road
 
@@ -39,22 +83,36 @@ country_event = {
 	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
 	immediate = {
 		hidden_effect = {
-			set_technology = {
-				amphibious_mechanized_infantry = 1
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				add_ideas = DGL_GER_bl_wind_catcher_idea
 			}
-			add_ideas = YJ_GER_2_ideas
+			else = {
+				set_technology = {
+					amphibious_mechanized_infantry = 1
+				}
+				add_ideas = YJ_GER_2_ideas
+			}
 		}
 	}
 
 	option = {
 		name = KoKi_YJ_GER_event.102.a
-		effect_tooltip = {
-			set_technology = {
-				amphibious_mechanized_infantry = 1
+		if = {
+			limit = { has_idea = YJ_GER_4_ideas }
+			effect_tooltip = {
+				add_ideas = DGL_GER_bl_wind_catcher_idea
 			}
 		}
-		effect_tooltip = {
-			add_ideas = YJ_GER_2_ideas
+		else = {
+			effect_tooltip = {
+				set_technology = {
+					amphibious_mechanized_infantry = 1
+				}
+			}
+			effect_tooltip = {
+				add_ideas = YJ_GER_2_ideas
+			}
 		}
 		ai_chance = {
 			factor = 100
@@ -65,8 +123,23 @@ country_event = {
 
 country_event = {
 	id = KoKi_YJ_GER_event.103
-	title = KoKi_YJ_GER_event.103.title
-	desc = KoKi_YJ_GER_event.103.desc
+	# 藍線（巨龍與自由之歌）改成空軍版本
+	title = {
+		text = DGL_bl_GER_event.103.title
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	title = {
+		text = KoKi_YJ_GER_event.103.title
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
+	desc = {
+		text = DGL_bl_GER_event.103.desc
+		trigger = { has_idea = YJ_GER_4_ideas }
+	}
+	desc = {
+		text = KoKi_YJ_GER_event.103.desc
+		trigger = { NOT = { has_idea = YJ_GER_4_ideas } }
+	}
 
 	picture = GFX_report_event_china_ledo_road
 
@@ -75,24 +148,38 @@ country_event = {
 	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
 	immediate = {
 		hidden_effect = {
-			add_ideas = YJ_GER_3_ideas
-			complete_national_focus = GER_improve_motorized_troops
-			complete_national_focus = GER_lessons_of_the_great_war
-			complete_national_focus = GER_panzer_troops_school
-			complete_national_focus = GER_advanced_panzer_research
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				add_ideas = DGL_GER_bl_four_winds_idea
+			}
+			else = {
+				add_ideas = YJ_GER_3_ideas
+				complete_national_focus = GER_improve_motorized_troops
+				complete_national_focus = GER_lessons_of_the_great_war
+				complete_national_focus = GER_panzer_troops_school
+				complete_national_focus = GER_advanced_panzer_research
+			}
 		}
 	}
 
 	option = {
 		name = KoKi_YJ_GER_event.103.a
-		effect_tooltip = {
-			add_ideas = YJ_GER_3_ideas
+		if = {
+			limit = { has_idea = YJ_GER_4_ideas }
+			effect_tooltip = {
+				add_ideas = DGL_GER_bl_four_winds_idea
+			}
 		}
-		effect_tooltip = {
-			complete_national_focus = GER_improve_motorized_troops
-			complete_national_focus = GER_lessons_of_the_great_war
-			complete_national_focus = GER_panzer_troops_school
-			complete_national_focus = GER_advanced_panzer_research
+		else = {
+			effect_tooltip = {
+				add_ideas = YJ_GER_3_ideas
+			}
+			effect_tooltip = {
+				complete_national_focus = GER_improve_motorized_troops
+				complete_national_focus = GER_lessons_of_the_great_war
+				complete_national_focus = GER_panzer_troops_school
+				complete_national_focus = GER_advanced_panzer_research
+			}
 		}
 		ai_chance = {
 			factor = 100
@@ -161,6 +248,19 @@ country_event = {
 			if = {
 				limit = { has_idea = YJ_GER_5_ideas }
 				remove_ideas = YJ_GER_5_ideas
+			}
+			# 已經有閃擊戰法／競爭戰法／毫無波瀾時，換成藍線的空軍版本
+			if = {
+				limit = { has_idea = YJ_GER_1_ideas }
+				swap_ideas = { remove_idea = YJ_GER_1_ideas add_idea = DGL_GER_bl_tomorrow_idea }
+			}
+			if = {
+				limit = { has_idea = YJ_GER_2_ideas }
+				swap_ideas = { remove_idea = YJ_GER_2_ideas add_idea = DGL_GER_bl_wind_catcher_idea }
+			}
+			if = {
+				limit = { has_idea = YJ_GER_3_ideas }
+				swap_ideas = { remove_idea = YJ_GER_3_ideas add_idea = DGL_GER_bl_four_winds_idea }
 			}
 			# 柏林改名為蒙德城
 			set_province_name = { id = 6521 name = DGL_VP_mondstadt_city }

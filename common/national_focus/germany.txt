@@ -4984,6 +4984,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_dive_bombers_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 
 			add_mastery_bonus = {
 				name = GER_dive_bombers
@@ -5034,10 +5037,17 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			GER_modify_airforce_modifier = yes
-			add_to_variable = {
-				GER_military_air_cas_efficiency = 0.1
-				tooltip = air_cas_efficiency_tt
+			# 藍線：改給民族精神「巴巴托斯的祝福」（CAS 效率 +10%、制空效率 +10%），不加進共用空軍修正
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				add_ideas = DGL_GER_barbatos_blessing_idea
+			}
+			else = {
+				GER_modify_airforce_modifier = yes
+				add_to_variable = {
+					GER_military_air_cas_efficiency = 0.1
+					tooltip = air_cas_efficiency_tt
+				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -25921,6 +25931,16 @@ focus_tree = {
 					add_ideas = GER_fan_prussian_militarism_idea_3
 				}
 				custom_effect_tooltip = DGL_democratic_shield_allies_tt
+				# 陣營盟友也獲得同樣效果（之後由 on_weekly_GER 每週同步）
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							NOT = { has_idea = DGL_GER_democratic_shield_ally_idea }
+						}
+						add_ideas = DGL_GER_democratic_shield_ally_idea
+					}
+				}
 			}
 			# 藍線不踢出盟友、不取得任何戰爭目標
 			if = {

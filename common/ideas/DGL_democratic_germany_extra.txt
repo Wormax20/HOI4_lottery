@@ -290,5 +290,105 @@ ideas = {
 				train_equipment = { build_cost_ic = -0.05 instant = yes }
 			}
 		}
+
+		# 巴巴托斯的祝福（藍線「俯衝轟炸機」國策）：近距支援效率 +10%、制空效率 +10%
+		DGL_GER_barbatos_blessing_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_airforce
+
+			modifier = {
+				air_cas_efficiency = 0.1
+				air_superiority_efficiency = 0.1
+			}
+		}
+
+		# 为了没有眼泪的明天（藍線版「閃擊戰法」）：飛機對空攻擊 +10%、王牌加成 +50%、聯隊受損時損失的經驗 -15%
+		DGL_GER_bl_tomorrow_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_airforce
+
+			modifier = {
+				air_attack_factor = 0.1
+				air_ace_bonuses_factor = 0.5
+				air_wing_xp_loss_when_killed_factor = -0.15
+			}
+		}
+
+		# 捕风的异乡人（藍線版「競爭戰法」）：飛機防禦 +10%，夜間、惡劣天氣懲罰各 -20%
+		DGL_GER_bl_wind_catcher_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = NORDIC_airforce_democratic
+
+			modifier = {
+				air_defence_factor = 0.1
+				air_night_penalty = -0.2
+				air_weather_penalty = -0.2
+			}
+		}
+
+		# 四风守护（藍線版「毫無波瀾」）：只保留指揮點，另加飛機機動性 +10%、最高速度 +10%、空軍燃料消耗 -30%
+		DGL_GER_bl_four_winds_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_german_military
+
+			modifier = {
+				command_power_gain = 5
+				max_command_power = 5000
+				air_agility_factor = 0.1
+				air_maximum_speed_factor = 0.1
+				air_fuel_consumption_factor = -0.3
+			}
+		}
+
+		# 民主之盾（藍線）發給盟友的版本：同「荣耀归于帝国军队」完整版（宣扬普鲁士军国主义 _3）的數值
+		DGL_GER_democratic_shield_ally_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_fan_prussian_militarism
+
+			modifier = {
+				conscription = 0.005
+				army_org_factor = 0.1
+				training_time_factor = -0.1
+				mobilization_speed = 0.1
+				army_morale_factor = 0.05
+				max_command_power = 15
+				experience_gain_army = 0.1
+			}
+		}
 	}
 }

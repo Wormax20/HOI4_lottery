@@ -92,7 +92,7 @@ DGL_mondstadt_category = {
 		}
 	}
 	# 歐洲聯盟（藍線）：整合歐洲。完成歐洲政治一體化後解鎖；在地圖上選一個德國控制（擁有或佔領）、還不是核心的州，
-	# 花 150 政治點數，180 天後成為德國核心並跳事件提醒；期間失去控制就取消並退還政治點數。一次只能整合一個州
+	# 花 150 政治點數，90 天後成為德國核心並跳事件提醒；期間失去控制就取消並退還政治點數。一次只能整合一個州
 	DGL_EU_integrate_europe = {
 		icon = GFX_decision_generic_nationalism
 
@@ -122,7 +122,7 @@ DGL_mondstadt_category = {
 		}
 
 		cost = 150
-		days_remove = 180
+		days_remove = 90
 
 		cancel_trigger = {
 			FROM = {

@@ -282,19 +282,19 @@ defined_text = {
 
 defined_text = {
 	name = GetDGLHBReward48
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_1_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { OR = { has_idea = YJ_GER_1_ideas has_idea = DGL_GER_bl_tomorrow_idea } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward49
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_2_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { OR = { has_idea = YJ_GER_2_ideas has_idea = DGL_GER_bl_wind_catcher_idea } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 
 defined_text = {
 	name = GetDGLHBReward50
-	text = { trigger = { original_tag = GER is_ai = no NOT = { AND = { has_idea = YJ_GER_3_ideas } } } localization_key = DGL_HB_ELIGIBLE }
+	text = { trigger = { original_tag = GER is_ai = no NOT = { OR = { has_idea = YJ_GER_3_ideas has_idea = DGL_GER_bl_four_winds_idea } } } localization_key = DGL_HB_ELIGIBLE }
 	text = { trigger = { always = yes } localization_key = DGL_HB_BLOCKED }
 }
 

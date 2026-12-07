@@ -238,6 +238,21 @@ DGL_EU_refresh = {
 			limit = { GER = { has_country_flag = DGL_EU_mil_on } }
 			set_variable = { DGL_EU_equip_lvl = GER.DGL_EU_equip_lvl }
 			DGL_EU_apply_equip_level = yes
+			# 陸軍效果：只給德國、法國、義大利、土耳其、捷克、羅馬尼亞
+			if = {
+				limit = {
+					OR = { original_tag = GER original_tag = FRA original_tag = ITA original_tag = TUR original_tag = CZE original_tag = ROM }
+					NOT = { has_dynamic_modifier = { modifier = DGL_EU_army_modifier } }
+				}
+				add_dynamic_modifier = { modifier = DGL_EU_army_modifier }
+			}
+			else_if = {
+				limit = {
+					NOT = { OR = { original_tag = GER original_tag = FRA original_tag = ITA original_tag = TUR original_tag = CZE original_tag = ROM } }
+					has_dynamic_modifier = { modifier = DGL_EU_army_modifier }
+				}
+				remove_dynamic_modifier = { modifier = DGL_EU_army_modifier }
+			}
 		}
 		force_update_dynamic_modifier = yes
 	}
@@ -253,6 +268,10 @@ DGL_EU_refresh = {
 }
 
 DGL_EU_remove_member_bonuses = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = DGL_EU_army_modifier } }
+		remove_dynamic_modifier = { modifier = DGL_EU_army_modifier }
+	}
 	if = {
 		limit = { has_dynamic_modifier = { modifier = DGL_EU_political_modifier } }
 		remove_dynamic_modifier = { modifier = DGL_EU_political_modifier }
