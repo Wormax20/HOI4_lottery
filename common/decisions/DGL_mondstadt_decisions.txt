@@ -13,13 +13,16 @@ DGL_mondstadt_category = {
 			has_idea = YJ_GER_4_ideas
 		}
 
-		# 只有出錯時才能點：領導人不是巴巴托斯、不是民主政體，或國名不是蒙德
+		# 只有出錯時才能點：領導人不是巴巴托斯、還有其他領導人、不是民主政體，或國名不是蒙德
 		available = {
 			has_civil_war = no
 			OR = {
 				NOT = { has_country_leader = { character = GER_venti_barbatos ruling_only = yes } }
 				NOT = { has_government = democratic }
 				NOT = { has_cosmetic_tag = DGL_MONDSTADT }
+				has_character = GER_adolf_hitler
+				has_character = GER_konrad_adenauer
+				has_character = GER_wilhelm_pieck
 			}
 		}
 
@@ -49,6 +52,8 @@ DGL_mondstadt_category = {
 			}
 			promote_character = GER_venti_barbatos
 			retire_character = GER_adolf_hitler
+			if = { limit = { has_character = GER_konrad_adenauer } retire_character = GER_konrad_adenauer }
+			if = { limit = { has_character = GER_wilhelm_pieck } retire_character = GER_wilhelm_pieck }
 			set_rule = { can_only_justify_war_on_threat_country = no }
 		}
 

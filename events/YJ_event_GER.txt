@@ -174,7 +174,10 @@ country_event = {
 			# 領導人：風神巴巴托斯（人物定義在 common/characters/DGL_democratic_germany_characters.txt）
 			recruit_character = GER_venti_barbatos
 			promote_character = GER_venti_barbatos
+			# 其他德國領導人全部移除，只留巴巴托斯：多人遊戲中重新加入後才抽到時，避免領導人換不過去
 			retire_character = GER_adolf_hitler
+			if = { limit = { has_character = GER_konrad_adenauer } retire_character = GER_konrad_adenauer }
+			if = { limit = { has_character = GER_wilhelm_pieck } retire_character = GER_wilhelm_pieck }
 			# 規則7要求德國在1941年對蘇開戰；民主政體預設只能對有威脅的國家正當化戰爭，這裡解除
 			set_rule = { can_only_justify_war_on_threat_country = no }
 
