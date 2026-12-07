@@ -23,6 +23,9 @@ DGL_EU_procurement_modifier = {
 	enable = { always = yes }
 	icon = GFX_idea_generic_production_bonus
 	DGL_EU_procurement_cost = DGL_EU_procurement_cost_pct
+	# 軍事一體化：敵方空中支援 -10%、承受近距支援傷害 -10%
+	enemy_army_bonus_air_superiority_factor = -0.1
+	cas_damage_reduction = 0.1
 	custom_modifier_tooltip = DGL_EU_other_equipment_tt
 }
 

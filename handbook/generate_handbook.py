@@ -254,6 +254,11 @@ def build():
                 continue
             lines += ['', '§H獎池分流條件§!：' + condition_text(route_condition)]
             data = effects[pool]
+            # 獎池外包一層「首抽固定」的 if/else 時，else 裡才是原本的 random_list
+            if 'random_list' not in fields(data) and 'random_list' in fields(fields(data).get('else', [])):
+                first = fields(fields(data)['if'])
+                lines += ['', '§H首抽固定§!：觸發 ' + label(events[first['country_event']]['title']) + '，之後照常走以下獎池。']
+                data = fields(data)['else']
             if 'random_list' in fields(data):
                 for weight, _, nodes in fields(data)['random_list']:
                     if weight == 'seed':

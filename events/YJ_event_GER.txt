@@ -11,28 +11,14 @@ country_event = {
 	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
 	immediate = {
 		hidden_effect = {
-			# 藍線德國：直接換成隨對蘇作戰成長的版本（不用等每週檢查）
-			if = {
-				limit = { has_idea = YJ_GER_4_ideas }
-				set_country_flag = DGL_LA_YJ_GER_1_held
-				DGL_LA_refresh = yes
-			}
-			else = {
-				add_ideas = YJ_GER_1_ideas
-			}
+			add_ideas = YJ_GER_1_ideas
 		}
 	}
 
 	option = {
 		name = KoKi_YJ_GER_event.101.a
-		if = {
-			limit = { has_country_flag = DGL_LA_YJ_GER_1_held }
-			custom_effect_tooltip = DGL_LA_award_1_tt
-		}
-		else = {
-			effect_tooltip = {
-				add_ideas = YJ_GER_1_ideas
-			}
+		effect_tooltip = {
+			add_ideas = YJ_GER_1_ideas
 		}
 		ai_chance = {
 			factor = 100
@@ -56,15 +42,7 @@ country_event = {
 			set_technology = {
 				amphibious_mechanized_infantry = 1
 			}
-			# 藍線德國：直接換成隨對蘇作戰成長的版本（不用等每週檢查）
-			if = {
-				limit = { has_idea = YJ_GER_4_ideas }
-				set_country_flag = DGL_LA_YJ_GER_2_held
-				DGL_LA_refresh = yes
-			}
-			else = {
-				add_ideas = YJ_GER_2_ideas
-			}
+			add_ideas = YJ_GER_2_ideas
 		}
 	}
 
@@ -75,14 +53,8 @@ country_event = {
 				amphibious_mechanized_infantry = 1
 			}
 		}
-		if = {
-			limit = { has_country_flag = DGL_LA_YJ_GER_2_held }
-			custom_effect_tooltip = DGL_LA_award_2_tt
-		}
-		else = {
-			effect_tooltip = {
-				add_ideas = YJ_GER_2_ideas
-			}
+		effect_tooltip = {
+			add_ideas = YJ_GER_2_ideas
 		}
 		ai_chance = {
 			factor = 100
@@ -103,15 +75,7 @@ country_event = {
 	# 事件一跳出來就獲得（不用等點選項）；選項只顯示獲得了什麼
 	immediate = {
 		hidden_effect = {
-			# 藍線德國：直接換成隨對蘇作戰成長的版本（指揮點數與對波蘭加成抽到就有、不成長）
-			if = {
-				limit = { has_idea = YJ_GER_4_ideas }
-				set_country_flag = DGL_LA_YJ_GER_3_held
-				DGL_LA_refresh = yes
-			}
-			else = {
-				add_ideas = YJ_GER_3_ideas
-			}
+			add_ideas = YJ_GER_3_ideas
 			complete_national_focus = GER_improve_motorized_troops
 			complete_national_focus = GER_lessons_of_the_great_war
 			complete_national_focus = GER_panzer_troops_school
@@ -121,14 +85,8 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_GER_event.103.a
-		if = {
-			limit = { has_country_flag = DGL_LA_YJ_GER_3_held }
-			custom_effect_tooltip = DGL_LA_award_3_tt
-		}
-		else = {
-			effect_tooltip = {
-				add_ideas = YJ_GER_3_ideas
-			}
+		effect_tooltip = {
+			add_ideas = YJ_GER_3_ideas
 		}
 		effect_tooltip = {
 			complete_national_focus = GER_improve_motorized_troops
@@ -183,7 +141,6 @@ country_event = {
 
 		# 先加民族精神：國策「召集國民」的 bypass 以它判斷，必須在解鎖前就存在
 		add_ideas = YJ_GER_4_ideas
-		hidden_effect = { if = { limit = { tag = GER } DGL_LA_refresh = yes } }
 
 		# 民主德國：政體改為民主，跳過反希特勒內戰，直接接上自由選舉之後的民主國策
 		if = {

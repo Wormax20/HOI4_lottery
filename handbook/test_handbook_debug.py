@@ -81,25 +81,19 @@ class HandbookDebugTests(unittest.TestCase):
         self.assertFalse(wrapped)
         self.assertLessEqual(bottom, int(field(field(content, "size"), "height")))
 
-    def test_german_army_rewards_show_growth_and_fixed_bonuses(self):
+    def test_german_army_rewards_use_original_spirits(self):
         loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
-        awards = localisation((ROOT,))
-        for reward, fixed in ((1, ("-30%", "+30%", "-10%")), (2, ()), (3, ("+5§", "+5000§", "+100%"))):
+        for reward, amounts in ((1, ("+20%", "-30%", "+30%", "-10%")), (2, ("-30%", "+10%")), (3, ("+5§", "+5000§", "+100%"))):
             row = next(row for row in self.data["rows"] if row["event"] == f"KoKi_YJ_GER_event.10{reward}")
             title = re.escape(row["title"])
             detail = re.search(rf'^ DGL_HB_DETAIL_\d+:0 "§Y{title}§!(.*)"$', loc, re.M)[1]
-            blue = detail.split("否则", 1)[0]
-            self.assertIn("事件出现时立即获得", blue)
-            self.assertIn("拥有巨龙与自由之歌", blue)
-            self.assertNotIn("国家为德国", blue)
-            tooltip = re.sub(r'\$(\w+)\$', lambda m: awards[m[1]], awards[f'DGL_LA_award_{reward}_tt'])
-            for rate in ("0%", "50%", "1/12", "100%", "1/48", "25%", "300%"):
-                self.assertIn(rate, blue)
-                self.assertIn(rate, tooltip)
-            self.assertEqual("固定生效" in blue, bool(fixed))
-            for amount in fixed:
-                self.assertIn(amount, blue)
-                self.assertIn(amount, tooltip)
+            self.assertIn("事件出现时立即获得", detail)
+            self.assertNotIn("巨龙与自由之歌", detail)
+            self.assertNotIn("否则", detail)
+            for rate in ("1/12", "1/48", "300%", "对苏"):
+                self.assertNotIn(rate, detail)
+            for amount in amounts:
+                self.assertIn(amount, detail)
         overview = re.search(r'^ DGL_HB_COUNTRY_GER:0 "(.*)"$', loc, re.M)[1]
         self.assertNotIn("DGL_LA_", overview)
         self.assertNotIn("1936.1.15", overview)

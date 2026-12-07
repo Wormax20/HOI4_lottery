@@ -524,26 +524,11 @@ class Descriptions:
                 lines += [self.label(key.removeprefix('mio:')) + '：' + s for s in self.describe(val, variables, depth + 1)]
             elif key == 'DGL_EU_refresh':
                 lines.append('重新计算欧洲一体化及风花节经济的当前加成。')
-            elif key == 'DGL_LA_refresh':
-                award = re.fullmatch(r'DGL_LA_YJ_GER_([123])_held', field(nodes, 'set_country_flag', ''))
-                if award:
-                    reward = award[1]
-                    lines.append(self.label(f'DGL_LA_award_{reward}_desc'))
-                    lines.append('成长效果以下方普通民族精神的数值为基准。')
-                    lines.extend(self.loc['DGL_LA_growth_tt'].split('\\n'))
-                    spirit = self.dynamic[f'DGL_LA_YJ_GER_{reward}']
-                    fixed = [node for node in spirit if node[0] not in self.buff_metadata
-                             and isinstance(node[2], str) and re.fullmatch(r'-?\d+(?:\.\d+)?', node[2])]
-                    if reward == '1':
-                        fixed += [node for node in self.hidden_ideas['DGL_LA_research']
-                                  if node[0] in ('research_bonus', 'equipment_bonus')]
-                    elif reward == '3':
-                        fixed += [node for node in self.ideas['YJ_GER_3_ideas'] if node[0] == 'targeted_modifier']
-                    if fixed:
-                        lines.append('以下加成从获得时起固定生效：')
-                        lines.extend('  ' + text for text in self.buffs(fixed, variables))
-                else:
-                    lines.append('按对苏交战月数更新已获得的陆军民族精神。')
+            elif lower == 'division_template':
+                lines.append('新增师级模板：' + str(field(val, 'name', '')).strip('"'))
+            elif lower == 'create_unit':
+                template = re.search(r'division_template = \\?"([^"\\]+)',str(field(val, 'division', '')))
+                lines.append('生成师：' + (template[1] if template else '') + ' ×' + str(field(val, 'count', '1')))
             elif key == 'YJ_ZY_scripted_effects_1':
                 lines.append('获得一次资源抽奖奖励（范围及概率见资源抽奖页）。')
             elif key in self.effects and depth < 16:

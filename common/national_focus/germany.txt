@@ -6157,6 +6157,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_HISTORICAL FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_aerodynamic_research_institute_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = {
 					controls_state = 59
@@ -6243,9 +6246,19 @@ focus_tree = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 
 			GER_add_or_modify_wunderwaffen = yes
-			add_to_variable = {
-				GER_wunderwaffen_sp_tag_jet_speed_factor = GER_wunderwaffe_research_speed_bonus
-				tooltip = sp_tag_jet_speed_factor_tt
+			# 藍線：噴氣機專項計畫速度 +20%（原版共用 GER_wunderwaffe_research_speed_bonus = +10%）
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				add_to_variable = {
+					GER_wunderwaffen_sp_tag_jet_speed_factor = 0.2
+					tooltip = sp_tag_jet_speed_factor_tt
+				}
+			}
+			else = {
+				add_to_variable = {
+					GER_wunderwaffen_sp_tag_jet_speed_factor = GER_wunderwaffe_research_speed_bonus
+					tooltip = sp_tag_jet_speed_factor_tt
+				}
 			}
 
 			IF = {
@@ -26187,6 +26200,28 @@ focus_tree = {
 
 				custom_effect_tooltip = generic_skip_one_line_tt
 
+				# 跟 PP 抽獎的超前加成卡（KoKi_YJ_pp.9）一模一樣：超前1年、200%、全類型、1次
+				add_tech_bonus = {
+					name = GER_the_mannheim_project_ww
+					ahead_reduction = 1
+					bonus = 2
+					uses = 1
+					category = armor
+					category = infantry_weapons
+					category = artillery
+					category = air_equipment
+					category = naval_equipment
+					category = motorized_equipment
+					category = support_tech
+					category = electronics
+					category = train_tech
+					category = industry
+					category = nuclear
+					category = rocketry
+				}
+
+				custom_effect_tooltip = generic_skip_one_line_tt
+
 				custom_effect_tooltip = DGL_mannheim_facilities_tt
 				hidden_effect = {
 					# 每個州只能有一座專項設施，所以兩座蓋在不同的州；海軍設施要靠海，先蓋
@@ -29419,6 +29454,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_INTERNATIONAL_TRADE }
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_trade_agreements_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 
 			IF = {
 				limit = {
@@ -29438,10 +29476,21 @@ focus_tree = {
 						is_in_faction_with = GER
 					}
 					set_country_flag = GER_trade_agreement_event_flag
-					country_event = {
-						id = wuw_GER_realpolitik.26
-						hours = 6
-						random_hours = 12
+					# 藍線：改發 DGL_mondstadt_trade.3（無法拒絕）
+					if = {
+						limit = { ROOT = { has_idea = YJ_GER_4_ideas } }
+						country_event = {
+							id = DGL_mondstadt_trade.3
+							hours = 6
+							random_hours = 12
+						}
+					}
+					else = {
+						country_event = {
+							id = wuw_GER_realpolitik.26
+							hours = 6
+							random_hours = 12
+						}
 					}
 				}
 				custom_effect_tooltip = if_they_accept_tt

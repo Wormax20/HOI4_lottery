@@ -11,15 +11,6 @@ on_actions = {
 
 	on_monthly_GER = {
 	    effect = {
-			# DGL 民主德國補丁：抽獎陸軍效果（藍線）與蘇聯交戰時每月成長
-			if = {
-				limit = { tag = GER has_idea = YJ_GER_4_ideas }
-				if = {
-					limit = { has_war_with = SOV has_country_flag = DGL_LA_war_started }
-					add_to_variable = { DGL_LA_months = 1 }
-				}
-				DGL_LA_refresh = yes
-			}
 			# DGL 民主德國補丁：歐洲一體化（藍線）每月升級一次，然後同步給陣營成員
 			if = {
 				limit = {
@@ -230,7 +221,7 @@ on_actions = {
 					add_ideas = DGL_GER_integrated_production_idea
 				}
 			}
-			# 先補回藍線經濟法案，再同步陣營折扣與德國陸軍獎勵。
+			# 先補回藍線經濟法案，再同步陣營折扣。
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				if = {
@@ -238,7 +229,6 @@ on_actions = {
 					add_ideas = DGL_windblume_economy
 				}
 				DGL_EU_refresh = yes
-				DGL_LA_refresh = yes
 			}
 		}
 	}
