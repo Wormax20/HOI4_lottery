@@ -2485,18 +2485,7 @@ focus_tree = {
 			factor = 20
 		}
 		available = {	
-			any_country_with_original_tag = {
-				exists = yes
-				original_tag_to_check = USA
-				has_war_with_major = yes
-				has_government = democratic
-				NOT = {
-					has_war_with = ROOT
-				}
-			}
-			NOT = {
-				is_in_faction = yes
-			}
+			
 		}
 
 		bypass = {

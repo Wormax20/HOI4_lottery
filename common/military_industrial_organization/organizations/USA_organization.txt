@@ -5,6 +5,7 @@ USA_marmon_herrington_organization = {
 		OR = {
 			tag = USA
 			tag = MEX
+			tag = PHI
 			AND = {
 				tag = BRA
 				has_dlc = "Trial of Allegiance"
@@ -18,6 +19,12 @@ USA_marmon_herrington_organization = {
 			}
 			FROM = { NOT = { has_war_with = USA } }
 		}
+		if = {
+			limit = {
+				FROM = { NOT = { original_tag = USA } }
+			}
+			FROM = { is_in_faction_with = USA }
+		}
 		IF = {
 			limit = { FROM = { original_tag = BRA } }
 			custom_trigger_tooltip = {
@@ -27,12 +34,6 @@ USA_marmon_herrington_organization = {
 					has_country_flag = has_marmon_herrington_mio_flag
 				}
 			}
-		}
-		if = {
-			limit = {
-				FROM = { NOT = { original_tag = USA } }
-			}
-			FROM = { is_in_faction_with = USA }
 		}
 	}
 	override_trait = {

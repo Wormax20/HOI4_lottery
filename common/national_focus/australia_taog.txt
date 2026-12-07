@@ -9259,7 +9259,27 @@ focus = {
 			add_to_variable = { AST_great_depression_industrial_capacity_dockyard = 0.03 tooltip = industrial_capacity_dockyard_tt }	
 
 			custom_effect_tooltip = generic_skip_one_line_tt
-			AST_democratic_votes_increase_5_effect = yes		
+			AST_democratic_votes_increase_5_effect = yes	
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = AST_public_works
+      			bonus = 1.0
+      			uses = 1
+        		category = industry
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_core_state = {
+				if = {
+					limit = {
+						is_fully_controlled_by = ROOT
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}	
 		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
@@ -9897,6 +9917,12 @@ focus = {
 				bonus = 1
 				uses = 1 # was 3
 				category = radar_tech
+			}
+			add_tech_bonus = {
+				name = AST_council_for_scientific_and_industrial_research
+      			bonus = 1.0
+      			uses = 1
+        		category = electronics
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -11322,10 +11348,17 @@ focus = {
 		completion_reward = {
 			add_tech_bonus = {
 				name = AST_sentinel_tank_development
-			    bonus = 0.75
+			    bonus = 1
 			    ahead_reduction = 2
 			    uses = 1
 				category = cat_medium_armor
+			}
+
+			add_tech_bonus = {
+				name = AST_sentinel_tank_development
+			    bonus = 1
+			    uses = 1
+				category = artillery
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt

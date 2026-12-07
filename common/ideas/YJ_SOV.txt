@@ -45,19 +45,15 @@ ideas = {
 			}
 			equipment_bonus = {
 				armor = {
-					hard_attack = 0.05
-					soft_attack = 0.05
-					breakthrough = 0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				mechanized_equipment = {
-					hard_attack = 0.05
-					breakthrough = 0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 				amphibious_mechanized_equipment = {
-					hard_attack = 0.05
-					breakthrough = 0.05
+					build_cost_ic = -0.10
 					instant = yes
 				}
 			}
@@ -87,15 +83,18 @@ ideas = {
 			}
 			equipment_bonus = {
 				armor = {
-					build_cost_ic = -0.10
+					hard_attack = 0.05
+					soft_attack = 0.05
 					instant = yes
 				}
 				mechanized_equipment = {
-					build_cost_ic = -0.10
+					hard_attack = 0.05
+					soft_attack = 0.05
 					instant = yes
 				}
 				amphibious_mechanized_equipment = {
-					build_cost_ic = -0.10
+					hard_attack = 0.05
+					soft_attack = 0.05
 					instant = yes
 				}
 			}
@@ -156,6 +155,7 @@ ideas = {
 			picture = PRC_the_central_committee
 
 			modifier = {
+				custom_modifier_tooltip = YJ_SOV_5_ideas_tt
 				political_power_factor =  0.25
 				research_speed_factor = 0.20
 				army_speed_factor = 0.10
