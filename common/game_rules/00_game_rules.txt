@@ -3675,3 +3675,20 @@ YJ_AI_INDUSTRIA_RULE = {
 		desc = YJ_AI_INDUSTRIAL_ON_DESC
 	}
 }
+
+DGL_PLAYER_SHUFFLE_RULE = {
+	name = DGL_PLAYER_SHUFFLE_RULE
+	group = YJ_GAME_RULE_GROUP
+	icon = GFX_wargoals
+
+	default = {
+		name = DGL_PLAYER_SHUFFLE_OFF
+		text = DGL_PLAYER_SHUFFLE_OFF
+		desc = DGL_PLAYER_SHUFFLE_OFF_DESC
+	}
+	option = {
+		name = DGL_PLAYER_SHUFFLE_ON
+		text = DGL_PLAYER_SHUFFLE_ON
+		desc = DGL_PLAYER_SHUFFLE_ON_DESC
+	}
+}

@@ -1,0 +1,9 @@
+add_namespace = DGL_player_shuffle
+
+country_event = {
+	id = DGL_player_shuffle.1
+	hidden = yes
+	is_triggered_only = yes
+	trigger = { has_variable = DGL_shuffle_take_from }
+	immediate = { DGL_transfer_player = yes }
+}

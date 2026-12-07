@@ -1,6 +1,24 @@
 on_actions = {
 	on_startup = {
 		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = DGL_PLAYER_SHUFFLE_RULE option = DGL_PLAYER_SHUFFLE_ON }
+					NOT = { has_global_flag = DGL_player_shuffle_done }
+				}
+				set_global_flag = DGL_player_shuffle_done
+				every_country = {
+					limit = { is_ai = no }
+					add_to_temp_array = { array = DGL_player_shuffle_pool value = THIS }
+				}
+				if = {
+					limit = { check_variable = { DGL_player_shuffle_pool^num > 1 } }
+					random_country = {
+						limit = { is_ai = yes }
+						DGL_shuffle_player_countries = yes
+					}
+				}
+			}
 			every_country = {
 				set_technology = {
 					marines = 1
