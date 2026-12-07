@@ -432,25 +432,31 @@ GER_YJ_scripted_effects = {
 	else = {
 	random_list = {
 
+		# 神羅歸來：只在第一抽出現，抽到藍德之後不會抽到
 		20 = {
 			modifier = {
 				OR = {
+					has_global_flag = KoKi_YJ_TAG_decisions_YJ_1
 					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
 					has_idea = YJ_GER_01_ideas
+					has_idea = YJ_GER_4_ideas
 				}
 				factor = 0
 			}
 			country_event = KoKi_YJ_GER_event.1011
 		}
+		# 原「德意志帝國研發」的格子改回藍德（巨龍與自由之歌）；藍德已含帝國研發的研究格、科研卡與聯合研究團。只在第一抽出現
 		20 = {
 			modifier = {
 				OR = {
-					has_idea = YJ_GER_imperial_research
-					date > 1937.1.1
+					has_global_flag = KoKi_YJ_TAG_decisions_YJ_1
+					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
+					has_idea = YJ_GER_4_ideas
+					has_idea = YJ_GER_01_ideas
 				}
 				factor = 0
 			}
-			country_event = KoKi_YJ_GER_event.105
+			country_event = KoKi_YJ_GER_event.104
 		}
 		20 = {
 			modifier = {

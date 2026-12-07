@@ -367,6 +367,9 @@ class Descriptions:
             elif lower in ('add_ideas', 'remove_ideas'):
                 for name in ([k for k, _, _ in val] if isinstance(val, list) else [val]):
                     lines += self.idea(name, variables) if lower == 'add_ideas' else ['移除民族精神：' + self.label(name)]
+            elif lower == 'swap_ideas':
+                lines.append('替换民族精神：' + self.label(field(val, 'remove_idea')) + ' → ' + self.label(field(val, 'add_idea')))
+                lines += ['  ' + s for s in self.idea(field(val, 'add_idea'), variables)[1:]]
             elif lower in ('add_timed_idea', 'modify_timed_idea'):
                 lines.append(('延长' if lower == 'modify_timed_idea' else '持续') + str(field(val, 'days')) + '天：')
                 lines += self.idea(field(val, 'idea'), variables)

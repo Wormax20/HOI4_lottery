@@ -139,8 +139,13 @@ ideas = {
 			modifier = {
 				political_power_factor = 0.15
 				stability_factor = 0.15
-				research_speed_factor = 0.15
+				# 研究相關數值同「德意志帝國研發」
+				research_speed_factor = 0.3
+				special_project_speed_factor = 0.2
 				research_sharing_per_country_bonus_factor = 0.3
+				scientist_breakthrough_bonus_factor = 0.2
+				scientist_research_bonus_factor = 0.1
+				scientist_xp_gain_factor = 0.25
 				license_production_speed = 0.5
 				faction_trade_opinion_factor = 0.5
 				industrial_capacity_factory = 0.05

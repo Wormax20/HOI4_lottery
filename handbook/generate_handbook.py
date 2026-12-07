@@ -82,6 +82,11 @@ def event_data():
     for path in sorted((ROOT / 'events').glob('YJ*.txt')):
         for event in re.split(r'(?m)^country_event\s*=\s*\{', path.read_text(encoding='utf-8-sig'))[1:]:
             row = {key: top_value(event, key) for key in ('title', 'desc')}
+            # 條件式標題／描述（title = { text = X trigger = {...} }）：德國首抽固定藍德，取觸發條件不含 NOT 的那個（藍線版）
+            for key in ('title', 'desc'):
+                variants = [(m[1], m[2]) for m in re.finditer(r'(?m)^\t' + key + r'\s*=\s*\{\s*text\s*=\s*(\S+)\s*trigger\s*=\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\s*\}', event)]
+                if variants:
+                    row[key] = next((text for text, trig in variants if 'NOT' not in trig), variants[0][0])
             row['options'] = [top_value(block(event[m.start():], 'option'), 'name')
                               for m in re.finditer(r'(?m)^[ \t]*option\s*=\s*\{', event)]
             row['source'] = event
@@ -199,7 +204,7 @@ def build():
             elif key == 'has_country_flag' and (award := re.fullmatch(r'DGL_LA_YJ_GER_([123])_held', val)):
                 parts.append('已获得动态民族精神「' + label(f'YJ_GER_{award[1]}_ideas') + '」')
             elif key in ('has_country_flag', 'has_global_flag'):
-                flag_labels = {'KoKi_YJ_TAG_decisions_YJ_2': '第二次國家抽獎完成', 'CHI_YJ_event_105_done': '已領取中國雙真人首獎'}
+                flag_labels = {'KoKi_YJ_TAG_decisions_YJ_1': '第一次國家抽獎完成', 'KoKi_YJ_TAG_decisions_YJ_2': '第二次國家抽獎完成', 'CHI_YJ_event_105_done': '已領取中國雙真人首獎'}
                 parts.append(('本國標記' if key == 'has_country_flag' else '全局標記') + '「' + flag_labels.get(val, val) + '」已設置')
             else:
                 raise ValueError(f'Untranslated condition: {key} {op} {val}')
