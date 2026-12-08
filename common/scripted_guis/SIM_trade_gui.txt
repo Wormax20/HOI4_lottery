@@ -1,0 +1,127 @@
+scripted_gui = {
+
+	# "Country priority" button under the vanilla auto-import "Priority" button.
+	SIM_trade_button_gui = {
+		context_type = player_context
+		window_name = "SIM_trade_button_container"
+		parent_window_token = trade_tab
+
+		visible = { is_ai = no }
+		ai_enabled = { always = no }
+
+		effects = {
+			SIM_open_button_click = {
+				if = {
+					limit = { has_country_flag = SIM_panel_open }
+					clr_country_flag = SIM_panel_open
+				}
+				else = {
+					set_country_flag = SIM_panel_open
+					SIM_refresh_candidates = yes
+				}
+			}
+		}
+	}
+
+	# The panel itself, to the right of the trade screen.
+	SIM_trade_panel_gui = {
+		context_type = player_context
+		window_name = "SIM_panel"
+		parent_window_token = trade_tab
+
+		visible = {
+			is_ai = no
+			has_country_flag = SIM_panel_open
+		}
+		ai_enabled = { always = no }
+
+		dynamic_lists = {
+			SIM_partner_list = {
+				array = SIM_partners
+				index = SIM_i
+				change_scope = yes
+				entry_container = "SIM_partner_entry"
+			}
+			SIM_candidate_list = {
+				array = SIM_candidates
+				change_scope = yes
+				entry_container = "SIM_candidate_entry"
+			}
+		}
+
+		properties = {
+			SIM_partner_flag = { image = "[This.GetFlag]" }
+			SIM_candidate_flag = { image = "[This.GetFlag]" }
+		}
+
+		triggers = {
+			SIM_enable_button_visible = { NOT = { has_country_flag = SIM_enabled } }
+			SIM_disable_button_visible = { has_country_flag = SIM_enabled }
+			SIM_tolerance_sub_click_enabled = { check_variable = { SIM_tolerance > 0 } }
+			SIM_tolerance_add_click_enabled = { check_variable = { SIM_tolerance < 50 } }
+			SIM_up_button_click_enabled = { check_variable = { SIM_i > 0 } }
+			SIM_down_button_click_enabled = {
+				ROOT = {
+					set_temp_variable = { SIM_last = SIM_partners^num }
+					subtract_from_temp_variable = { SIM_last = 1 }
+				}
+				check_variable = { SIM_i < SIM_last }
+			}
+			SIM_empty_hint_visible = { check_variable = { SIM_partners^num = 0 } }
+		}
+
+		effects = {
+			SIM_close_button_click = { clr_country_flag = SIM_panel_open }
+			SIM_enable_button_click = { set_country_flag = SIM_enabled }
+			SIM_disable_button_click = { clr_country_flag = SIM_enabled }
+			SIM_refresh_button_click = { SIM_refresh_candidates = yes }
+
+			SIM_tolerance_sub_click = {
+				subtract_from_variable = { SIM_tolerance = 1 }
+				clamp_variable = { var = SIM_tolerance min = 0 max = 50 }
+			}
+			SIM_tolerance_sub_shift_click = {
+				subtract_from_variable = { SIM_tolerance = 10 }
+				clamp_variable = { var = SIM_tolerance min = 0 max = 50 }
+			}
+			SIM_tolerance_add_click = {
+				add_to_variable = { SIM_tolerance = 1 }
+				clamp_variable = { var = SIM_tolerance min = 0 max = 50 }
+			}
+			SIM_tolerance_add_shift_click = {
+				add_to_variable = { SIM_tolerance = 10 }
+				clamp_variable = { var = SIM_tolerance min = 0 max = 50 }
+			}
+
+			# Entry buttons: THIS = the country in the row, ROOT = the player.
+			SIM_up_button_click = {
+				set_temp_variable = { SIM_to = SIM_i }
+				subtract_from_temp_variable = { SIM_to = 1 }
+				ROOT = {
+					remove_from_array = { array = SIM_partners index = SIM_i }
+					add_to_array = { array = SIM_partners value = PREV index = SIM_to }
+				}
+			}
+			SIM_down_button_click = {
+				set_temp_variable = { SIM_to = SIM_i }
+				add_to_temp_variable = { SIM_to = 1 }
+				ROOT = {
+					remove_from_array = { array = SIM_partners index = SIM_i }
+					add_to_array = { array = SIM_partners value = PREV index = SIM_to }
+				}
+			}
+			SIM_remove_button_click = {
+				ROOT = {
+					remove_from_array = { SIM_partners = PREV }
+					SIM_refresh_candidates = yes
+				}
+			}
+			SIM_add_button_click = {
+				ROOT = {
+					add_to_array = { SIM_partners = PREV }
+					remove_from_array = { SIM_candidates = PREV }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,299 @@
+guiTypes = {
+
+	# Sits on the right end of the trade header bar, right above the vanilla "Priority" button (x 548, y 84). No vanilla gui is overridden, so other mods that change countrytradeview.gui (e.g. the lottery mod) are unaffected.
+	containerWindowType = {
+		name = "SIM_trade_button_container"
+		position = { x = 548 y = 50 }
+		size = { width = 94 height = 31 }
+		clipping = no
+
+		buttonType = {
+			name = "SIM_open_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "SIM_OPEN"
+			Orientation = "UPPER_LEFT"
+			clicksound = click_default
+			pdx_tooltip = "SIM_OPEN_TOOLTIP"
+		}
+	}
+
+	# Panel to the right of the trade screen, same place as the vanilla priority window.
+	containerWindowType = {
+		name = "SIM_panel"
+		position = { x = 690 y = 0 }
+		size = { width = 300 height = 700 }
+		moveable = yes
+		click_to_front = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_plain_bg"
+		}
+
+		instantTextBoxType = {
+			name = "SIM_title"
+			position = { x = 0 y = 12 }
+			font = "hoi_20bs"
+			text = "SIM_TITLE"
+			maxWidth = 300
+			maxHeight = 20
+			fixedsize = yes
+			format = center
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "SIM_close_button"
+			position = { x = -37 y = 9 }
+			quadTextureSprite = "GFX_closebutton"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "SIM_description"
+			position = { x = 12 y = 40 }
+			font = "hoi_16mbs"
+			text = "SIM_DESCRIPTION"
+			maxWidth = 276
+			maxHeight = 72
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		# On / off
+		instantTextBoxType = {
+			name = "SIM_status_label"
+			position = { x = 12 y = 122 }
+			font = "hoi_16mbs"
+			text = "SIM_STATUS"
+			maxWidth = 170
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "SIM_enable_button"
+			position = { x = 194 y = 114 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "SIM_ENABLE"
+			clicksound = click_default
+			pdx_tooltip = "SIM_ENABLE_TOOLTIP"
+		}
+		buttonType = {
+			name = "SIM_disable_button"
+			position = { x = 194 y = 114 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "SIM_DISABLE"
+			clicksound = click_default
+			pdx_tooltip = "SIM_DISABLE_TOOLTIP"
+		}
+
+		# Accepted shortage
+		instantTextBoxType = {
+			name = "SIM_tolerance_label"
+			position = { x = 12 y = 158 }
+			font = "hoi_16mbs"
+			text = "SIM_TOLERANCE"
+			maxWidth = 170
+			maxHeight = 20
+			fixedsize = yes
+			pdx_tooltip = "SIM_TOLERANCE_TOOLTIP"
+		}
+		buttonType = {
+			name = "SIM_tolerance_sub"
+			position = { x = 200 y = 154 }
+			quadTextureSprite = "GFX_subtract_one"
+			clicksound = click_default
+			pdx_tooltip = "SIM_TOLERANCE_TOOLTIP"
+		}
+		instantTextBoxType = {
+			name = "SIM_tolerance_value"
+			position = { x = 224 y = 158 }
+			font = "hoi_18b"
+			text = "SIM_TOLERANCE_VALUE"
+			maxWidth = 36
+			maxHeight = 20
+			fixedsize = yes
+			format = center
+			pdx_tooltip = "SIM_TOLERANCE_TOOLTIP"
+		}
+		buttonType = {
+			name = "SIM_tolerance_add"
+			position = { x = 260 y = 154 }
+			quadTextureSprite = "GFX_add_one"
+			clicksound = click_default
+			pdx_tooltip = "SIM_TOLERANCE_TOOLTIP"
+		}
+
+		# The list, top = highest priority
+		instantTextBoxType = {
+			name = "SIM_partners_header"
+			position = { x = 12 y = 192 }
+			font = "hoi_18mbs"
+			text = "SIM_PARTNERS_HEADER"
+			maxWidth = 276
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "SIM_partner_list_window"
+			position = { x = 0 y = 216 }
+			size = { width = 300 height = 220 }
+			margin = { top = 8 left = 12 bottom = 8 }
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 32
+			scroll_wheel_factor = 32
+			smooth_scrolling = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			gridBoxType = {
+				name = "SIM_partner_list"
+				size = { width = 100% height = 100% }
+				slotsize = { width = 260 height = 32 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+				format = "UPPER_LEFT"
+			}
+		}
+		instantTextBoxType = {
+			name = "SIM_empty_hint"
+			position = { x = 20 y = 230 }
+			font = "hoi_16mbs"
+			text = "SIM_EMPTY_HINT"
+			maxWidth = 260
+			maxHeight = 60
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		# Countries that can be added
+		instantTextBoxType = {
+			name = "SIM_candidates_header"
+			position = { x = 12 y = 448 }
+			font = "hoi_18mbs"
+			text = "SIM_CANDIDATES_HEADER"
+			maxWidth = 180
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "SIM_refresh_button"
+			position = { x = 194 y = 442 }
+			quadTextureSprite = "GFX_button_94x31"
+			buttonFont = "hoi_16mbs"
+			buttonText = "SIM_REFRESH"
+			clicksound = click_default
+			pdx_tooltip = "SIM_REFRESH_TOOLTIP"
+		}
+		containerWindowType = {
+			name = "SIM_candidate_list_window"
+			position = { x = 0 y = 478 }
+			size = { width = 300 height = 210 }
+			margin = { top = 8 left = 12 bottom = 8 }
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 32
+			scroll_wheel_factor = 32
+			smooth_scrolling = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+
+			gridBoxType = {
+				name = "SIM_candidate_list"
+				size = { width = 100% height = 100% }
+				slotsize = { width = 260 height = 32 }
+				max_slots_horizontal = 1
+				add_horizontal = no
+				format = "UPPER_LEFT"
+			}
+		}
+	}
+
+	# One row of the list: flag, name, up, down, remove.
+	containerWindowType = {
+		name = "SIM_partner_entry"
+		size = { width = 260 height = 32 }
+		clipping = no
+
+		iconType = {
+			name = "SIM_partner_flag"
+			position = { x = 0 y = 4 }
+			spriteType = "GFX_flag_small2"
+		}
+		instantTextBoxType = {
+			name = "SIM_partner_name"
+			position = { x = 36 y = 7 }
+			font = "hoi_16mbs"
+			text = "SIM_COUNTRY_NAME"
+			maxWidth = 140
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "SIM_up_button"
+			position = { x = 182 y = 6 }
+			quadTextureSprite = "GFX_arrow_up_small"
+			clicksound = click_default
+			pdx_tooltip = "SIM_UP_TOOLTIP"
+		}
+		buttonType = {
+			name = "SIM_down_button"
+			position = { x = 206 y = 6 }
+			quadTextureSprite = "GFX_arrow_down_small"
+			clicksound = click_default
+			pdx_tooltip = "SIM_DOWN_TOOLTIP"
+		}
+		buttonType = {
+			name = "SIM_remove_button"
+			position = { x = 232 y = 4 }
+			quadTextureSprite = "GFX_cancel_import_button"
+			clicksound = click_default
+			pdx_tooltip = "SIM_REMOVE_TOOLTIP"
+		}
+	}
+
+	# One row of the candidate list: flag, name, add.
+	containerWindowType = {
+		name = "SIM_candidate_entry"
+		size = { width = 260 height = 32 }
+		clipping = no
+
+		iconType = {
+			name = "SIM_candidate_flag"
+			position = { x = 0 y = 4 }
+			spriteType = "GFX_flag_small2"
+		}
+		instantTextBoxType = {
+			name = "SIM_candidate_name"
+			position = { x = 36 y = 7 }
+			font = "hoi_16mbs"
+			text = "SIM_COUNTRY_NAME"
+			maxWidth = 180
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "SIM_add_button"
+			position = { x = 232 y = 6 }
+			quadTextureSprite = "GFX_add_one"
+			clicksound = click_default
+			pdx_tooltip = "SIM_ADD_TOOLTIP"
+		}
+	}
+}

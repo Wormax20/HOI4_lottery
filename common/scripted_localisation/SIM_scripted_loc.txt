@@ -1,0 +1,10 @@
+defined_text = {
+	name = SIM_status_text
+	text = {
+		trigger = { has_country_flag = SIM_enabled }
+		localization_key = SIM_STATUS_ON
+	}
+	text = {
+		localization_key = SIM_STATUS_OFF
+	}
+}
