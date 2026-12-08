@@ -108,34 +108,6 @@ ITA_fiat_organization = {
 			production_capacity_factor = 0.1
 		}
 	}
-
-	add_trait = {
-		token = ITA_mio_trait_pasta
-		name = ITA_mio_trait_pasta
-		icon = GFX_generic_mio_department_icon_tank_general_at
-		special_trait_background = yes
-
-		position = { x = 9 y = 1 }
-	
-
-		visible = {
-		}
-
-		available = {
-		}
-
-		mutually_exclusive = { generic_mio_medium_assault_gun_rocket_tubes }
-
-		equipment_bonus = {
-			build_cost_ic = 0.05
-			hard_attack = 0.05
-			soft_attack = 0.05
-		}
-
-		ai_will_do = {
-			base = 2
-		}
-	}
 }
 
 

@@ -2105,9 +2105,6 @@ focus_tree = {
 			if = {
 				limit = {
 					country_exists = SOV
-					NOT = {
-						has_war_with = SOV
-					}
 				}
 				custom_effect_tooltip = ROM_construct_the_traian_line_tt
 				effect_tooltip = {
@@ -6965,7 +6962,7 @@ focus_tree = {
 		cost = 5
 
 		completion_reward = {
-            add_political_power = 50
+            add_political_power = 300
             remove_ideas = ROM_octavian_goga
             custom_effect_tooltip = generic_skip_one_line_tt
             add_ideas = ROM_armand_calinescu

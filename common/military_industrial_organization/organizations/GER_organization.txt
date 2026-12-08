@@ -2263,6 +2263,31 @@ GER_focke_wulf_organization = {
 			air_range = 0.1
 		}
 	}
+
+	add_trait = {
+
+ 		token = PRC_shenyang_aircraft_corporation_domestic_jet_manufacturer_trait
+ 		name = PRC_shenyang_aircraft_corporation_domestic_jet_manufacturer_trait
+ 		icon = GFX_military_industrial_organization_jet_fighter_equipment
+ 		
+ 		special_trait_background = yes 
+
+ 		relative_position_id = GER_mio_trait_aerodynamic_research_insitute
+
+
+ 		position = {
+ 			x = 0
+ 			y = 1
+ 		} 
+
+ 		limit_to_equipment_type = { 
+			small_plane_airframe_5
+		}
+
+ 		production_bonus = {
+ 			production_capacity_factor = 0.05
+ 		}
+ 	}
 }
 
 GER_heinkel_organization = {

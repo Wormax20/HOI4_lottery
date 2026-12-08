@@ -6184,29 +6184,7 @@ focus_tree = {
 		}
 
 		available = {
-			is_subject = no
-			is_in_faction = no
-			GER = {
-				OR = {
-					has_government = fascism
-					has_government = neutrality
-				}
-				is_faction_leader = yes
-				NOT = {
-					has_war_with = ROOT
-					is_ally_with = SOV
-				}
-			}
-			SOV = {
-				has_government = communism
-				NOT = {
-					is_ally_with = ROOT
-				}
-			}
-		}
-
-		bypass = {
-			is_in_faction_with = GER
+			
 		}
 
 		cancel_if_invalid = yes

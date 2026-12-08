@@ -8942,6 +8942,33 @@ generic_YJ_light_tank_organization = {
 	}
 
 	trait = {
+		token = ITA_mio_trait_pasta
+		name = ITA_mio_trait_pasta
+		icon = GFX_generic_mio_department_icon_tank_general_engine
+		special_trait_background = yes
+
+		position = { x=4 y=1 }
+
+		visible = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			breakthrough = 0.05
+		}
+	}
+
+	trait = {
 		token = generic_mio_trait_improved_boogies
 		name = generic_mio_trait_improved_boogies
 		icon = GFX_generic_mio_department_icon_tank_general_engine
