@@ -1,0 +1,36 @@
+# 德國第一抽：玩家從 神羅歸來／藍德（巨龍與自由之歌）／千年帝國 三選一（2026-12-08）
+# 由 YJ_scripted_effects.txt 的 GER_YJ_scripted_effects 第一抽呼叫；那裡的 random_list 保留給 AI 和手冊、抽獎自選產生器當獎池定義。
+# 條件在抽的當下記成旗標（同抽獎自選的做法），事件選項只看旗標。
+DGL_GER_first_pick_effect = {
+	clr_country_flag = DGL_GER_fp_ok_1
+	clr_country_flag = DGL_GER_fp_ok_2
+	clr_country_flag = DGL_GER_fp_ok_3
+	if = {
+		limit = { NOT = { has_idea = YJ_GER_01_ideas } NOT = { has_idea = YJ_GER_4_ideas } }
+		set_country_flag = DGL_GER_fp_ok_1
+	}
+	if = {
+		limit = { NOT = { has_idea = YJ_GER_4_ideas } NOT = { has_idea = YJ_GER_01_ideas } }
+		set_country_flag = DGL_GER_fp_ok_2
+	}
+	if = {
+		limit = { NOT = { has_idea = YJ_GER_3_ideas } NOT = { has_idea = DGL_GER_bl_four_winds_idea } }
+		set_country_flag = DGL_GER_fp_ok_3
+	}
+	if = {
+		limit = {
+			OR = {
+				has_country_flag = DGL_GER_fp_ok_1
+				has_country_flag = DGL_GER_fp_ok_2
+				has_country_flag = DGL_GER_fp_ok_3
+			}
+		}
+		country_event = { id = DGL_GER_first_pick.1 }
+	}
+}
+
+DGL_GER_first_pick_clear = {
+	clr_country_flag = DGL_GER_fp_ok_1
+	clr_country_flag = DGL_GER_fp_ok_2
+	clr_country_flag = DGL_GER_fp_ok_3
+}

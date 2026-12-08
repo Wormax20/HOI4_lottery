@@ -1,0 +1,36 @@
+# 德國第一抽：玩家三選一（見 common/scripted_effects/DGL_GER_first_pick_effects.txt）
+add_namespace = DGL_GER_first_pick
+
+country_event = {
+	id = DGL_GER_first_pick.1
+	title = DGL_GER_first_pick.1.t
+	desc = DGL_GER_first_pick.1.d
+	picture = GFX_report_event_china_ledo_road
+	is_triggered_only = yes
+	timeout_days = 365
+
+	# 神羅歸來
+	option = {
+		name = KoKi_YJ_GER_event.1011.title
+		trigger = { has_country_flag = DGL_GER_fp_ok_1 }
+		DGL_GER_first_pick_clear = yes
+		custom_effect_tooltip = KoKi_YJ_GER_event.1011.desc
+		hidden_effect = { country_event = KoKi_YJ_GER_event.1011 }
+	}
+	# 藍德（巨龍與自由之歌）
+	option = {
+		name = KoKi_YJ_GER_event.104.title
+		trigger = { has_country_flag = DGL_GER_fp_ok_2 }
+		DGL_GER_first_pick_clear = yes
+		custom_effect_tooltip = KoKi_YJ_GER_event.104.desc
+		hidden_effect = { country_event = KoKi_YJ_GER_event.104 }
+	}
+	# 千年帝國
+	option = {
+		name = KoKi_YJ_GER_event.103.title
+		trigger = { has_country_flag = DGL_GER_fp_ok_3 }
+		DGL_GER_first_pick_clear = yes
+		custom_effect_tooltip = KoKi_YJ_GER_event.103.desc
+		hidden_effect = { country_event = KoKi_YJ_GER_event.103 }
+	}
+}

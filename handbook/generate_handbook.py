@@ -275,8 +275,12 @@ def build():
                 if 'random_list' not in first and 'random_list' in fields(first.get('else', [])):
                     # 第一抽獎池外又包一層「測試用固定」的 if/else
                     forced = fields(first['if'])
-                    lines += ['', '§H首抽固定（測試用）§!：目前第一抽固定觸發 ' + label(events[forced['country_event']]['title'])
-                              + '；拔掉後改為下面的「第一抽」獎池。']
+                    if 'country_event' in forced:
+                        lines += ['', '§H首抽固定（測試用）§!：目前第一抽固定觸發 ' + label(events[forced['country_event']]['title'])
+                                  + '；拔掉後改為下面的「第一抽」獎池。']
+                    else:
+                        # 例如德國：真人玩家的第一抽改為跳出事件自選（DGL_GER_first_pick_effect），random_list 只是獎池定義
+                        lines += ['', '§H第一抽由玩家三選一§!：真人玩家會跳出事件，從下面「第一抽」可抽到的獎品中自己挑一個，不是隨機。']
                     inner = fields(first['else'])
                 if 'random_list' in inner:
                     # 第一抽和之後的抽獎各有自己的 random_list（例如德國）
