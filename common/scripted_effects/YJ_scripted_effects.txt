@@ -424,52 +424,45 @@ YJ_pay_stockpile_interest = {
 
 GER_YJ_scripted_effects = {
 	# 德國國家抽獎（2026-12-08 改）：
-	#   第一抽：千年帝國、神羅歸來、藍德（巨龍與自由之歌）三選一
+	#   第一抽：千年帝國、神羅歸來、藍德（巨龍與自由之歌）隨機三抽一（測試用的必出藍德已拔除）
 	#   之後兩抽：競爭戰法、閃擊戰法；藍德則是三張空軍卡（.101/.102/.103 的藍線版）抽兩張
 	# 「第一抽」用本國標記判斷，不受其他國家先抽完的全局標記影響
 	if = {
 		limit = { NOT = { has_country_flag = DGL_GER_first_draw_done } }
 		set_country_flag = DGL_GER_first_draw_done
-		# 測試用：第一抽固定藍德。正式版把這個 if 和 else 的外殼拔掉、只留 random_list，就是三選一
-		if = {
-			limit = { always = yes }
-			country_event = KoKi_YJ_GER_event.104
-		}
-		else = {
-			random_list = {
-				# 神羅歸來
-				20 = {
-					modifier = {
-						OR = {
-							has_idea = YJ_GER_01_ideas
-							has_idea = YJ_GER_4_ideas
-						}
-						factor = 0
+		random_list = {
+			# 神羅歸來
+			20 = {
+				modifier = {
+					OR = {
+						has_idea = YJ_GER_01_ideas
+						has_idea = YJ_GER_4_ideas
 					}
-					country_event = KoKi_YJ_GER_event.1011
+					factor = 0
 				}
-				# 藍德（巨龍與自由之歌）
-				20 = {
-					modifier = {
-						OR = {
-							has_idea = YJ_GER_4_ideas
-							has_idea = YJ_GER_01_ideas
-						}
-						factor = 0
+				country_event = KoKi_YJ_GER_event.1011
+			}
+			# 藍德（巨龍與自由之歌）
+			20 = {
+				modifier = {
+					OR = {
+						has_idea = YJ_GER_4_ideas
+						has_idea = YJ_GER_01_ideas
 					}
-					country_event = KoKi_YJ_GER_event.104
+					factor = 0
 				}
-				# 千年帝國
-				20 = {
-					modifier = {
-						OR = {
-							has_idea = YJ_GER_3_ideas
-							has_idea = DGL_GER_bl_four_winds_idea
-						}
-						factor = 0
+				country_event = KoKi_YJ_GER_event.104
+			}
+			# 千年帝國
+			20 = {
+				modifier = {
+					OR = {
+						has_idea = YJ_GER_3_ideas
+						has_idea = DGL_GER_bl_four_winds_idea
 					}
-					country_event = KoKi_YJ_GER_event.103
+					factor = 0
 				}
+				country_event = KoKi_YJ_GER_event.103
 			}
 		}
 	}
