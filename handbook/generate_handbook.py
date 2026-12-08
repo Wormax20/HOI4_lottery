@@ -87,6 +87,9 @@ def event_data():
                 variants = [(m[1], m[2]) for m in re.finditer(r'(?m)^\t' + key + r'\s*=\s*\{\s*text\s*=\s*(\S+)\s*trigger\s*=\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\s*\}', event)]
                 if variants:
                     row[key] = next((text for text, trig in variants if 'NOT' not in trig), variants[0][0])
+                    if key == 'title':
+                        # 原版標題（觸發條件含 NOT 的那個），手冊上與藍線版並列
+                        row['title_plain'] = next((text for text, trig in variants if 'NOT' in trig), None)
             row['options'] = [top_value(block(event[m.start():], 'option'), 'name')
                               for m in re.finditer(r'(?m)^[ \t]*option\s*=\s*\{', event)]
             row['source'] = event
@@ -204,7 +207,7 @@ def build():
             elif key == 'has_country_flag' and (award := re.fullmatch(r'DGL_LA_YJ_GER_([123])_held', val)):
                 parts.append('已获得动态民族精神「' + label(f'YJ_GER_{award[1]}_ideas') + '」')
             elif key in ('has_country_flag', 'has_global_flag'):
-                flag_labels = {'KoKi_YJ_TAG_decisions_YJ_1': '第一次國家抽獎完成', 'KoKi_YJ_TAG_decisions_YJ_2': '第二次國家抽獎完成', 'CHI_YJ_event_105_done': '已領取中國雙真人首獎'}
+                flag_labels = {'KoKi_YJ_TAG_decisions_YJ_1': '第一次國家抽獎完成', 'KoKi_YJ_TAG_decisions_YJ_2': '第二次國家抽獎完成', 'CHI_YJ_event_105_done': '已領取中國雙真人首獎', 'DGL_GER_first_draw_done': '德國第一抽已完成'}
                 parts.append(('本國標記' if key == 'has_country_flag' else '全局標記') + '「' + flag_labels.get(val, val) + '」已設置')
             else:
                 raise ValueError(f'Untranslated condition: {key} {op} {val}')
@@ -229,6 +232,9 @@ def build():
         generic = fields(nodes).get('YJ_TY_scripted_effects') == 'yes'
         title = label(events[event]['title']) if event else ('轉入通用抽獎' if generic else '空獎項（不發放獎勵）')
         title = re.sub(r'^奖品\s*[:：]\s*', '', title)
+        if event and events[event].get('title_plain'):
+            plain = re.sub(r'^奖品\s*[:：]\s*', '', label(events[event]['title_plain']))
+            title = f'{plain}（蓝线：{title}）'
         desc = preview(event) if event else ''
         row_id = len(rows) + 1
         debug = debug_marker(row_id, event) if event else ''
@@ -259,23 +265,49 @@ def build():
                 continue
             lines += ['', '§H獎池分流條件§!：' + condition_text(route_condition)]
             data = effects[pool]
-            # 獎池外包一層「首抽固定」的 if/else 時，else 裡才是原本的 random_list
-            if 'random_list' not in fields(data) and 'random_list' in fields(fields(data).get('else', [])):
-                first = fields(fields(data)['if'])
-                lines += ['', '§H首抽固定§!：觸發 ' + label(events[first['country_event']]['title']) + '，之後照常走以下獎池。']
-                data = fields(data)['else']
-            if 'random_list' in fields(data):
-                for weight, _, nodes in fields(data)['random_list']:
-                    if weight == 'seed':
-                        continue
-                    if any(key == 'if' for key, _, _ in nodes):
-                        modifiers = [node for node in nodes if node[0] == 'modifier']
-                        for event, branch in routes(nodes, for_events=True):
-                            reward = modifiers + [('country_event', '=', event)]
-                            lines += ['', '觸發條件：' + condition_text(branch),
-                                      reward_entry(pool, weight, reward, route_condition + branch)]
+            # 獎池分段：(標題, random_list, 額外條件)
+            sections = None
+            top = fields(data)
+            if 'random_list' not in top and 'random_list' in fields(top.get('else', [])):
+                first = fields(top['if'])
+                first_limit = first.get('limit', [])
+                inner = first
+                if 'random_list' not in first and 'random_list' in fields(first.get('else', [])):
+                    # 第一抽獎池外又包一層「測試用固定」的 if/else
+                    forced = fields(first['if'])
+                    lines += ['', '§H首抽固定（測試用）§!：目前第一抽固定觸發 ' + label(events[forced['country_event']]['title'])
+                              + '；拔掉後改為下面的「第一抽」獎池。']
+                    inner = fields(first['else'])
+                if 'random_list' in inner:
+                    # 第一抽和之後的抽獎各有自己的 random_list（例如德國）
+                    if len(first_limit) == 1 and first_limit[0][0] == 'NOT' and len(first_limit[0][2]) == 1:
+                        later_limit = list(first_limit[0][2])
                     else:
-                        lines += ['', reward_entry(pool, weight, nodes, route_condition)]
+                        later_limit = negate(first_limit)
+                    sections = [('§H第一抽§!', inner['random_list'], list(first_limit)),
+                                ('§H之後的抽獎§!', fields(top['else'])['random_list'], later_limit)]
+                else:
+                    # 獎池外包一層「首抽固定」的 if/else 時，else 裡才是原本的 random_list
+                    lines += ['', '§H首抽固定§!：觸發 ' + label(events[first['country_event']]['title']) + '，之後照常走以下獎池。']
+                    data = top['else']
+            if sections is None and 'random_list' in fields(data):
+                sections = [(None, fields(data)['random_list'], [])]
+            if sections:
+                for heading, random_list, extra in sections:
+                    if heading:
+                        lines += ['', heading]
+                    pool_condition = route_condition + extra
+                    for weight, _, nodes in random_list:
+                        if weight == 'seed':
+                            continue
+                        if any(key == 'if' for key, _, _ in nodes):
+                            modifiers = [node for node in nodes if node[0] == 'modifier']
+                            for event, branch in routes(nodes, for_events=True):
+                                reward = modifiers + [('country_event', '=', event)]
+                                lines += ['', '觸發條件：' + condition_text(branch),
+                                          reward_entry(pool, weight, reward, pool_condition + branch)]
+                        else:
+                            lines += ['', reward_entry(pool, weight, nodes, pool_condition)]
             else:
                 assert pool == 'CHI_YJ_1_scripted_effects'
                 for key, _, nodes in data:

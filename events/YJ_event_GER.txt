@@ -249,7 +249,7 @@ country_event = {
 				limit = { has_idea = YJ_GER_5_ideas }
 				remove_ideas = YJ_GER_5_ideas
 			}
-			# 已經有閃擊戰法／競爭戰法／毫無波瀾時，換成藍線的空軍版本
+			# 已經有閃擊戰法／競爭戰法／千年帝國時，換成藍線的空軍版本
 			if = {
 				limit = { has_idea = YJ_GER_1_ideas }
 				swap_ideas = { remove_idea = YJ_GER_1_ideas add_idea = DGL_GER_bl_tomorrow_idea }

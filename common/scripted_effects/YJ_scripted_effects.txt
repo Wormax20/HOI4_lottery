@@ -423,72 +423,93 @@ YJ_pay_stockpile_interest = {
 }
 
 GER_YJ_scripted_effects = {
-	# 第一抽固定抽到藍德（巨龍與自由之歌），之後照常走獎池
+	# 德國國家抽獎（2026-12-08 改）：
+	#   第一抽：千年帝國、神羅歸來、藍德（巨龍與自由之歌）三選一
+	#   之後兩抽：競爭戰法、閃擊戰法；藍德則是三張空軍卡（.101/.102/.103 的藍線版）抽兩張
+	# 「第一抽」用本國標記判斷，不受其他國家先抽完的全局標記影響
 	if = {
 		limit = { NOT = { has_country_flag = DGL_GER_first_draw_done } }
 		set_country_flag = DGL_GER_first_draw_done
-		country_event = KoKi_YJ_GER_event.104
-	}
-	else = {
-	random_list = {
-
-		# 神羅歸來：只在第一抽出現，抽到藍德之後不會抽到
-		20 = {
-			modifier = {
-				OR = {
-					has_global_flag = KoKi_YJ_TAG_decisions_YJ_1
-					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
-					has_idea = YJ_GER_01_ideas
-					has_idea = YJ_GER_4_ideas
-				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_GER_event.1011
-		}
-		# 原「德意志帝國研發」的格子改回藍德（巨龍與自由之歌）；藍德已含帝國研發的研究格、科研卡與聯合研究團。只在第一抽出現
-		20 = {
-			modifier = {
-				OR = {
-					has_global_flag = KoKi_YJ_TAG_decisions_YJ_1
-					has_global_flag = KoKi_YJ_TAG_decisions_YJ_2
-					has_idea = YJ_GER_4_ideas
-					has_idea = YJ_GER_01_ideas
-				}
-				factor = 0
-			}
+		# 測試用：第一抽固定藍德。正式版把這個 if 和 else 的外殼拔掉、只留 random_list，就是三選一
+		if = {
+			limit = { always = yes }
 			country_event = KoKi_YJ_GER_event.104
 		}
-		20 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_GER_1_ideas
-					has_idea = DGL_GER_bl_tomorrow_idea
+		else = {
+			random_list = {
+				# 神羅歸來
+				20 = {
+					modifier = {
+						OR = {
+							has_idea = YJ_GER_01_ideas
+							has_idea = YJ_GER_4_ideas
+						}
+						factor = 0
+					}
+					country_event = KoKi_YJ_GER_event.1011
 				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_GER_event.101
-		}
-		20 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_GER_2_ideas
-					has_idea = DGL_GER_bl_wind_catcher_idea
+				# 藍德（巨龍與自由之歌）
+				20 = {
+					modifier = {
+						OR = {
+							has_idea = YJ_GER_4_ideas
+							has_idea = YJ_GER_01_ideas
+						}
+						factor = 0
+					}
+					country_event = KoKi_YJ_GER_event.104
 				}
-				factor = 0
-			}
-			country_event = KoKi_YJ_GER_event.102
-		}
-		20 = {
-			modifier = {
-				OR = {
-					has_idea = YJ_GER_3_ideas
-					has_idea = DGL_GER_bl_four_winds_idea
+				# 千年帝國
+				20 = {
+					modifier = {
+						OR = {
+							has_idea = YJ_GER_3_ideas
+							has_idea = DGL_GER_bl_four_winds_idea
+						}
+						factor = 0
+					}
+					country_event = KoKi_YJ_GER_event.103
 				}
-				factor = 0
 			}
-			country_event = KoKi_YJ_GER_event.103
 		}
 	}
+	else = {
+		random_list = {
+			# 閃擊戰法（藍德：为了没有眼泪的明天）
+			20 = {
+				modifier = {
+					OR = {
+						has_idea = YJ_GER_1_ideas
+						has_idea = DGL_GER_bl_tomorrow_idea
+					}
+					factor = 0
+				}
+				country_event = KoKi_YJ_GER_event.101
+			}
+			# 競爭戰法（藍德：捕风的异乡人）
+			20 = {
+				modifier = {
+					OR = {
+						has_idea = YJ_GER_2_ideas
+						has_idea = DGL_GER_bl_wind_catcher_idea
+					}
+					factor = 0
+				}
+				country_event = KoKi_YJ_GER_event.102
+			}
+			# 只有藍德會在之後抽到空軍版（四风守护）；千年帝國本身只在第一抽
+			20 = {
+				modifier = {
+					OR = {
+						NOT = { has_idea = YJ_GER_4_ideas }
+						has_idea = YJ_GER_3_ideas
+						has_idea = DGL_GER_bl_four_winds_idea
+					}
+					factor = 0
+				}
+				country_event = KoKi_YJ_GER_event.103
+			}
+		}
 	}
 }
 

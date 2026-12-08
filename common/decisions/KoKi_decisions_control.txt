@@ -108,6 +108,10 @@ KoKi_YJ_decisions_categories = {
 				}
 				ALL_RANDOM_YJ_scripted_effects = yes
 			}
+			else_if = {
+				limit = { has_game_rule = { rule = DGL_LOTTERY_PICK_RULE option = DGL_LOTTERY_PICK_ON } }
+				DGL_lp_KoKi_YJ_TAG_decisions_0_scripted_effects = yes  # 抽獎自選（DGL_tools/gen_lottery_pick.py 產生）
+			}
 			else = {
 				KoKi_YJ_TAG_decisions_0_scripted_effects = yes
 			}
@@ -138,6 +142,11 @@ KoKi_YJ_decisions_categories = {
 					always = no
 				}
 				ALL_RANDOM_YJ_scripted_effects = yes
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = DGL_LOTTERY_PICK_RULE option = DGL_LOTTERY_PICK_ON } }
+				set_country_flag = DGL_lp_past_1  # 本國第一抽已過（不受其他國家處理順序影響）
+				DGL_lp_KoKi_YJ_TAG_decisions_0_scripted_effects = yes  # 抽獎自選（DGL_tools/gen_lottery_pick.py 產生）
 			}
 			else = {
 				KoKi_YJ_TAG_decisions_0_scripted_effects = yes
@@ -170,6 +179,12 @@ KoKi_YJ_decisions_categories = {
 					always = no
 				}
 				ALL_RANDOM_YJ_scripted_effects = yes
+			}
+			else_if = {
+				limit = { has_game_rule = { rule = DGL_LOTTERY_PICK_RULE option = DGL_LOTTERY_PICK_ON } }
+				set_country_flag = DGL_lp_past_1
+				set_country_flag = DGL_lp_past_2  # 本國第二抽已過
+				DGL_lp_KoKi_YJ_TAG_decisions_0_scripted_effects = yes  # 抽獎自選（DGL_tools/gen_lottery_pick.py 產生）
 			}
 			else = {
 				KoKi_YJ_TAG_decisions_0_scripted_effects = yes

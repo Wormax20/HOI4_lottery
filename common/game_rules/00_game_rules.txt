@@ -3692,3 +3692,20 @@ DGL_PLAYER_SHUFFLE_RULE = {
 		desc = DGL_PLAYER_SHUFFLE_ON_DESC
 	}
 }
+
+DGL_LOTTERY_PICK_RULE = {
+	name = DGL_LOTTERY_PICK_RULE
+	group = YJ_GAME_RULE_GROUP
+	icon = GFX_boosting_party_popularity
+
+	default = {
+		name = DGL_LOTTERY_PICK_OFF
+		text = DGL_LOTTERY_PICK_OFF
+		desc = DGL_LOTTERY_PICK_OFF_DESC
+	}
+	option = {
+		name = DGL_LOTTERY_PICK_ON
+		text = DGL_LOTTERY_PICK_ON
+		desc = DGL_LOTTERY_PICK_ON_DESC
+	}
+}
