@@ -13,8 +13,7 @@ on_actions = {
 				}
 				if = {
 					limit = { check_variable = { DGL_player_shuffle_pool^num > 1 } }
-					random_country = {
-						limit = { is_ai = yes }
+					var:DGL_player_shuffle_pool^0 = {
 						DGL_shuffle_player_countries = yes
 					}
 				}

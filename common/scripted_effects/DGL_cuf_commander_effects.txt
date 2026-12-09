@@ -1,0 +1,259 @@
+DGL_cuf_remember_commander = {
+	clear_variable = DGL_cuf_hired_commander
+	random_army_leader = {
+		limit = { has_trait = CUF_traits is_hired_as_advisor = yes }
+		character = { save_event_target_as = DGL_cuf_hired }
+		PREV = { set_variable = { DGL_cuf_hired_commander = event_target:DGL_cuf_hired } }
+	}
+}
+
+DGL_cuf_create_commander_copy = {
+	add_to_variable = { DGL_cuf_copy_serial = 1 }
+	clear_temp_array = DGL_cuf_previous_leaders
+	every_army_leader = { add_to_temp_array = { DGL_cuf_previous_leaders = THIS } }
+	set_temp_variable = { DGL_cuf_copy_rank = token:corps_commander }
+	var:DGL_cuf_hired_commander = {
+		if = {
+			limit = { is_field_marshal = yes }
+			set_temp_variable = { DGL_cuf_copy_rank = token:field_marshal }
+		}
+		set_temp_variable = { DGL_cuf_copy_level = skill_level }
+		set_temp_variable = { DGL_cuf_copy_attack = attack_level }
+		set_temp_variable = { DGL_cuf_copy_defense = defense_level }
+		set_temp_variable = { DGL_cuf_copy_planning = planning_level }
+		set_temp_variable = { DGL_cuf_copy_logistics = logistics_level }
+	}
+	meta_effect = {
+		text = {
+			create_[RANK] = {
+				name = [KEY]
+				skill = [LEVEL]
+				attack_skill = 4
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 4
+			}
+		}
+		KEY = "DGL_CUF_copy_[?DGL_cuf_copy_serial|0]"
+		RANK = "[?DGL_cuf_copy_rank.GetTokenKey]"
+		LEVEL = "[?DGL_cuf_copy_level|0]"
+	}
+	random_army_leader = {
+		limit = { NOT = { is_in_array = { DGL_cuf_previous_leaders = THIS } } }
+		character = {
+			set_character_name = "醋飯"
+			set_portraits = { army = { large = "gfx/leaders/DOG_exe/CUF.png" small = "GFX_idea_cuf" } }
+			save_event_target_as = DGL_cuf_copy_new
+		}
+		PREV = {
+			DGL_cuf_pay_tanks = yes
+			add_to_array = { DGL_cuf_commander_copies = event_target:DGL_cuf_copy_new }
+			DGL_cuf_inherit_commander = yes
+		}
+	}
+}
+
+DGL_cuf_inherit_commander = {
+	var:DGL_cuf_hired_commander = {
+		DGL_cuf_copy_commander_traits = yes
+		# 計算基礎能力時也要計入本體的暫時加減值，避免把短期效果變成永久能力。
+		if = { limit = { has_trait = disgruntled } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = disgruntled } }
+		if = { limit = { has_trait = demoted } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = demoted } }
+		if = { limit = { has_trait = recently_promoted } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = recently_promoted } }
+		if = { limit = { has_trait = motivated } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = motivated } }
+		if = { limit = { has_trait = SWE_disillusioned_with_the_government } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = SWE_disillusioned_with_the_government } }
+	}
+	# 等特質生效後才補足差額，避免天才戰略家等特質重複增加能力。
+	event_target:DGL_cuf_copy_new = {
+		subtract_from_temp_variable = { DGL_cuf_copy_attack = attack_level }
+		subtract_from_temp_variable = { DGL_cuf_copy_defense = defense_level }
+		subtract_from_temp_variable = { DGL_cuf_copy_planning = planning_level }
+		subtract_from_temp_variable = { DGL_cuf_copy_logistics = logistics_level }
+		meta_effect = {
+			text = {
+				add_attack = [ATTACK]
+				add_defense = [DEFENSE]
+				add_planning = [PLANNING]
+				add_logistics = [LOGISTICS]
+			}
+			ATTACK = "[?DGL_cuf_copy_attack|0]"
+			DEFENSE = "[?DGL_cuf_copy_defense|0]"
+			PLANNING = "[?DGL_cuf_copy_planning|0]"
+			LOGISTICS = "[?DGL_cuf_copy_logistics|0]"
+		}
+		remove_unit_leader_trait = disgruntled
+		remove_unit_leader_trait = demoted
+		remove_unit_leader_trait = recently_promoted
+		remove_unit_leader_trait = motivated
+		remove_unit_leader_trait = SWE_disillusioned_with_the_government
+	}
+}
+
+# 原版與模組可持有的陸軍將領特質。受傷、調職等暫時狀態不隨分身繼承。
+DGL_cuf_copy_commander_traits = {
+	if = { limit = { has_trait = old_guard } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = old_guard } }
+	if = { limit = { has_trait = brilliant_strategist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = brilliant_strategist } }
+	if = { limit = { has_trait = inflexible_strategist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = inflexible_strategist } }
+	if = { limit = { has_trait = politically_connected } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = politically_connected } }
+	if = { limit = { has_trait = brave } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = brave } }
+	if = { limit = { has_trait = war_hero } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = war_hero } }
+	if = { limit = { has_trait = career_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = career_officer } }
+	if = { limit = { has_trait = trait_cautious } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_cautious } }
+	if = { limit = { has_trait = trait_reckless } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_reckless } }
+	if = { limit = { has_trait = media_personality } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = media_personality } }
+	if = { limit = { has_trait = harsh_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = harsh_leader } }
+	if = { limit = { has_trait = bearer_of_artillery } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = bearer_of_artillery } }
+	if = { limit = { has_trait = infantry_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = infantry_officer } }
+	if = { limit = { has_trait = cavalry_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = cavalry_officer } }
+	if = { limit = { has_trait = armor_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = armor_officer } }
+	if = { limit = { has_trait = engineer_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = engineer_officer } }
+	if = { limit = { has_trait = irregulars_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = irregulars_officer } }
+	if = { limit = { has_trait = ascari_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = ascari_officer } }
+	if = { limit = { has_trait = militias_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = militias_officer } }
+	if = { limit = { has_trait = jaeger } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = jaeger } }
+	if = { limit = { has_trait = logistics_wizard } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = logistics_wizard } }
+	if = { limit = { has_trait = offensive_doctrine } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = offensive_doctrine } }
+	if = { limit = { has_trait = defensive_doctrine } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = defensive_doctrine } }
+	if = { limit = { has_trait = fast_planner } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = fast_planner } }
+	if = { limit = { has_trait = thorough_planner } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = thorough_planner } }
+	if = { limit = { has_trait = unyielding_defender } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = unyielding_defender } }
+	if = { limit = { has_trait = aggressive_assaulter } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = aggressive_assaulter } }
+	if = { limit = { has_trait = organisational_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = organisational_leader } }
+	if = { limit = { has_trait = inspirational_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = inspirational_leader } }
+	if = { limit = { has_trait = expert_delegator } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = expert_delegator } }
+	if = { limit = { has_trait = organizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = organizer } }
+	if = { limit = { has_trait = cavalry_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = cavalry_leader } }
+	if = { limit = { has_trait = infantry_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = infantry_leader } }
+	if = { limit = { has_trait = skilled_staffer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = skilled_staffer } }
+	if = { limit = { has_trait = trickster } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trickster } }
+	if = { limit = { has_trait = winter_specialist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = winter_specialist } }
+	if = { limit = { has_trait = adaptable } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = adaptable } }
+	if = { limit = { has_trait = winter_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = winter_expert } }
+	if = { limit = { has_trait = trait_engineer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_engineer } }
+	if = { limit = { has_trait = panzer_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = panzer_leader } }
+	if = { limit = { has_trait = commando } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = commando } }
+	if = { limit = { has_trait = desert_fox } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = desert_fox } }
+	if = { limit = { has_trait = swamp_fox } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = swamp_fox } }
+	if = { limit = { has_trait = trait_mountaineer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_mountaineer } }
+	if = { limit = { has_trait = hill_fighter } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = hill_fighter } }
+	if = { limit = { has_trait = jungle_rat } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = jungle_rat } }
+	if = { limit = { has_trait = ranger } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = ranger } }
+	if = { limit = { has_trait = urban_assault_specialist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = urban_assault_specialist } }
+	if = { limit = { has_trait = naval_invader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = naval_invader } }
+	if = { limit = { has_trait = panzer_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = panzer_expert } }
+	if = { limit = { has_trait = combined_arms_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = combined_arms_expert } }
+	if = { limit = { has_trait = cavalry_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = cavalry_expert } }
+	if = { limit = { has_trait = fortress_buster } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = fortress_buster } }
+	if = { limit = { has_trait = scavenger } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = scavenger } }
+	if = { limit = { has_trait = infantry_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = infantry_expert } }
+	if = { limit = { has_trait = ambusher } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = ambusher } }
+	if = { limit = { has_trait = invader_ii } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = invader_ii } }
+	if = { limit = { has_trait = naval_liason } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = naval_liason } }
+	if = { limit = { has_trait = skirmisher } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = skirmisher } }
+	if = { limit = { has_trait = paratrooper } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = paratrooper } }
+	if = { limit = { has_trait = camouflage_expert } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = camouflage_expert } }
+	if = { limit = { has_trait = expert_improviser } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = expert_improviser } }
+	if = { limit = { has_trait = guerilla_fighter } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = guerilla_fighter } }
+	if = { limit = { has_trait = substance_abuser } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = substance_abuser } }
+	if = { limit = { has_trait = substance_addict } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = substance_addict } }
+	if = { limit = { has_trait = hidden_sympathies } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = hidden_sympathies } }
+	if = { limit = { has_trait = exiled_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = exiled_leader } }
+	if = { limit = { has_trait = trait_SPA_nationalist_sympathies } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPA_nationalist_sympathies } }
+	if = { limit = { has_trait = trait_SPA_falangist_loyalties } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPA_falangist_loyalties } }
+	if = { limit = { has_trait = trait_SPA_carlist_loyalties } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPA_carlist_loyalties } }
+	if = { limit = { has_trait = trait_SPR_republican_loyalties } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPR_republican_loyalties } }
+	if = { limit = { has_trait = trait_SPR_stalinist_loyalties } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPR_stalinist_loyalties } }
+	if = { limit = { has_trait = trait_SPR_anti_stalinist_loyalties } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SPR_anti_stalinist_loyalties } }
+	if = { limit = { has_trait = trait_BUL_zveno_member } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_BUL_zveno_member } }
+	if = { limit = { has_trait = trait_BUL_tsar_loyalist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_BUL_tsar_loyalist } }
+	if = { limit = { has_trait = trait_BUL_ff_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_BUL_ff_sympathizer } }
+	if = { limit = { has_trait = trait_TUR_kemalist_champion } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_TUR_kemalist_champion } }
+	if = { limit = { has_trait = trait_GRE_stauch_monarchist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_GRE_stauch_monarchist } }
+	if = { limit = { has_trait = trait_GRE_venezelist_loyalist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_GRE_venezelist_loyalist } }
+	if = { limit = { has_trait = trait_GRE_marxist_acolyte } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_GRE_marxist_acolyte } }
+	if = { limit = { has_trait = trait_GRE_fascist_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_GRE_fascist_sympathizer } }
+	if = { limit = { has_trait = trait_HUN_fascist_sympathies } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_HUN_fascist_sympathies } }
+	if = { limit = { has_trait = trait_HUN_vitez } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_HUN_vitez } }
+	if = { limit = { has_trait = trait_JAP_kodoha_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_JAP_kodoha_sympathizer } }
+	if = { limit = { has_trait = JAP_royal_lineage } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_royal_lineage } }
+	if = { limit = { has_trait = JAP_tohokai_sympathies } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_tohokai_sympathies } }
+	if = { limit = { has_trait = JAP_IJA_loyalist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_IJA_loyalist } }
+	if = { limit = { has_trait = JAP_government_supporter } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_government_supporter } }
+	if = { limit = { has_trait = expeditionary_leader_trait } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = expeditionary_leader_trait } }
+	if = { limit = { has_trait = promoted_from_the_ranks } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = promoted_from_the_ranks } }
+	if = { limit = { has_trait = inspirational_bagpiper } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = inspirational_bagpiper } }
+	if = { limit = { has_trait = loyalty_to_britain } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = loyalty_to_britain } }
+	if = { limit = { has_trait = loyalty_to_pakistan } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = loyalty_to_pakistan } }
+	if = { limit = { has_trait = loyalty_to_india } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = loyalty_to_india } }
+	if = { limit = { has_trait = IRQ_golden_square_member } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = IRQ_golden_square_member } }
+	if = { limit = { has_trait = PRC_survivor_of_the_long_march } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = PRC_survivor_of_the_long_march } }
+	if = { limit = { has_trait = SIC_dubious_loyalty } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = SIC_dubious_loyalty } }
+	if = { limit = { has_trait = YUN_dubious_loyalty } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YUN_dubious_loyalty } }
+	if = { limit = { has_trait = CHI_dubious_loyalty } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = CHI_dubious_loyalty } }
+	if = { limit = { has_trait = XSM_dubious_loyalty } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = XSM_dubious_loyalty } }
+	if = { limit = { has_trait = CHI_watched_officer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = CHI_watched_officer } }
+	if = { limit = { has_trait = INS_loyalty_to_indonesia } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = INS_loyalty_to_indonesia } }
+	if = { limit = { has_trait = INS_loyalty_to_netherlands } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = INS_loyalty_to_netherlands } }
+	if = { limit = { has_trait = INS_secret_commander } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = INS_secret_commander } }
+	if = { limit = { has_trait = ETH_hero_of_ethiopia } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = ETH_hero_of_ethiopia } }
+	if = { limit = { has_trait = JAP_samurai_lineage } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_samurai_lineage } }
+	if = { limit = { has_trait = JAP_communist_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = JAP_communist_sympathizer } }
+	if = { limit = { has_trait = BALTIC_ex_russian } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = BALTIC_ex_russian } }
+	if = { limit = { has_trait = BALTIC_anti_bolshevik } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = BALTIC_anti_bolshevik } }
+	if = { limit = { has_trait = POL_sanation_left_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = POL_sanation_left_leader } }
+	if = { limit = { has_trait = POL_sanation_right_leader } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = POL_sanation_right_leader } }
+	if = { limit = { has_trait = peasant_sympathiser } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = peasant_sympathiser } }
+	if = { limit = { has_trait = trait_SOV_cowed_by_stalin_army } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_cowed_by_stalin_army } }
+	if = { limit = { has_trait = trait_SOV_determined } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_determined } }
+	if = { limit = { has_trait = trait_SOV_monarchist_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_monarchist_sympathizer } }
+	if = { limit = { has_trait = trait_SOV_stalinist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_stalinist } }
+	if = { limit = { has_trait = trait_SOV_trotskyist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_trotskyist } }
+	if = { limit = { has_trait = trait_SOV_bukharinist } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_bukharinist } }
+	if = { limit = { has_trait = trait_SOV_foreign_military_advisor } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = trait_SOV_foreign_military_advisor } }
+	if = { limit = { has_trait = communist_sympathizer } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = communist_sympathizer } }
+	if = { limit = { has_trait = SWE_promoted_away_from_power } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = SWE_promoted_away_from_power } }
+	if = { limit = { has_trait = YJ_traits_1 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_1 } }
+	if = { limit = { has_trait = YJ_traits_2 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_2 } }
+	if = { limit = { has_trait = YJ_traits_3 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_3 } }
+	if = { limit = { has_trait = YJ_traits_4 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_4 } }
+	if = { limit = { has_trait = YJ_traits_5 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_5 } }
+	if = { limit = { has_trait = YJ_traits_6 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_6 } }
+	if = { limit = { has_trait = YJ_traits_7 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_7 } }
+	if = { limit = { has_trait = YJ_traits_9 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_9 } }
+	if = { limit = { has_trait = YJ_traits_10 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_10 } }
+	if = { limit = { has_trait = YJ_traits_11 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_11 } }
+	if = { limit = { has_trait = YJ_traits_12 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_12 } }
+	if = { limit = { has_trait = YJ_traits_14 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_14 } }
+	if = { limit = { has_trait = YJ_traits_15 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_15 } }
+	if = { limit = { has_trait = YJ_traits_16 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_16 } }
+	if = { limit = { has_trait = YJ_traits_17 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_17 } }
+	if = { limit = { has_trait = YJ_traits_18 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_18 } }
+	if = { limit = { has_trait = YJ_traits_19 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_19 } }
+	if = { limit = { has_trait = YJ_traits_20 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_20 } }
+	if = { limit = { has_trait = YJ_traits_21 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_21 } }
+	if = { limit = { has_trait = YJ_traits_22 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_22 } }
+	if = { limit = { has_trait = YJ_traits_23 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_23 } }
+	if = { limit = { has_trait = YJ_traits_24 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_24 } }
+	if = { limit = { has_trait = YJ_traits_25 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_25 } }
+	if = { limit = { has_trait = YJ_traits_26 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_26 } }
+	if = { limit = { has_trait = YJ_traits_27 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_27 } }
+	if = { limit = { has_trait = YJ_traits_28 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_28 } }
+	if = { limit = { has_trait = 1 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = 1 } }
+	if = { limit = { has_trait = YJ_traits_29 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_29 } }
+	if = { limit = { has_trait = YJ_traits_30 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_30 } }
+	if = { limit = { has_trait = YJ_traits_31 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_31 } }
+	if = { limit = { has_trait = YJ_traits_32 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_32 } }
+	if = { limit = { has_trait = YJ_traits_33 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_33 } }
+	if = { limit = { has_trait = YJ_traits_34 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_34 } }
+	if = { limit = { has_trait = YJ_traits_35 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_35 } }
+	if = { limit = { has_trait = YJ_traits_36 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_36 } }
+	if = { limit = { has_trait = YJ_traits_37 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_37 } }
+	if = { limit = { has_trait = YJ_traits_38 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_38 } }
+	if = { limit = { has_trait = YJ_traits_39 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_39 } }
+	if = { limit = { has_trait = YJ_traits_40 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_40 } }
+	if = { limit = { has_trait = YJ_traits_41 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_41 } }
+	if = { limit = { has_trait = YJ_traits_42 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_42 } }
+	if = { limit = { has_trait = YJ_traits_43 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_43 } }
+	if = { limit = { has_trait = YJ_traits_44 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_44 } }
+	if = { limit = { has_trait = YJ_traits_45 } event_target:DGL_cuf_copy_new = { add_unit_leader_trait = YJ_traits_45 } }
+}

@@ -1,45 +1,14 @@
 DGL_shuffle_player_countries = {
-	set_temp_variable = { DGL_shuffle_first = DGL_player_shuffle_pool^0 }
-	set_temp_variable = { DGL_shuffle_destination = DGL_shuffle_first }
+	# 開局名單的第一國留到最後接人，其餘國家各抽一次。
+	set_temp_variable = { DGL_shuffle_source = THIS }
 	remove_from_temp_array = { array = DGL_player_shuffle_pool index = 0 }
 	while_loop_effect = {
 		limit = { check_variable = { DGL_player_shuffle_pool^num > 0 } }
-		random_scope_in_array = {
-			array = DGL_player_shuffle_pool
-			set_temp_variable = { DGL_shuffle_source = THIS }
-		}
-		var:DGL_shuffle_destination = { DGL_plan_player_transfer = yes }
-		set_temp_variable = { DGL_shuffle_destination = DGL_shuffle_source }
-		remove_from_temp_array = { array = DGL_player_shuffle_pool value = DGL_shuffle_source }
-	}
-	set_temp_variable = { DGL_shuffle_source = DGL_shuffle_first }
-	var:DGL_shuffle_destination = { DGL_plan_player_transfer = yes }
-
-	for_each_scope_loop = {
-		array = DGL_shuffle_buffers
-		DGL_transfer_player = yes
-	}
-}
-
-DGL_plan_player_transfer = {
-	set_variable = { DGL_shuffle_take_from = DGL_shuffle_source }
-	random_country = {
-		limit = { is_ai = yes NOT = { has_variable = DGL_shuffle_take_from } }
-		set_variable = { DGL_shuffle_take_from = DGL_shuffle_source }
-		set_temp_variable = { DGL_shuffle_buffer = THIS }
-		PREV = { set_variable = { DGL_shuffle_take_from = DGL_shuffle_buffer } }
-		add_to_temp_array = { array = DGL_shuffle_buffers value = THIS }
-	}
-}
-
-DGL_transfer_player = {
-	set_temp_variable = { DGL_shuffle_source = DGL_shuffle_take_from }
-	clear_variable = DGL_shuffle_take_from
-	var:DGL_shuffle_source = {
-		if = {
-			limit = { has_variable = DGL_shuffle_take_from }
-			country_event = { id = DGL_player_shuffle.1 hours = 1 }
-		}
+		set_temp_variable_to_random = { var = DGL_shuffle_index min = 0 max = DGL_player_shuffle_pool^num integer = yes }
+		set_temp_variable = { DGL_shuffle_destination = DGL_player_shuffle_pool^DGL_shuffle_index }
+		var:DGL_shuffle_destination = { change_tag_from = var:DGL_shuffle_source }
+		set_temp_variable = { DGL_shuffle_source = DGL_shuffle_destination }
+		remove_from_temp_array = { array = DGL_player_shuffle_pool index = DGL_shuffle_index }
 	}
 	change_tag_from = var:DGL_shuffle_source
 }

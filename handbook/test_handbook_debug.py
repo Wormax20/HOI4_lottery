@@ -5,7 +5,7 @@ import re
 import unittest
 
 from generate_handbook import ROOT, build, event_data
-from handbook_effects import field, localisation, script
+from handbook_effects import definitions, field, localisation, read, script
 
 
 def matches(nodes, state):
@@ -54,6 +54,28 @@ class HandbookDebugTests(unittest.TestCase):
         for line in labels["CUF_traits_mechanics_tt"].split("\\n"):
             self.assertIn(line, detail)
         self.assertNotIn(labels["DGL_cuf_costume_tt"], detail)
+        decisions = script(read(ROOT / "common/decisions/DGL_cuf.txt"))
+        cost = f'{int(field(decisions, "@DGL_CUF_COPY_COST")):,}'
+        for key in ("DGL_cuf_copy_cost", "DGL_cuf_copy_cost_blocked", "DGL_cuf_copy_cost_tooltip"):
+            self.assertIn(cost, labels[key])
+
+    def test_cuf_copies_every_permanent_army_trait(self):
+        traits = definitions("unit_leader", ("leader_traits",))
+        army_traits = set()
+        for name, trait in traits.items():
+            kind = field(trait, "type")
+            kinds = {k for k, _, _ in kind} if isinstance(kind, list) else {kind}
+            if kinds & {"all", "land", "corps_commander", "field_marshal"} and field(trait, "trait_type") != "status_trait":
+                army_traits.add(name)
+        effects = script(read(ROOT / "common/scripted_effects/DGL_cuf_commander_effects.txt"))
+        copied = []
+        for _, _, branch in field(effects, "DGL_cuf_copy_commander_traits"):
+            source = field(field(branch, "limit"), "has_trait")
+            target = field(field(branch, "event_target:DGL_cuf_copy_new"), "add_unit_leader_trait")
+            self.assertEqual(source, target)
+            copied.append(source)
+        permanent_statuses = {"hidden_sympathies", "substance_abuser", "substance_addict", "INS_secret_commander", "trait_SOV_determined"}
+        self.assertCountEqual(army_traits | permanent_statuses, copied)
 
     def test_japan_guide_and_reward_distinguish_monthly_industry_from_one_time_research(self):
         guides = self.files["localisation/simp_chinese/DGL_handbook_guides_l_simp_chinese.yml"]

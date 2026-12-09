@@ -1,0 +1,44 @@
+every_possible_country = {
+	limit = { always = no }
+	generate_character = {
+		token_base = DGL_cuf_theorist
+		name = "醋飯"
+		portraits = {
+			army = { large = "gfx/leaders/DOG_exe/CUF.png" }
+			civilian = { small = "GFX_idea_cuf" }
+		}
+		allowed_civil_war = { is_ai = no }
+		corps_commander = {
+			traits = {
+				YJ_traits_1
+				YJ_traits_14
+				YJ_traits_42
+				YJ_traits_39
+				brilliant_strategist
+				commando
+				urban_assault_specialist
+				panzer_leader
+				cavalry_leader
+				infantry_leader
+				trickster
+				organizer
+				ranger
+				YJ_traits_16
+			}
+			skill = 6
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 7
+		}
+		advisor = {
+			cost = 150
+			slot = theorist
+			idea_token = CUF
+			traits = { CUF_traits }
+			ai_will_do = { base = 1 }
+			on_add = { DGL_cuf_start = yes }
+			on_remove = { DGL_cuf_stop = yes }
+		}
+	}
+}

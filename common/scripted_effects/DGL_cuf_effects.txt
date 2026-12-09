@@ -1,6 +1,7 @@
 DGL_cuf_start = {
 	if = {
 		limit = { NOT = { has_variable = DGL_cuf_phase } }
+		DGL_cuf_remember_commander = yes
 		set_country_flag = YJ_light_tank_MIO_ON
 		set_variable = { DGL_cuf_phase = 1 }
 		add_ideas = DGL_cuf_idle_effect
@@ -167,6 +168,17 @@ DGL_cuf_move_factory = {
 }
 
 DGL_cuf_stop = {
+	for_each_scope_loop = {
+		array = DGL_cuf_commander_copies
+		retire = yes
+	}
+	clear_array = DGL_cuf_commander_copies
+	if = {
+		limit = { has_variable = DGL_cuf_hired_commander }
+		var:DGL_cuf_hired_commander = { save_event_target_as = DGL_cuf_retiring_commander }
+		clear_variable = DGL_cuf_hired_commander
+		event_target:DGL_cuf_retiring_commander = { retire = yes }
+	}
 	every_possible_country = {
 		limit = { has_variable = DGL_cuf_diplomacy@PREV }
 		remove_opinion_modifier = { target = PREV modifier = DGL_cuf_diplomatic_opinion }

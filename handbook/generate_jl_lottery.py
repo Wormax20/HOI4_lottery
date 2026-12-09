@@ -38,6 +38,20 @@ def value(source, key):
     return (match.group(1) if match.group(1) is not None else match.group(2)) if match else ''
 
 
+def expand_character_templates(source):
+    def expand(match):
+        token = match.group(1)
+        path = ROOT / 'history/general' / f'{token}.txt'
+        if not path.is_file():
+            return match.group(0)
+        template = block(path.read_text(encoding='utf-8-sig'), 'generate_character')
+        if value(template, 'token_base') != token:
+            raise ValueError(f'Character template does not match its filename: {path}')
+        return 'generate_character = {' + template + '}'
+
+    return re.sub(r'\bgenerate_character\s*=\s*\{\s*token_base\s*=\s*(\w+)\s*\}', expand, source)
+
+
 def inventory():
     trait_text = (GAME / 'common/unit_leader/00_traits.txt').read_text(encoding='utf-8-sig')
     assignable = set()
@@ -56,7 +70,7 @@ def inventory():
                 sprites[name] = texture
     rows = []
     for filename in ('YJ_event_character.txt', 'YJ_event_DG_character.txt'):
-        text = (ROOT / 'events' / filename).read_text(encoding='utf-8-sig')
+        text = expand_character_templates((ROOT / 'events' / filename).read_text(encoding='utf-8-sig'))
         for event in re.split(r'(?m)^country_event\s*=\s*\{', text)[1:]:
             event_id = value(event, 'id')
             number = int(event_id.split('.')[-1])

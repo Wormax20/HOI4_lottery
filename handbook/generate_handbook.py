@@ -9,7 +9,7 @@ import unicodedata
 from opencc import OpenCC
 
 from test_industry_balance import parse, fields
-from generate_jl_lottery import block, value, inventory
+from generate_jl_lottery import block, value, inventory, expand_character_templates
 from handbook_effects import Descriptions, localisation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,7 +92,7 @@ def event_data():
                         row['title_plain'] = next((text for text, trig in variants if 'NOT' in trig), None)
             row['options'] = [top_value(block(event[m.start():], 'option'), 'name')
                               for m in re.finditer(r'(?m)^[ \t]*option\s*=\s*\{', event)]
-            row['source'] = event
+            row['source'] = expand_character_templates(event)
             row['file'] = path.relative_to(ROOT).as_posix()
             result[top_value(event, 'id')] = row
     return result
