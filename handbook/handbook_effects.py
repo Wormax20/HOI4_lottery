@@ -87,6 +87,9 @@ class Descriptions:
                                   if k not in self.buff_metadata and isinstance(v, str) and v not in ('yes', 'no') and re.fullmatch(r'[A-Za-z_]\w*', v)}
 
     def label(self, key):
+        if key not in self.loc and (hull := re.fullmatch(r'(early|basic|improved|advanced)_(ship_hull_(?:light|cruiser|heavy|carrier))', key)):
+            tier = ('early', 'basic', 'improved', 'advanced').index(hull[1]) + 1
+            key = f'{hull[2]}_{tier}'
         fallback = {'bread': '面包', 'coal': '煤炭'}.get(key, self.loc.get('PRODUCTION_MATERIALS_' + key.upper(), key))
         if re.fullmatch('[A-Z]{3}', key) and key not in self.loc:
             fallback = '[' + key + '.GetName]'
@@ -213,8 +216,8 @@ class Descriptions:
             self.missing_traits.add(name)
             return ['特质：' + self.label(name) + '（源文件未定义，无法读取加成）']
         lines = self.buffs(source, variables)
-        tooltip = field(source, 'custom_modifier_tooltip')
-        if tooltip == name + '_mechanics_tt':
+        tooltip = name + '_mechanics_tt'
+        if any(key == 'custom_modifier_tooltip' and value == tooltip for key, _, value in source):
             lines.extend(self.loc[tooltip].split('\\n'))
         return ['特质：' + self.label(name)] + ['  ' + s for s in lines]
 
@@ -441,7 +444,8 @@ class Descriptions:
             elif lower == 'set_autonomy':
                 lines.append(self.label(field(val, 'target')) + '：' + self.label(field(val, 'autonomy_state')))
             elif lower == 'complete_special_project':
-                lines.append('完成特别项目：' + self.label(field(val, 'project').removeprefix('sp:')))
+                project = field(val, 'project') if isinstance(val, list) else val
+                lines.append('完成特别项目：' + self.label(project.removeprefix('sp:')))
             elif lower == 'add_resource':
                 lines.append(self.label(field(val, 'type')) + '产量：' + self.number(field(val, 'amount')))
             elif lower == 'add_equipment_to_stockpile':

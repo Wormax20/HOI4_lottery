@@ -81,20 +81,7 @@ on_actions = {
 			every_country = {
 				limit = {
 					is_ai = no
-					OR = {
-						tag = USA
-						tag = ENG
-						tag = SOV
-						tag = PRC
-						tag = CHI
-						tag = RAJ
-						tag = PHI
-						tag = CAN
-						tag = MEX
-						tag = BRA
-						tag = AST
-						tag = KOR
-					}
+					DGL_allied_starting_country = yes
 				}
 				set_country_flag = YJ_allie
 			}
@@ -102,22 +89,7 @@ on_actions = {
 			every_country = {
 				limit = {
 					is_ai = no
-					OR = {
-						tag = FRA
-						tag = GER
-						tag = ITA
-						tag = HUN
-						tag = JAP
-						tag = TUR
-						tag = BEL
-						tag = CZE
-						tag = SWI
-						tag = AUS
-						tag = FIN
-						tag = SIA
-						tag = ROM
-						tag = TWN
-					}
+					DGL_axis_starting_country = yes
 				}
 				set_country_flag = YJ_axis
 			}

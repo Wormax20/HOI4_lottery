@@ -1,23 +1,21 @@
-# Selective Import: helpers for the trade screen panel. Scope: the player.
+SIM_prune_partners = {
+	set_temp_variable = { SIM_index = SIM_partners^num }
+	while_loop_effect = {
+		limit = { check_variable = { SIM_index > 0 } }
+		subtract_from_temp_variable = { SIM_index = 1 }
+		set_temp_variable = { SIM_seller = SIM_partners^SIM_index }
+		if = {
+			limit = { NOT = { var:SIM_seller = { SIM_can_supply_importer = yes } } }
+			remove_from_array = { array = SIM_partners index = SIM_index }
+		}
+	}
+}
 
-# Rebuild the list of countries that can be added: every other country that is
-# not on the list, not at war with us and has a surplus of any resource.
 SIM_refresh_candidates = {
+	SIM_prune_partners = yes
 	clear_array = SIM_candidates
 	every_country = {
-		limit = {
-			NOT = { tag = ROOT }
-			NOT = { is_in_array = { ROOT.SIM_partners = THIS } }
-			NOT = { has_war_with = ROOT }
-			OR = {
-				check_variable = { resource@steel > 0 }
-				check_variable = { resource@aluminium > 0 }
-				check_variable = { resource@tungsten > 0 }
-				check_variable = { resource@chromium > 0 }
-				check_variable = { resource@rubber > 0 }
-				check_variable = { resource@coal > 0 }
-			}
-		}
+		limit = { SIM_can_add_supplier = yes }
 		ROOT = { add_to_array = { SIM_candidates = PREV } }
 	}
 }

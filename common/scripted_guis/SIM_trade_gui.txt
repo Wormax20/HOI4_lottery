@@ -1,12 +1,10 @@
 scripted_gui = {
-
-	# "Country priority" button under the vanilla auto-import "Priority" button.
 	SIM_trade_button_gui = {
 		context_type = player_context
 		window_name = "SIM_trade_button_container"
 		parent_window_token = trade_tab
 
-		visible = { is_ai = no }
+		visible = { SIM_can_use_trade = yes }
 		ai_enabled = { always = no }
 
 		effects = {
@@ -23,14 +21,13 @@ scripted_gui = {
 		}
 	}
 
-	# The panel itself, to the right of the trade screen.
 	SIM_trade_panel_gui = {
 		context_type = player_context
 		window_name = "SIM_panel"
 		parent_window_token = trade_tab
 
 		visible = {
-			is_ai = no
+			SIM_can_use_trade = yes
 			has_country_flag = SIM_panel_open
 		}
 		ai_enabled = { always = no }
@@ -57,6 +54,7 @@ scripted_gui = {
 		triggers = {
 			SIM_enable_button_visible = { NOT = { has_country_flag = SIM_enabled } }
 			SIM_disable_button_visible = { has_country_flag = SIM_enabled }
+			SIM_add_button_click_enabled = { SIM_can_add_supplier = yes }
 			SIM_tolerance_sub_click_enabled = { check_variable = { SIM_tolerance > 0 } }
 			SIM_tolerance_add_click_enabled = { check_variable = { SIM_tolerance < 50 } }
 			SIM_up_button_click_enabled = { check_variable = { SIM_i > 0 } }
@@ -92,8 +90,6 @@ scripted_gui = {
 				add_to_variable = { SIM_tolerance = 10 }
 				clamp_variable = { var = SIM_tolerance min = 0 max = 50 }
 			}
-
-			# Entry buttons: THIS = the country in the row, ROOT = the player.
 			SIM_up_button_click = {
 				set_temp_variable = { SIM_to = SIM_i }
 				subtract_from_temp_variable = { SIM_to = 1 }
@@ -112,15 +108,16 @@ scripted_gui = {
 			}
 			SIM_remove_button_click = {
 				ROOT = {
-					remove_from_array = { SIM_partners = PREV }
+					remove_from_array = { array = SIM_partners index = SIM_i }
 					SIM_refresh_candidates = yes
 				}
 			}
 			SIM_add_button_click = {
-				ROOT = {
-					add_to_array = { SIM_partners = PREV }
-					remove_from_array = { SIM_candidates = PREV }
+				if = {
+					limit = { SIM_can_add_supplier = yes }
+					ROOT = { add_to_array = { SIM_partners = PREV } }
 				}
+				ROOT = { SIM_refresh_candidates = yes }
 			}
 		}
 	}

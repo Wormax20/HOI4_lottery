@@ -3,25 +3,25 @@ leader_traits = {
 	Sha_traits = {
 		random = no
 		sprite = 5
-		industrial_capacity_factory = -0.6
-		industrial_capacity_dockyard = -0.6
-		training_time_factor = -0.7
-		conscription_factor = 0.25
-		minimum_training_level = -1
+		industrial_capacity_factory = -0.1
+		industrial_capacity_dockyard = -0.1
+		training_time_factor = -0.5
+		conscription_factor = 0.4
+		minimum_training_level = -0.5
 		stability_weekly = -0.001
 		war_support_weekly = -0.001
-		conscription = 0.05
-		max_command_power = 30
-
+		conscription = 0.1
+		max_command_power = 100
+		mobilization_speed = 1
 	}
 
 	Kim_traits = {
 		random = no
 		sprite = 5
-		max_planning = 0.05
-		planning_speed = -0.10
-		surrender_limit = -0.10
-		max_command_power = 30
+		max_planning = 0.15
+		planning_speed = -0.30
+		surrender_limit = -0.3
+		max_command_power = 50
 	}
 
 	Wolf_traits = {
@@ -88,19 +88,20 @@ leader_traits = {
 			}
 		}
 
-		max_command_power = 30
+		max_command_power = 50
+		command_power_gain = 1
 
 	}
 
 	Sam_traits = {
 		random = no
 		sprite = 14
-		army_defence_factor = 0.20
+		army_defence_factor = 0.1
 		max_dig_in_factor = 0.10
 		org_damage_multiplier = -0.10
 		breakthrough_factor = -0.50
 		army_speed_factor = -0.50
-		org_loss_when_moving = -1
+		org_loss_when_moving = -0.75
 		custom_modifier_tooltip = Sam_desc
 	}
 
@@ -163,8 +164,8 @@ leader_traits = {
 		research_speed_factor = 0.05
 		equipment_bonus = {
 			armor = {
-				build_cost_ic = 0.05
-				breakthrough = 0.10
+				build_cost_ic = -0.05
+				breakthrough = 0.20
 				soft_attack = -0.05
 				hard_attack = -0.05
 				instant = yes
@@ -181,6 +182,7 @@ leader_traits = {
 		conscription = 0.025
 		industrial_capacity_factory = 0.05
 		industrial_capacity_dockyard = -0.30
+		resource_trade_cost_bonus_per_factory = 10
 		equipment_bonus = {
 			mio_cat_eq_all_light_tank = {
 				ap_attack = 0.10
@@ -251,7 +253,7 @@ leader_traits = {
 		random = no
 		sprite = 14
 		army_infantry_defence_factor = 0.01
-		land_reinforce_rate = 0.02
+		land_reinforce_rate = 0.05
 		army_morale_factor = 0.05
 		military_industrial_organization_funds_gain = -0.99
 	}
@@ -294,10 +296,18 @@ leader_traits = {
 		army_infantry_attack_factor = -0.05
 		army_org_factor = 0.05
 		equipment_bonus = {
-			artillery = {
+			artillery_equipment = {
 				breakthrough = 1
 				soft_attack = 0.35
+				instant = yes
+			}
+			anti_tank_equipment = {
+				breakthrough = 1
 				hard_attack = 0.35
+				instant = yes
+			}
+			anti_air_equipment = {
+				breakthrough = 1
 				air_attack = 0.5
 				instant = yes
 			}

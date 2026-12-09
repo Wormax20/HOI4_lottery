@@ -2617,15 +2617,7 @@ focus_tree = {
 		}
 		
 		bypass = {
-			ENG = {
-				OR = {
-					exists = no
-					has_war_with = ROOT
-					is_subject_of = ROOT
-					is_in_faction_with = ROOT
-					has_government = communism
-				}
-			}
+			always = yes
 		}
 
 		cancel_if_invalid = yes
@@ -2665,10 +2657,7 @@ focus_tree = {
 		}
 		
 		bypass = {
-			any_neighbor_country = {
-				original_tag = SPR
-				has_government = communism
-			}
+			always = yes
 		}
 
 		cancel_if_invalid = yes
@@ -2721,15 +2710,7 @@ focus_tree = {
 		}
 		
 		bypass = {
-			GER = {
-				OR = {
-					exists = no
-					is_in_faction_with = ROOT
-					is_subject_of = ROOT
-					has_war_with = ROOT
-					has_government = communism
-				}
-			}
+			always = yes
 		}
 
 		cancel_if_invalid = yes
@@ -2774,15 +2755,7 @@ focus_tree = {
 		}
 		
 		bypass = {
-			ITA = {
-				OR = {
-					exists = no
-					has_war_with = ROOT
-					is_in_faction_with = ROOT
-					is_subject_of = ROOT
-					ITA_is_anti_fascist = yes
-				}
-			}
+			always = yes
 		}
 
 		cancel_if_invalid = yes
@@ -2821,7 +2794,7 @@ focus_tree = {
 		}
 		
 		bypass = {
-
+			always = yes
 		}
 
 		cancel_if_invalid = yes
@@ -4498,7 +4471,7 @@ focus_tree = {
 			focus = FRA_agricultural_protectionism
 		}
 		relative_position_id = FRA_laissez_faire
-		cost = 10
+		cost = 2
 
 		ai_will_do = {
 			factor = 1

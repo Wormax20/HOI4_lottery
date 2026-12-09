@@ -6870,11 +6870,19 @@ focus_tree = {
 	focus = {
 		id = SOV_Moscow_defender
 		icon = GFX_focus_SWE_the_beast_stirs
-		cost = 10
+		cost = 2
 		x = 0
 		y = 1
 		available = {
 			has_war_with = GER
+			219 = { is_fully_controlled_by = ROOT}
+			OR = {
+				246 = { NOT = { is_fully_controlled_by = ROOT } }
+				242 = { NOT = { is_fully_controlled_by = ROOT } }
+				205 = { NOT = { is_fully_controlled_by = ROOT } }
+				223 = { NOT = { is_fully_controlled_by = ROOT } }
+				254 = { NOT = { is_fully_controlled_by = ROOT } }
+			}
 		}
 		relative_position_id = SOV_the_glory_of_the_red_army
 		prerequisite = { 

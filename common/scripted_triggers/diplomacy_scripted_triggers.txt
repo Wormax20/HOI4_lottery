@@ -930,7 +930,17 @@ DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
 	}
 }
 
+DIPLOMACY_REVOKE_MILACC_ENABLE_TRIGGER = { DGL_cuf_can_revoke_access = yes }
+DIPLOMACY_REVOKE_DOCKING_RIGHTS_ENABLE_TRIGGER = { DGL_cuf_can_revoke_access = yes }
+DIPLOMACY_REVOKE_AIR_BASE_ACCESS_ENABLE_TRIGGER = { DGL_cuf_can_revoke_access = yes }
+
+DIPLOMACY_REVOKE_INTERNATIONAL_MARKET_ACCESS_RIGHTS_ENABLE_TRIGGER = {
+	DGL_cuf_can_revoke_access = yes
+	FROM = { DGL_cuf_can_revoke_access = yes }
+}
+
 DIPLOMACY_REVOKE_OFFER_MILACC_ENABLE_TRIGGER = {
+	FROM = { DGL_cuf_can_revoke_access = yes }
 	if = {
 		limit = {
 			original_tag = PHI
@@ -957,6 +967,7 @@ DIPLOMACY_REVOKE_OFFER_MILACC_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_REVOKE_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
+	FROM = { DGL_cuf_can_revoke_access = yes }
 	if = {
 		limit = {
 			original_tag = PHI
@@ -983,6 +994,7 @@ DIPLOMACY_REVOKE_OFFER_DOCKING_RIGHTS_ENABLE_TRIGGER = {
 }
 
 DIPLOMACY_REVOKE_OFFER_AIR_BASE_ACCESS_ENABLE_TRIGGER = {
+	FROM = { DGL_cuf_can_revoke_access = yes }
 	if = {
 		limit = {
 			original_tag = PHI

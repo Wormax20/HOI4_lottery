@@ -47,18 +47,59 @@ def click(nodes, state):
 
 
 class HandbookDebugTests(unittest.TestCase):
-    def test_german_pool_offers_imperial_research(self):
+    def test_cuf_detail_includes_gameplay_tooltip_after_costume_tooltip(self):
+        text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        detail, = re.findall(r'^ DGL_HB_DETAIL_\d+:0 "§Y醋饭§!(.*)"$', text, re.M)
+        labels = localisation((ROOT,))
+        for line in labels["CUF_traits_mechanics_tt"].split("\\n"):
+            self.assertIn(line, detail)
+        self.assertNotIn(labels["DGL_cuf_costume_tt"], detail)
+
+    def test_japan_guide_and_reward_distinguish_monthly_industry_from_one_time_research(self):
+        guides = self.files["localisation/simp_chinese/DGL_handbook_guides_l_simp_chinese.yml"]
+        guide, = re.findall(r'^ DGL_HB_GUIDE_JAP:0 "(.*)"$', guides, re.M)
+        source = (ROOT / "common/on_actions/YJ_JAP_on_actions.txt").read_text(encoding="utf-8-sig")
+        monthly = field(field(field(script(source), "on_actions"), "on_monthly_JAP"), "effect")
+        gained = field(field(monthly, "add_to_variable"), "YJ_ENG_ideas_DOCKYARD_DONATIONS")
+        for phrase in (f"每月增加{gained}座海军船坞", "完全控制的核心地区", "民用工厂、军用工厂和海军船坞",
+                       "均降低10%", "均为15%"):
+            self.assertIn(phrase, guide)
+        for kind, _, action in monthly:
+            state = field(action, "random_core_state")
+            if state:
+                self.assertIn(("is_fully_controlled_by", "=", "ROOT"), field(state, "limit"))
+                amount = field(field(state, "remove_building"), "level")
+                self.assertIn(("同一地区搬" if kind == "if" else "就搬") + amount + "座", guide)
+        loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
+        detail, = re.findall(r'^ DGL_HB_DETAIL_\d+:0 "§Y大东亚共荣圈§!(.*)"$', loc, re.M)
+        immediate, navy, air = detail.split("§H月初科研奖励（仅一次）§!")
+        self.assertNotIn("超重型战列舰", immediate)
+        for section, date in ((navy, "1936.12.1"), (air, "1937.12.31")):
+            self.assertIn("已拥有「大东亚共荣圈」 且 日期晚于" + date, section)
+        fixed, *ships = navy.split("随机分支（25.00%）")
+        self.assertIn("完成特别项目：超重型战列舰", fixed)
+        self.assertIn(f'{fixed.count("科技解锁：")}项通用海军科技', guide)
+        self.assertIn("各占25%", guide)
+        self.assertEqual(fixed.count("科技解锁："), 24)
+        self.assertEqual([branch.count("科技解锁：") for branch in ships], [8, 6, 3, 3])
+        for branch, ship in zip(ships, ("改良型驱逐舰", "改良型巡洋舰", "改良型重型战舰", "改良航空母舰")):
+            self.assertIn(ship, branch)
+        self.assertNotRegex(navy, r'(ship_hull_|Beta_JAP_|sp_naval_)')
+        self.assertIn("改进型小型机身", air)
+        self.assertIn("火箭炮支援连", air)
+
+    def test_german_first_draw_is_a_choice_and_followups_use_probabilities(self):
         german = [row for row in self.data["rows"] if row["pool"] == "GER_YJ_scripted_effects"]
         self.assertEqual([row["event"] for row in german],
-                         [f"KoKi_YJ_GER_event.{i}" for i in (1011, 105, 101, 102, 103)])
+                         [f"KoKi_YJ_GER_event.{i}" for i in (1011, 104, 103, 101, 102, 103)])
         self.assertEqual({row["weight"] for row in german}, {"20"})
         text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
-        page, = re.findall(r'^ DGL_HB_DETAIL_\d+:0 "§Y德意志帝国研发§!(.*)"$', text, re.M)
-        for reward in ("科研速度：§Y+30%", "科研槽：§Y+1", "加入科研共享：德意志联合研究团",
-                       "改进型中型坦克", "2次100%步兵武器科研加成"):
-            self.assertIn(reward, page)
-        self.assertNotIn("民主主义 100%", page)
-        self.assertNotIn("与民主德国合作", page)
+        overview, = re.findall(r'^ DGL_HB_COUNTRY_GER:0 "(.*)"$', text, re.M)
+        first, later = overview.split("§H之后的抽奖§!")
+        self.assertEqual(first.count("由玩家选择"), 3)
+        self.assertNotIn("当前概率", first)
+        self.assertEqual(later.count("当前概率"), 3)
+        self.assertNotIn("德意志帝国研发", overview)
 
     def test_page_47_rows_fit_the_scrollable_content(self):
         roots = field(script(self.files["interface/DGL_handbook.gui"]), "guiTypes")
@@ -81,31 +122,36 @@ class HandbookDebugTests(unittest.TestCase):
         self.assertFalse(wrapped)
         self.assertLessEqual(bottom, int(field(field(content, "size"), "height")))
 
-    def test_german_army_rewards_use_original_spirits(self):
+    def test_german_rewards_show_both_routes_with_their_own_bonuses(self):
         loc = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
-        for reward, amounts in ((1, ("+20%", "-30%", "+30%", "-10%")), (2, ("-30%", "+10%")), (3, ("+5§", "+5000§", "+100%"))):
+        rewards = ((1, "为了没有眼泪的明天", "王牌飞行员加成：§Y+50%", ("+20%", "-30%", "+30%", "-10%")),
+                   (2, "捕风的异乡人", "恶劣天气惩罚：§Y-20%", ("-30%", "+10%")),
+                   (3, "四风守护", "空军燃料消耗：§Y-30%", ("+5§", "+5000§", "+100%")))
+        for reward, blue_spirit, blue_bonus, amounts in rewards:
             row = next(row for row in self.data["rows"] if row["event"] == f"KoKi_YJ_GER_event.10{reward}")
             title = re.escape(row["title"])
             detail = re.search(rf'^ DGL_HB_DETAIL_\d+:0 "§Y{title}§!(.*)"$', loc, re.M)[1]
             self.assertIn("事件出现时立即获得", detail)
-            self.assertNotIn("巨龙与自由之歌", detail)
-            self.assertNotIn("否则", detail)
+            blue, army = detail.split("否则：")
+            self.assertIn("若拥有巨龙与自由之歌", blue)
+            self.assertIn(f"民族精神：§H{blue_spirit}§!", blue)
+            self.assertIn(blue_bonus, blue)
+            self.assertNotIn(blue_bonus, army)
             for rate in ("1/12", "1/48", "300%", "对苏"):
                 self.assertNotIn(rate, detail)
             for amount in amounts:
-                self.assertIn(amount, detail)
+                self.assertIn(amount, army)
         overview = re.search(r'^ DGL_HB_COUNTRY_GER:0 "(.*)"$', loc, re.M)[1]
         self.assertNotIn("DGL_LA_", overview)
         self.assertNotIn("1936.1.15", overview)
-        self.assertIn("日期晚于1937.1.1", overview)
+        self.assertIn("第一抽由玩家三选一", overview)
 
-    def test_stockpile_reward_shows_factory_cost_and_current_yearly_rates(self):
+    def test_disabled_stockpile_reward_is_absent_and_its_tooltip_matches_the_rates(self):
         text = self.files["localisation/simp_chinese/DGL_handbook_l_simp_chinese.yml"]
         panel = "\n".join(re.findall(r'^\s*DGL_HB_LINE_body_4_\d+:0 "(.*)"$', text, re.M))
-        row = next(row for row in self.data["rows"] if row["event"] == "KoKi_YJ.112")
-        heading = f'§Y{row["title"]}§!  [Root.GetDGLHBReward{row["id"]}]'
-        self.assertIn(heading, panel)
-        reward = panel.split(heading, 1)[1].split("当前概率", 1)[0]
+        self.assertNotIn("KoKi_YJ.112", {row["event"] for row in self.data["rows"]})
+        self.assertNotIn("每月按仓库中的装备数量发放利息", panel)
+        reward = localisation((ROOT,))["YJ_12_ideas_tt"]
         self.assertIn("每月按仓库中的装备数量发放利息", reward)
         self.assertIn("军用工厂产出降低相同比例", reward)
 
@@ -156,7 +202,8 @@ class HandbookDebugTests(unittest.TestCase):
     def test_every_lottery_reward_has_one_debug_button(self):
         self.assertEqual(len(self.handlers), len(self.expected))
         self.assertEqual({rid for _, _, rid, _ in self.handlers}, set(self.expected))
-        self.assertEqual(sum(panel == "DGL_handbook_body_4" for panel, _, _, _ in self.handlers), 12)
+        generic = {rid for rid, row in self.rows.items() if row["pool"] == "YJ_TY_scripted_effects"}
+        self.assertEqual({rid for panel, _, rid, _ in self.handlers if panel == "DGL_handbook_body_4"}, generic)
         for panel, _, rid, _ in self.handlers:
             if rid.startswith("pp_"):
                 self.assertEqual(panel, "DGL_handbook_lottery_body_0")

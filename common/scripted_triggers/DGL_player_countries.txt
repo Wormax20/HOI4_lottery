@@ -1,0 +1,109 @@
+DGL_allied_starting_country = {
+	OR = {
+		tag = USA
+		tag = ENG
+		tag = SOV
+		tag = PRC
+		tag = CHI
+		tag = RAJ
+		tag = PHI
+		tag = CAN
+		tag = MEX
+		tag = BRA
+		tag = AST
+		tag = KOR
+	}
+}
+
+DGL_axis_starting_country = {
+	OR = {
+		tag = FRA
+		tag = GER
+		tag = ITA
+		tag = HUN
+		tag = JAP
+		tag = TUR
+		tag = BEL
+		tag = CZE
+		tag = SWI
+		tag = AUS
+		tag = FIN
+		tag = SIA
+		tag = ROM
+		tag = TWN
+	}
+}
+
+SIM_can_use_trade = {
+	is_ai = no
+	OR = {
+		DGL_allied_starting_country = yes
+		DGL_axis_starting_country = yes
+	}
+}
+
+DGL_is_player_teammate = {
+	exists = yes
+	is_ai = no
+	NOT = { tag = ROOT }
+	ROOT = { is_ai = no }
+	OR = {
+		AND = {
+			DGL_allied_starting_country = yes
+			ROOT = { DGL_allied_starting_country = yes }
+		}
+		AND = {
+			DGL_axis_starting_country = yes
+			ROOT = { DGL_axis_starting_country = yes }
+		}
+	}
+}
+
+SIM_is_starting_british_subject = {
+	is_subject_of = ENG
+	if = {
+		limit = { has_global_flag = SIM_british_subjects_recorded }
+		has_country_flag = SIM_starting_british_subject
+	}
+	else = {
+		OR = {
+			tag = MAL
+			tag = RAJ
+			tag = OMA
+			tag = PAL
+			tag = JOR
+			tag = KUW
+			AND = {
+				OR = { has_dlc = "Together for Victory" has_dlc = "Man the Guns" }
+				OR = { tag = CAN tag = SAF tag = AST tag = NZL tag = BRM }
+			}
+		}
+	}
+}
+
+SIM_can_supply_importer = {
+	OR = {
+		DGL_is_player_teammate = yes
+		AND = {
+			exists = yes
+			NOT = { tag = ROOT }
+			ROOT = { is_ai = no DGL_allied_starting_country = yes }
+			NOT = { DGL_axis_starting_country = yes }
+			SIM_is_starting_british_subject = yes
+		}
+	}
+	NOT = { has_war_with = ROOT }
+}
+
+SIM_can_add_supplier = {
+	SIM_can_supply_importer = yes
+	NOT = { is_in_array = { ROOT.SIM_partners = THIS } }
+	OR = {
+		check_variable = { resource@steel > 0 }
+		check_variable = { resource@aluminium > 0 }
+		check_variable = { resource@tungsten > 0 }
+		check_variable = { resource@chromium > 0 }
+		check_variable = { resource@rubber > 0 }
+		check_variable = { resource@coal > 0 }
+	}
+}

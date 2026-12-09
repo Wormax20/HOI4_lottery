@@ -6,6 +6,48 @@ DGL_cuf_start = {
 		add_ideas = DGL_cuf_idle_effect
 		activate_mission = DGL_cuf_idle
 		DGL_cuf_clear_armor = yes
+		DGL_cuf_refresh_diplomacy = yes
+	}
+}
+
+DGL_cuf_refresh_diplomacy = {
+	every_other_country = {
+		if = {
+			limit = { NOT = { has_variable = DGL_cuf_diplomacy@PREV } }
+			add_opinion_modifier = { target = PREV modifier = DGL_cuf_diplomatic_opinion }
+			set_variable = { DGL_cuf_diplomacy@PREV = 0 }
+		}
+		if = {
+			limit = { has_war_with = PREV }
+			if = {
+				limit = { check_variable = { DGL_cuf_diplomacy@PREV = 1 } }
+				set_variable = { DGL_cuf_diplomacy@PREV = 0 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					OR = {
+						check_variable = { DGL_cuf_diplomacy@PREV = 0 }
+						NOT = { gives_military_access_to = PREV }
+					}
+				}
+				if = {
+					limit = { NOT = { gives_military_access_to = PREV } }
+					give_military_access = PREV
+				}
+				PREV = {
+					diplomatic_relation = { country = PREV relation = air_base_access active = yes }
+					diplomatic_relation = { country = PREV relation = docking_rights active = yes }
+				}
+				set_variable = { DGL_cuf_diplomacy@PREV = 1 }
+			}
+			if = {
+				limit = { NOT = { has_market_access_with = PREV } }
+				# 直接建立雙邊協議，也適用於受條約限制的市場。
+				diplomatic_relation = { country = PREV relation = market_access_rights active = yes }
+			}
+		}
 	}
 }
 
@@ -40,7 +82,96 @@ DGL_cuf_advance = {
 	}
 }
 
+DGL_cuf_graft_factories = {
+	every_country = {
+		limit = { DGL_is_player_teammate = yes }
+		DGL_cuf_count_offsite_factories = yes
+		set_temp_variable = { DGL_cuf_factory = token:industrial_complex }
+		DGL_cuf_move_factory = yes
+		set_temp_variable = { DGL_cuf_factory = token:arms_factory }
+		DGL_cuf_move_factory = yes
+	}
+}
+
+DGL_cuf_count_offsite_factories = {
+	if = {
+		limit = { NOT = { check_variable = { DGL_cuf_factory_day?-1 = global.num_days } } }
+		set_variable = { DGL_cuf_factory_day = global.num_days }
+		set_temp_variable = { DGL_cuf_offsite_total = num_of_controlled_factories }
+		set_temp_variable = { DGL_cuf_offsite_mil = { value = num_of_military_factories subtract = modifier@military_factory_donations } }
+		set_temp_variable = { DGL_cuf_offsite_civ = { value = DGL_cuf_offsite_total subtract = DGL_cuf_offsite_mil subtract = num_of_naval_factories add = modifier@dockyard_donations } }
+		every_controlled_state = {
+			subtract_from_temp_variable = { DGL_cuf_offsite_civ = building_level@industrial_complex }
+			subtract_from_temp_variable = { DGL_cuf_offsite_mil = building_level@arms_factory }
+			subtract_from_temp_variable = { DGL_cuf_offsite_total = building_level@industrial_complex }
+			subtract_from_temp_variable = { DGL_cuf_offsite_total = building_level@arms_factory }
+			subtract_from_temp_variable = { DGL_cuf_offsite_total = building_level@dockyard }
+		}
+		if = {
+			limit = {
+				NOT = { any_owned_state = { NOT = { is_controlled_by = PREV } } }
+				NOT = { any_controlled_state = { NOT = { is_owned_by = PREV } } }
+			}
+			set_temp_variable = { DGL_cuf_offsite_total = { value = num_of_controlled_factories subtract = num_of_owned_factories } }
+		}
+		set_variable = { DGL_cuf_offsite_industrial_complex = { value = DGL_cuf_offsite_civ max = 0 } }
+		set_variable = { DGL_cuf_offsite_arms_factory = { value = DGL_cuf_offsite_mil max = 0 } }
+		set_variable = { DGL_cuf_offsite_factories = { value = DGL_cuf_offsite_total max = 0 } }
+	}
+}
+
+DGL_cuf_move_factory = {
+	meta_effect = {
+		text = {
+			set_temp_variable = { DGL_cuf_moved = 0 }
+			random_owned_controlled_state = {
+				limit = { [FACTORY] > 0 }
+				remove_building = { type = [FACTORY] level = 1 }
+				set_temp_variable = { DGL_cuf_moved = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { DGL_cuf_moved = 0 }
+					check_variable = { DGL_cuf_offsite_[FACTORY] > 0 }
+					check_variable = { DGL_cuf_offsite_factories > 0 }
+				}
+				add_offsite_building = { type = [FACTORY] level = -1 }
+				subtract_from_variable = { DGL_cuf_offsite_[FACTORY] = 1 }
+				subtract_from_variable = { DGL_cuf_offsite_factories = 1 }
+				set_temp_variable = { DGL_cuf_moved = 1 }
+			}
+			if = {
+				limit = { check_variable = { DGL_cuf_moved = 1 } }
+				ROOT = {
+					DGL_cuf_count_offsite_factories = yes
+					set_temp_variable = { DGL_cuf_placed = 0 }
+					random_owned_controlled_state = {
+						limit = {
+							can_construct_building = [FACTORY]
+							free_building_slots = { building = [FACTORY] size > 0 include_locked = no include_constructions = yes }
+						}
+						add_building_construction = { type = [FACTORY] level = 1 instant_build = yes }
+						set_temp_variable = { DGL_cuf_placed = 1 }
+					}
+					if = {
+						limit = { check_variable = { DGL_cuf_placed = 0 } }
+						add_offsite_building = { type = [FACTORY] level = 1 }
+						add_to_variable = { DGL_cuf_offsite_[FACTORY] = 1 }
+						add_to_variable = { DGL_cuf_offsite_factories = 1 }
+					}
+				}
+			}
+		}
+		FACTORY = "[?DGL_cuf_factory.GetTokenKey]"
+	}
+}
+
 DGL_cuf_stop = {
+	every_possible_country = {
+		limit = { has_variable = DGL_cuf_diplomacy@PREV }
+		remove_opinion_modifier = { target = PREV modifier = DGL_cuf_diplomatic_opinion }
+		clear_variable = DGL_cuf_diplomacy@PREV
+	}
 	if = {
 		limit = { check_variable = { DGL_cuf_phase = 1 } }
 		remove_mission = DGL_cuf_idle
@@ -261,6 +392,7 @@ DGL_cuf_clear_armor = {
 }
 
 DGL_cuf_daily = {
+	DGL_cuf_refresh_diplomacy = yes
 	if = {
 		limit = { has_dlc = "No Step Back" }
 		add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 5 producer = GER variant_name = "Panzer I Ausf. A" }

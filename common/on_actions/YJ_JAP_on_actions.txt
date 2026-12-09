@@ -1,6 +1,87 @@
 on_actions = {
 	on_monthly_JAP = {
-	    effect = {
+		effect = {
+			# 「逢敵必戰」的船塢數按國家累計，英日各自生效。
+			add_to_variable = { YJ_ENG_ideas_DOCKYARD_DONATIONS = 1 }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = YJ_ENG_ideas } } }
+				add_dynamic_modifier = { modifier = YJ_ENG_ideas }
+			}
+
+			if = {
+				limit = {
+					has_idea = YJ_JAP_3_ideas
+					date > 1936.12.1
+					NOT = { has_global_flag = Beta_JAP_1_flag }
+				}
+				random_list = {
+					25 = {
+						set_technology = {
+							early_ship_hull_light = 1
+							sonar = 1
+							smoke_generator = 1
+							basic_depth_charges = 1
+							improved_sonar = 1
+							improved_depth_charges = 1
+							improved_ship_hull_light = 1
+							advanced_depth_charges = 1
+						}
+					}
+					25 = {
+						set_technology = {
+							early_ship_hull_cruiser = 1
+							basic_ship_hull_cruiser = 1
+							improved_ship_hull_cruiser = 1
+							basic_cruiser_armor_scheme = 1
+							basic_heavy_armor_scheme = 1
+							improved_heavy_armor_scheme = 1
+						}
+					}
+					25 = {
+						set_technology = {
+							early_ship_hull_heavy = 1
+							basic_ship_hull_heavy = 1
+							improved_ship_hull_heavy = 1
+						}
+					}
+					25 = {
+						set_technology = {
+							early_ship_hull_carrier = 1
+							basic_ship_hull_carrier = 1
+							improved_ship_hull_carrier = 1
+						}
+					}
+				}
+				complete_special_project = sp:sp_naval_super_heavy_battleship
+				set_technology = {
+					basic_battery = 1
+					basic_light_battery = 1
+					basic_light_shell = 1
+					improved_light_battery = 1
+					basic_dp_light_battery = 1
+					improved_dp_light_battery = 1
+					basic_heavy_battery = 1
+					basic_heavy_shell = 1
+					improved_heavy_battery = 1
+					basic_torpedo = 1
+					improved_ship_torpedo_launcher = 1
+					advanced_ship_torpedo_launcher = 1
+					magnetic_detonator = 1
+					damage_control_1 = 1
+					damage_control_2 = 1
+					damage_control_3 = 1
+					fire_control_methods_1 = 1
+					fire_control_methods_2 = 1
+					fire_control_methods_3 = 1
+					basic_naval_mines = 1
+					improved_naval_mines = 1
+					degaussing = 1
+					submarine_mine_laying = 1
+					improved_submarine_mine_laying = 1
+				}
+				set_global_flag = Beta_JAP_1_flag
+			}
+
 			IF = {
 				limit = {
 					has_idea = YJ_JAP_3_ideas
@@ -26,6 +107,53 @@ on_actions = {
 				set_technology = { rocket_artillery = 1 }
 				set_technology = { improved_small_airframe = 1 }
 				set_global_flag = Beta_JAP_3_on_flag
+			}
+
+			# 民廠、軍廠、船塢各搬一次。優先從同一個核心地區搬兩座，只剩單座時搬一座。
+			if = {
+				limit = { any_core_state = { is_fully_controlled_by = ROOT industrial_complex > 1 } }
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT industrial_complex > 1 }
+					remove_building = { type = industrial_complex level = 2 }
+					ROOT = { add_offsite_building = { type = industrial_complex level = 2 } }
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT industrial_complex > 0 }
+					remove_building = { type = industrial_complex level = 1 }
+					ROOT = { add_offsite_building = { type = industrial_complex level = 1 } }
+				}
+			}
+			if = {
+				limit = { any_core_state = { is_fully_controlled_by = ROOT arms_factory > 1 } }
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT arms_factory > 1 }
+					remove_building = { type = arms_factory level = 2 }
+					ROOT = { add_offsite_building = { type = arms_factory level = 2 } }
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT arms_factory > 0 }
+					remove_building = { type = arms_factory level = 1 }
+					ROOT = { add_offsite_building = { type = arms_factory level = 1 } }
+				}
+			}
+			if = {
+				limit = { any_core_state = { is_fully_controlled_by = ROOT dockyard > 1 } }
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT dockyard > 1 }
+					remove_building = { type = dockyard level = 2 }
+					ROOT = { add_offsite_building = { type = dockyard level = 2 } }
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = { is_fully_controlled_by = ROOT dockyard > 0 }
+					remove_building = { type = dockyard level = 1 }
+					ROOT = { add_offsite_building = { type = dockyard level = 1 } }
+				}
 			}
 		}
 	}

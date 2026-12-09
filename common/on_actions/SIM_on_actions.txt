@@ -1,11 +1,50 @@
 on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = SIM_british_subjects_recorded } }
+				ENG = {
+					every_subject_country = { set_country_flag = SIM_starting_british_subject }
+				}
+				set_global_flag = SIM_british_subjects_recorded
+			}
+		}
+	}
+
 	on_daily = {
 		effect = {
 			if = {
-				limit = {
-					is_ai = no
-					has_country_flag = SIM_enabled
+				limit = { NOT = { has_global_flag = SIM_order_index_started } }
+				set_global_flag = SIM_order_index_started
+				every_country = {
+					limit = {
+						OR = {
+							has_variable = SIM_last_steel
+							has_variable = SIM_last_aluminium
+							has_variable = SIM_last_tungsten
+							has_variable = SIM_last_chromium
+							has_variable = SIM_last_rubber
+							has_variable = SIM_last_coal
+						}
+					}
+					set_country_flag = SIM_old_orders
 				}
+			}
+			if = {
+				limit = { has_country_flag = SIM_old_orders }
+				SIM_index_old_orders = yes
+			}
+			if = {
+				limit = { check_variable = { SIM_active_partners^num > 0 } }
+				SIM_check_active_partners = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = SIM_enabled
+					SIM_can_use_trade = yes
+					check_variable = { SIM_partners^num > 0 }
+				}
+				SIM_prune_partners = yes
 				SIM_daily_effect = yes
 			}
 		}

@@ -149,6 +149,24 @@ def build():
         if event == 'KoKi_YJ.112':
             return loc['YJ_12_ideas_tt']
         body = descriptions.event(events[event])
+        if event == 'KoKi_YJ_JAP_event.103':
+            actions = fields(parse(ROOT / 'common/on_actions/YJ_JAP_on_actions.txt'))['on_actions']
+            monthly = fields(fields(actions)['on_monthly_JAP'])['effect']
+            for kind, _, reward in monthly:
+                if kind.lower() != 'if':
+                    continue
+                rule = fields(reward)
+                if ('has_idea', '=', 'YJ_JAP_3_ideas') not in rule['limit']:
+                    continue
+                claimed = ('NOT', '=', [('has_global_flag', '=', rule.get('set_global_flag'))])
+                once = claimed in rule['limit']
+                conditions = [node for node in rule['limit'] if node != claimed]
+                lines = ['§H月初科研奖励' + ('（仅一次）' if once else '') + '§!', condition_text(conditions)]
+                lines += descriptions.describe([node for node in reward if node[0] != 'random_list'])
+                if 'random_list' in rule:
+                    lines += ['§H额外获得以下一组舰种科技§!']
+                    lines += descriptions.describe([('random_list', '=', rule['random_list'])])
+                body += '\\n\\n' + '\\n'.join(lines)
         if event == 'KoKi_YJ.109':
             body += '\\n' + loc['YJ_9_ideas_tt']
         if event == 'KoKi_YJ_GER_event.105':
@@ -217,7 +235,7 @@ def build():
     put('DGL_HB_BLOCKED', '§R目前不符合獎池條件§!')
     put('DGL_HB_CHOOSE_ONE', '§Y此事件有多個選項，以下效果為擇一領取：§!')
 
-    def reward_entry(pool, weight, nodes, route_condition):
+    def reward_entry(pool, weight, nodes, route_condition, *, player_choice=False):
         conditions = list(route_condition)
         disabled = []
         for key, _, val in nodes:
@@ -251,7 +269,7 @@ def build():
             text += desc + '\\n'
         if pool == 'YJ_TY_scripted_effects' and event:
             text += debug
-        text += f'当前概率：§Y[?DGL_handbook_chance_{row_id}|2]%§!'
+        text += '由玩家选择' if player_choice else f'当前概率：§Y[?DGL_handbook_chance_{row_id}|2]%§!'
         text += '\\n排除條件：' + ('；或 '.join(condition_text(c) for c in disabled) if disabled else '無')
         return text
 
@@ -267,6 +285,7 @@ def build():
             data = effects[pool]
             # 獎池分段：(標題, random_list, 額外條件)
             sections = None
+            first_is_choice = False
             top = fields(data)
             if 'random_list' not in top and 'random_list' in fields(top.get('else', [])):
                 first = fields(top['if'])
@@ -278,9 +297,10 @@ def build():
                     if 'country_event' in forced:
                         lines += ['', '§H首抽固定（測試用）§!：目前第一抽固定觸發 ' + label(events[forced['country_event']]['title'])
                                   + '；拔掉後改為下面的「第一抽」獎池。']
-                    else:
+                    elif 'DGL_GER_first_pick_effect' in forced:
                         # 例如德國：真人玩家的第一抽改為跳出事件自選（DGL_GER_first_pick_effect），random_list 只是獎池定義
-                        lines += ['', '§H第一抽由玩家三選一§!：真人玩家會跳出事件，從下面「第一抽」可抽到的獎品中自己挑一個，不是隨機。']
+                        lines += ['', '§H第一抽由玩家三選一§!　從首抽事件提供的獎品中選擇一項。']
+                        first_is_choice = True
                     inner = fields(first['else'])
                 if 'random_list' in inner:
                     # 第一抽和之後的抽獎各有自己的 random_list（例如德國）
@@ -288,16 +308,16 @@ def build():
                         later_limit = list(first_limit[0][2])
                     else:
                         later_limit = negate(first_limit)
-                    sections = [('§H第一抽§!', inner['random_list'], list(first_limit)),
-                                ('§H之後的抽獎§!', fields(top['else'])['random_list'], later_limit)]
+                    sections = [('§H第一抽§!', inner['random_list'], list(first_limit), first_is_choice),
+                                ('§H之後的抽獎§!', fields(top['else'])['random_list'], later_limit, False)]
                 else:
                     # 獎池外包一層「首抽固定」的 if/else 時，else 裡才是原本的 random_list
                     lines += ['', '§H首抽固定§!：觸發 ' + label(events[first['country_event']]['title']) + '，之後照常走以下獎池。']
                     data = top['else']
             if sections is None and 'random_list' in fields(data):
-                sections = [(None, fields(data)['random_list'], [])]
+                sections = [(None, fields(data)['random_list'], [], False)]
             if sections:
-                for heading, random_list, extra in sections:
+                for heading, random_list, extra, player_choice in sections:
                     if heading:
                         lines += ['', heading]
                     pool_condition = route_condition + extra
@@ -309,9 +329,11 @@ def build():
                             for event, branch in routes(nodes, for_events=True):
                                 reward = modifiers + [('country_event', '=', event)]
                                 lines += ['', '觸發條件：' + condition_text(branch),
-                                          reward_entry(pool, weight, reward, pool_condition + branch)]
+                                          reward_entry(pool, weight, reward, pool_condition + branch,
+                                                       player_choice=player_choice)]
                         else:
-                            lines += ['', reward_entry(pool, weight, nodes, pool_condition)]
+                            lines += ['', reward_entry(pool, weight, nodes, pool_condition,
+                                                       player_choice=player_choice)]
             else:
                 assert pool == 'CHI_YJ_1_scripted_effects'
                 for key, _, nodes in data:

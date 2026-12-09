@@ -14,3 +14,16 @@ DGL_cuf_can_upgrade_mio = {
 	has_idea_with_trait = CUF_traits
 	mio:generic_YJ_light_tank_organization = { is_mio_available = yes }
 }
+
+DGL_cuf_can_revoke_access = {
+	if = {
+		limit = {
+			has_idea_with_trait = CUF_traits
+			ROOT = { NOT = { has_war_with = FROM } }
+		}
+		custom_trigger_tooltip = {
+			tooltip = DGL_cuf_diplomacy_locked_tt
+			always = no
+		}
+	}
+}
