@@ -32368,10 +32368,27 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ANNEXATION }
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_strike_eastward_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 
 			add_timed_idea = {
 				idea = GER_striking_the_sleeping_bear
 				days = 365
+			}
+
+			# 藍線：陣營隊友也獲得對蘇聯攻防 +5%（之後由 on_weekly_GER 每週同步，袭击睡熊到期即移除）
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							NOT = { has_idea = DGL_GER_sleeping_bear_ally_idea }
+						}
+						add_ideas = DGL_GER_sleeping_bear_ally_idea
+					}
+				}
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt

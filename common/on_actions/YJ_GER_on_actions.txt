@@ -183,6 +183,31 @@ on_actions = {
 				}
 				remove_ideas = DGL_GER_democratic_shield_ally_idea
 			}
+			# 逆风东进（藍線）：德國擁有「袭击睡熊」期間，陣營隊友獲得對蘇聯攻防 +5%；到期、離開陣營或德國不再是藍線時移除
+			if = {
+				limit = {
+					has_idea = YJ_GER_4_ideas
+					has_idea = GER_striking_the_sleeping_bear
+				}
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						NOT = { has_idea = DGL_GER_sleeping_bear_ally_idea }
+					}
+					add_ideas = DGL_GER_sleeping_bear_ally_idea
+				}
+			}
+			every_other_country = {
+				limit = {
+					has_idea = DGL_GER_sleeping_bear_ally_idea
+					OR = {
+						NOT = { is_in_faction_with = ROOT }
+						ROOT = { NOT = { has_idea = YJ_GER_4_ideas } }
+						ROOT = { NOT = { has_idea = GER_striking_the_sleeping_bear } }
+					}
+				}
+				remove_ideas = DGL_GER_sleeping_bear_ally_idea
+			}
 			# 舊版專業技術知識共享（藍線前已完成國策的存檔）：換成藍線版
 			if = {
 				limit = {

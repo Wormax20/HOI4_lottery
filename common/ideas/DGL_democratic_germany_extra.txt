@@ -290,7 +290,7 @@ ideas = {
 			}
 		}
 
-		# 四风守护（藍線版「千年帝國」）：只保留指揮點，另加飛機機動性 +10%、最高速度 +10%、空軍燃料消耗 -30%
+		# 四风守护（藍線版「千年帝國」）：只保留指揮點，另加飛機機動性 +10%、最高速度 +10%、航程 +10%、空軍燃料消耗 -30%
 		DGL_GER_bl_four_winds_idea = {
 			allowed = {
 				always = no
@@ -307,7 +307,28 @@ ideas = {
 				max_command_power = 5000
 				air_agility_factor = 0.1
 				air_maximum_speed_factor = 0.1
+				air_range_factor = 0.1
 				air_fuel_consumption_factor = -0.3
+			}
+		}
+
+		# 逆风东进（藍線）發給陣營隊友的版本：同「袭击睡熊」的對蘇聯攻防 +5%
+		# 德國擁有 GER_striking_the_sleeping_bear（365 天）期間每週同步，到期或離開陣營即移除
+		DGL_GER_sleeping_bear_ally_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = MEX_politicised_army_2
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
 			}
 		}
 
