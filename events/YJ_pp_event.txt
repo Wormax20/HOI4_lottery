@@ -852,38 +852,30 @@ country_event = {
 
 	option = {
 		name = KoKi_YJ_pp.30.a
-		random_list = {
-			33 = {
-				add_equipment_to_stockpile = {
-					type = infantry_equipment_1
-					amount = 20000
-					producer = ROOT
-				}
-				add_equipment_to_stockpile = {
-					type = artillery_equipment_1
-					amount = 1000
-					producer = ROOT
-				}
-			}
-			33 = {
-				add_equipment_to_stockpile = {
-					type = motorized_equipment_1
-					amount = 3000
-					producer = ROOT
-				}
-				add_equipment_to_stockpile = {
-					type = train_equipment_1
-					amount = 200
-					producer = ROOT
-				}
-			}
-			33 = {
-				add_equipment_to_stockpile = {
-					type = support_equipment_1
-					amount = 3000
-					producer = ROOT
-				}
-			}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 20000
+			producer = ROOT
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment_1
+			amount = 1000
+			producer = ROOT
+		}
+		add_equipment_to_stockpile = {
+			type = motorized_equipment_1
+			amount = 1000
+			producer = ROOT
+		}
+		add_equipment_to_stockpile = {
+			type = train_equipment_1
+			amount = 100
+			producer = ROOT
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment_1
+			amount = 1000
+			producer = ROOT
 		}
 		if = {
 			limit = {

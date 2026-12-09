@@ -402,5 +402,27 @@ news_event = {
 	}
 	option = {
 		name = KoKi_YJ_NEW.uksq.c
+		trigger = {
+			NOT = {
+          		is_in_faction_with = ENG
+				is_in_faction_with = FRA
+			}
+    	}
+	}
+}
+
+news_event = {
+	id = KoKi_YJ_NEW.37PPS
+	title = KoKi_YJ_NEW.37PPS.title
+	desc = KoKi_YJ_NEW.37PPS.desc
+
+	picture = GFX_news_event_generic_usa_treaty
+
+	major = yes
+	is_triggered_only = yes
+	immediate = {
+	}
+	option = {
+		name = KoKi_YJ_NEW.uksq.a
 	}
 }
