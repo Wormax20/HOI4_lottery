@@ -1,4 +1,4 @@
-# 陣營海軍援助：任何在陣營裡的國家都能對陣營裡的真人玩家隊友使用（不限國家、路線）
+# 陣營海軍援助：任何在陣營裡的國家都能對陣營裡的真人玩家隊友使用（不限國家、路線），但目標首都必須和本國首都在同一大洲
 # B：按船種整批送出；C：按比例送出整個海軍（含航艦，將領留在本國）
 # 免費、可重複使用，AI 不會使用
 DGL_faction_navy_category = {
@@ -17,6 +17,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -76,6 +78,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -122,6 +126,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -181,6 +187,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -227,6 +235,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -273,6 +283,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -314,6 +326,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
@@ -355,6 +369,8 @@ DGL_faction_navy_category = {
 				NOT = { tag = ROOT }
 				# 只能送給真人玩家
 				is_ai = no
+				# 只能送給首都和本國在同一大洲的隊友
+				is_on_same_continent_as = ROOT
 			}
 		}
 
