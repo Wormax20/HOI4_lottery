@@ -82,8 +82,9 @@ class HandbookDebugTests(unittest.TestCase):
         guide, = re.findall(r'^ DGL_HB_GUIDE_JAP:0 "(.*)"$', guides, re.M)
         source = (ROOT / "common/on_actions/YJ_JAP_on_actions.txt").read_text(encoding="utf-8-sig")
         monthly = field(field(field(script(source), "on_actions"), "on_monthly_JAP"), "effect")
-        gained = field(field(monthly, "add_to_variable"), "YJ_ENG_ideas_DOCKYARD_DONATIONS")
-        for phrase in (f"每月增加{gained}座海军船坞", "完全控制的核心地区", "民用工厂、军用工厂和海军船坞",
+        self.assertIsNone(field(monthly, "add_to_variable"))  # Japan no longer gets monthly dockyards
+        self.assertNotIn("逢敌必战", guide)
+        for phrase in ("完全控制的核心地区", "民用工厂、军用工厂和海军船坞",
                        "均降低10%", "均为15%"):
             self.assertIn(phrase, guide)
         for kind, _, action in monthly:

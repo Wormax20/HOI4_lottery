@@ -868,12 +868,6 @@ defined_text = {
 }
 
 defined_text = {
-	name = GetDGLHBGeneral61
-	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 61 } } } } } localization_key = DGL_HB_JL_61_OWNED }
-	text = { trigger = { always = yes } localization_key = DGL_HB_JL_61_AVAILABLE }
-}
-
-defined_text = {
 	name = GetDGLHBGeneral65
 	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 65 } } } } } localization_key = DGL_HB_JL_65_OWNED }
 	text = { trigger = { always = yes } localization_key = DGL_HB_JL_65_AVAILABLE }
@@ -1075,6 +1069,12 @@ defined_text = {
 	name = GetDGLHBGeneral60
 	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 60 } } } } } localization_key = DGL_HB_JL_60_OWNED }
 	text = { trigger = { always = yes } localization_key = DGL_HB_JL_60_AVAILABLE }
+}
+
+defined_text = {
+	name = GetDGLHBGeneral61
+	text = { trigger = { OR = { AND = { has_country_flag = YJ_pool_initialized NOT = { is_in_array = { YJ_event_pool = 61 } } } } } localization_key = DGL_HB_JL_61_OWNED }
+	text = { trigger = { always = yes } localization_key = DGL_HB_JL_61_AVAILABLE }
 }
 
 defined_text = {

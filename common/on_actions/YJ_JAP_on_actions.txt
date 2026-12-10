@@ -1,12 +1,7 @@
 on_actions = {
 	on_monthly_JAP = {
 		effect = {
-			# 「逢敵必戰」的船塢數按國家累計，英日各自生效。
-			add_to_variable = { YJ_ENG_ideas_DOCKYARD_DONATIONS = 1 }
-			if = {
-				limit = { NOT = { has_dynamic_modifier = { modifier = YJ_ENG_ideas } } }
-				add_dynamic_modifier = { modifier = YJ_ENG_ideas }
-			}
+			# 日本不再每月獲得「逢敵必戰」船塢（英國的不受影響）。
 
 			if = {
 				limit = {
