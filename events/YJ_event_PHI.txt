@@ -96,9 +96,19 @@ country_event = {
 			uses = 4
 			category = artillery
 		}
+		add_tech_bonus = {
+			name = YJ_PHI_2_ideas
+			ahead_reduction = 2
+			bonus = 1
+			uses = 3
+			category = armor
+		}
 		set_technology = {
 			mtg_tank_landing_craft = 1
 			amphibious_mechanized_infantry = 1
+		}
+		mio:USA_marmon_herrington_organization = {
+			add_mio_size = 6
 		}
 		name = KoKi_YJ_PHI_event.102.a
 		add_ideas = YJ_PHI_2_ideas

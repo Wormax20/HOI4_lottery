@@ -338,7 +338,7 @@ ideas = {
 			}
 			removal_cost = -1
 			modifier = {
-				research_speed_factor = 0.10
+				research_speed_factor = 0.08
 				democratic_drift = 0.02
 				political_advisor_cost_factor = -0.2
 			}
@@ -1426,7 +1426,7 @@ ideas = {
 			modifier = {
 				air_weather_penalty = -0.25
 				air_detection = 0.1
-				air_accidents = -0.1
+				air_accidents_factor = -0.1
 				spotting_chance = 0.05
 				positioning = 0.1
 				ships_at_battle_start = 0.2
@@ -2106,7 +2106,7 @@ ideas = {
 			on_remove = {
 				add_timed_idea = {
 					idea = idea_SIA_short_war_temp_debuff
-					days = 180
+					days = 90
 				}
 			}
 		}

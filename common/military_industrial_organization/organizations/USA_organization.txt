@@ -25,6 +25,12 @@ USA_marmon_herrington_organization = {
 			}
 			FROM = { is_in_faction_with = USA }
 		}
+		if = {
+			limit = {
+				FROM = { original_tag = PHI }
+			}
+			FROM = { has_idea = YJ_PHI_2_ideas }
+		}
 		IF = {
 			limit = { FROM = { original_tag = BRA } }
 			custom_trigger_tooltip = {
@@ -918,6 +924,26 @@ USA_brooklyn_naval_yard_organization = {
 	allowed = {
 		tag = USA
 	}
+	
+	override_trait = {
+		token = generic_mio_trait_internal_armor_belt
+
+		equipment_bonus = {
+			armor_value = 0.15
+			max_strength = 0.05
+		}
+		special_trait_background = yes
+	}
+
+	override_trait = {
+		token = generic_mio_trait_external_armor_belt
+
+		equipment_bonus = {
+			armor_value = 0.05
+			build_cost_ic = -0.05
+		}
+		special_trait_background = yes
+	}
 
 	add_trait = {
 		token = USA_mio_trait_the_can_do_shipyard
@@ -957,10 +983,6 @@ USA_brooklyn_naval_yard_organization = {
 		icon = GFX_generic_mio_trait_icon_resources
 		special_trait_background = yes
 
-		limit_to_equipment_type = {
-			capital_ship
-		}
-
 		all_parents = { USA_mio_trait_drydock_expansion }
 
 		position = { x=1 y=1 }
@@ -977,10 +999,6 @@ USA_brooklyn_naval_yard_organization = {
 		icon = GFX_generic_mio_department_icon_ship_capital_ship_production
 		special_trait_background = yes
 
-		limit_to_equipment_type = {
-			capital_ship
-		}
-
 		all_parents = { USA_mio_trait_drydock_expansion }
 
 		position = { x=-1 y=1 }
@@ -988,6 +1006,28 @@ USA_brooklyn_naval_yard_organization = {
 
 		equipment_bonus = {
 			build_cost_ic = -0.10
+		}
+	}
+
+	add_trait = {
+		token = USA_mio_trait_rapid_fire_guns
+		name = USA_mio_trait_rapid_fire_guns
+		icon = GFX_generic_mio_department_icon_ship_general_offense
+		special_trait_background = yes
+
+		position = { x=0 y=2 }
+		relative_position_id = generic_mio_trait_semi_armor_piercing_shells
+
+		any_parent = { 
+			generic_mio_trait_semi_armor_piercing_shells 
+			generic_mio_trait_super_heavy_shells
+			generic_mio_trait_high_velocity_guns
+		}
+
+		equipment_bonus = {
+			anti_air_attack = 0.10
+			lg_attack = 0.05
+			build_cost_ic = 0.05
 		}
 	}
 }

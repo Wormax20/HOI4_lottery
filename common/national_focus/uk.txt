@@ -295,30 +295,26 @@ focus_tree = {
 
 		completion_reward = {
 			add_tech_bonus = {
-				name = armor_bonus
-				bonus = 2.0
-				ahead_reduction = 1
-				uses = 1
-				category = armor
-			}
-			add_tech_bonus = {
-				name = cat_heavy_armor_bonus
+				name = ENG_tank_focus
 				bonus = 2.0
 				ahead_reduction = 1
 				uses = 1
 				category = cat_heavy_armor
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
 				name = artillery
 				bonus = 1.5
 				uses = 1
 				category = artillery
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			mio:generic_tank_organization = {
 				add_mio_size = 6
 				add_mio_funds_gain_factor = 0.25
 				add_mio_research_bonus = 0.05
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			mio:ENG_vauxhall_organization = {
 				add_mio_size = 6
 				add_mio_funds_gain_factor = 0.25
@@ -352,7 +348,16 @@ focus_tree = {
 				}
 				add_ideas = war_economy
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_war_support = 0.10
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = ENG_wartime_industry
+				bonus = 2.0
+				ahead_reduction = 1
+				uses = 1
+				category = armor
+			}
 		}
 	}
 

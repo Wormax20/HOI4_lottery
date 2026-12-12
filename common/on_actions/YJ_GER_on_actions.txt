@@ -130,6 +130,17 @@ on_actions = {
 				
 				set_global_flag = Beta_GER_5_on_flag
 			}
+			IF = {
+				limit = {
+					has_idea = YJ_GER_6_ideas
+					NOT = { has_global_flag = Beta_GER_SPL_on_flag }
+					date > 1940.12.1
+				}
+				complete_special_project = {
+					project = sp:sp_land_super_heavy_railway_gun
+				}
+				set_global_flag = Beta_GER_SPL_on_flag
+			}
 		}
 	}
 	# 蒙德：國策（擁抱自由主義／追求保守價值）會把國名改回德意志王國，每週檢查並改回蒙德

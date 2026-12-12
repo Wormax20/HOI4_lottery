@@ -6568,6 +6568,13 @@ focus_tree = {
 
 		completion_reward = {
 			add_ideas = USA_maritime_commission
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = {
+				name = USA_maritime_commission
+				bonus = 1
+				uses = 2
+				category = naval_equipment
+			}
 		}
 	}
 	
@@ -7002,12 +7009,12 @@ focus_tree = {
 		available_if_capitulated = yes
 
 		search_filters = {FOCUS_FILTER_RESEARCH}
-				completion_reward = {
-			add_doctrine_cost_reduction = {
+		completion_reward = {
+			add_tech_bonus = {
 				name = USA_fund_the_navy
-				uses = 3
-				cost_reduction = 0.5
-				category = naval_doctrine
+				bonus = 1
+				uses = 2
+				category = naval_equipment
 			}
 		}
 	}

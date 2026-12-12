@@ -2391,10 +2391,14 @@ focus_tree = {
 				tooltip = planning_speed_factor_tt
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			every_army_leader = {
-				random_select_amount = 3
-				limit = { NOT = { has_trait = old_guard } }
-				add_unit_leader_trait = old_guard
+			random_army_leader = {
+				limit = { has_trait = infantry_officer NOT = { has_trait = infantry_expert } }
+				add_unit_leader_trait = infantry_expert
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_army_leader = {
+				limit = { NOT = { has_trait = infantry_officer } }
+				add_unit_leader_trait = infantry_officer
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_doctrine_cost_reduction = {
@@ -2403,6 +2407,7 @@ focus_tree = {
 				uses = 2
 				category = land_doctrine
 			}
+			army_experience = 25
 			if = {
 				limit = {
 					date < 1943.04.01
@@ -2575,6 +2580,7 @@ focus_tree = {
 				uses = 2
 				category = land_doctrine
 			}
+			army_experience = 25
 			custom_effect_tooltip = generic_skip_one_line_tt
 			every_army_leader = {
 				random_select_amount = 2
@@ -3161,11 +3167,11 @@ focus_tree = {
 		icon = GFX_focus_ROM_undermine_the_monarchy
 
 		relative_position_id = ROM_rile_up_the_farmers
-		x = 9
+		x = 7
 		y = 1
 
 		offset = {
-			x = -9
+			x = -8
 			trigger = {
 				has_game_rule = {
 					rule = obsolete_focus_branches_visibility
@@ -4390,6 +4396,9 @@ focus_tree = {
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			promote_character = ROM_constantin_ion_parhon
+			hidden_effect = {
+				set_cosmetic_tag = ROM_democratic
+			}
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
 	}
@@ -5821,12 +5830,27 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			retire_character = ROM_gheorghe_gheorghiu_dej
-			retire_character = ROM_iosif_chisinevschi
-			retire_character = ROM_emil_bodnaras
-			retire_character = ROM_gheorghe_pintilie
+			if = {
+				limit = {
+					NOT = {
+						has_completed_focus = ROM_purge_the_prison_faction
+					}
+				}
+				effect_tooltip = {
+					retire_character = ROM_gheorghe_gheorghiu_dej
+					retire_character = ROM_iosif_chisinevschi
+					retire_character = ROM_emil_bodnaras
+					retire_character = ROM_gheorghe_pintilie
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			hidden_effect = {
+				retire_character = ROM_gheorghe_gheorghiu_dej
+				retire_character = ROM_iosif_chisinevschi
+				retire_character = ROM_emil_bodnaras
+				retire_character = ROM_gheorghe_pintilie
+			}
 
-			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = ROM_stefan_voitec
 
@@ -8328,7 +8352,7 @@ focus_tree = {
 							}
 						}
 					}
-					POL = { country_event = DOD_romania.10 }
+					POL = { country_event = { id = BA_romania_flavour.41 hours = 6 } }
 				}
 			}
 			hidden_effect = {
@@ -8744,7 +8768,7 @@ focus_tree = {
 		id = ROM_cooperate_against_communism
 		icon = GFX_focus_befriend_italy
 
-		prerequisite = { focus = ROM_reaffirm_the_little_entente focus = ROM_align_with_germany focus = ROM_cooperate_against_communism }
+		prerequisite = { focus = ROM_reaffirm_the_little_entente focus = ROM_align_with_germany }
 		relative_position_id = ROM_reaffirm_the_little_entente
 		x = 2
 		y = 1
@@ -8869,9 +8893,18 @@ focus_tree = {
 			focus = ROM_strengthen_the_sentinels
 		}
 		completion_reward = {
-			unlock_decision_tooltip = ROM_raid_iron_guard_hideouts
-			unlock_decision_tooltip = ROM_denounce_the_iron_guard
-			unlock_decision_tooltip = ROM_deal_with_codreanu
+			unlock_decision_tooltip = {
+				decision = ROM_raid_iron_guard_hideouts
+				show_effect_tooltip = yes
+			}
+			unlock_decision_tooltip = {
+				decision = ROM_denounce_the_iron_guard
+				show_effect_tooltip = yes
+			}
+			unlock_decision_tooltip = {
+				decision = ROM_deal_with_codreanu
+				show_effect_tooltip = yes
+			}
 			#custom_effect_tooltip = generic_skip_one_line_tt
 			#custom_effect_tooltip = ROM_combat_the_iron_guard_tt
 		}
@@ -9297,8 +9330,8 @@ focus_tree = {
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}
 			add_political_power = 200
-			add_stability = -0.1
-			add_war_support = -0.1
+			add_stability = -0.05
+			add_war_support = -0.05
 		}
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 	} 		
@@ -9404,7 +9437,7 @@ focus_tree = {
 				#The legioanries will. rebel.
 				country_event = {
 					id = BA_romania_legionary_rebellion.1
-					days = 700
+					days = 360
 				}				
 			}			
 		}
@@ -9457,7 +9490,7 @@ focus_tree = {
 					#The legioanries will. rebel.
 					country_event = {
 						id = BA_romania_legionary_rebellion.1
-						days = 700
+						days = 360
 					}				
 				}
 			}
