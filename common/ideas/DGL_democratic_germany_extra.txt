@@ -266,6 +266,7 @@ ideas = {
 
 			modifier = {
 				air_attack_factor = 0.1
+				ground_attack_factor = 0.1
 				air_ace_bonuses_factor = 0.5
 				air_wing_xp_loss_when_killed_factor = -0.15
 			}
@@ -285,6 +286,7 @@ ideas = {
 
 			modifier = {
 				air_defence_factor = 0.1
+				ground_attack_factor = 0.1
 				air_night_penalty = -0.2
 				air_weather_penalty = -0.2
 			}
@@ -308,7 +310,40 @@ ideas = {
 				air_agility_factor = 0.1
 				air_maximum_speed_factor = 0.1
 				air_range_factor = 0.1
+				ground_attack_factor = 0.1
 				air_fuel_consumption_factor = -0.3
+			}
+		}
+
+		# 千风的同盟（藍線）：德國與陣營隊友正當化戰爭時間 -100%（同德式軍紀），不需世界緊張度，
+		# 並拔掉民主制度「不能對同意識形態宣戰」「只能對威脅國正當化」的規則。由 on_weekly_GER 每週同步
+		DGL_GER_wind_alliance_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			picture = GER_german_trade
+
+			on_add = {
+				set_rule = { can_declare_war_on_same_ideology = yes }
+				set_rule = { can_only_justify_war_on_threat_country = no }
+			}
+			on_remove = {
+				if = {
+					limit = { has_government = democratic }
+					set_rule = { can_declare_war_on_same_ideology = no }
+					set_rule = { can_only_justify_war_on_threat_country = yes }
+				}
+			}
+
+			modifier = {
+				justify_war_goal_time = -1
+				generate_wargoal_tension = -1
+				custom_modifier_tooltip = DGL_GER_wind_alliance_rules_tt
 			}
 		}
 

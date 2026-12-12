@@ -75,6 +75,11 @@ DGL_mondstadt_category = {
 			has_completed_focus = GER_european_confederation
 		}
 
+		# 千风的同盟不限時間，但一體化決議仍要 1939 年以後
+		available = {
+			date > 1938.12.31
+		}
+
 		cost = 300
 		fire_only_once = yes
 
@@ -165,6 +170,11 @@ DGL_mondstadt_category = {
 			has_completed_focus = GER_european_confederation
 		}
 
+		# 千风的同盟不限時間，但一體化決議仍要 1939 年以後
+		available = {
+			date > 1938.12.31
+		}
+
 		cost = 300
 		fire_only_once = yes
 
@@ -192,6 +202,11 @@ DGL_mondstadt_category = {
 		visible = {
 			has_idea = YJ_GER_4_ideas
 			has_completed_focus = GER_european_confederation
+		}
+
+		# 千风的同盟不限時間，但一體化決議仍要 1939 年以後
+		available = {
+			date > 1938.12.31
 		}
 
 		cost = 300

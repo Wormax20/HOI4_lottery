@@ -1,0 +1,253 @@
+add_namespace = DGL_mondstadt_czech
+
+# 藍線「瓜分捷克斯洛伐克」：照原版 wuw_GER_realpolitik.45（發給奧地利或匈牙利），接受後改發 DGL_mondstadt_czech.2
+country_event = { 
+	id = DGL_mondstadt_czech.1
+	title = wuw_GER_realpolitik.45.t
+	desc = wuw_GER_realpolitik.45.desc
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = { # Deal!
+		name = wuw_GER_realpolitik.45.a
+		ai_chance = {
+			base = 100
+		}
+
+		IF = {
+			limit = {
+				CZE = {
+					is_subject = no
+				}
+			}
+			CZE = { # [GER.GetNameDefCap] Demands Czechoslovak Lands
+				country_event = { 
+					id = DGL_mondstadt_czech.2
+					hours = 5 
+					random_hours = 5 
+				}
+			}
+		}
+		ELSE = {
+			CZE = {
+				OVERLORD = {
+					# [GER.GetNameDefCap] Demands Czechoslovak Lands
+					country_event = { 
+						id = DGL_mondstadt_czech.2
+						hours = 5 
+						random_hours = 5 
+					}
+				}
+			}
+		}
+
+		custom_effect_tooltip = if_they_accept_tt
+
+		effect_tooltip = {
+			CZE = {
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 69
+							state = 9
+							state = 75
+							state = 74
+							state = 972
+						}
+					}
+					transfer_state_to = FROM
+				}
+			}
+
+			if = {
+				limit = {
+					POL = {
+						OR = {
+							exists = no
+							AND = {
+								exists = yes
+								has_war_with = FROM
+							}
+						}
+					}
+				}
+				CZE = {
+					every_controlled_state = {
+						limit = {
+							OR = {
+								state = 70
+								state = 664
+								state = 72
+								state = 71
+								state = 73
+							}
+						}
+						transfer_state_to = ROOT
+						add_core_of = ROOT
+					}
+				}
+			}
+			else = {
+				CZE = {
+					every_controlled_state = {
+						limit = {
+							OR = {
+								state = 70
+								state = 664
+								#state = 72
+								state = 71
+								state = 73
+							}
+						}
+						transfer_state_to = ROOT
+						add_core_of = ROOT
+					}
+				}
+				POL = {
+					transfer_state = 72
+					add_state_core = 72
+					POL = {
+						country_event = { hours = 6 id = germany.52 }
+					}
+				}
+			}
+		}
+	}
+
+	option = { # We cannot agree to this
+		name = wuw_GER_realpolitik.45.b
+		ai_chance = {
+			base = 0
+		}
+
+		FROM = { # FROM Rejects our Offer
+			country_event = { 
+				id = wuw_GER_realpolitik.50 
+				hours = 5 
+				random_hours = 5 
+			}
+		}
+	}
+}
+
+# 藍線：照原版 wuw_GER_realpolitik.46（發給捷克或其宗主國），AI 拒絕機率改成 0；真人照常自己選
+country_event = { 
+	id = DGL_mondstadt_czech.2
+	title = wuw_GER_realpolitik.46.t
+	desc = wuw_GER_realpolitik.46.desc
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = { # We cannot fight them both...
+		name = wuw_GER_realpolitik.46.a
+		ai_chance = {
+			base = 100	# DGL：AI 必定同意
+		}
+		
+		IF = {
+			limit = {
+				original_tag = CZE
+			}
+			GER = { # [FROM.GetNameDefCap] Accepts Splitting Czechoslovakia
+				country_event = { 
+					id = wuw_GER_realpolitik.47
+					hours = 5 
+					random_hours = 5 
+				}
+			}
+		}
+		ELSE = {
+			CZE = { # Our Overlord Surrenders us to [GER.GetNameDef]
+				country_event = { 
+					id = wuw_GER_realpolitik.49
+					hours = 5 
+					random_hours = 5 
+				}
+			}
+		}
+		effect_tooltip = {
+			CZE = {
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 69
+							state = 9
+							state = 75
+							state = 74
+							state = 972
+						}
+					}
+					transfer_state_to = GER
+				}
+			}
+
+			if = {
+				limit = {
+					POL = {
+						OR = {
+							exists = no
+							AND = {
+								exists = yes
+								has_war_with = GER
+							}
+						}
+					}
+				}
+				CZE = {
+					every_controlled_state = {
+						limit = {
+							OR = {
+								state = 70
+								state = 664
+								state = 72
+								state = 71
+								state = 73
+							}
+						}
+						transfer_state_to = FROM
+						add_core_of = FROM
+					}
+				}
+			}
+			else = {
+				CZE = {
+					every_controlled_state = {
+						limit = {
+							OR = {
+								state = 70
+								state = 664
+								#state = 72
+								state = 71
+								state = 73
+							}
+						}
+						transfer_state_to = FROM
+						add_core_of = FROM
+					}
+				}
+				POL = {
+					transfer_state = 72
+					add_state_core = 72
+				}
+			}
+		}
+	}
+
+	option = { # We will never surrender!
+		name = wuw_GER_realpolitik.46.b
+		ai_chance = {
+			base = 0	# DGL：AI 必定同意
+		}
+
+		FROM = { # [FROM.GetNameDefCap] Rejects Splitting Czechoslovakia
+			country_event = { 
+				id = wuw_GER_realpolitik.48 
+				hours = 5 
+				random_hours = 5 
+			}
+		}
+
+	}
+}

@@ -4020,7 +4020,7 @@ focus_tree = {
 		id = GER_improve_the_logistics_system
 		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_focus_generic_reinforcing_the_supply_network
-		mutually_exclusive = { focus = GER_defend_the_vaterland }
+		# DGL：互斥改寫在 available，藍線可以和「守护家园」都點
 		prerequisite = { focus = GER_panzergrenadier }
 
 		x = -1
@@ -4028,13 +4028,19 @@ focus_tree = {
 		relative_position_id = GER_panzergrenadier
 		cost = 5
 		available = {
-			
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				NOT = { has_completed_focus = GER_defend_the_vaterland }
+			}
 		}
 		continue_if_invalid = yes
 
 		search_filters = {}
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_logistics_or_vaterland_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			GER_modify_army_modifier = yes
 			add_to_variable = {
 				GER_military_supply_consumption_factor = -0.15
@@ -4051,7 +4057,7 @@ focus_tree = {
 		id = GER_defend_the_vaterland
 		dynamic = yes  # DGL：藍線顯示蒙德風格文本
 		icon = GFX_goal_generic_defence
-		mutually_exclusive = { focus = GER_improve_the_logistics_system }
+		# DGL：互斥改寫在 available，藍線可以和「骑士团的补给线」都點
 		prerequisite = { focus = GER_panzergrenadier }
 
 		x = 1
@@ -4060,11 +4066,18 @@ focus_tree = {
 		cost = 5
 		available = {
 			has_war = yes
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				NOT = { has_completed_focus = GER_improve_the_logistics_system }
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_HISTORICAL }
 
 		completion_reward = {
+			# DGL 民主德國補丁：滑鼠移上去時永遠顯示藍線版的改動
+			custom_effect_tooltip = DGL_bl_GER_logistics_or_vaterland_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_timed_idea = {
 				idea = GER_defend_the_vaterland_ns
 				days = 545
@@ -5997,8 +6010,11 @@ focus_tree = {
 		relative_position_id = GER_defense_of_the_reich
 		cost = 10
 		available = {
-			has_tech = centimetric_radar
-
+			# DGL：藍線不需要厘米波雷達
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				has_tech = centimetric_radar
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_MILITARY_CHARACTER FOCUS_FILTER_HISTORICAL }
@@ -28162,11 +28178,7 @@ focus_tree = {
 		cost = 10
 
 		available = {
-			# DGL 民主德國補丁：藍線要 1939 年以後才能點
-			OR = {
-				NOT = { has_idea = YJ_GER_4_ideas }
-				date > 1938.12.31
-			}
+			# DGL 民主德國補丁：藍線不限時間點（一體化決議仍要 1939 年）
 			is_subject = no
 			is_faction_leader = yes
 			OR = { has_idea = YJ_GER_4_ideas num_faction_members > 1 } # DGL：藍線不要求陣營人數
@@ -28202,6 +28214,37 @@ focus_tree = {
 			unlock_decision_tooltip = {
 				decision = form_european_union
 				show_effect_tooltip = no
+			}
+
+			# DGL：藍線陣營精神「千风的盟约」（德國與陣營隊友；之後由 on_weekly_GER 每週同步），並邀請所有真人玩家加入陣營
+			if = {
+				limit = { has_idea = YJ_GER_4_ideas }
+				custom_effect_tooltip = generic_skip_one_line_tt
+				if = {
+					limit = { NOT = { has_idea = DGL_GER_wind_alliance_idea } }
+					add_ideas = DGL_GER_wind_alliance_idea
+				}
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							NOT = { has_idea = DGL_GER_wind_alliance_idea }
+						}
+						add_ideas = DGL_GER_wind_alliance_idea
+					}
+				}
+				custom_effect_tooltip = DGL_GER_wind_alliance_invite_tt
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							is_ai = no
+							is_subject = no
+							NOT = { has_war_with = ROOT }
+							NOT = { is_in_faction_with = ROOT }
+						}
+						country_event = { id = DGL_mondstadt_alliance.1 hours = 1 }
+					}
+				}
 			}
 
 			IF = {
@@ -28509,27 +28552,41 @@ focus_tree = {
 						exists = yes
 					}
 				}
+				# DGL：藍線改發 DGL_mondstadt_czech.1，之後捷克（或宗主國）若是 AI 必定同意
 				if = {
 					limit = {
 						is_in_faction_with = AUS
 					}
 					AUS = {
-						country_event = {
-							id = wuw_GER_realpolitik.45
-							hours = 12
-							random_hours = 24
+						if = {
+							limit = { ROOT = { has_idea = YJ_GER_4_ideas } }
+							country_event = { id = DGL_mondstadt_czech.1 hours = 12 random_hours = 24 }
+						}
+						else = {
+							country_event = {
+								id = wuw_GER_realpolitik.45
+								hours = 12
+								random_hours = 24
+							}
 						}
 					}
 				}
 				else = {
 					HUN = {
-						country_event = {
-							id = wuw_GER_realpolitik.45
-							hours = 12
-							random_hours = 24
+						if = {
+							limit = { ROOT = { has_idea = YJ_GER_4_ideas } }
+							country_event = { id = DGL_mondstadt_czech.1 hours = 12 random_hours = 24 }
+						}
+						else = {
+							country_event = {
+								id = wuw_GER_realpolitik.45
+								hours = 12
+								random_hours = 24
+							}
 						}
 					}
 				}
+				if = { limit = { has_idea = YJ_GER_4_ideas } custom_effect_tooltip = DGL_bl_GER_carve_up_czechoslovakia_tt }
 				custom_effect_tooltip = if_they_accept_tt
 				effect_tooltip = {
 					GER_czechoslovakia_modify_mefo_bills_or_economy_of_conquest = yes
@@ -30966,7 +31023,8 @@ focus_tree = {
 	focus = {
 		id = GER_ally_white_russian_forces
 		icon = GFX_focus_SOV_the_true_tsars
-		prerequisite = { focus = GER_offer_military_production_support focus = GER_liberate_oppressed_people focus = GER_build_the_eastern_bulwark }
+		# DGL：藍線完成「海边小城的归属」後也可以點（非藍線仍要原本三個前置之一）
+		prerequisite = { focus = GER_offer_military_production_support focus = GER_liberate_oppressed_people focus = GER_build_the_eastern_bulwark focus = GER_memel_ultimatum }
 
 		x = 2
 		y = 2
@@ -30976,6 +31034,12 @@ focus_tree = {
 			SOV = {
 				has_government = communism
 				has_civil_war = no
+			}
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				has_completed_focus = GER_offer_military_production_support
+				has_completed_focus = GER_liberate_oppressed_people
+				has_completed_focus = GER_build_the_eastern_bulwark
 			}
 		}
 
@@ -33245,10 +33309,15 @@ focus_tree = {
 		relative_position_id = GER_weltpolitik
 		cost = 5
 		available = {
-			has_added_tension_amount < 25
-			NOT = {
-				has_war_with = ENG
-				ENG = { has_government = communism }
+			# DGL：藍線不限緊張度與英國政體
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				has_added_tension_amount < 25
+			}
+			NOT = { has_war_with = ENG }
+			OR = {
+				has_idea = YJ_GER_4_ideas
+				NOT = { ENG = { has_government = communism } }
 			}
 			ENG = { is_subject = no }
 		}

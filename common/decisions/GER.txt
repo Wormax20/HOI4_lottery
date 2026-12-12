@@ -16141,10 +16141,21 @@ GER_mitteleuropa_allied_trade_cat = {
 		complete_effect = {
 
 			FROM = {
-				country_event = {
-					id = wuw_GER_realpolitik.26
-					hours = 6
-					random_hours = 12
+				# DGL：藍線改發 DGL_mondstadt_trade.3（只有接受選項，必定同意）
+				if = {
+					limit = { ROOT = { has_idea = YJ_GER_4_ideas } }
+					country_event = {
+						id = DGL_mondstadt_trade.3
+						hours = 6
+						random_hours = 12
+					}
+				}
+				else = {
+					country_event = {
+						id = wuw_GER_realpolitik.26
+						hours = 6
+						random_hours = 12
+					}
 				}
 				set_country_flag = GER_trade_agreement_event_flag
 			}

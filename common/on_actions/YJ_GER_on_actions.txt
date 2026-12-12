@@ -208,6 +208,39 @@ on_actions = {
 				}
 				remove_ideas = DGL_GER_sleeping_bear_ally_idea
 			}
+			# 千风的同盟（藍線）：德國與陣營隊友的「千风的盟约」，每週同步；離開陣營或德國不再符合時移除
+			if = {
+				limit = {
+					has_idea = YJ_GER_4_ideas
+					has_completed_focus = GER_european_confederation
+				}
+				if = {
+					limit = { NOT = { has_idea = DGL_GER_wind_alliance_idea } }
+					add_ideas = DGL_GER_wind_alliance_idea
+				}
+				every_other_country = {
+					limit = {
+						is_in_faction_with = ROOT
+						NOT = { has_idea = DGL_GER_wind_alliance_idea }
+					}
+					add_ideas = DGL_GER_wind_alliance_idea
+				}
+			}
+			else_if = {
+				limit = { has_idea = DGL_GER_wind_alliance_idea }
+				remove_ideas = DGL_GER_wind_alliance_idea
+			}
+			every_other_country = {
+				limit = {
+					has_idea = DGL_GER_wind_alliance_idea
+					OR = {
+						NOT = { is_in_faction_with = ROOT }
+						ROOT = { NOT = { has_idea = YJ_GER_4_ideas } }
+						ROOT = { NOT = { has_completed_focus = GER_european_confederation } }
+					}
+				}
+				remove_ideas = DGL_GER_wind_alliance_idea
+			}
 			# 舊版專業技術知識共享（藍線前已完成國策的存檔）：換成藍線版
 			if = {
 				limit = {
