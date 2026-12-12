@@ -28216,7 +28216,7 @@ focus_tree = {
 				show_effect_tooltip = no
 			}
 
-			# DGL：藍線陣營精神「千风的盟约」（德國與陣營隊友；之後由 on_weekly_GER 每週同步），並邀請所有真人玩家加入陣營
+			# DGL：藍線陣營精神「千风的盟约」（德國與陣營隊友；之後由 on_weekly_GER 每週同步），並邀請所有真人隊友加入陣營
 			if = {
 				limit = { has_idea = YJ_GER_4_ideas }
 				custom_effect_tooltip = generic_skip_one_line_tt
@@ -28237,7 +28237,7 @@ focus_tree = {
 				hidden_effect = {
 					every_other_country = {
 						limit = {
-							is_ai = no
+							DGL_is_player_teammate = yes	# 真人隊友：雙方都是真人、開局同一方
 							is_subject = no
 							NOT = { has_war_with = ROOT }
 							NOT = { is_in_faction_with = ROOT }
