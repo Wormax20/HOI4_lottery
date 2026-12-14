@@ -3,16 +3,16 @@ leader_traits = {
 	Sha_traits = {
 		random = no
 		sprite = 5
+		conscription = 0.1
+		conscription_factor = 0.2
+		mobilization_speed = 1
 		industrial_capacity_factory = -0.1
 		industrial_capacity_dockyard = -0.1
 		training_time_factor = -0.5
-		conscription_factor = 0.4
 		minimum_training_level = -0.5
-		stability_weekly = -0.001
-		war_support_weekly = -0.001
-		conscription = 0.1
+		stability_weekly = -0.05
+		war_support_weekly = -0.05
 		max_command_power = 100
-		mobilization_speed = 1
 	}
 
 	Kim_traits = {
@@ -28,7 +28,7 @@ leader_traits = {
 		random = no
 		sprite = 10
 		political_power_gain = -0.25
-		industrial_capacity_factory = -0.15
+		industrial_capacity_factory = -0.20
 		production_speed_industrial_complex_factor = 0.15
 		local_resources_factor = 0.15
 	}
@@ -133,7 +133,6 @@ leader_traits = {
 		compliance_gain = 0.05
 		non_core_manpower = 0.15
 		required_garrison_factor = 0.05
-
 	}
 
 	Sky_traits = {
@@ -165,7 +164,7 @@ leader_traits = {
 		research_speed_factor = 0.05
 		equipment_bonus = {
 			armor = {
-				build_cost_ic = -0.02
+				build_cost_ic = 0.02
 				breakthrough = 0.10
 				soft_attack = -0.05
 				hard_attack = -0.05
@@ -183,7 +182,7 @@ leader_traits = {
 		conscription = 0.025
 		industrial_capacity_factory = 0.05
 		industrial_capacity_dockyard = -0.30
-		resource_trade_cost_bonus_per_factory = 10
+		resource_trade_cost_bonus_per_factory = 6
 		equipment_bonus = {
 			mio_cat_eq_all_light_tank = {
 				ap_attack = 0.10
@@ -220,7 +219,7 @@ leader_traits = {
 	Bai_traits = {
 		random = no
 		sprite = 14
-		political_power_cost = 0.2
+		political_power_cost = 0.15
 		production_factory_max_efficiency_factor = -0.10
         research_speed_factor = 0.10
 		special_project_speed_factor = 0.2
@@ -299,23 +298,23 @@ leader_traits = {
 		equipment_bonus = {
 			artillery_equipment = {
 				breakthrough = 1
-				soft_attack = 0.35
+				soft_attack = 0.25
 				instant = yes
 			}
 			anti_tank_equipment = {
 				breakthrough = 1
-				hard_attack = 0.35
+				hard_attack = 0.25
 				instant = yes
 			}
 			anti_air_equipment = {
 				breakthrough = 1
-				air_attack = 0.5
+				air_attack = 0.25
 				instant = yes
 			}
 			armor = {
 				breakthrough = -0.15
-				soft_attack = -0.05
-				hard_attack = -0.05
+				soft_attack = -0.10
+				hard_attack = -0.10
 				instant = yes
 			}
 		}

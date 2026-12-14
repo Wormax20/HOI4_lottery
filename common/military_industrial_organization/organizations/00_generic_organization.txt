@@ -8962,9 +8962,66 @@ generic_YJ_light_tank_organization = {
 		}
 
 		equipment_bonus = {
+			ap_attack = 0.05
+			fuel_consumption = -0.05
+		}
+	}
+
+	trait = {
+		token = ITA_mio_trait_Italian_Light_Tank
+		name = ITA_mio_trait_Italian_Light_Tank
+		icon = GFX_generic_mio_department_icon_tank_general_engine
+		special_trait_background = yes
+
+		position = { x=4 y=2 }
+
+		all_parents = { ITA_mio_trait_pasta }
+
+		visible = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+
+		available = {
+			FROM = {
+				has_completed_focus = ITA_italian_tankettes
+			}
+		}
+
+		equipment_bonus = {
 			soft_attack = 0.05
 			hard_attack = 0.05
 			breakthrough = 0.05
+		}
+	}
+
+	trait = {
+		token = ITA_mio_trait_Specialized_Manufacturing
+		name = ITA_mio_trait_Specialized_Manufacturing
+		icon = GFX_generic_mio_department_icon_tank_light_tank_production
+		special_trait_background = yes
+
+		relative_position_id = generic_mio_trait_armor_steel_working
+
+		position = { x=0 y=1 }
+		
+		all_parents = { generic_mio_trait_armor_steel_working }
+
+		visible = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+
+		available = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+
+		production_bonus = {
+			production_resource_need_factor = -0.1
 		}
 	}
 
