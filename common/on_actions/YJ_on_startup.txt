@@ -26,6 +26,14 @@ on_actions = {
 				}
 			}
 			every_country = {
+				if = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = DGL_handbook_game_started }
+					}
+					set_country_flag = DGL_handbook_game_started
+					add_to_variable = { DGL_handbook_revision = 1 }
+				}
 				set_technology = {
 					marines = 1
 					rangers_tech = 1
