@@ -1,8 +1,6 @@
 on_actions = {
 	on_monthly_JAP = {
 		effect = {
-			# 日本不再每月獲得「逢敵必戰」船塢（英國的不受影響）。
-
 			if = {
 				limit = {
 					has_idea = YJ_JAP_3_ideas
@@ -104,50 +102,55 @@ on_actions = {
 				set_global_flag = Beta_JAP_3_on_flag
 			}
 
-			# 民廠、軍廠、船塢各搬一次。優先從同一個核心地區搬兩座，只剩單座時搬一座。
+			
 			if = {
-				limit = { any_core_state = { is_fully_controlled_by = ROOT industrial_complex > 1 } }
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT industrial_complex > 1 }
-					remove_building = { type = industrial_complex level = 2 }
-					ROOT = { add_offsite_building = { type = industrial_complex level = 2 } }
+				limit = {
+					has_idea = YJ_JAP_3_ideas
 				}
-			}
-			else = {
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT industrial_complex > 0 }
-					remove_building = { type = industrial_complex level = 1 }
-					ROOT = { add_offsite_building = { type = industrial_complex level = 1 } }
+				if = {
+					limit = { any_core_state = { is_fully_controlled_by = ROOT industrial_complex > 1 } }
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT industrial_complex > 1 }
+						remove_building = { type = industrial_complex level = 2 }
+						ROOT = { add_offsite_building = { type = industrial_complex level = 2 } }
+					}
 				}
-			}
-			if = {
-				limit = { any_core_state = { is_fully_controlled_by = ROOT arms_factory > 1 } }
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT arms_factory > 1 }
-					remove_building = { type = arms_factory level = 2 }
-					ROOT = { add_offsite_building = { type = arms_factory level = 2 } }
+				else = {
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT industrial_complex > 0 }
+						remove_building = { type = industrial_complex level = 1 }
+						ROOT = { add_offsite_building = { type = industrial_complex level = 1 } }
+					}
 				}
-			}
-			else = {
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT arms_factory > 0 }
-					remove_building = { type = arms_factory level = 1 }
-					ROOT = { add_offsite_building = { type = arms_factory level = 1 } }
+				if = {
+					limit = { any_core_state = { is_fully_controlled_by = ROOT arms_factory > 1 } }
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT arms_factory > 1 }
+						remove_building = { type = arms_factory level = 2 }
+						ROOT = { add_offsite_building = { type = arms_factory level = 2 } }
+					}
 				}
-			}
-			if = {
-				limit = { any_core_state = { is_fully_controlled_by = ROOT dockyard > 1 } }
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT dockyard > 1 }
-					remove_building = { type = dockyard level = 2 }
-					ROOT = { add_offsite_building = { type = dockyard level = 2 } }
+				else = {
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT arms_factory > 0 }
+						remove_building = { type = arms_factory level = 1 }
+						ROOT = { add_offsite_building = { type = arms_factory level = 1 } }
+					}
 				}
-			}
-			else = {
-				random_core_state = {
-					limit = { is_fully_controlled_by = ROOT dockyard > 0 }
-					remove_building = { type = dockyard level = 1 }
-					ROOT = { add_offsite_building = { type = dockyard level = 1 } }
+				if = {
+					limit = { any_core_state = { is_fully_controlled_by = ROOT dockyard > 1 } }
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT dockyard > 1 }
+						remove_building = { type = dockyard level = 2 }
+						ROOT = { add_offsite_building = { type = dockyard level = 2 } }
+					}
+				}
+				else = {
+					random_core_state = {
+						limit = { is_fully_controlled_by = ROOT dockyard > 0 }
+						remove_building = { type = dockyard level = 1 }
+						ROOT = { add_offsite_building = { type = dockyard level = 1 } }
+					}
 				}
 			}
 		}

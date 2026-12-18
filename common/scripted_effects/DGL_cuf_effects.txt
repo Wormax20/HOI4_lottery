@@ -7,48 +7,6 @@ DGL_cuf_start = {
 		add_ideas = DGL_cuf_idle_effect
 		activate_mission = DGL_cuf_idle
 		DGL_cuf_clear_armor = yes
-		DGL_cuf_refresh_diplomacy = yes
-	}
-}
-
-DGL_cuf_refresh_diplomacy = {
-	every_other_country = {
-		if = {
-			limit = { NOT = { has_variable = DGL_cuf_diplomacy@PREV } }
-			add_opinion_modifier = { target = PREV modifier = DGL_cuf_diplomatic_opinion }
-			set_variable = { DGL_cuf_diplomacy@PREV = 0 }
-		}
-		if = {
-			limit = { has_war_with = PREV }
-			if = {
-				limit = { check_variable = { DGL_cuf_diplomacy@PREV = 1 } }
-				set_variable = { DGL_cuf_diplomacy@PREV = 0 }
-			}
-		}
-		else = {
-			if = {
-				limit = {
-					OR = {
-						check_variable = { DGL_cuf_diplomacy@PREV = 0 }
-						NOT = { gives_military_access_to = PREV }
-					}
-				}
-				if = {
-					limit = { NOT = { gives_military_access_to = PREV } }
-					give_military_access = PREV
-				}
-				PREV = {
-					diplomatic_relation = { country = PREV relation = air_base_access active = yes }
-					diplomatic_relation = { country = PREV relation = docking_rights active = yes }
-				}
-				set_variable = { DGL_cuf_diplomacy@PREV = 1 }
-			}
-			if = {
-				limit = { NOT = { has_market_access_with = PREV } }
-				# 直接建立雙邊協議，也適用於受條約限制的市場。
-				diplomatic_relation = { country = PREV relation = market_access_rights active = yes }
-			}
-		}
 	}
 }
 
@@ -178,11 +136,6 @@ DGL_cuf_stop = {
 		var:DGL_cuf_hired_commander = { save_event_target_as = DGL_cuf_retiring_commander }
 		clear_variable = DGL_cuf_hired_commander
 		event_target:DGL_cuf_retiring_commander = { retire = yes }
-	}
-	every_possible_country = {
-		limit = { has_variable = DGL_cuf_diplomacy@PREV }
-		remove_opinion_modifier = { target = PREV modifier = DGL_cuf_diplomatic_opinion }
-		clear_variable = DGL_cuf_diplomacy@PREV
 	}
 	if = {
 		limit = { check_variable = { DGL_cuf_phase = 1 } }
@@ -404,7 +357,6 @@ DGL_cuf_clear_armor = {
 }
 
 DGL_cuf_daily = {
-	DGL_cuf_refresh_diplomacy = yes
 	if = {
 		limit = { has_dlc = "No Step Back" }
 		add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 5 producer = GER variant_name = "Panzer I Ausf. A" }
